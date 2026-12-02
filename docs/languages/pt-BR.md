@@ -45,12 +45,24 @@ Every other word must pass the tests of `screen_nilc` in `scripts/build_lexicon.
 
 Michaelis prints a broad notation, so it counts only for the stress and the height of the stressed vowel. Some Michaelis entries put the stress on the wrong vowel or print the reading of another word, so a Michaelis reading never supplies an entry. The build also takes the words that Michaelis and a pt.wiktionary Brazil line hold and the NILC file does not. The reading comes from pt.wiktionary, and it may differ from the rules only in the height of the stressed vowel.
 
+## Open-vowel rows
+
+The patch file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ has no written accent and is open. The rules read such a vowel as close, so these words need a lexicon row ([orthography2ipa#2934](https://github.com/TigreGotico/orthography2ipa/issues/2934)). A word gets a row when all of these hold:
+
+1. Michaelis gives the open vowel.
+2. pt.wiktionary or the NILC file shows the open vowel too. A VOLP entry with no timbre mark does not count alone, because it is an absence of a mark, and VOLP marks no timbre before a nasal.
+3. No source other than the Portal da Língua Portuguesa gives the other height, both heights, or two VOLP entries with different marks. The Portal rows of São Paulo and Rio count as one weak source, and a Portal row that gives both heights also keeps the word out.
+4. The word is not a homograph: it is not in the bifonia list, and VOLP lists no other word of the same spelling with a mark.
+5. The rules do not already read the word open, and the word is not in the exception file.
+
+The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The `gaps` note of each row names the sources that agree. The sidecar field `open_vowel_rows` gives the revisions of the sources and the number of rows that each source confirms.
+
 ## Kinds
 
 | Kind | Classes |
 | :--- | :--- |
 | Exception | the height of a stressed mid vowel, and the value of ⟨x⟩ |
-| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
+| Patch | the open height of an unaccented stressed mid vowel, the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
 
 The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
 
