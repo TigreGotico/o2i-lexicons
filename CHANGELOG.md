@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.24a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.24a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a2...0.7.24a1)
+
+**Merged pull requests:**
+
+- fix: fetch gold\_pins.json with the benchmark harness [\#111](https://github.com/TigreGotico/o2i-lexicons/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.23a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.23a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a1...0.7.23a2)
