@@ -51,16 +51,16 @@ def test_packaged_patch_is_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 227
+    assert len(rows) == 231
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
-    bl.without_open_vowels(entries, meta, INPUT)
+    bl.without_open_vowels(entries, meta)
     assert len(entries) == 24  # the rows that the build makes by itself
     bl.merge_open_vowels(entries, meta, INPUT)
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 227
+    assert meta["open_vowel_rows"]["count"] == 231
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -75,3 +75,18 @@ def test_input_refuses_a_duplicate_word(tmp_path):
                     encoding="utf-8")
     with pytest.raises(SystemExit, match="lists a word twice"):
         bl.read_open_vowels(path)
+
+
+def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
+    lines = INPUT.read_text(encoding="utf-8").splitlines(keepends=True)
+    kept = [line for line in lines if not line.startswith("hora\t")]
+    assert len(kept) == len(lines) - 1
+    (tmp_path / "open_vowels.tsv").write_text("".join(kept), encoding="utf-8")
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        (tmp_path / name).write_bytes((PACKAGED / name).read_bytes())
+    bl.rewrite_open_vowels(tmp_path, tmp_path / "open_vowels.tsv")
+    entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert len(entries) == 24 + 230
+    assert "hora" not in entries and "hora" not in meta["gaps"] and "hora" not in meta["reasons"]
+    assert meta["open_vowel_rows"]["count"] == 230

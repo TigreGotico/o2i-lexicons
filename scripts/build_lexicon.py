@@ -776,9 +776,9 @@ def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path) -> None:
                                "rule": OPEN_VOWEL_RULE, "sources": OPEN_VOWEL_SOURCES}
 
 
-def without_open_vowels(entries: dict[str, str], meta: dict, path: Path) -> None:
-    """Remove the open-vowel rows from a pt-BR patch part and its sidecar, in place."""
-    for word in read_open_vowels(path):
+def without_open_vowels(entries: dict[str, str], meta: dict) -> None:
+    """Remove every open-vowel row from a pt-BR patch part and its sidecar, in place."""
+    for word in [w for w, gap in meta["gaps"].items() if gap.startswith(OPEN_VOWEL_GAP)]:
         del entries[word]
         del meta["gaps"][word]
         del meta["reasons"][word]
@@ -790,7 +790,7 @@ def rewrite_open_vowels(out_dir: Path, path: Path) -> None:
     tsv = out_dir / "nilc.tsv"
     entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
     meta = json.loads((out_dir / "nilc.meta.json").read_text(encoding="utf-8"))
-    without_open_vowels(entries, meta, path)
+    without_open_vowels(entries, meta)
     merge_open_vowels(entries, meta, path)
     lb.write_lexicon(out_dir, "nilc", entries, meta)
 
