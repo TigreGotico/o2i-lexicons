@@ -853,7 +853,7 @@ def test_the_pt_br_names_and_loan():
     assert words_of_class("pt-BR", "exception", "proper_noun") == {"félix", "humberto", "teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 67
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 67 + 229  # 229: sources/pt-BR/open_vowels.tsv
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word

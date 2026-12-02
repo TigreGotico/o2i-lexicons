@@ -47,7 +47,7 @@ Michaelis prints a broad notation, so it counts only for the stress and the heig
 
 ## Open-vowel rows
 
-The patch file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ has no written accent and is open. The rules read such a vowel as close, so these words need a lexicon row ([orthography2ipa#2934](https://github.com/TigreGotico/orthography2ipa/issues/2934)). A word gets a row when all of these hold:
+The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ has no written accent and is open. The rules read such a vowel as close, so these words need a lexicon row ([orthography2ipa#2934](https://github.com/TigreGotico/orthography2ipa/issues/2934)). A word gets a row when all of these hold:
 
 1. Michaelis gives the open vowel.
 2. pt.wiktionary or the NILC file shows the open vowel too. A VOLP entry with no timbre mark does not count alone, because it is an absence of a mark, and VOLP marks no timbre before a nasal.
@@ -55,14 +55,14 @@ The patch file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ has n
 4. The word is not a homograph: it is not in the bifonia list, and VOLP lists no other word of the same spelling with a mark.
 5. The rules do not already read the word open, and the word is not in the exception file.
 
-The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the patch file after its own rows. It stops when the build already emits a word of the file, or when the file lists a word twice. The `gaps` note of each row names the sources that agree. The sidecar field `open_vowel_rows` gives the revisions of the sources and the number of rows that each source confirms.
+The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
 ## Kinds
 
 | Kind | Classes |
 | :--- | :--- |
 | Exception | the height of a stressed mid vowel, and the value of ⟨x⟩ |
-| Patch | the open height of an unaccented stressed mid vowel, the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
+| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
 
 The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
 
