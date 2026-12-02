@@ -51,7 +51,7 @@ def test_packaged_patch_is_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 231
+    assert len(rows) == 229
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -60,7 +60,7 @@ def test_packaged_patch_is_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 231
+    assert meta["open_vowel_rows"]["count"] == 229
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -87,6 +87,6 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 24 + 230
+    assert len(entries) == 24 + 228
     assert "hora" not in entries and "hora" not in meta["gaps"] and "hora" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 230
+    assert meta["open_vowel_rows"]["count"] == 228

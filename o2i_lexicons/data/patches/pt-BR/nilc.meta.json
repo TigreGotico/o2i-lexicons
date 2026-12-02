@@ -117,7 +117,6 @@
   "inveja": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "inverno": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "inverso": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
-  "ioga": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, pt.wiktionary",
   "joga": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "leva": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "levam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
@@ -228,7 +227,6 @@
   "sucesso": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "sudeste": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "sudoeste": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, pt.wiktionary, NILC, VOLP unmarked",
-  "suor": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC",
   "suporte": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC, VOLP unmarked",
   "tapioca": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, NILC",
   "testa": "orthography2ipa#2934: the rules read the unmarked stressed vowel as close; open per Michaelis, pt.wiktionary, NILC, VOLP unmarked",
@@ -262,11 +260,11 @@
  "licence": "CC-BY-SA-4.0",
  "o2i_version": "7.119.3a1",
  "open_vowel_rows": {
-  "count": 231,
+  "count": 229,
   "rows_agreed_by": {
-   "NILC": 218,
+   "NILC": 217,
    "VOLP unmarked": 190,
-   "pt.wiktionary": 40
+   "pt.wiktionary": 39
   },
   "rule": "a non-Portal source gives positive evidence of the open vowel (pt.wiktionary or NILC) and no non-Portal source disagrees; Michaelis alone never supplies a row; the IPA is the o2i rules output with the stressed vowel set to the agreed height",
   "sources": {
@@ -395,7 +393,6 @@
   "inveja": "unclassified",
   "inverno": "unclassified",
   "inverso": "unclassified",
-  "ioga": "unclassified",
   "joga": "unclassified",
   "leva": "unclassified",
   "levam": "unclassified",
@@ -506,7 +503,6 @@
   "sucesso": "unclassified",
   "sudeste": "unclassified",
   "sudoeste": "unclassified",
-  "suor": "unclassified",
   "suporte": "unclassified",
   "tapioca": "unclassified",
   "testa": "unclassified",
