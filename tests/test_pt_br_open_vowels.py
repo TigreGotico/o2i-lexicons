@@ -1,5 +1,19 @@
 """The pt-BR patch gives an open stressed vowel to words whose sources agree on it."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
 import orthography2ipa as o2i
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_lexicon as bl  # noqa: E402
+
+INPUT = ROOT / "sources" / "pt-BR" / "open_vowels.tsv"
+PACKAGED = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-BR"
 
 # Height from Michaelis, confirmed by NILC or pt.wiktionary. The IPA is the rules
 # output (hora ˈoɾɐ, nova ˈnovɐ, ...) with only the stressed vowel opened.
@@ -26,3 +40,38 @@ def test_open_vowel_words_get_the_sourced_reading():
 def test_words_with_a_close_or_mixed_height_have_no_open_row():
     lexicon = patched()
     assert {w: lexicon.get(w) for w in CLOSE_CONTROLS} == {"bolo": None, "medo": None}
+
+
+def packaged_rows():
+    text = (PACKAGED / "nilc.tsv").read_text(encoding="utf-8")
+    return dict(line.split("\t") for line in text.splitlines())
+
+
+def test_packaged_patch_is_the_build_rows_plus_the_input(tmp_path):
+    entries = packaged_rows()
+    meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
+    rows = bl.read_open_vowels(INPUT)
+    assert len(rows) == 227
+    assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
+    assert {w: entries[w] for w in OPEN} == OPEN
+    bl.without_open_vowels(entries, meta, INPUT)
+    assert len(entries) == 24  # the rows that the build makes by itself
+    bl.merge_open_vowels(entries, meta, INPUT)
+    bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
+    assert meta["open_vowel_rows"]["count"] == 227
+    assert "--open-vowels open_vowels.tsv" in meta["build_command"]
+
+
+def test_merge_refuses_a_word_that_the_build_emits():
+    with pytest.raises(SystemExit, match="already emits 1"):
+        bl.merge_open_vowels({"hora": "ˈoɾɐ"}, {"gaps": {}, "reasons": {}}, INPUT)
+
+
+def test_input_refuses_a_duplicate_word(tmp_path):
+    path = tmp_path / "open_vowels.tsv"
+    path.write_text("word\tipa\tsources\nhora\tˈɔɾɐ\tMichaelis, NILC\nhora\tˈɔɾɐ\tMichaelis, NILC\n",
+                    encoding="utf-8")
+    with pytest.raises(SystemExit, match="lists a word twice"):
+        bl.read_open_vowels(path)

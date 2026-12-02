@@ -21,6 +21,8 @@ The build scripts write every packaged file. A rebuild writes the TSV file and i
 
 Never take a reading from the output of a language model, or from a system that o2i benchmarks against. The schema refuses a source on a tier that cannot gate a quality decision in o2i.
 
+A build input that lives in this repository is `sources/pt-BR/open_vowels.tsv`. To add or remove an open-vowel row of pt-BR, change that file, then run the merge command in [Building and pruning](building.md). Never edit the packaged patch file.
+
 ## Exception or patch
 
 An entry is a patch unless a source shows that no spelling rule can reach it. That is the default, because a rule is better than a list: a rule also reads the words that no list holds.

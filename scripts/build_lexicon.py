@@ -736,6 +736,65 @@ CONFIRMATIONS = {
 }
 
 
+#: The pt-BR patch rows for an unaccented stressed ⟨e⟩ or ⟨o⟩ that the sources
+#: agree is open (orthography2ipa#2934). ``sources/pt-BR/open_vowels.tsv`` holds
+#: one row per word: the word, the reading, and the sources that agree.
+OPEN_VOWEL_GAP = ("orthography2ipa#2934: the rules read the unmarked stressed vowel as "
+                  "close; open per ")
+OPEN_VOWEL_RULE = 'a non-Portal source gives positive evidence of the open vowel (pt.wiktionary or NILC) and no non-Portal source disagrees; Michaelis alone never supplies a row; the IPA is the o2i rules output with the stressed vowel set to the agreed height'
+OPEN_VOWEL_SOURCES = {
+    "michaelis": "TigreGotico/michaelis-brazilian-portuguese-transcriptions, raw/entries.jsonl at d8e5e0e4; heights read from TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+    "nilc": "dash219/aeiouado_g2p etc/unitex_sample_transcribed.txt at 92055ad7844ad7713bc115db4e6baec071ce7a9b",
+    "pt.wiktionary": "the pt-BR rows of TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+    "volp": "ABL VOLP queries saved as abl-volp-timbre-top500-queries.jsonl and abl-volp-timbre-x-probe-queries.jsonl in Papers/Languages/Portuguese/Orthography and Dictionaries"
+}
+
+
+def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
+    """The rows of the open-vowel input as ``{word: (reading, sources)}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    words = [word for word, _, _ in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: "
+                         f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
+    return {word: (ipa, sources) for word, ipa, sources in rows}
+
+
+def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path) -> None:
+    """Add the open-vowel rows to a pt-BR patch part and its sidecar, in place."""
+    rows = read_open_vowels(path)
+    clash = sorted(w for w in rows if w in entries)
+    if clash:
+        raise SystemExit(f"the build already emits {len(clash)} open-vowel words: {clash[:10]}")
+    agreed = Counter(s for _, sources in rows.values()
+                     for s in sources.split(", ") if s != "Michaelis")
+    for word, (ipa, sources) in rows.items():
+        entries[word] = ipa
+        meta["gaps"][word] = OPEN_VOWEL_GAP + sources
+        meta["reasons"][word] = "unclassified"
+    meta["open_vowel_rows"] = {"count": len(rows), "rows_agreed_by": dict(agreed),
+                               "rule": OPEN_VOWEL_RULE, "sources": OPEN_VOWEL_SOURCES}
+
+
+def without_open_vowels(entries: dict[str, str], meta: dict, path: Path) -> None:
+    """Remove the open-vowel rows from a pt-BR patch part and its sidecar, in place."""
+    for word in read_open_vowels(path):
+        del entries[word]
+        del meta["gaps"][word]
+        del meta["reasons"][word]
+    del meta["open_vowel_rows"]
+
+
+def rewrite_open_vowels(out_dir: Path, path: Path) -> None:
+    """Rebuild the packaged pt-BR patch file from its own base rows and the input."""
+    tsv = out_dir / "nilc.tsv"
+    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
+    meta = json.loads((out_dir / "nilc.meta.json").read_text(encoding="utf-8"))
+    without_open_vowels(entries, meta, path)
+    merge_open_vowels(entries, meta, path)
+    lb.write_lexicon(out_dir, "nilc", entries, meta)
+
+
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -1041,6 +1100,8 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
     files = {}
     for kind, (part, part_meta) in ek.split(entries, meta, kinds).items():
         out_dir = out_root / code if kind == "exception" else out_root / PATCH_DIR / code
+        if kind == "patch" and "open_vowels" in inputs:
+            merge_open_vowels(part, part_meta, inputs["open_vowels"])
         files[kind] = lb.write_lexicon(out_dir, dataset, part, part_meta)
     if held_out_file is not None:
         held_out_file.write_text("\n".join(held_out_rows(leads)) + "\n", encoding="utf-8")
@@ -1108,12 +1169,20 @@ def main(argv=None) -> None:
     ap.add_argument("--homographs", type=Path, help="the heterophonic_homographs.csv of bifonia")
     ap.add_argument("--preao", type=Path,
                     help="a pt-PT word list in the spelling before AO90, one word per line")
+    ap.add_argument("--open-vowels", type=Path, dest="open_vowels",
+                    help="the sources/pt-BR/open_vowels.tsv of the pt-BR open-vowel rows")
+    ap.add_argument("--merge-only", action="store_true",
+                    help="with --open-vowels: redo only the open-vowel merge in the "
+                         "packaged pt-BR patch file")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
-    names = ("nilc", "michaelis", "homographs", "preao", "britfone")
+    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "britfone")
+    if args.merge_only:
+        rewrite_open_vowels(args.out / PATCH_DIR / args.code, args.open_vowels)
+        return
     files = [arg for name in names if getattr(args, name)
-             for arg in (f"--{name}", getattr(args, name).name)]
+             for arg in (f"--{name.replace('_', '-')}", getattr(args, name).name)]
     command = "python scripts/build_lexicon.py " + shlex.join(
         [args.code, args.dataset, "--min-lead", str(args.min_lead), *files])
     report = build(args.code, args.dataset, args.cache, args.min_lead, args.out, command,

@@ -2,3 +2,4 @@
 graft scripts
 graft tests
 global-exclude __pycache__ *.py[cod]
+graft sources
