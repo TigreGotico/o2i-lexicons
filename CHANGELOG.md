@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.0a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.24a1...0.8.0a1)
+
+**Merged pull requests:**
+
+- fix\(pt-PT\): add the Infopédia readings of 18 loanwords that the rules misread [\#112](https://github.com/TigreGotico/o2i-lexicons/pull/112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(pt-BR\): add sourced open-vowel rows to the patch file [\#110](https://github.com/TigreGotico/o2i-lexicons/pull/110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.24a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.24a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a2...0.7.24a1)
