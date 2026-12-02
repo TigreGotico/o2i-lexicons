@@ -50,7 +50,7 @@ The builds need input files that the harness does not fetch:
 
 The build keeps a word only when the rules read it wrong under the board's scoring. The comparison ignores stress, because some source stress marks contradict the spelling (Infopédia câmera [kɐˈmɨɾɐ]) and WikiPron writes no stress to check them. Words that share a spelling pattern and the same error at that pattern form a lead. A lead is a question for the linguistic literature, not a rule. Its words stay out of the lexicon until a cited source states a rule for the pattern, or states that the pattern is lexical. `--min-lead` sets the smallest group that is a lead, and its default is 10.
 
-The option `--open-vowels` with `--merge-only` redoes only the merge of the open-vowel rows in the packaged pt-BR patch file. It needs none of the other input files:
+The option `--open-vowels` with `--merge-only` redoes only the merge of the open-vowel rows in the packaged pt-BR exception file. It needs none of the other input files:
 
 ```bash
 python scripts/build_lexicon.py pt-BR nilc --open-vowels sources/pt-BR/open_vowels.tsv --merge-only
