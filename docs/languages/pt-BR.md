@@ -45,6 +45,18 @@ Every other word must pass the tests of `screen_nilc` in `scripts/build_lexicon.
 
 Michaelis prints a broad notation, so it counts only for the stress and the height of the stressed vowel. Some Michaelis entries put the stress on the wrong vowel or print the reading of another word, so a Michaelis reading never supplies an entry. The build also takes the words that Michaelis and a pt.wiktionary Brazil line hold and the NILC file does not. The reading comes from pt.wiktionary, and it may differ from the rules only in the height of the stressed vowel.
 
+## Open-vowel rows
+
+The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ has no written accent and is open. The rules read such a vowel as close, so these words need a lexicon row ([orthography2ipa#2934](https://github.com/TigreGotico/orthography2ipa/issues/2934)). A word gets a row when all of these hold:
+
+1. Michaelis gives the open vowel.
+2. pt.wiktionary or the NILC file shows the open vowel too. A VOLP entry with no timbre mark does not count alone, because it is an absence of a mark, and VOLP marks no timbre before a nasal.
+3. No source other than the Portal da Língua Portuguesa gives the other height, both heights, or two VOLP entries with different marks. The Portal rows of São Paulo and Rio count as one weak source, and a Portal row that gives both heights also keeps the word out.
+4. The word is not a homograph: it is not in the bifonia list, and VOLP lists no other word of the same spelling with a mark.
+5. The rules do not already read the word open, and the word is not in the exception file.
+
+The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
+
 ## Kinds
 
 | Kind | Classes |

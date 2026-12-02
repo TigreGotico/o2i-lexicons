@@ -1,5 +1,5 @@
 {
- "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv",
+ "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv --open-vowels open_vowels.tsv",
  "code": "pt-BR",
  "gaps": {
   "colocam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
