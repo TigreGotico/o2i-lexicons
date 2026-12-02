@@ -825,8 +825,10 @@ def words_of_class(code, kind, reason):
 # a final consonant letter that ends no Portuguese word.
 PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
-    "patch": {"antidumping", "freelance", "jogging", "ketchup", "puzzle", "rap",
-              "shorts", "skinhead", "snobismo", "swing", "timing", "windsurf"},
+    "patch": {"antidumping", "cowboy", "croissant", "feedback", "freelance", "hacker",
+              "hardware", "internet", "jogging", "ketchup", "laptop", "marketing",
+              "password", "puzzle", "rap", "shorts", "skinhead", "snobismo", "software",
+              "stress", "swing", "timing", "windsurf", "workshop"},
 }
 
 
@@ -844,7 +846,7 @@ def test_every_other_pt_pt_exception_is_irregular():
 
 def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
     assert set(reasons("pt-PT", "patch").values()) == {"unclassified", "loanword", "proper_noun"}
-    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 762
+    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 768
 
 
 def test_the_pt_br_names_and_loan():
@@ -875,3 +877,23 @@ def test_a_pt_reason_basis_names_its_own_evidence(code, kind, reason, needle):
     basis = FILES[kind][1](code)["reason_basis"][reason]
     assert needle in basis
     assert "WikiPron" not in basis and "Britfone" not in basis
+
+
+def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
+    # Infopédia prints (TigreGotico/infopedia-pt-ipa@e8f7acad) email iˈmɐjɫ,
+    # software sɔˈftwɛr, site ˈsajt(ə) and password ˈpaswɐrd(ə). The entry drops
+    # the optional (ə), writes the tap [ɾ], puts the stress mark of software
+    # after its consonant with an empty nucleus, and writes the pt-PT [ej] for
+    # the Lisbon [ɐj] of email.
+    from orthography2ipa import G2P, Pipeline, packaged_lexicon
+
+    expected = {"email": "iˈmejɫ", "software": "sɔfˈtwɛɾ", "site": "ˈsajt",
+                "password": "ˈpaswɐɾd", "croissant": "kɾwaˈsɐ̃", "jeans": "ˈʒinɨʃ"}
+    g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
+    assert {w: g2p.transcribe(w) for w in expected} == expected
+    assert {w: file_entries("pt-PT", "patch")[w] for w in expected} == expected
+    gaps = notes("pt-PT", "patch")
+    assert gaps["site"].endswith("Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈsajt(ə)")
+    assert gaps["software"] == ("lead: pt-PT English loan spelling; Infopédia via "
+                                "TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr")
+    assert gaps["email"].endswith("prints iˈmɐjɫ; stored with the pt-PT [ej] for the Lisbon [ɐj]")
