@@ -118,6 +118,7 @@ import functools
 import hashlib
 import itertools
 import json
+import re
 import shlex
 import sys
 from collections import Counter
@@ -742,9 +743,15 @@ CONFIRMATIONS = {
 #: ``sources/pt-BR/open_vowels.tsv`` holds one row per word: the word, the
 #: reading, and the sources that agree.
 OPEN_VOWEL_CITATION = "Cunha & Cintra p. 40; orthography2ipa#1824"
-OPEN_VOWEL_RULE = 'a non-Portal source gives positive evidence of the open vowel (pt.wiktionary or NILC) and no non-Portal source disagrees; Michaelis alone never supplies a row; the IPA is the o2i rules output with the stressed vowel set to the agreed height'
+OPEN_VOWEL_RULE = ('a non-Portal source gives positive evidence of the open vowel (pt.wiktionary or NILC) '
+                   'and no non-Portal source disagrees; Michaelis alone never supplies a row; an inflected '
+                   'form, which Michaelis does not list, has the open vowel in every Brazil reading of its '
+                   'en.wiktionary entry and in NILC; a row whose source is "regular plural of <word>" is '
+                   'the row of that word with s added to the word and to the reading; the IPA is the o2i '
+                   'rules output with the stressed vowel set to the agreed height')
 OPEN_VOWEL_SOURCES = {
     "michaelis": "TigreGotico/michaelis-brazilian-portuguese-transcriptions, raw/entries.jsonl at d8e5e0e4; heights read from TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+    "en.wiktionary": "the Brazil line of the pt-IPA respelling in the en.wiktionary entry of the word, at the revision that the row names",
     "nilc": "dash219/aeiouado_g2p etc/unitex_sample_transcribed.txt at 92055ad7844ad7713bc115db4e6baec071ce7a9b",
     "pt.wiktionary": "the pt-BR rows of TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
     "volp": "ABL VOLP queries saved as abl-volp-timbre-top500-queries.jsonl and abl-volp-timbre-x-probe-queries.jsonl in Papers/Languages/Portuguese/Orthography and Dictionaries"
@@ -766,14 +773,37 @@ LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the e
                  "source")
 
 
+OPEN_VOWEL_PLURAL = "regular plural of "
+OPEN_VOWEL_REVISION = re.compile(r"en\.wiktionary revision \d+")
+
+
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
-    """The rows of the open-vowel input as ``{word: (reading, sources)}``."""
+    """The rows of the open-vowel input as ``{word: (reading, sources)}``.
+
+    A row with the source ``regular plural of <word>`` is the row of that
+    word with ``s`` added to the word and to the reading.
+    """
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
     words = [word for word, _, _ in rows]
     if len(set(words)) != len(words):
         raise SystemExit(f"{path} lists a word twice: "
                          f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
-    return {word: (ipa, sources) for word, ipa, sources in rows}
+    by_word = {word: (ipa, sources) for word, ipa, sources in rows}
+    for word, (ipa, sources) in by_word.items():
+        if sources.startswith(OPEN_VOWEL_PLURAL):
+            singular = sources.removeprefix(OPEN_VOWEL_PLURAL)
+            base = by_word.get(singular)
+            if (word != singular + "s" or base is None or base[1].startswith(OPEN_VOWEL_PLURAL)
+                    or ipa != base[0] + "s"):
+                raise SystemExit(f"{path}: the row of {word} is not the row of {singular} with s")
+    return by_word
+
+
+def open_vowel_source_names(sources: str) -> list[str]:
+    """The source names of a row, without the revision or the singular that the row names."""
+    if sources.startswith(OPEN_VOWEL_PLURAL):
+        return ["regular plural"]
+    return [OPEN_VOWEL_REVISION.sub("en.wiktionary", s) for s in sources.split(", ")]
 
 
 def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path,
@@ -787,7 +817,7 @@ def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path,
     if clash:
         raise SystemExit(f"the build already emits {len(clash)} open-vowel words: {clash[:10]}")
     agreed = Counter(s for _, sources in rows.values()
-                     for s in sources.split(", ") if s != "Michaelis")
+                     for s in open_vowel_source_names(sources) if s != "Michaelis")
     for word, (ipa, _) in rows.items():
         entries[word] = ipa
         meta["citations"][word] = OPEN_VOWEL_CITATION

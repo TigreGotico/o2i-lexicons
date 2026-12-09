@@ -25,6 +25,22 @@ OPEN = {
     "porta": "ˈpɔɾtɐ",
     "escola": "isˈkɔlɐ",
 }
+# An inflected form: every Brazil reading of its en.wiktionary entry and NILC print the
+# open vowel. The rules read pode ˈpod͡ʒi, quero ˈkeɾu, novos ˈnovus, olhos ˈoʎus.
+FORMS = {
+    "pode": "ˈpɔd͡ʒi",
+    "quero": "ˈkɛɾu",
+    "posso": "ˈpɔsu",
+    "novos": "ˈnɔvus",
+    "olhos": "ˈɔʎus",
+}
+# The regular plural of a row is that row with s.
+PLURALS = {
+    "portas": "ˈpɔɾtɐs",
+    "festas": "ˈfɛstɐs",
+    "horas": "ˈɔɾɐs",
+    "abertos": "aˈbɛɾtus",
+}
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
 CLOSE_CONTROLS = ("bolo", "medo")
 
@@ -46,6 +62,51 @@ def test_the_rows_are_exceptions_with_the_class_citation_and_their_own_evidence(
     assert meta["reasons"]["hora"] == "irregular"
     assert meta["open_vowel_rows"]["rows"]["hora"] == "Michaelis, NILC, VOLP unmarked"
     assert not set(bl.read_open_vowels(INPUT)) & set(packaged_rows(PATCHES))
+
+
+def test_inflected_forms_and_regular_plurals_get_the_open_vowel():
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in FORMS | PLURALS} == FORMS | PLURALS
+
+
+def test_a_form_row_names_the_revision_of_its_en_wiktionary_page():
+    rows = bl.read_open_vowels(INPUT)
+    for word in FORMS:
+        assert bl.OPEN_VOWEL_REVISION.fullmatch(rows[word][1].removesuffix(", NILC")), word
+
+
+def test_a_plural_row_is_its_singular_row_with_s():
+    rows = bl.read_open_vowels(INPUT)
+    plurals = {w: row for w, row in rows.items() if row[1].startswith(bl.OPEN_VOWEL_PLURAL)}
+    assert len(plurals) == N_PLURALS
+    for word, (ipa, sources) in plurals.items():
+        singular = sources.removeprefix(bl.OPEN_VOWEL_PLURAL)
+        assert word == singular + "s" and ipa == rows[singular][0] + "s"
+
+
+@pytest.mark.parametrize("row", [
+    "portas\tˈpoɾtɐs\tregular plural of porta",      # another reading
+    "portass\tˈpɔɾtɐss\tregular plural of portas",   # the plural of a plural
+    "mesas\tˈmɛzɐs\tregular plural of mesa",         # no singular row
+    "papéis\tpaˈpɛjs\tregular plural of papel",      # not the singular with s
+])
+def test_a_plural_row_that_is_not_its_singular_with_s_stops_the_read(tmp_path, row):
+    lines = [line for line in INPUT.read_text(encoding="utf-8").splitlines()
+             if not line.startswith("portas\t")]
+    if row.startswith("portass"):
+        lines.append("portas\tˈpɔɾtɐs\tregular plural of porta")
+    path = tmp_path / "open_vowels.tsv"
+    path.write_text("\n".join(lines + [row]) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="is not the row of"):
+        bl.read_open_vowels(path)
+
+
+def test_the_sidecar_counts_each_source_by_its_name():
+    meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
+    agreed = meta["open_vowel_rows"]["rows_agreed_by"]
+    assert agreed["regular plural"] == N_PLURALS
+    assert agreed["en.wiktionary"] == N_FORMS
+    assert not [name for name in agreed if "revision" in name or name.startswith("regular plural of")]
 
 
 def test_words_with_a_close_or_mixed_height_have_no_open_row():
