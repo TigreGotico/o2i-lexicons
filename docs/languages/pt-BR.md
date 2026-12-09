@@ -57,12 +57,32 @@ The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ h
 
 The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
+## Loanword rows
+
+The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
+
+A loanword row is either a cited Wiktionary Brazil line or a maintainer decision. A maintainer-decision row has the source `maintainer decision` and an empty URL and printed string. It is a reading that the maintainer fixed, with no printed source. download, upload, mail and email are such rows. The merge rejects a row with any other source.
+
+The source of the other rows is the `{{pt-IPA}}` line of the English Wiktionary entry. The line prints Brazil readings from a respelling that an editor types by hand. The row URL names the word and the revision, and `printed` holds the Brazil line of the page, without the regional sub-lines. The merge rejects a Wiktionary row whose URL does not name its word and revision, and a row with more than five fields.
+
+The entry takes the first printed reading that fits the pt-BR spec shapes: an affricate is followed by [i], a loan that starts with s and a consonant takes the prothetic vowel, and the reading has no coda [ʃ]. This choice is the maintainers' choice. So feedback takes [fid͡ʒiˈbɛki], software [ˈsɔft͡ʃiwɛɾ], hashtag [ʁɛʃiˈtɛɡi] and startup [istaɾˈtapi]. The entry drops the syllable dots, writes [ʁ] only at the start of a word and [ɾ] in a coda. The merge drops the secondary stress mark [ˌ], because the rules never write it inside one word. They write it on the first member of a hyphenated compound.
+
+The monolingual Michaelis prints English notation for these headwords (site [saɪt], software [ˈsɔftweər]). The bilingual Michaelis snapshot that the build reads gives a Brazilian reading for site, show, shopping, hardware, software, design, internet, kit, mouse, chip and marketing. The rows still cite Wiktionary.
+
+The page of game also holds a second pronunciation line, for the verb form of gamar, with the Brazil reading [ˈɡɐ̃mi]. The `printed` field keeps both readings. The row gives the loan reading [ˈɡejmi], which is the common one. The rules read the verb form as [ˈɡɐ̃mi], and the row wins over the rules for the spelling.
+
+A Wiktionary entry with no Brazil line gives no row, so password, bluetooth and cloud have none. A hyphenated or spaced word has no row, because the lexicon matches one token (e-mail, wi-fi, pet shop); the lexicon reads e-mail as the two words e and mail, so mail has its own row. Each gap names the loan spelling and the revision that prints the reading.
+
+A pruned row stays out. When `prune_check.py --write` removes a row, because the rules now read the word right, the patch sidecar lists the word under `loanword_rows.pruned`. The merge and the full build both read that list from the packaged patch sidecar, skip each listed word that the input holds, and print a line that names it. A word returns when you run the build with `--restore-loanword WORD` (repeat the option for more words). The option removes the word from the list. The merge-only form with `--loanwords` and the full build both accept it. `--merge-only` with neither `--open-vowels` nor `--loanwords` exits with a usage message.
+
+WikiPron mines the same Wiktionary pages, so a WikiPron pt-BR score is not independent for these words. `scripts/measure.py` refuses the WikiPron pt-BR gold for this lexicon (`build_lexicon.SECOND_SOURCES`).
+
 ## Kinds
 
 | Kind | Classes |
 | :--- | :--- |
 | Exception | the height of a stressed mid vowel, and the value of ⟨x⟩ |
-| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
+| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system (the loanword rows included) |
 
 The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
 

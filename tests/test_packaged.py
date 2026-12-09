@@ -859,7 +859,18 @@ def test_the_pt_br_names_and_loan():
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word
-    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"}
+    # sexy, and the live words of sources/pt-BR/loanwords.tsv with a loan spelling,
+    # as the reason_basis text states it: ⟨k w y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not
+    # before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩ or a final
+    # ⟨b c d f g k p t⟩.
+    import re
+
+    import build_lexicon as bl
+    loan = re.compile(r"[kwy]|bb|gg|pp|tt|zz|ee(?!m)|sh|^s[^aeiou]|ng$|[bcdfgkpt]$")
+    rows = bl.read_loanwords(Path(__file__).resolve().parent.parent / "sources" / "pt-BR" / "loanwords.tsv")
+    pruned = set(FILES["patch"][1]("pt-BR")["loanword_rows"].get("pruned", ()))
+    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"} | {
+        w for w in rows if w not in pruned and loan.search(w)}
     assert set(reasons("pt-BR", "patch").values()) == {"unclassified", "loanword"}
 
 

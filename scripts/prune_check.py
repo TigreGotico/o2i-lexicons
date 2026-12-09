@@ -96,6 +96,13 @@ def forget(meta: dict, words: list[str]) -> None:
             meta.get(key, {}).pop(word, None)
     used = set(meta["reasons"].values())
     meta["reason_basis"] = {r: b for r, b in meta["reason_basis"].items() if r in used}
+    rows = meta.get("loanword_rows")
+    if rows:
+        gone = [w for w in words if w in rows["rows"]]
+        for word in gone:
+            del rows["rows"][word]
+        rows["count"] = len(rows["rows"])
+        rows["pruned"] = sorted({*rows.get("pruned", ()), *gone})
     if "wiktionary_readings" in meta:
         meta["wiktionary_readings"] = [w for w in meta["wiktionary_readings"] if w not in words]
 

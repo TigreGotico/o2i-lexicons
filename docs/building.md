@@ -46,6 +46,7 @@ The builds need input files that the harness does not fetch:
 | `--preao` | `preao_words.txt` | a word list of the aspell `pt_PT-preao` dictionary, the European Portuguese spelling before AO90, one word per line |
 | `--nilc` | `unitex_sample_transcribed.txt` | `etc/unitex_sample_transcribed.txt` of [aeiouado_g2p](https://github.com/dash219/aeiouado_g2p), at the commit that the pt-BR `source_url` names |
 | `--open-vowels` | `open_vowels.tsv` | `sources/pt-BR/open_vowels.tsv` of this repository: the committed open-vowel rows of pt-BR, one per word, with the word, the reading and the agreeing sources |
+| `--loanwords` | `loanwords.tsv` | `sources/pt-BR/loanwords.tsv` of this repository: the committed loanword rows of pt-BR, one per word, with the word, the reading, the source, its URL and the printed string |
 | `--michaelis` | `michaelis-snapshot.jsonl` | `raw/entries.jsonl` of the dataset [TigreGotico/michaelis-brazilian-portuguese-transcriptions](https://huggingface.co/datasets/TigreGotico/michaelis-brazilian-portuguese-transcriptions), at revision `d8e5e0e4`; the Michaelis readings are all rights reserved |
 
 The build keeps a word only when the rules read it wrong under the board's scoring. The comparison ignores stress, because some source stress marks contradict the spelling (Infopédia câmera [kɐˈmɨɾɐ]) and WikiPron writes no stress to check them. Words that share a spelling pattern and the same error at that pattern form a lead. A lead is a question for the linguistic literature, not a rule. Its words stay out of the lexicon until a cited source states a rule for the pattern, or states that the pattern is lexical. `--min-lead` sets the smallest group that is a lead, and its default is 10.
@@ -55,6 +56,14 @@ The option `--open-vowels` with `--merge-only` redoes only the merge of the open
 ```bash
 python scripts/build_lexicon.py pt-BR nilc --open-vowels sources/pt-BR/open_vowels.tsv --merge-only
 ```
+
+The option `--loanwords` with `--merge-only` does the same for the loanword rows in the packaged pt-BR patch file:
+
+```bash
+python scripts/build_lexicon.py pt-BR nilc --loanwords sources/pt-BR/loanwords.tsv --merge-only
+```
+
+The prune check records each loanword row that it removes under `loanword_rows.pruned` in the patch sidecar. The merge and the full build skip those words and print their names. To add a pruned word again, add `--restore-loanword WORD` to the build command. The full build reads the list from the packaged patch sidecar under `--out`, so a full build into an empty directory skips none.
 
 The build writes the exception file and the patch file of the code under `--out`, which defaults to `o2i_lexicons/data`. These options write reports:
 

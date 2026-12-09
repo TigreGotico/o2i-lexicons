@@ -1,5 +1,5 @@
 {
- "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv --open-vowels open_vowels.tsv",
+ "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv --open-vowels open_vowels.tsv --loanwords loanwords.tsv",
  "citations": {
   "aberto": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "acesso": "Cunha & Cintra p. 40; orthography2ipa#1824",
