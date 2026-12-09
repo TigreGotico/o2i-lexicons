@@ -16,13 +16,14 @@
   "disseram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "download": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
   "drive": "lead: pt-BR English loan spelling; en.wiktionary revision 95739042 gives the reading; it prints /ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
+  "email": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
   "eram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "fashion": "lead: pt-BR English loan spelling; en.wiktionary revision 95938317 gives the reading; it prints /ˈfɛ.ʃjõ/, /ˈfɛ.ʃõ/",
   "feed": "lead: pt-BR English loan spelling; en.wiktionary revision 96172940 gives the reading; it prints /ˈfi.d͡ʒi/",
   "feedback": "lead: pt-BR English loan spelling; en.wiktionary revision 95536914 gives the reading; it prints /ˌfid͡ʒˈbɛ.ki/, /ˌfid͡ʒˈbɛk/, /ˌfi.d͡ʒiˈbɛ.ki/, /ˌfi.d͡ʒiˈbɛk/, /ˌfidˈbɛk/",
   "fitness": "lead: pt-BR English loan spelling; en.wiktionary revision 95640061 gives the reading; it prints /ˈfi.t͡ʃi.nes/, /ˈfit͡ʃ.nes/",
   "fizeram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
-  "game": "lead: pt-BR English loan spelling; en.wiktionary revision 96193454 gives the reading; it prints /ˈɡej.mi/ [ˈɡeɪ̯.mi]",
+  "game": "lead: pt-BR English loan spelling; en.wiktionary revision 96193454 gives the reading; it prints /ˈɡej.mi/ [ˈɡeɪ̯.mi]; verb form of gamar: /ˈɡɐ̃.mi/",
   "gamer": "lead: pt-BR English loan spelling; en.wiktionary revision 94556392 gives the reading; it prints /ˈɡej.meʁ/ [ˈɡeɪ̯.meh]",
   "hacker": "lead: pt-BR English loan spelling; en.wiktionary revision 95637078 gives the reading; it prints /ˈʁa.keʁ/ [ˈha.keh]",
   "hardware": "lead: pt-BR English loan spelling; en.wiktionary revision 95539357 gives the reading; it prints /ˈʁaʁ.dwɛʁ/ [ˈhaɦ.dwɛh]",
@@ -37,10 +38,12 @@
   "link": "lead: pt-BR English loan spelling; en.wiktionary revision 96180376 gives the reading; it prints /ˈlĩ.ki/, /ˈlĩk/",
   "live": "lead: pt-BR English loan spelling; en.wiktionary revision 96198752 gives the reading; it prints /ˈlaj.vi/ [ˈlaɪ̯.vi]",
   "login": "lead: pt-BR English loan spelling; en.wiktionary revision 95878866 gives the reading; it prints /loˈɡĩ/",
+  "mail": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
   "marketing": "lead: pt-BR English loan spelling (final ⟨-ing⟩); en.wiktionary revision 95546831 gives the reading; it prints /ˈmaʁ.ke.t͡ʃĩ/ [ˈmah.ke.t͡ʃĩ]",
   "melo": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "mouse": "lead: pt-BR English loan spelling; en.wiktionary revision 95841557 gives the reading; it prints /ˈmaw.zi/ [ˈmaʊ̯.zi]",
   "notebook": "lead: pt-BR English loan spelling; en.wiktionary revision 96027621 gives the reading; it prints /ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
+  "ok": "lead: pt-BR English loan spelling; en.wiktionary revision 96182677 gives the reading; it prints /oˈkej/ [oˈkeɪ̯]",
   "olham": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "olhem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "online": "lead: pt-BR English loan spelling; en.wiktionary revision 95553936 gives the reading; it prints /õˈlaj.ni/ [õˈlaɪ̯.ni]",
@@ -75,7 +78,7 @@
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 45,
+  "count": 48,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
@@ -122,6 +125,11 @@
     "source": "en.wiktionary revision 95739042",
     "url": "https://en.wiktionary.org/w/index.php?title=drive&oldid=95739042"
    },
+   "email": {
+    "printed": "",
+    "source": "maintainer decision",
+    "url": ""
+   },
    "fashion": {
     "printed": "/ˈfɛ.ʃjõ/, /ˈfɛ.ʃõ/",
     "source": "en.wiktionary revision 95938317",
@@ -143,7 +151,7 @@
     "url": "https://en.wiktionary.org/w/index.php?title=fitness&oldid=95640061"
    },
    "game": {
-    "printed": "/ˈɡej.mi/ [ˈɡeɪ̯.mi]",
+    "printed": "/ˈɡej.mi/ [ˈɡeɪ̯.mi]; verb form of gamar: /ˈɡɐ̃.mi/",
     "source": "en.wiktionary revision 96193454",
     "url": "https://en.wiktionary.org/w/index.php?title=game&oldid=96193454"
    },
@@ -202,6 +210,11 @@
     "source": "en.wiktionary revision 95878866",
     "url": "https://en.wiktionary.org/w/index.php?title=login&oldid=95878866"
    },
+   "mail": {
+    "printed": "",
+    "source": "maintainer decision",
+    "url": ""
+   },
    "marketing": {
     "printed": "/ˈmaʁ.ke.t͡ʃĩ/ [ˈmah.ke.t͡ʃĩ]",
     "source": "en.wiktionary revision 95546831",
@@ -216,6 +229,11 @@
     "printed": "/ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
     "source": "en.wiktionary revision 96027621",
     "url": "https://en.wiktionary.org/w/index.php?title=notebook&oldid=96027621"
+   },
+   "ok": {
+    "printed": "/oˈkej/ [oˈkeɪ̯]",
+    "source": "en.wiktionary revision 96182677",
+    "url": "https://en.wiktionary.org/w/index.php?title=ok&oldid=96182677"
    },
    "online": {
     "printed": "/õˈlaj.ni/ [õˈlaɪ̯.ni]",
@@ -303,7 +321,7 @@
     "url": ""
    }
   },
-  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the reading; the entry takes the first reading of that line, writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source"
+  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the readings; the entry takes the first printed reading that fits the pt-BR spec shapes (an affricate is followed by [i], a loan with initial s+consonant takes the prothetic vowel, no coda [ʃ]), writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; the merge drops the secondary stress mark; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source"
  },
  "o2i_version": "7.119.3a1",
  "reason_basis": {
@@ -324,6 +342,7 @@
   "disseram": "unclassified",
   "download": "loanword",
   "drive": "unclassified",
+  "email": "unclassified",
   "eram": "unclassified",
   "fashion": "loanword",
   "feed": "loanword",
@@ -345,10 +364,12 @@
   "link": "loanword",
   "live": "unclassified",
   "login": "unclassified",
+  "mail": "unclassified",
   "marketing": "loanword",
   "melo": "unclassified",
   "mouse": "unclassified",
   "notebook": "loanword",
+  "ok": "loanword",
   "olham": "unclassified",
   "olhem": "unclassified",
   "online": "unclassified",

@@ -757,10 +757,13 @@ OPEN_VOWEL_SOURCES = {
 #: that the source prints. A row with the source "maintainer decision" has an
 #: empty URL and an empty printed string.
 LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary "
-                 "entry prints the reading; the entry takes the first reading of that line, "
-                 "writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], "
-                 "and drops the syllable dots; a row whose source is 'maintainer decision' "
-                 "is a reading that the maintainer fixed, with no printed source")
+                 "entry prints the readings; the entry takes the first printed reading that fits "
+                 "the pt-BR spec shapes (an affricate is followed by [i], a loan with initial "
+                 "s+consonant takes the prothetic vowel, no coda [ʃ]), writes the strong rhotic "
+                 "[ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable "
+                 "dots; the merge drops the secondary stress mark; a row whose source is "
+                 "'maintainer decision' is a reading that the maintainer fixed, with no printed "
+                 "source")
 
 
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
@@ -815,28 +818,44 @@ def rewrite_open_vowels(out_dir: Path, patch_dir: Path, path: Path) -> None:
     lb.write_lexicon(out_dir, "nilc", entries, meta)
 
 
+LOANWORD_WIKTIONARY = "en.wiktionary revision "
+LOANWORD_DECISION = "maintainer decision"
+
+
 def read_loanwords(path: Path) -> dict[str, tuple[str, str, str, str]]:
-    """The rows of the loanword input as ``{word: (reading, source, url, printed)}``."""
-    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
-    words = [row[0] for row in rows]
-    if len(set(words)) != len(words):
-        raise SystemExit(f"{path} lists a word twice: "
-                         f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
-    return {word: (ipa, source, url, printed) for word, ipa, source, url, printed in rows}
+    """The rows of the loanword input as ``{word: (reading, source, url, printed)}``.
+
+    A row's source is an en.wiktionary revision, with its URL and the printed
+    string, or ``maintainer decision``. Empty trailing fields may be absent.
+    """
+    rows = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        word, ipa, source, url, printed = (line.split("\t") + [""] * 5)[:5]
+        if word in rows:
+            raise SystemExit(f"{path} lists a word twice: {word}")
+        if not (source.startswith(LOANWORD_WIKTIONARY) and url and printed
+                or source == LOANWORD_DECISION):
+            raise SystemExit(f"{path}: the row of {word} has no valid source: {source!r}")
+        rows[word] = (ipa, source, url, printed)
+    return rows
 
 
 def merge_loanwords(entries: dict[str, str], meta: dict, path: Path,
-                    other: frozenset[str] = frozenset()) -> None:
+                    other: frozenset[str] = frozenset(),
+                    pruned: frozenset[str] = frozenset()) -> None:
     """Add the loanword rows to a pt-BR patch part and its sidecar, in place.
 
     *other* holds the words of the exception file, which no row may repeat.
+    *pruned* holds the words that the prune check removed, because the rules
+    now read them right; no row of them returns. The merge drops the secondary
+    stress mark [ˌ], which the rules never write.
     """
-    rows = read_loanwords(path)
+    rows = {w: row for w, row in read_loanwords(path).items() if w not in pruned}
     clash = sorted(w for w in rows if w in entries or w in other)
     if clash:
         raise SystemExit(f"the build already emits {len(clash)} loanwords: {clash[:10]}")
     for word, (ipa, source, _, printed) in rows.items():
-        entries[word] = ipa
+        entries[word] = ipa.replace("ˌ", "")
         gap = ek.loan_lead("pt-BR", word, source)
         meta["gaps"][word] = f"{gap}; it prints {printed}" if printed else gap
         meta["reasons"][word] = ek.pt_reason("pt-BR", word, "unclassified", "patch")
@@ -844,6 +863,8 @@ def merge_loanwords(entries: dict[str, str], meta: dict, path: Path,
         "count": len(rows), "rule": LOANWORD_RULE,
         "rows": {word: {"source": source, "url": url, "printed": printed}
                  for word, (_, source, url, printed) in rows.items()}}
+    if pruned:
+        meta["loanword_rows"]["pruned"] = sorted(pruned)
 
 
 def without_loanwords(entries: dict[str, str], meta: dict) -> None:
@@ -856,19 +877,26 @@ def without_loanwords(entries: dict[str, str], meta: dict) -> None:
 
 
 def rewrite_loanwords(patch_dir: Path, exception_dir: Path, path: Path) -> None:
-    """Rebuild the packaged pt-BR patch file from its own base rows and the input."""
+    """Rebuild the packaged pt-BR patch file from its own base rows and the input.
+
+    Both sidecars carry the build command, because one build writes both files.
+    """
     tsv = patch_dir / "nilc.tsv"
     entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
     meta = json.loads((patch_dir / "nilc.meta.json").read_text(encoding="utf-8"))
-    excepted = frozenset(line.split("\t")[0] for line in
-                         (exception_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    exceptions = dict(line.split("\t") for line in
+                      (exception_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    exception_meta = json.loads((exception_dir / "nilc.meta.json").read_text(encoding="utf-8"))
+    pruned = frozenset(meta.get("loanword_rows", {}).get("pruned", ()))
     if "loanword_rows" in meta:
         without_loanwords(entries, meta)
-    merge_loanwords(entries, meta, path, excepted)
+    merge_loanwords(entries, meta, path, frozenset(exceptions), pruned)
     flag = f"--loanwords {path.name}"
-    if flag not in meta["build_command"]:
-        meta["build_command"] += f" {flag}"
+    for m in (meta, exception_meta):
+        if flag not in m["build_command"]:
+            m["build_command"] += f" {flag}"
     lb.write_lexicon(patch_dir, "nilc", entries, meta)
+    lb.write_lexicon(exception_dir, "nilc", exceptions, exception_meta)
 
 
 def sha256_of(path: Path) -> str:

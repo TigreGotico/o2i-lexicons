@@ -25,22 +25,22 @@ EXCEPTIONS = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 EXPECTED = {
     "show": "ˈʃow",
     "site": "ˈsajt͡ʃi",
-    "software": "ˈsɔft͡ʃwɛɾ",
-    "feedback": "ˌfid͡ʒˈbɛki",
+    "software": "ˈsɔft͡ʃiwɛɾ",
+    "feedback": "fid͡ʒiˈbɛki",
     "shopping": "ˈʃɔpĩ",
     "design": "deˈzajni",
     "online": "õˈlajni",
     "login": "loˈɡĩ",
     "mouse": "ˈmawzi",
     "link": "ˈlĩki",
-    "hashtag": "ʁɛʃˈtɛɡi",
+    "hashtag": "ʁɛʃiˈtɛɡi",
     "playlist": "plejˈlist͡ʃi",
     "streaming": "isˈtɾĩmĩ",
     "app": "ˈɛpi",
     "chat": "ˈʃat͡ʃi",
     "backup": "beˈkapi",
-    "laptop": "ˌlɛpiˈtɔpi",
-    "notebook": "ˌnowt͡ʃiˈbuki",
+    "laptop": "lɛpiˈtɔpi",
+    "notebook": "nowt͡ʃiˈbuki",
     "smartphone": "izmaɾt͡ʃiˈfõni",
     "marketing": "ˈmaɾket͡ʃĩ",
     "delivery": "deˈliveɾi",
@@ -48,6 +48,12 @@ EXPECTED = {
     "hardware": "ˈʁaɾdwɛɾ",
     "download": "dawnˈlowd͡ʒi",
     "upload": "aˈplowd͡ʒi",
+    "ok": "oˈkej",
+    "startup": "istaɾˈtapi",
+    "mail": "ˈmejw",
+    "email": "iˈmejw",
+    "game": "ˈɡejmi",
+    "podcast": "pod͡ʒiˈkɛst͡ʃi",
 }
 
 
@@ -65,8 +71,8 @@ def test_every_input_row_is_in_the_patch_file_with_its_source():
     entries = dict(line.split("\t") for line in
                    (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(rows) == 45 and meta["loanword_rows"]["count"] == 45
-    assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _, _) in rows.items()}
+    assert len(rows) == 48 and meta["loanword_rows"]["count"] == 48
+    assert {w: entries[w] for w in rows} == {w: ipa.replace("ˌ", "") for w, (ipa, _, _, _) in rows.items()}
     assert meta["gaps"]["site"] == (
         "lead: pt-BR English loan spelling; en.wiktionary revision 95868120 gives the reading; "
         "it prints /ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]")
@@ -111,3 +117,56 @@ def test_a_word_listed_twice_stops_the_merge(tmp_path):
 def test_a_word_the_build_already_emits_stops_the_merge():
     with pytest.raises(SystemExit, match="already emits"):
         bl.merge_loanwords({"show": "ˈʃow"}, {"gaps": {}, "reasons": {}}, INPUT)
+
+
+def test_the_merge_drops_the_secondary_stress_mark():
+    rows = bl.read_loanwords(INPUT)
+    assert [w for w, (ipa, _, _, _) in rows.items() if "ˌ" in ipa] == [
+        "feedback", "laptop", "notebook", "podcast"]
+    entries = dict(line.split("\t") for line in
+                   (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    assert not [w for w, ipa in entries.items() if "ˌ" in ipa]
+
+
+def test_the_game_row_prints_the_verb_form_of_gamar_too():
+    meta = json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert meta["loanword_rows"]["rows"]["game"]["printed"].endswith("verb form of gamar: /ˈɡɐ̃.mi/")
+
+
+def test_the_exception_sidecar_carries_the_loanwords_option_too():
+    meta = json.loads((EXCEPTIONS / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert meta["build_command"].endswith("--loanwords loanwords.tsv")
+
+
+def test_pruning_a_loanword_row_leaves_the_merge_working(tmp_path):
+    import prune_check
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        (tmp_path / name).write_bytes((PATCHES / name).read_bytes())
+    entries = dict(line.split("\t") for line in
+                   (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
+    del entries["mouse"]
+    prune_check.forget(meta, ["mouse"])
+    assert meta["loanword_rows"]["count"] == 47 and meta["loanword_rows"]["pruned"] == ["mouse"]
+    bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
+    exceptions = tmp_path / "exceptions"
+    exceptions.mkdir()
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        (exceptions / name).write_bytes((EXCEPTIONS / name).read_bytes())
+    bl.rewrite_loanwords(tmp_path, exceptions, INPUT)
+    after = dict(line.split("\t") for line in
+                 (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    assert "mouse" not in after and after["site"] == "ˈsajt͡ʃi"
+    assert json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))[
+        "loanword_rows"]["count"] == 47
+
+
+def test_the_reader_accepts_stripped_trailing_tabs_and_rejects_an_unknown_source(tmp_path):
+    path = tmp_path / "loanwords.tsv"
+    path.write_text("word\tipa\tsource\turl\tprinted\nupload\taˈplowd͡ʒi\tmaintainer decision\n",
+                    encoding="utf-8")
+    assert bl.read_loanwords(path) == {"upload": ("aˈplowd͡ʒi", "maintainer decision", "", "")}
+    path.write_text("word\tipa\tsource\turl\tprinted\nupload\taˈplowd͡ʒi\tsomeone said so\n",
+                    encoding="utf-8")
+    with pytest.raises(SystemExit, match="no valid source"):
+        bl.read_loanwords(path)

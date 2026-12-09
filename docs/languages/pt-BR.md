@@ -61,9 +61,21 @@ The reading is the rules output with only the stressed vowel set to the agreed h
 
 The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
 
-A loanword row is either a cited Wiktionary Brazil line or a maintainer decision. A maintainer-decision row has the source `maintainer decision` and an empty URL and printed string. It is a reading that the maintainer fixed, with no printed source. download and upload are such rows.
+A loanword row is either a cited Wiktionary Brazil line or a maintainer decision. A maintainer-decision row has the source `maintainer decision` and an empty URL and printed string. It is a reading that the maintainer fixed, with no printed source. download, upload, mail and email are such rows. The merge rejects a row with any other source.
 
-The source of the other rows is the `{{pt-IPA}}` line of the English Wiktionary entry. The line prints a Brazil reading from a respelling that an editor types by hand. The row URL names the revision. The entry takes the first reading of the Brazil line. It drops the syllable dots, writes [ʁ] only at the start of a word and [ɾ] in a coda, and keeps the stress marks as the source prints them. Michaelis prints English notation for these headwords (site [saɪt], software [ˈsɔftweər]), so it gives no Brazilian reading. A Wiktionary entry with no Brazil line gives no row, so email, password, bluetooth and cloud have none. A hyphenated or spaced word has no row, because the lexicon matches one token (e-mail, wi-fi, pet shop). Each gap names the loan spelling and the revision that prints the reading. WikiPron mines the same Wiktionary pages, so a WikiPron pt-BR score is not independent for these words. `scripts/measure.py` refuses the WikiPron pt-BR gold for this lexicon (`build_lexicon.SECOND_SOURCES`).
+The source of the other rows is the `{{pt-IPA}}` line of the English Wiktionary entry. The line prints Brazil readings from a respelling that an editor types by hand. The row URL names the revision, and `printed` holds the whole Brazil output of the page.
+
+The entry takes the first printed reading that fits the pt-BR spec shapes: an affricate is followed by [i], and a loan that starts with s and a consonant takes the prothetic vowel. This choice is the maintainers' choice. So feedback takes [fid͡ʒiˈbɛki], software [ˈsɔft͡ʃiwɛɾ], hashtag [ʁɛʃiˈtɛɡi] and startup [istaɾˈtapi]. The entry drops the syllable dots, writes [ʁ] only at the start of a word and [ɾ] in a coda. The merge drops the secondary stress mark [ˌ], because the rules never write it.
+
+The monolingual Michaelis prints English notation for these headwords (site [saɪt], software [ˈsɔftweər]). The bilingual Michaelis snapshot that the build reads gives a Brazilian reading for site, show, shopping, hardware, software, design, internet, kit, mouse, chip and marketing. The rows still cite Wiktionary.
+
+The page of game also holds the verb form of gamar, with the Brazil reading [ˈɡɐ̃mi]. The row gives the loan reading [ˈɡejmi], which is the common one. The rules read the verb form as [ˈɡɐ̃mi], and the row wins over the rules for the spelling.
+
+A Wiktionary entry with no Brazil line gives no row, so password, bluetooth and cloud have none. A hyphenated or spaced word has no row, because the lexicon matches one token (e-mail, wi-fi, pet shop); the lexicon reads e-mail as the two words e and mail, so mail has its own row. Each gap names the loan spelling and the revision that prints the reading.
+
+A pruned row stays out. When `prune_check.py --write` removes a row, because the rules now read the word right, the sidecar lists the word under `loanword_rows.pruned`, and the merge does not add it again.
+
+WikiPron mines the same Wiktionary pages, so a WikiPron pt-BR score is not independent for these words. `scripts/measure.py` refuses the WikiPron pt-BR gold for this lexicon (`build_lexicon.SECOND_SOURCES`).
 
 ## Kinds
 
