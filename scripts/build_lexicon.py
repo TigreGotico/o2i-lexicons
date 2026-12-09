@@ -763,7 +763,9 @@ LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the e
                  "[ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable "
                  "dots; the merge drops the secondary stress mark; a row whose source is "
                  "'maintainer decision' is a reading that the maintainer fixed, with no printed "
-                 "source")
+                 "source; a row whose source is 'regular plural of <word>' is the row of that "
+                 "word with s added to the word and to the reading, and it carries the URL and "
+                 "the printed string of that row")
 
 
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
@@ -820,6 +822,7 @@ def rewrite_open_vowels(out_dir: Path, patch_dir: Path, path: Path) -> None:
 
 LOANWORD_WIKTIONARY = "en.wiktionary revision "
 LOANWORD_DECISION = "maintainer decision"
+LOANWORD_PLURAL = "regular plural of "
 
 
 LOANWORD_URL = "https://en.wiktionary.org/w/index.php?title={word}&oldid={revision}"
@@ -829,8 +832,9 @@ def read_loanwords(path: Path) -> dict[str, tuple[str, str, str, str]]:
     """The rows of the loanword input as ``{word: (reading, source, url, printed)}``.
 
     A row's source is an en.wiktionary revision, with the URL of that word and
-    revision and the printed string, or ``maintainer decision``. Empty trailing
-    fields may be absent.
+    revision and the printed string, or ``maintainer decision``, or ``regular
+    plural of <word>``. A plural row is the row of its singular with ``s``
+    added to the word and to the reading. Empty trailing fields may be absent.
     """
     rows = {}
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
@@ -840,15 +844,22 @@ def read_loanwords(path: Path) -> dict[str, tuple[str, str, str, str]]:
         word, ipa, source, url, printed = fields + [""] * (5 - len(fields))
         if word in rows:
             raise SystemExit(f"{path} lists a word twice: {word}")
+        rows[word] = (ipa, source, url, printed)
+    for word, (ipa, source, url, printed) in rows.items():
         revision = source.removeprefix(LOANWORD_WIKTIONARY)
+        singular = source.removeprefix(LOANWORD_PLURAL)
         if source == LOANWORD_DECISION:
             valid = not url and not printed
+        elif source.startswith(LOANWORD_PLURAL):
+            base = rows.get(singular)
+            valid = (word == singular + "s" and base is not None
+                     and not base[1].startswith(LOANWORD_PLURAL)
+                     and (ipa, url, printed) == (base[0] + "s", base[2], base[3]))
         else:
             valid = (source.startswith(LOANWORD_WIKTIONARY) and bool(printed)
                      and url == LOANWORD_URL.format(word=word, revision=revision))
         if not valid:
             raise SystemExit(f"{path}: the row of {word} has no valid source: {source!r}")
-        rows[word] = (ipa, source, url, printed)
     return rows
 
 
