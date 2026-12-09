@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.4a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.3a1...0.8.4a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): open stressed vowel in 112 inflected forms and 189 regular plurals [\#120](https://github.com/TigreGotico/o2i-lexicons/pull/120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.3a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.2a1...0.8.3a1)
