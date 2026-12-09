@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.2a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.1a1...0.8.2a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): add Brazil readings of 48 English loanwords that the rules misread [\#116](https://github.com/TigreGotico/o2i-lexicons/pull/116) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.1a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.0a1...0.8.1a1)
