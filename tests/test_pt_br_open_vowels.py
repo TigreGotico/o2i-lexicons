@@ -25,6 +25,24 @@ OPEN = {
     "porta": "ˈpɔɾtɐ",
     "escola": "isˈkɔlɐ",
 }
+# An inflected form: every Brazil reading of its en.wiktionary entry and NILC print the
+# open vowel. The rules read pode ˈpod͡ʒi, quero ˈkeɾu, novos ˈnovus, olhos ˈoʎus.
+FORMS = {
+    "pode": "ˈpɔd͡ʒi",
+    "quero": "ˈkɛɾu",
+    "posso": "ˈpɔsu",
+    "novos": "ˈnɔvus",
+    "olhos": "ˈɔʎus",
+}
+# The regular plural of a row is that row with s.
+N_PLURALS = 189
+N_FORMS = 112
+PLURALS = {
+    "portas": "ˈpɔɾtɐs",
+    "festas": "ˈfɛstɐs",
+    "horas": "ˈɔɾɐs",
+    "abertos": "aˈbɛɾtus",
+}
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
 CLOSE_CONTROLS = ("bolo", "medo")
 
@@ -48,6 +66,51 @@ def test_the_rows_are_exceptions_with_the_class_citation_and_their_own_evidence(
     assert not set(bl.read_open_vowels(INPUT)) & set(packaged_rows(PATCHES))
 
 
+def test_inflected_forms_and_regular_plurals_get_the_open_vowel():
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in FORMS | PLURALS} == FORMS | PLURALS
+
+
+def test_a_form_row_names_the_revision_of_its_en_wiktionary_page():
+    rows = bl.read_open_vowels(INPUT)
+    for word in FORMS:
+        assert bl.OPEN_VOWEL_REVISION.fullmatch(rows[word][1].removesuffix(", NILC")), word
+
+
+def test_a_plural_row_is_its_singular_row_with_s():
+    rows = bl.read_open_vowels(INPUT)
+    plurals = {w: row for w, row in rows.items() if row[1].startswith(bl.OPEN_VOWEL_PLURAL)}
+    assert len(plurals) == N_PLURALS
+    for word, (ipa, sources) in plurals.items():
+        singular = sources.removeprefix(bl.OPEN_VOWEL_PLURAL)
+        assert word == singular + "s" and ipa == rows[singular][0] + "s"
+
+
+@pytest.mark.parametrize("row", [
+    "portas\tˈpoɾtɐs\tregular plural of porta",      # another reading
+    "portass\tˈpɔɾtɐss\tregular plural of portas",   # the plural of a plural
+    "mesas\tˈmɛzɐs\tregular plural of mesa",         # no singular row
+    "papéis\tpaˈpɛjs\tregular plural of papel",      # not the singular with s
+])
+def test_a_plural_row_that_is_not_its_singular_with_s_stops_the_read(tmp_path, row):
+    lines = [line for line in INPUT.read_text(encoding="utf-8").splitlines()
+             if not line.startswith("portas\t")]
+    if row.startswith("portass"):
+        lines.append("portas\tˈpɔɾtɐs\tregular plural of porta")
+    path = tmp_path / "open_vowels.tsv"
+    path.write_text("\n".join(lines + [row]) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="is not the row of"):
+        bl.read_open_vowels(path)
+
+
+def test_the_sidecar_counts_each_source_by_its_name():
+    meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
+    agreed = meta["open_vowel_rows"]["rows_agreed_by"]
+    assert agreed["regular plural"] == N_PLURALS
+    assert agreed["en.wiktionary"] == N_FORMS
+    assert not [name for name in agreed if "revision" in name or name.startswith("regular plural of")]
+
+
 def test_words_with_a_close_or_mixed_height_have_no_open_row():
     lexicon = patched()
     assert {w: lexicon.get(w) for w in CLOSE_CONTROLS} == {"bolo": None, "medo": None}
@@ -62,7 +125,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 229
+    assert len(rows) == 530
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -71,7 +134,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 229
+    assert meta["open_vowel_rows"]["count"] == 530
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -90,7 +153,7 @@ def test_input_refuses_a_duplicate_word(tmp_path):
 
 def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     lines = INPUT.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [line for line in lines if not line.startswith("hora\t")]
+    kept = [line for line in lines if not line.startswith("pode\t")]
     assert len(kept) == len(lines) - 1
     (tmp_path / "open_vowels.tsv").write_text("".join(kept), encoding="utf-8")
     for name in ("nilc.tsv", "nilc.meta.json"):
@@ -98,9 +161,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 228
-    assert "hora" not in entries and "hora" not in meta["citations"] and "hora" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 228 and "hora" not in meta["open_vowel_rows"]["rows"]
+    assert len(entries) == 70 + 529
+    assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
+    assert meta["open_vowel_rows"]["count"] == 529 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():

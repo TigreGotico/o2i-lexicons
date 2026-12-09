@@ -55,6 +55,14 @@ The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ h
 4. The word is not a homograph: it is not in the bifonia list, and VOLP lists no other word of the same spelling with a mark.
 5. The rules do not already read the word open, and the word is not in the exception file.
 
+An inflected form has no Michaelis entry, because Michaelis lists headwords. Such a form, for example pode, quero, novos or olhos, gets a row when all of these hold:
+
+1. Every Brazil reading of its en.wiktionary entry prints the open vowel. The row names the revision of the page.
+2. The NILC file prints the open vowel too.
+3. Tests 4 and 5 of the list above hold.
+
+The regular plural of a word that has a row gets a row with the source `regular plural of <word>`, such as portas, festas and abertos. The word is the singular with s, and the reading is the reading of the singular with [s]. The file reader rejects a plural row that differs from its singular row in any other way. The open vowel of a singular stays open in its plural, so the row needs no other source. A feminine form, or a plural whose singular has the close vowel (novo, novos), changes the height inside the paradigm. Such a form needs the two sources of an inflected form.
+
 The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
 ## Loanword rows
