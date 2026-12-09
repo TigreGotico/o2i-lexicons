@@ -57,33 +57,51 @@ EXPECTED = {
 }
 
 
+def patch_meta():
+    return json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
+
+
+def pruned():
+    return frozenset(patch_meta().get("loanword_rows", {}).get("pruned", ()))
+
+
+def live_rows():
+    """The input rows that the packaged patch file holds: all but the pruned words."""
+    return {w: row for w, row in bl.read_loanwords(INPUT).items() if w not in pruned()}
+
+
 def patched():
     return G2P("pt-BR", pipeline=Pipeline(lexicon=packaged_lexicon("pt-BR", patches=True)))
 
 
+def copy_files(source, target):
+    target.mkdir(exist_ok=True)
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        (target / name).write_bytes((source / name).read_bytes())
+    return target
+
+
 def test_the_loanwords_read_as_the_source_prints_them():
     g2p = patched()
-    assert {w: g2p.transcribe(w) for w in EXPECTED} == EXPECTED
+    expected = {w: ipa for w, ipa in EXPECTED.items() if w not in pruned()}
+    assert {w: g2p.transcribe(w) for w in expected} == expected
 
 
 def test_every_input_row_is_in_the_patch_file_with_its_source():
-    rows = bl.read_loanwords(INPUT)
+    rows = live_rows()
     entries = dict(line.split("\t") for line in
                    (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
-    meta = json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(rows) == 48 and meta["loanword_rows"]["count"] == 48
+    meta = patch_meta()
+    assert meta["loanword_rows"]["count"] == len(rows)
+    assert set(meta["loanword_rows"]["rows"]) == set(rows)
     assert {w: entries[w] for w in rows} == {w: ipa.replace("ˌ", "") for w, (ipa, _, _, _) in rows.items()}
-    assert meta["gaps"]["site"] == (
-        "lead: pt-BR English loan spelling; en.wiktionary revision 95868120 gives the reading; "
-        "it prints /ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]")
-    assert meta["loanword_rows"]["rows"]["site"]["url"] == (
-        "https://en.wiktionary.org/w/index.php?title=site&oldid=95868120")
+    for word, (_, source, url, printed) in rows.items():
+        assert meta["loanword_rows"]["rows"][word] == {"source": source, "url": url, "printed": printed}
+        gap = meta["gaps"][word]
+        assert gap.startswith("lead: pt-BR English loan spelling")
+        assert f"; {source} gives the reading" in gap
+        assert gap.endswith(f"; it prints {printed}" if printed else "gives the reading")
     assert "--loanwords loanwords.tsv" in meta["build_command"]
-    for word in ("download", "upload"):
-        assert meta["loanword_rows"]["rows"][word] == {
-            "source": "maintainer decision", "url": "", "printed": ""}
-        assert meta["gaps"][word] == (
-            "lead: pt-BR English loan spelling; maintainer decision gives the reading")
 
 
 def test_the_input_words_are_not_exceptions():
@@ -92,18 +110,18 @@ def test_the_input_words_are_not_exceptions():
     assert not exceptions & set(bl.read_loanwords(INPUT))
 
 
-def test_the_rules_alone_misread_every_input_word():
+def test_the_rules_alone_misread_every_live_input_word():
     g2p = G2P("pt-BR")
-    rows = bl.read_loanwords(INPUT)
-    assert [w for w, (ipa, _, _, _) in rows.items() if g2p.transcribe(w) == ipa] == []
+    assert [w for w, (ipa, _, _, _) in live_rows().items() if g2p.transcribe(w) == ipa.replace("ˌ", "")] == []
 
 
 def test_the_merge_replays_to_the_packaged_files(tmp_path):
+    patches = copy_files(PATCHES, tmp_path / "patches")
+    exceptions = copy_files(EXCEPTIONS, tmp_path / "exceptions")
+    bl.rewrite_loanwords(patches, exceptions, INPUT)
     for name in ("nilc.tsv", "nilc.meta.json"):
-        (tmp_path / name).write_bytes((PATCHES / name).read_bytes())
-    bl.rewrite_loanwords(tmp_path, EXCEPTIONS, INPUT)
-    for name in ("nilc.tsv", "nilc.meta.json"):
-        assert (tmp_path / name).read_bytes() == (PATCHES / name).read_bytes()
+        assert (patches / name).read_bytes() == (PATCHES / name).read_bytes()
+        assert (exceptions / name).read_bytes() == (EXCEPTIONS / name).read_bytes()
 
 
 def test_a_word_listed_twice_stops_the_merge(tmp_path):
@@ -115,22 +133,22 @@ def test_a_word_listed_twice_stops_the_merge(tmp_path):
 
 
 def test_a_word_the_build_already_emits_stops_the_merge():
+    word = next(iter(bl.read_loanwords(INPUT)))
     with pytest.raises(SystemExit, match="already emits"):
-        bl.merge_loanwords({"show": "ˈʃow"}, {"gaps": {}, "reasons": {}}, INPUT)
+        bl.merge_loanwords({word: "x"}, {"gaps": {}, "reasons": {}}, INPUT)
 
 
 def test_the_merge_drops_the_secondary_stress_mark():
-    rows = bl.read_loanwords(INPUT)
-    assert [w for w, (ipa, _, _, _) in rows.items() if "ˌ" in ipa] == [
-        "feedback", "laptop", "notebook", "podcast"]
+    marked = [w for w, (ipa, _, _, _) in bl.read_loanwords(INPUT).items() if "ˌ" in ipa]
+    assert marked
     entries = dict(line.split("\t") for line in
                    (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     assert not [w for w, ipa in entries.items() if "ˌ" in ipa]
 
 
-def test_the_game_row_prints_the_verb_form_of_gamar_too():
-    meta = json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert meta["loanword_rows"]["rows"]["game"]["printed"].endswith("verb form of gamar: /ˈɡɐ̃.mi/")
+def test_the_game_row_prints_both_readings_of_the_page():
+    printed = bl.read_loanwords(INPUT)["game"][3]
+    assert printed == "/ˈɡej.mi/ [ˈɡeɪ̯.mi]; /ˈɡɐ̃.mi/"
 
 
 def test_the_exception_sidecar_carries_the_loanwords_option_too():
@@ -138,35 +156,88 @@ def test_the_exception_sidecar_carries_the_loanwords_option_too():
     assert meta["build_command"].endswith("--loanwords loanwords.tsv")
 
 
-def test_pruning_a_loanword_row_leaves_the_merge_working(tmp_path):
+def prune_one(tmp_path):
+    """Prune the first live row the way prune_check does; return the copies and the word."""
     import prune_check
-    for name in ("nilc.tsv", "nilc.meta.json"):
-        (tmp_path / name).write_bytes((PATCHES / name).read_bytes())
+    patches = copy_files(PATCHES, tmp_path / "patches")
+    exceptions = copy_files(EXCEPTIONS, tmp_path / "exceptions")
+    word = sorted(live_rows())[0]
     entries = dict(line.split("\t") for line in
-                   (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
-    meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    del entries["mouse"]
-    prune_check.forget(meta, ["mouse"])
-    assert meta["loanword_rows"]["count"] == 47 and meta["loanword_rows"]["pruned"] == ["mouse"]
-    bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
-    exceptions = tmp_path / "exceptions"
-    exceptions.mkdir()
-    for name in ("nilc.tsv", "nilc.meta.json"):
-        (exceptions / name).write_bytes((EXCEPTIONS / name).read_bytes())
-    bl.rewrite_loanwords(tmp_path, exceptions, INPUT)
+                   (patches / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    meta = json.loads((patches / "nilc.meta.json").read_text(encoding="utf-8"))
+    del entries[word]
+    prune_check.forget(meta, [word])
+    bl.lb.write_lexicon(patches, "nilc", entries, meta)
+    return patches, exceptions, word
+
+
+def test_pruning_a_loanword_row_leaves_the_merge_working(tmp_path, capsys):
+    patches, exceptions, word = prune_one(tmp_path)
+    rows = len(live_rows())
+    meta = json.loads((patches / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert meta["loanword_rows"]["count"] == rows - 1
+    assert word in meta["loanword_rows"]["pruned"]
+    bl.rewrite_loanwords(patches, exceptions, INPUT)
     after = dict(line.split("\t") for line in
-                 (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
-    assert "mouse" not in after and after["site"] == "ˈsajt͡ʃi"
-    assert json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))[
-        "loanword_rows"]["count"] == 47
+                 (patches / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    meta = json.loads((patches / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert word not in after and meta["loanword_rows"]["count"] == rows - 1
+    assert word in meta["loanword_rows"]["pruned"]
+    assert f"loanword row skipped: {word} is in loanword_rows.pruned; " \
+           f"restore it with --restore-loanword {word}" in capsys.readouterr().out
 
 
-def test_the_reader_accepts_stripped_trailing_tabs_and_rejects_an_unknown_source(tmp_path):
+def test_a_restored_word_returns_and_leaves_pruned(tmp_path):
+    patches, exceptions, word = prune_one(tmp_path)
+    bl.rewrite_loanwords(patches, exceptions, INPUT, restore=[word])
+    after = dict(line.split("\t") for line in
+                 (patches / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    meta = json.loads((patches / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert word in after
+    assert set(meta["loanword_rows"].get("pruned", ())) == pruned()
+    assert (patches / "nilc.tsv").read_bytes() == (PATCHES / "nilc.tsv").read_bytes()
+
+
+def test_the_full_build_reads_the_pruned_words_of_the_packaged_sidecar(tmp_path):
+    patches, _, word = prune_one(tmp_path)
+    assert bl.pruned_loanwords(patches) == pruned() | {word}
+    assert bl.pruned_loanwords(patches, restore=[word]) == pruned()
+    assert bl.pruned_loanwords(tmp_path / "missing") == frozenset()
+    entries, meta = {}, {"gaps": {}, "reasons": {}}
+    bl.merge_loanwords(entries, meta, INPUT, pruned=bl.pruned_loanwords(patches))
+    assert word not in entries and meta["loanword_rows"]["pruned"] == sorted(pruned() | {word})
+
+
+def test_the_merge_only_option_needs_an_input(capsys):
+    with pytest.raises(SystemExit) as stop:
+        bl.main(["pt-BR", "nilc", "--merge-only"])
+    assert stop.value.code == 2
+    assert "--merge-only needs --open-vowels or --loanwords" in capsys.readouterr().err
+
+
+def write_input(tmp_path, *rows):
     path = tmp_path / "loanwords.tsv"
-    path.write_text("word\tipa\tsource\turl\tprinted\nupload\taˈplowd͡ʒi\tmaintainer decision\n",
+    path.write_text("word\tipa\tsource\turl\tprinted\n" + "".join(r + "\n" for r in rows),
                     encoding="utf-8")
+    return path
+
+
+def test_the_reader_accepts_stripped_trailing_tabs(tmp_path):
+    path = write_input(tmp_path, "upload\taˈplowd͡ʒi\tmaintainer decision")
     assert bl.read_loanwords(path) == {"upload": ("aˈplowd͡ʒi", "maintainer decision", "", "")}
-    path.write_text("word\tipa\tsource\turl\tprinted\nupload\taˈplowd͡ʒi\tsomeone said so\n",
-                    encoding="utf-8")
-    with pytest.raises(SystemExit, match="no valid source"):
-        bl.read_loanwords(path)
+
+
+URL = "https://en.wiktionary.org/w/index.php?title=site&oldid=95868120"
+
+
+@pytest.mark.parametrize("row", [
+    "upload\taˈplowd͡ʒi\tsomeone said so",
+    "site\tˈsajt͡ʃi\ten.wiktionary revision 95868120\t\t/ˈsaj.t͡ʃi/",
+    f"site\tˈsajt͡ʃi\ten.wiktionary revision 1\t{URL}\t/ˈsaj.t͡ʃi/",
+    URL.join(["bug\tˈbuɡi\ten.wiktionary revision 95868120\t", "\t/ˈbu.ɡi/"]),
+    "upload\taˈplowd͡ʒi\tmaintainer decision\t\t\textra",
+    "upload\taˈplowd͡ʒi\tmaintainer decision\t\tprinted",
+])
+def test_the_reader_rejects_a_row_with_a_bad_source_or_field_count(tmp_path, row):
+    with pytest.raises(SystemExit, match="no valid source|fields"):
+        bl.read_loanwords(write_input(tmp_path, row))

@@ -63,6 +63,8 @@ The option `--loanwords` with `--merge-only` does the same for the loanword rows
 python scripts/build_lexicon.py pt-BR nilc --loanwords sources/pt-BR/loanwords.tsv --merge-only
 ```
 
+The prune check records each loanword row that it removes under `loanword_rows.pruned` in the patch sidecar. The merge and the full build skip those words and print their names. To add a pruned word again, add `--restore-loanword WORD` to the build command. The full build reads the list from the packaged patch sidecar under `--out`, so a full build into an empty directory skips none.
+
 The build writes the exception file and the patch file of the code under `--out`, which defaults to `o2i_lexicons/data`. These options write reports:
 
 | Option | Content |
