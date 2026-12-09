@@ -54,6 +54,21 @@ EXPECTED = {
     "email": "iˈmejw",
     "game": "ˈɡejmi",
     "podcast": "pod͡ʒiˈkɛst͡ʃi",
+    "videogame": "videoˈɡejmi",
+    # A regular plural is its singular with [s]. The rules read these words as:
+    # sites ˈsit͡ʃis, links ˈlĩks, apps ˈaps, downloads dow̃ˈloads, games ˈɡɐ̃mis.
+    "sites": "ˈsajt͡ʃis",
+    "links": "ˈlĩkis",
+    "apps": "ˈɛpis",
+    "shows": "ˈʃows",
+    "downloads": "dawnˈlowd͡ʒis",
+    "emails": "iˈmejws",
+    "mails": "ˈmejws",
+    "games": "ˈɡejmis",
+    "gamers": "ˈɡejmeɾs",
+    "logins": "loˈɡĩs",
+    "notebooks": "nowt͡ʃiˈbukis",
+    "videogames": "videoˈɡejmis",
 }
 
 
@@ -144,6 +159,51 @@ def test_the_merge_drops_the_secondary_stress_mark():
     entries = dict(line.split("\t") for line in
                    (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     assert not [w for w, ipa in entries.items() if "ˌ" in ipa]
+
+
+def plural_rows():
+    return {w: row for w, row in bl.read_loanwords(INPUT).items()
+            if row[1].startswith(bl.LOANWORD_PLURAL)}
+
+
+def test_a_plural_row_is_its_singular_row_with_s():
+    rows = bl.read_loanwords(INPUT)
+    plurals = plural_rows()
+    assert len(plurals) == 41
+    for word, (ipa, source, url, printed) in plurals.items():
+        singular = source.removeprefix(bl.LOANWORD_PLURAL)
+        assert word == singular + "s"
+        assert (ipa, url, printed) == (rows[singular][0] + "s", *rows[singular][2:])
+
+
+def test_the_final_s_of_a_plural_row_voices_before_a_vowel():
+    assert patched().transcribe("os sites e os links") == "us ˈsajt͡ʃiz i uz ˈlĩkis"
+
+
+def test_a_hyphenated_plural_reads_through_the_row_of_its_last_part():
+    g2p = patched()
+    assert g2p.transcribe("e-mails") == "i ˈmejws"
+    assert g2p.transcribe("video-games") == "viˌdeu ˈɡejmis"
+
+
+@pytest.mark.parametrize("row, why", [
+    ("sites\tˈsit͡ʃis\tregular plural of site\t{url}\t{printed}", "another reading"),
+    ("sites\tˈsajt͡ʃis\tregular plural of site\t\t", "no URL of the singular"),
+    ("sitess\tˈsajt͡ʃiss\tregular plural of sites\t{url}\t{printed}", "the plural of a plural"),
+    ("pens\tˈpẽjs\tregular plural of pen", "no singular row"),
+    ("stories\tisˈtɔɾis\tregular plural of story\t{url}\t{printed}", "not the singular with s"),
+])
+def test_a_plural_row_that_is_not_its_singular_with_s_stops_the_merge(tmp_path, row, why):
+    lines = [line for line in INPUT.read_text(encoding="utf-8").splitlines()
+             if not line.startswith("sites\t")]
+    _, _, url, printed = bl.read_loanwords(INPUT)["site" if "stories" not in row else "story"]
+    extra = [row.format(url=url, printed=printed)]
+    if why == "the plural of a plural":
+        extra.append(f"sites\tˈsajt͡ʃis\tregular plural of site\t{url}\t{printed}")
+    path = tmp_path / "loanwords.tsv"
+    path.write_text("\n".join(lines + extra) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="has no valid source"):
+        bl.read_loanwords(path)
 
 
 def test_the_game_row_prints_both_readings_of_the_page():

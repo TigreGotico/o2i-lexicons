@@ -69,7 +69,9 @@ The reading is the rules output with only the stressed vowel set to the agreed h
 
 The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
 
-A loanword row is either a cited Wiktionary Brazil line or a maintainer decision. A maintainer-decision row has the source `maintainer decision` and an empty URL and printed string. It is a reading that the maintainer fixed, with no printed source. download, upload, mail and email are such rows. The merge rejects a row with any other source.
+A loanword row is a cited Wiktionary Brazil line, a maintainer decision or a regular plural. A maintainer-decision row has the source `maintainer decision` and an empty URL and printed string. It is a reading that the maintainer fixed, with no printed source. download, upload, mail and email are such rows. The merge rejects a row with any other source.
+
+A regular-plural row has the source `regular plural of <word>`, such as sites, links and downloads. The word is the singular with s, and the reading is the reading of the singular with [s]. The row carries the URL and the printed string of the singular row, because Wiktionary prints no reading on a plural page. The merge rejects a plural row that differs from its singular row in any other way. It also rejects a plural of a word with no row and a plural of a plural. A plural with another change, such as stories, needs its own printed source.
 
 The source of the other rows is the `{{pt-IPA}}` line of the English Wiktionary entry. The line prints Brazil readings from a respelling that an editor types by hand. The row URL names the word and the revision, and `printed` holds the Brazil line of the page, without the regional sub-lines. The merge rejects a Wiktionary row whose URL does not name its word and revision, and a row with more than five fields.
 
