@@ -24,7 +24,6 @@ The NILC file transcribes São Paulo speech, and the `pt-BR` spec writes a broad
 | :--- | :--- | :--- |
 | Strong rhotic | [x] | [ʁ] |
 | Coda rhotic | [x], and [ɣ] before a voiced sound | [ɾ] |
-| Final ⟨r⟩ of an infinitive | kept | dropped |
 | Final vowels | [ɪ ʊ ə] | [i u ɐ] |
 
 A word that differs from the rules only in these features is right under the rules, so it never becomes an entry.
