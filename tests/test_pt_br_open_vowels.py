@@ -35,6 +35,8 @@ FORMS = {
     "olhos": "ˈɔʎus",
 }
 # The regular plural of a row is that row with s.
+N_PLURALS = 189
+N_FORMS = 112
 PLURALS = {
     "portas": "ˈpɔɾtɐs",
     "festas": "ˈfɛstɐs",
@@ -123,7 +125,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 229
+    assert len(rows) == 530
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -132,7 +134,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 229
+    assert meta["open_vowel_rows"]["count"] == 530
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -151,7 +153,7 @@ def test_input_refuses_a_duplicate_word(tmp_path):
 
 def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     lines = INPUT.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [line for line in lines if not line.startswith("hora\t")]
+    kept = [line for line in lines if not line.startswith("pode\t")]
     assert len(kept) == len(lines) - 1
     (tmp_path / "open_vowels.tsv").write_text("".join(kept), encoding="utf-8")
     for name in ("nilc.tsv", "nilc.meta.json"):
@@ -159,9 +161,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 228
-    assert "hora" not in entries and "hora" not in meta["citations"] and "hora" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 228 and "hora" not in meta["open_vowel_rows"]["rows"]
+    assert len(entries) == 70 + 529
+    assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
+    assert meta["open_vowel_rows"]["count"] == 529 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():
