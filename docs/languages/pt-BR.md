@@ -57,12 +57,18 @@ The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ h
 
 The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
+## Loanword rows
+
+The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
+
+The source is the `{{pt-IPA}}` line of the English Wiktionary entry. The line prints a Brazil reading from a respelling that an editor types by hand. The row URL names the revision. The entry takes the first reading of the Brazil line. It drops the syllable dots, writes [ʁ] only at the start of a word and [ɾ] in a coda, and keeps the stress marks as the source prints them. Michaelis prints English notation for these headwords (site [saɪt], software [ˈsɔftweər]), so it gives no Brazilian reading. A Wiktionary entry with no Brazil line gives no row, so download, upload, email, password, bluetooth and cloud have none. A hyphenated or spaced word has no row, because the lexicon matches one token (e-mail, wi-fi, pet shop). Each gap names the loan spelling and the revision that prints the reading.
+
 ## Kinds
 
 | Kind | Classes |
 | :--- | :--- |
 | Exception | the height of a stressed mid vowel, and the value of ⟨x⟩ |
-| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system |
+| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system (the loanword rows included) |
 
 The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
 

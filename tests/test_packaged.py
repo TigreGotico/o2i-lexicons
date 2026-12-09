@@ -859,7 +859,13 @@ def test_the_pt_br_names_and_loan():
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word
-    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"}
+    # sexy, and the words of sources/pt-BR/loanwords.tsv with a loan spelling
+    # (final ⟨b c d f g k p t⟩, ⟨sh⟩, ⟨w⟩, ⟨y⟩, ⟨ee⟩, final ⟨ng⟩, a doubled ⟨p⟩, initial ⟨s⟩ + consonant).
+    assert words_of_class("pt-BR", "patch", "loanword") == {
+        "sexy", "app", "backup", "bug", "chat", "chip", "delivery", "fashion", "feed",
+        "feedback", "hacker", "hardware", "hashtag", "internet", "kit", "laptop", "layout",
+        "link", "marketing", "notebook", "playlist", "podcast", "print", "shopping", "show",
+        "smartphone", "software", "spam", "startup", "story", "streaming", "tablet"}
     assert set(reasons("pt-BR", "patch").values()) == {"unclassified", "loanword"}
 
 

@@ -751,6 +751,16 @@ OPEN_VOWEL_SOURCES = {
 }
 
 
+#: The pt-BR patch rows for English loanwords that the rules misread.
+#: ``sources/pt-BR/loanwords.tsv`` holds one row per word: the word, the
+#: reading in the pt-BR spec notation, the source, its URL and the string
+#: that the source prints.
+LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary "
+                 "entry prints the reading; the entry takes the first reading of that line, "
+                 "writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], "
+                 "and drops the syllable dots")
+
+
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
     """The rows of the open-vowel input as ``{word: (reading, sources)}``."""
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
@@ -801,6 +811,61 @@ def rewrite_open_vowels(out_dir: Path, patch_dir: Path, path: Path) -> None:
     without_open_vowels(entries, meta)
     merge_open_vowels(entries, meta, path, patched)
     lb.write_lexicon(out_dir, "nilc", entries, meta)
+
+
+def read_loanwords(path: Path) -> dict[str, tuple[str, str, str, str]]:
+    """The rows of the loanword input as ``{word: (reading, source, url, printed)}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    words = [row[0] for row in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: "
+                         f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
+    return {word: (ipa, source, url, printed) for word, ipa, source, url, printed in rows}
+
+
+def merge_loanwords(entries: dict[str, str], meta: dict, path: Path,
+                    other: frozenset[str] = frozenset()) -> None:
+    """Add the loanword rows to a pt-BR patch part and its sidecar, in place.
+
+    *other* holds the words of the exception file, which no row may repeat.
+    """
+    rows = read_loanwords(path)
+    clash = sorted(w for w in rows if w in entries or w in other)
+    if clash:
+        raise SystemExit(f"the build already emits {len(clash)} loanwords: {clash[:10]}")
+    for word, (ipa, source, _, printed) in rows.items():
+        entries[word] = ipa
+        meta["gaps"][word] = f'{ek.loan_lead("pt-BR", word, source)}; it prints {printed}'
+        meta["reasons"][word] = ek.pt_reason("pt-BR", word, "unclassified", "patch")
+    meta["loanword_rows"] = {
+        "count": len(rows), "rule": LOANWORD_RULE,
+        "rows": {word: {"source": source, "url": url, "printed": printed}
+                 for word, (_, source, url, printed) in rows.items()}}
+
+
+def without_loanwords(entries: dict[str, str], meta: dict) -> None:
+    """Remove every loanword row from a pt-BR patch part and its sidecar, in place."""
+    for word in meta["loanword_rows"]["rows"]:
+        del entries[word]
+        del meta["gaps"][word]
+        del meta["reasons"][word]
+    del meta["loanword_rows"]
+
+
+def rewrite_loanwords(patch_dir: Path, exception_dir: Path, path: Path) -> None:
+    """Rebuild the packaged pt-BR patch file from its own base rows and the input."""
+    tsv = patch_dir / "nilc.tsv"
+    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
+    meta = json.loads((patch_dir / "nilc.meta.json").read_text(encoding="utf-8"))
+    excepted = frozenset(line.split("\t")[0] for line in
+                         (exception_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    if "loanword_rows" in meta:
+        without_loanwords(entries, meta)
+    merge_loanwords(entries, meta, path, excepted)
+    flag = f"--loanwords {path.name}"
+    if flag not in meta["build_command"]:
+        meta["build_command"] += f" {flag}"
+    lb.write_lexicon(patch_dir, "nilc", entries, meta)
 
 
 def sha256_of(path: Path) -> str:
@@ -1111,6 +1176,9 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "open_vowels" in inputs:
             merge_open_vowels(part, part_meta, inputs["open_vowels"],
                               frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "patch" and "loanwords" in inputs:
+            merge_loanwords(part, part_meta, inputs["loanwords"],
+                            frozenset(w for w in entries if kinds[w][0] == "exception"))
         files[kind] = lb.write_lexicon(out_dir, dataset, part, part_meta)
     if held_out_file is not None:
         held_out_file.write_text("\n".join(held_out_rows(leads)) + "\n", encoding="utf-8")
@@ -1180,16 +1248,22 @@ def main(argv=None) -> None:
                     help="a pt-PT word list in the spelling before AO90, one word per line")
     ap.add_argument("--open-vowels", type=Path, dest="open_vowels",
                     help="the sources/pt-BR/open_vowels.tsv of the pt-BR open-vowel rows")
+    ap.add_argument("--loanwords", type=Path,
+                    help="the sources/pt-BR/loanwords.tsv of the pt-BR loanword rows")
     ap.add_argument("--merge-only", action="store_true",
-                    help="with --open-vowels: redo only the open-vowel merge in the "
-                         "packaged pt-BR exception file")
+                    help="with --open-vowels or --loanwords: redo only that merge in the "
+                         "packaged pt-BR files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
-    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "britfone")
+    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "loanwords", "britfone")
     if args.merge_only:
-        rewrite_open_vowels(args.out / args.code, args.out / PATCH_DIR / args.code,
-                            args.open_vowels)
+        if args.open_vowels:
+            rewrite_open_vowels(args.out / args.code, args.out / PATCH_DIR / args.code,
+                                args.open_vowels)
+        if args.loanwords:
+            rewrite_loanwords(args.out / PATCH_DIR / args.code, args.out / args.code,
+                              args.loanwords)
         return
     files = [arg for name in names if getattr(args, name)
              for arg in (f"--{name.replace('_', '-')}", getattr(args, name).name)]
