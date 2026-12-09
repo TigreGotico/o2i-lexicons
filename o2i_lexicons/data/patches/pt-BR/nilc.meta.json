@@ -3,86 +3,133 @@
  "code": "pt-BR",
  "gaps": {
   "app": "lead: pt-BR English loan spelling; en.wiktionary revision 95876955 gives the reading; it prints /ˈɛ.pi/, /ˌaˌpeˈpe/",
+  "apps": "lead: pt-BR English loan spelling; regular plural of app gives the reading; it prints /ˈɛ.pi/, /ˌaˌpeˈpe/",
   "backup": "lead: pt-BR English loan spelling; en.wiktionary revision 93678776 gives the reading; it prints /beˈka.pi/",
+  "backups": "lead: pt-BR English loan spelling; regular plural of backup gives the reading; it prints /beˈka.pi/",
   "bug": "lead: pt-BR English loan spelling; en.wiktionary revision 95952703 gives the reading; it prints /ˈbu.ɡi/, /ˈbɐ.ɡi/",
+  "bugs": "lead: pt-BR English loan spelling; regular plural of bug gives the reading; it prints /ˈbu.ɡi/, /ˈbɐ.ɡi/",
   "chat": "lead: pt-BR English loan spelling; en.wiktionary revision 95994472 gives the reading; it prints /ˈʃa.t͡ʃi/, /ˈʃat͡ʃ/, /ˈʃɛ.t͡ʃi/, /ˈʃɛt͡ʃ/",
+  "chats": "lead: pt-BR English loan spelling; regular plural of chat gives the reading; it prints /ˈʃa.t͡ʃi/, /ˈʃat͡ʃ/, /ˈʃɛ.t͡ʃi/, /ˈʃɛt͡ʃ/",
   "chip": "lead: pt-BR English loan spelling; en.wiktionary revision 95908266 gives the reading; it prints /ˈʃi.pi/",
+  "chips": "lead: pt-BR English loan spelling; regular plural of chip gives the reading; it prints /ˈʃi.pi/",
   "colocam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "conseguem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "delivery": "lead: pt-BR English loan spelling; en.wiktionary revision 93519327 gives the reading; it prints /deˈli.ve.ɾi/",
   "deram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "design": "lead: pt-BR English loan spelling; en.wiktionary revision 95533677 gives the reading; it prints /deˈzaj.ni/ [deˈzaɪ̯.ni], /d͡ʒiˈzaj.ni/ [d͡ʒiˈzaɪ̯.ni]",
+  "designs": "lead: pt-BR English loan spelling; regular plural of design gives the reading; it prints /deˈzaj.ni/ [deˈzaɪ̯.ni], /d͡ʒiˈzaj.ni/ [d͡ʒiˈzaɪ̯.ni]",
   "devem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "disseram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "download": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
+  "downloads": "lead: pt-BR English loan spelling; regular plural of download gives the reading",
   "drive": "lead: pt-BR English loan spelling; en.wiktionary revision 95739042 gives the reading; it prints /ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
+  "drives": "lead: pt-BR English loan spelling; regular plural of drive gives the reading; it prints /ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
   "email": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
+  "emails": "lead: pt-BR English loan spelling; regular plural of email gives the reading",
   "eram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "fashion": "lead: pt-BR English loan spelling; en.wiktionary revision 95938317 gives the reading; it prints /ˈfɛ.ʃjõ/, /ˈfɛ.ʃõ/",
   "feed": "lead: pt-BR English loan spelling; en.wiktionary revision 96172940 gives the reading; it prints /ˈfi.d͡ʒi/",
   "feedback": "lead: pt-BR English loan spelling; en.wiktionary revision 95536914 gives the reading; it prints /ˌfid͡ʒˈbɛ.ki/, /ˌfid͡ʒˈbɛk/, /ˌfi.d͡ʒiˈbɛ.ki/, /ˌfi.d͡ʒiˈbɛk/, /ˌfidˈbɛk/",
+  "feedbacks": "lead: pt-BR English loan spelling; regular plural of feedback gives the reading; it prints /ˌfid͡ʒˈbɛ.ki/, /ˌfid͡ʒˈbɛk/, /ˌfi.d͡ʒiˈbɛ.ki/, /ˌfi.d͡ʒiˈbɛk/, /ˌfidˈbɛk/",
+  "feeds": "lead: pt-BR English loan spelling; regular plural of feed gives the reading; it prints /ˈfi.d͡ʒi/",
   "fitness": "lead: pt-BR English loan spelling; en.wiktionary revision 95640061 gives the reading; it prints /ˈfi.t͡ʃi.nes/, /ˈfit͡ʃ.nes/",
   "fizeram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "game": "lead: pt-BR English loan spelling; en.wiktionary revision 96193454 gives the reading; it prints /ˈɡej.mi/ [ˈɡeɪ̯.mi]; /ˈɡɐ̃.mi/",
   "gamer": "lead: pt-BR English loan spelling; en.wiktionary revision 94556392 gives the reading; it prints /ˈɡej.meʁ/ [ˈɡeɪ̯.meh]",
+  "gamers": "lead: pt-BR English loan spelling; regular plural of gamer gives the reading; it prints /ˈɡej.meʁ/ [ˈɡeɪ̯.meh]",
+  "games": "lead: pt-BR English loan spelling; regular plural of game gives the reading; it prints /ˈɡej.mi/ [ˈɡeɪ̯.mi]; /ˈɡɐ̃.mi/",
   "hacker": "lead: pt-BR English loan spelling; en.wiktionary revision 95637078 gives the reading; it prints /ˈʁa.keʁ/ [ˈha.keh]",
+  "hackers": "lead: pt-BR English loan spelling; regular plural of hacker gives the reading; it prints /ˈʁa.keʁ/ [ˈha.keh]",
   "hardware": "lead: pt-BR English loan spelling; en.wiktionary revision 95539357 gives the reading; it prints /ˈʁaʁ.dwɛʁ/ [ˈhaɦ.dwɛh]",
+  "hardwares": "lead: pt-BR English loan spelling; regular plural of hardware gives the reading; it prints /ˈʁaʁ.dwɛʁ/ [ˈhaɦ.dwɛh]",
   "hashtag": "lead: pt-BR English loan spelling; en.wiktionary revision 95984435 gives the reading; it prints /ʁɛʃˈtɛ.ɡi/ [hɛʃˈtɛ.ɡi], /ʁɛ.ʃiˈtɛ.ɡi/ [hɛ.ʃiˈtɛ.ɡi]",
+  "hashtags": "lead: pt-BR English loan spelling; regular plural of hashtag gives the reading; it prints /ʁɛʃˈtɛ.ɡi/ [hɛʃˈtɛ.ɡi], /ʁɛ.ʃiˈtɛ.ɡi/ [hɛ.ʃiˈtɛ.ɡi]",
   "internet": "lead: pt-BR English loan spelling; en.wiktionary revision 96190440 gives the reading; it prints /ĩ.teʁˈnɛ.t͡ʃi/ [ĩ.teɦˈnɛ.t͡ʃi]",
   "joga": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "kit": "lead: pt-BR English loan spelling; en.wiktionary revision 96178220 gives the reading; it prints /ˈki.t͡ʃi/, /ˈkit͡ʃ/",
+  "kits": "lead: pt-BR English loan spelling; regular plural of kit gives the reading; it prints /ˈki.t͡ʃi/, /ˈkit͡ʃ/",
   "laptop": "lead: pt-BR English loan spelling; en.wiktionary revision 95640491 gives the reading; it prints /ˌlɛ.piˈtɔ.pi/",
+  "laptops": "lead: pt-BR English loan spelling; regular plural of laptop gives the reading; it prints /ˌlɛ.piˈtɔ.pi/",
   "layout": "lead: pt-BR English loan spelling; en.wiktionary revision 93837595 gives the reading; it prints /lejˈaw.t͡ʃi/ [leɪ̯ˈaʊ̯.t͡ʃi]",
+  "layouts": "lead: pt-BR English loan spelling; regular plural of layout gives the reading; it prints /lejˈaw.t͡ʃi/ [leɪ̯ˈaʊ̯.t͡ʃi]",
   "levam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "levem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "link": "lead: pt-BR English loan spelling; en.wiktionary revision 96180376 gives the reading; it prints /ˈlĩ.ki/, /ˈlĩk/",
+  "links": "lead: pt-BR English loan spelling; regular plural of link gives the reading; it prints /ˈlĩ.ki/, /ˈlĩk/",
   "live": "lead: pt-BR English loan spelling; en.wiktionary revision 96198752 gives the reading; it prints /ˈlaj.vi/ [ˈlaɪ̯.vi]",
+  "lives": "lead: pt-BR English loan spelling; regular plural of live gives the reading; it prints /ˈlaj.vi/ [ˈlaɪ̯.vi]",
   "login": "lead: pt-BR English loan spelling; en.wiktionary revision 95878866 gives the reading; it prints /loˈɡĩ/",
+  "logins": "lead: pt-BR English loan spelling; regular plural of login gives the reading; it prints /loˈɡĩ/",
   "mail": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
+  "mails": "lead: pt-BR English loan spelling; regular plural of mail gives the reading",
   "marketing": "lead: pt-BR English loan spelling (final ⟨-ing⟩); en.wiktionary revision 95546831 gives the reading; it prints /ˈmaʁ.ke.t͡ʃĩ/ [ˈmah.ke.t͡ʃĩ]",
   "melo": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "mouse": "lead: pt-BR English loan spelling; en.wiktionary revision 95841557 gives the reading; it prints /ˈmaw.zi/ [ˈmaʊ̯.zi]",
+  "mouses": "lead: pt-BR English loan spelling; regular plural of mouse gives the reading; it prints /ˈmaw.zi/ [ˈmaʊ̯.zi]",
   "notebook": "lead: pt-BR English loan spelling; en.wiktionary revision 96027621 gives the reading; it prints /ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
+  "notebooks": "lead: pt-BR English loan spelling; regular plural of notebook gives the reading; it prints /ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
   "ok": "lead: pt-BR English loan spelling; en.wiktionary revision 96182677 gives the reading; it prints /oˈkej/ [oˈkeɪ̯]",
   "olham": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "olhem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "online": "lead: pt-BR English loan spelling; en.wiktionary revision 95553936 gives the reading; it prints /õˈlaj.ni/ [õˈlaɪ̯.ni]",
   "parecem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "playlist": "lead: pt-BR English loan spelling; en.wiktionary revision 95870689 gives the reading; it prints /plejˈlis.t͡ʃi/ [pleɪ̯ˈlis.t͡ʃi]",
+  "playlists": "lead: pt-BR English loan spelling; regular plural of playlist gives the reading; it prints /plejˈlis.t͡ʃi/ [pleɪ̯ˈlis.t͡ʃi]",
   "podcast": "lead: pt-BR English loan spelling; en.wiktionary revision 95637324 gives the reading; it prints /ˌpo.d͡ʒiˈkɛs.t͡ʃi/, /ˌpɔ.d͡ʒiˈkɛs.t͡ʃi/",
+  "podcasts": "lead: pt-BR English loan spelling; regular plural of podcast gives the reading; it prints /ˌpo.d͡ʒiˈkɛs.t͡ʃi/, /ˌpɔ.d͡ʒiˈkɛs.t͡ʃi/",
   "podem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "print": "lead: pt-BR English loan spelling; en.wiktionary revision 95819970 gives the reading; it prints /ˈpɾĩ.t͡ʃi/, /ˈpɾĩt͡ʃ/",
+  "prints": "lead: pt-BR English loan spelling; regular plural of print gives the reading; it prints /ˈpɾĩ.t͡ʃi/, /ˈpɾĩt͡ʃ/",
   "puderam": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "querem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "selfie": "lead: pt-BR English loan spelling; en.wiktionary revision 95632139 gives the reading; it prints /ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
+  "selfies": "lead: pt-BR English loan spelling; regular plural of selfie gives the reading; it prints /ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
   "sexy": "lead: pt-BR English loan spelling; NILC gives the reading",
   "shopping": "lead: pt-BR English loan spelling (final ⟨-ing⟩); en.wiktionary revision 95994933 gives the reading; it prints /ˈʃɔ.pĩ/",
+  "shoppings": "lead: pt-BR English loan spelling; regular plural of shopping gives the reading; it prints /ˈʃɔ.pĩ/",
   "show": "lead: pt-BR English loan spelling; en.wiktionary revision 95994943 gives the reading; it prints /ˈʃow/ [ˈʃoʊ̯]",
+  "shows": "lead: pt-BR English loan spelling; regular plural of show gives the reading; it prints /ˈʃow/ [ˈʃoʊ̯]",
   "site": "lead: pt-BR English loan spelling; en.wiktionary revision 95868120 gives the reading; it prints /ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]",
+  "sites": "lead: pt-BR English loan spelling; regular plural of site gives the reading; it prints /ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]",
   "smartphone": "lead: pt-BR English loan spelling; en.wiktionary revision 91252990 gives the reading; it prints /iz.maʁ.t͡ʃiˈfõ.ni/ [iz.mah.t͡ʃiˈfõ.ni], /iz.maʁt͡ʃˈfõ.ni/ [iz.maht͡ʃˈfõ.ni]",
+  "smartphones": "lead: pt-BR English loan spelling; regular plural of smartphone gives the reading; it prints /iz.maʁ.t͡ʃiˈfõ.ni/ [iz.mah.t͡ʃiˈfõ.ni], /iz.maʁt͡ʃˈfõ.ni/ [iz.maht͡ʃˈfõ.ni]",
   "software": "lead: pt-BR English loan spelling; en.wiktionary revision 95568386 gives the reading; it prints /ˈsɔf.t͡ʃwɛʁ/ [ˈsɔf.t͡ʃwɛh], /ˈsɔf.t͡ʃi.wɛʁ/ [ˈsɔf.t͡ʃi.wɛh]",
+  "softwares": "lead: pt-BR English loan spelling; regular plural of software gives the reading; it prints /ˈsɔf.t͡ʃwɛʁ/ [ˈsɔf.t͡ʃwɛh], /ˈsɔf.t͡ʃi.wɛʁ/ [ˈsɔf.t͡ʃi.wɛh]",
   "spam": "lead: pt-BR English loan spelling; en.wiktionary revision 95841460 gives the reading; it prints /isˈpɐ̃/",
+  "spams": "lead: pt-BR English loan spelling; regular plural of spam gives the reading; it prints /isˈpɐ̃/",
   "startup": "lead: pt-BR English loan spelling; en.wiktionary revision 95587956 gives the reading; it prints /staʁˈta.pi/ [stahˈta.pi], /is.taʁˈta.pi/ [is.tahˈta.pi]",
+  "startups": "lead: pt-BR English loan spelling; regular plural of startup gives the reading; it prints /staʁˈta.pi/ [stahˈta.pi], /is.taʁˈta.pi/ [is.tahˈta.pi]",
   "story": "lead: pt-BR English loan spelling; en.wiktionary revision 95589901 gives the reading; it prints /isˈtɔ.ɾi/",
   "streaming": "lead: pt-BR English loan spelling (final ⟨-ing⟩); en.wiktionary revision 95587987 gives the reading; it prints /isˈtɾĩ.mĩ/",
+  "streamings": "lead: pt-BR English loan spelling; regular plural of streaming gives the reading; it prints /isˈtɾĩ.mĩ/",
   "tablet": "lead: pt-BR English loan spelling; en.wiktionary revision 95803414 gives the reading; it prints /ˈta.ble.t͡ʃi/, /ˈta.blet͡ʃ/",
+  "tablets": "lead: pt-BR English loan spelling; regular plural of tablet gives the reading; it prints /ˈta.ble.t͡ʃi/, /ˈta.blet͡ʃ/",
   "tiveram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "tivessem": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "tocam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "transação": "lead: the ⟨s⟩ of the prefix trans- before a vowel is [z]",
   "update": "lead: pt-BR English loan spelling; en.wiktionary revision 94594593 gives the reading; it prints /a.piˈdej.t͡ʃi/ [a.piˈdeɪ̯.t͡ʃi], /apˈdejt͡ʃ/ [apˈdeɪ̯t͡ʃ]",
+  "updates": "lead: pt-BR English loan spelling; regular plural of update gives the reading; it prints /a.piˈdej.t͡ʃi/ [a.piˈdeɪ̯.t͡ʃi], /apˈdejt͡ʃ/ [apˈdeɪ̯t͡ʃ]",
   "upload": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
+  "uploads": "lead: pt-BR English loan spelling; regular plural of upload gives the reading",
+  "videogame": "lead: pt-BR English loan spelling; en.wiktionary revision 92193576 gives the reading; it prints /ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
+  "videogames": "lead: pt-BR English loan spelling; regular plural of videogame gives the reading; it prints /ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
   "volte": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "votem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form"
  },
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 48,
+  "count": 90,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
     "source": "en.wiktionary revision 95876955",
+    "url": "https://en.wiktionary.org/w/index.php?title=app&oldid=95876955"
+   },
+   "apps": {
+    "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
+    "source": "regular plural of app",
     "url": "https://en.wiktionary.org/w/index.php?title=app&oldid=95876955"
    },
    "backup": {
@@ -90,9 +137,19 @@
     "source": "en.wiktionary revision 93678776",
     "url": "https://en.wiktionary.org/w/index.php?title=backup&oldid=93678776"
    },
+   "backups": {
+    "printed": "/beˈka.pi/",
+    "source": "regular plural of backup",
+    "url": "https://en.wiktionary.org/w/index.php?title=backup&oldid=93678776"
+   },
    "bug": {
     "printed": "/ˈbu.ɡi/, /ˈbɐ.ɡi/",
     "source": "en.wiktionary revision 95952703",
+    "url": "https://en.wiktionary.org/w/index.php?title=bug&oldid=95952703"
+   },
+   "bugs": {
+    "printed": "/ˈbu.ɡi/, /ˈbɐ.ɡi/",
+    "source": "regular plural of bug",
     "url": "https://en.wiktionary.org/w/index.php?title=bug&oldid=95952703"
    },
    "chat": {
@@ -100,9 +157,19 @@
     "source": "en.wiktionary revision 95994472",
     "url": "https://en.wiktionary.org/w/index.php?title=chat&oldid=95994472"
    },
+   "chats": {
+    "printed": "/ˈʃa.t͡ʃi/, /ˈʃat͡ʃ/, /ˈʃɛ.t͡ʃi/, /ˈʃɛt͡ʃ/",
+    "source": "regular plural of chat",
+    "url": "https://en.wiktionary.org/w/index.php?title=chat&oldid=95994472"
+   },
    "chip": {
     "printed": "/ˈʃi.pi/",
     "source": "en.wiktionary revision 95908266",
+    "url": "https://en.wiktionary.org/w/index.php?title=chip&oldid=95908266"
+   },
+   "chips": {
+    "printed": "/ˈʃi.pi/",
+    "source": "regular plural of chip",
     "url": "https://en.wiktionary.org/w/index.php?title=chip&oldid=95908266"
    },
    "delivery": {
@@ -115,9 +182,19 @@
     "source": "en.wiktionary revision 95533677",
     "url": "https://en.wiktionary.org/w/index.php?title=design&oldid=95533677"
    },
+   "designs": {
+    "printed": "/deˈzaj.ni/ [deˈzaɪ̯.ni], /d͡ʒiˈzaj.ni/ [d͡ʒiˈzaɪ̯.ni]",
+    "source": "regular plural of design",
+    "url": "https://en.wiktionary.org/w/index.php?title=design&oldid=95533677"
+   },
    "download": {
     "printed": "",
     "source": "maintainer decision",
+    "url": ""
+   },
+   "downloads": {
+    "printed": "",
+    "source": "regular plural of download",
     "url": ""
    },
    "drive": {
@@ -125,9 +202,19 @@
     "source": "en.wiktionary revision 95739042",
     "url": "https://en.wiktionary.org/w/index.php?title=drive&oldid=95739042"
    },
+   "drives": {
+    "printed": "/ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
+    "source": "regular plural of drive",
+    "url": "https://en.wiktionary.org/w/index.php?title=drive&oldid=95739042"
+   },
    "email": {
     "printed": "",
     "source": "maintainer decision",
+    "url": ""
+   },
+   "emails": {
+    "printed": "",
+    "source": "regular plural of email",
     "url": ""
    },
    "fashion": {
@@ -145,6 +232,16 @@
     "source": "en.wiktionary revision 95536914",
     "url": "https://en.wiktionary.org/w/index.php?title=feedback&oldid=95536914"
    },
+   "feedbacks": {
+    "printed": "/ˌfid͡ʒˈbɛ.ki/, /ˌfid͡ʒˈbɛk/, /ˌfi.d͡ʒiˈbɛ.ki/, /ˌfi.d͡ʒiˈbɛk/, /ˌfidˈbɛk/",
+    "source": "regular plural of feedback",
+    "url": "https://en.wiktionary.org/w/index.php?title=feedback&oldid=95536914"
+   },
+   "feeds": {
+    "printed": "/ˈfi.d͡ʒi/",
+    "source": "regular plural of feed",
+    "url": "https://en.wiktionary.org/w/index.php?title=feed&oldid=96172940"
+   },
    "fitness": {
     "printed": "/ˈfi.t͡ʃi.nes/, /ˈfit͡ʃ.nes/",
     "source": "en.wiktionary revision 95640061",
@@ -160,9 +257,24 @@
     "source": "en.wiktionary revision 94556392",
     "url": "https://en.wiktionary.org/w/index.php?title=gamer&oldid=94556392"
    },
+   "gamers": {
+    "printed": "/ˈɡej.meʁ/ [ˈɡeɪ̯.meh]",
+    "source": "regular plural of gamer",
+    "url": "https://en.wiktionary.org/w/index.php?title=gamer&oldid=94556392"
+   },
+   "games": {
+    "printed": "/ˈɡej.mi/ [ˈɡeɪ̯.mi]; /ˈɡɐ̃.mi/",
+    "source": "regular plural of game",
+    "url": "https://en.wiktionary.org/w/index.php?title=game&oldid=96193454"
+   },
    "hacker": {
     "printed": "/ˈʁa.keʁ/ [ˈha.keh]",
     "source": "en.wiktionary revision 95637078",
+    "url": "https://en.wiktionary.org/w/index.php?title=hacker&oldid=95637078"
+   },
+   "hackers": {
+    "printed": "/ˈʁa.keʁ/ [ˈha.keh]",
+    "source": "regular plural of hacker",
     "url": "https://en.wiktionary.org/w/index.php?title=hacker&oldid=95637078"
    },
    "hardware": {
@@ -170,9 +282,19 @@
     "source": "en.wiktionary revision 95539357",
     "url": "https://en.wiktionary.org/w/index.php?title=hardware&oldid=95539357"
    },
+   "hardwares": {
+    "printed": "/ˈʁaʁ.dwɛʁ/ [ˈhaɦ.dwɛh]",
+    "source": "regular plural of hardware",
+    "url": "https://en.wiktionary.org/w/index.php?title=hardware&oldid=95539357"
+   },
    "hashtag": {
     "printed": "/ʁɛʃˈtɛ.ɡi/ [hɛʃˈtɛ.ɡi], /ʁɛ.ʃiˈtɛ.ɡi/ [hɛ.ʃiˈtɛ.ɡi]",
     "source": "en.wiktionary revision 95984435",
+    "url": "https://en.wiktionary.org/w/index.php?title=hashtag&oldid=95984435"
+   },
+   "hashtags": {
+    "printed": "/ʁɛʃˈtɛ.ɡi/ [hɛʃˈtɛ.ɡi], /ʁɛ.ʃiˈtɛ.ɡi/ [hɛ.ʃiˈtɛ.ɡi]",
+    "source": "regular plural of hashtag",
     "url": "https://en.wiktionary.org/w/index.php?title=hashtag&oldid=95984435"
    },
    "internet": {
@@ -185,9 +307,19 @@
     "source": "en.wiktionary revision 96178220",
     "url": "https://en.wiktionary.org/w/index.php?title=kit&oldid=96178220"
    },
+   "kits": {
+    "printed": "/ˈki.t͡ʃi/, /ˈkit͡ʃ/",
+    "source": "regular plural of kit",
+    "url": "https://en.wiktionary.org/w/index.php?title=kit&oldid=96178220"
+   },
    "laptop": {
     "printed": "/ˌlɛ.piˈtɔ.pi/",
     "source": "en.wiktionary revision 95640491",
+    "url": "https://en.wiktionary.org/w/index.php?title=laptop&oldid=95640491"
+   },
+   "laptops": {
+    "printed": "/ˌlɛ.piˈtɔ.pi/",
+    "source": "regular plural of laptop",
     "url": "https://en.wiktionary.org/w/index.php?title=laptop&oldid=95640491"
    },
    "layout": {
@@ -195,9 +327,19 @@
     "source": "en.wiktionary revision 93837595",
     "url": "https://en.wiktionary.org/w/index.php?title=layout&oldid=93837595"
    },
+   "layouts": {
+    "printed": "/lejˈaw.t͡ʃi/ [leɪ̯ˈaʊ̯.t͡ʃi]",
+    "source": "regular plural of layout",
+    "url": "https://en.wiktionary.org/w/index.php?title=layout&oldid=93837595"
+   },
    "link": {
     "printed": "/ˈlĩ.ki/, /ˈlĩk/",
     "source": "en.wiktionary revision 96180376",
+    "url": "https://en.wiktionary.org/w/index.php?title=link&oldid=96180376"
+   },
+   "links": {
+    "printed": "/ˈlĩ.ki/, /ˈlĩk/",
+    "source": "regular plural of link",
     "url": "https://en.wiktionary.org/w/index.php?title=link&oldid=96180376"
    },
    "live": {
@@ -205,14 +347,29 @@
     "source": "en.wiktionary revision 96198752",
     "url": "https://en.wiktionary.org/w/index.php?title=live&oldid=96198752"
    },
+   "lives": {
+    "printed": "/ˈlaj.vi/ [ˈlaɪ̯.vi]",
+    "source": "regular plural of live",
+    "url": "https://en.wiktionary.org/w/index.php?title=live&oldid=96198752"
+   },
    "login": {
     "printed": "/loˈɡĩ/",
     "source": "en.wiktionary revision 95878866",
     "url": "https://en.wiktionary.org/w/index.php?title=login&oldid=95878866"
    },
+   "logins": {
+    "printed": "/loˈɡĩ/",
+    "source": "regular plural of login",
+    "url": "https://en.wiktionary.org/w/index.php?title=login&oldid=95878866"
+   },
    "mail": {
     "printed": "",
     "source": "maintainer decision",
+    "url": ""
+   },
+   "mails": {
+    "printed": "",
+    "source": "regular plural of mail",
     "url": ""
    },
    "marketing": {
@@ -225,9 +382,19 @@
     "source": "en.wiktionary revision 95841557",
     "url": "https://en.wiktionary.org/w/index.php?title=mouse&oldid=95841557"
    },
+   "mouses": {
+    "printed": "/ˈmaw.zi/ [ˈmaʊ̯.zi]",
+    "source": "regular plural of mouse",
+    "url": "https://en.wiktionary.org/w/index.php?title=mouse&oldid=95841557"
+   },
    "notebook": {
     "printed": "/ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
     "source": "en.wiktionary revision 96027621",
+    "url": "https://en.wiktionary.org/w/index.php?title=notebook&oldid=96027621"
+   },
+   "notebooks": {
+    "printed": "/ˌnow.t͡ʃiˈbu.ki/ [ˌnoʊ̯.t͡ʃiˈbu.ki], /ˌnowt͡ʃˈbu.ki/ [ˌnoʊ̯t͡ʃˈbu.ki], /ˌnɔ.t͡ʃiˈbu.ki/, /ˌnɔt͡ʃˈbu.ki/",
+    "source": "regular plural of notebook",
     "url": "https://en.wiktionary.org/w/index.php?title=notebook&oldid=96027621"
    },
    "ok": {
@@ -245,9 +412,19 @@
     "source": "en.wiktionary revision 95870689",
     "url": "https://en.wiktionary.org/w/index.php?title=playlist&oldid=95870689"
    },
+   "playlists": {
+    "printed": "/plejˈlis.t͡ʃi/ [pleɪ̯ˈlis.t͡ʃi]",
+    "source": "regular plural of playlist",
+    "url": "https://en.wiktionary.org/w/index.php?title=playlist&oldid=95870689"
+   },
    "podcast": {
     "printed": "/ˌpo.d͡ʒiˈkɛs.t͡ʃi/, /ˌpɔ.d͡ʒiˈkɛs.t͡ʃi/",
     "source": "en.wiktionary revision 95637324",
+    "url": "https://en.wiktionary.org/w/index.php?title=podcast&oldid=95637324"
+   },
+   "podcasts": {
+    "printed": "/ˌpo.d͡ʒiˈkɛs.t͡ʃi/, /ˌpɔ.d͡ʒiˈkɛs.t͡ʃi/",
+    "source": "regular plural of podcast",
     "url": "https://en.wiktionary.org/w/index.php?title=podcast&oldid=95637324"
    },
    "print": {
@@ -255,9 +432,19 @@
     "source": "en.wiktionary revision 95819970",
     "url": "https://en.wiktionary.org/w/index.php?title=print&oldid=95819970"
    },
+   "prints": {
+    "printed": "/ˈpɾĩ.t͡ʃi/, /ˈpɾĩt͡ʃ/",
+    "source": "regular plural of print",
+    "url": "https://en.wiktionary.org/w/index.php?title=print&oldid=95819970"
+   },
    "selfie": {
     "printed": "/ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
     "source": "en.wiktionary revision 95632139",
+    "url": "https://en.wiktionary.org/w/index.php?title=selfie&oldid=95632139"
+   },
+   "selfies": {
+    "printed": "/ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
+    "source": "regular plural of selfie",
     "url": "https://en.wiktionary.org/w/index.php?title=selfie&oldid=95632139"
    },
    "shopping": {
@@ -265,9 +452,19 @@
     "source": "en.wiktionary revision 95994933",
     "url": "https://en.wiktionary.org/w/index.php?title=shopping&oldid=95994933"
    },
+   "shoppings": {
+    "printed": "/ˈʃɔ.pĩ/",
+    "source": "regular plural of shopping",
+    "url": "https://en.wiktionary.org/w/index.php?title=shopping&oldid=95994933"
+   },
    "show": {
     "printed": "/ˈʃow/ [ˈʃoʊ̯]",
     "source": "en.wiktionary revision 95994943",
+    "url": "https://en.wiktionary.org/w/index.php?title=show&oldid=95994943"
+   },
+   "shows": {
+    "printed": "/ˈʃow/ [ˈʃoʊ̯]",
+    "source": "regular plural of show",
     "url": "https://en.wiktionary.org/w/index.php?title=show&oldid=95994943"
    },
    "site": {
@@ -275,9 +472,19 @@
     "source": "en.wiktionary revision 95868120",
     "url": "https://en.wiktionary.org/w/index.php?title=site&oldid=95868120"
    },
+   "sites": {
+    "printed": "/ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]",
+    "source": "regular plural of site",
+    "url": "https://en.wiktionary.org/w/index.php?title=site&oldid=95868120"
+   },
    "smartphone": {
     "printed": "/iz.maʁ.t͡ʃiˈfõ.ni/ [iz.mah.t͡ʃiˈfõ.ni], /iz.maʁt͡ʃˈfõ.ni/ [iz.maht͡ʃˈfõ.ni]",
     "source": "en.wiktionary revision 91252990",
+    "url": "https://en.wiktionary.org/w/index.php?title=smartphone&oldid=91252990"
+   },
+   "smartphones": {
+    "printed": "/iz.maʁ.t͡ʃiˈfõ.ni/ [iz.mah.t͡ʃiˈfõ.ni], /iz.maʁt͡ʃˈfõ.ni/ [iz.maht͡ʃˈfõ.ni]",
+    "source": "regular plural of smartphone",
     "url": "https://en.wiktionary.org/w/index.php?title=smartphone&oldid=91252990"
    },
    "software": {
@@ -285,14 +492,29 @@
     "source": "en.wiktionary revision 95568386",
     "url": "https://en.wiktionary.org/w/index.php?title=software&oldid=95568386"
    },
+   "softwares": {
+    "printed": "/ˈsɔf.t͡ʃwɛʁ/ [ˈsɔf.t͡ʃwɛh], /ˈsɔf.t͡ʃi.wɛʁ/ [ˈsɔf.t͡ʃi.wɛh]",
+    "source": "regular plural of software",
+    "url": "https://en.wiktionary.org/w/index.php?title=software&oldid=95568386"
+   },
    "spam": {
     "printed": "/isˈpɐ̃/",
     "source": "en.wiktionary revision 95841460",
     "url": "https://en.wiktionary.org/w/index.php?title=spam&oldid=95841460"
    },
+   "spams": {
+    "printed": "/isˈpɐ̃/",
+    "source": "regular plural of spam",
+    "url": "https://en.wiktionary.org/w/index.php?title=spam&oldid=95841460"
+   },
    "startup": {
     "printed": "/staʁˈta.pi/ [stahˈta.pi], /is.taʁˈta.pi/ [is.tahˈta.pi]",
     "source": "en.wiktionary revision 95587956",
+    "url": "https://en.wiktionary.org/w/index.php?title=startup&oldid=95587956"
+   },
+   "startups": {
+    "printed": "/staʁˈta.pi/ [stahˈta.pi], /is.taʁˈta.pi/ [is.tahˈta.pi]",
+    "source": "regular plural of startup",
     "url": "https://en.wiktionary.org/w/index.php?title=startup&oldid=95587956"
    },
    "story": {
@@ -305,9 +527,19 @@
     "source": "en.wiktionary revision 95587987",
     "url": "https://en.wiktionary.org/w/index.php?title=streaming&oldid=95587987"
    },
+   "streamings": {
+    "printed": "/isˈtɾĩ.mĩ/",
+    "source": "regular plural of streaming",
+    "url": "https://en.wiktionary.org/w/index.php?title=streaming&oldid=95587987"
+   },
    "tablet": {
     "printed": "/ˈta.ble.t͡ʃi/, /ˈta.blet͡ʃ/",
     "source": "en.wiktionary revision 95803414",
+    "url": "https://en.wiktionary.org/w/index.php?title=tablet&oldid=95803414"
+   },
+   "tablets": {
+    "printed": "/ˈta.ble.t͡ʃi/, /ˈta.blet͡ʃ/",
+    "source": "regular plural of tablet",
     "url": "https://en.wiktionary.org/w/index.php?title=tablet&oldid=95803414"
    },
    "update": {
@@ -315,13 +547,33 @@
     "source": "en.wiktionary revision 94594593",
     "url": "https://en.wiktionary.org/w/index.php?title=update&oldid=94594593"
    },
+   "updates": {
+    "printed": "/a.piˈdej.t͡ʃi/ [a.piˈdeɪ̯.t͡ʃi], /apˈdejt͡ʃ/ [apˈdeɪ̯t͡ʃ]",
+    "source": "regular plural of update",
+    "url": "https://en.wiktionary.org/w/index.php?title=update&oldid=94594593"
+   },
    "upload": {
     "printed": "",
     "source": "maintainer decision",
     "url": ""
+   },
+   "uploads": {
+    "printed": "",
+    "source": "regular plural of upload",
+    "url": ""
+   },
+   "videogame": {
+    "printed": "/ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
+    "source": "en.wiktionary revision 92193576",
+    "url": "https://en.wiktionary.org/w/index.php?title=videogame&oldid=92193576"
+   },
+   "videogames": {
+    "printed": "/ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
+    "source": "regular plural of videogame",
+    "url": "https://en.wiktionary.org/w/index.php?title=videogame&oldid=92193576"
    }
   },
-  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the readings; the entry takes the first printed reading that fits the pt-BR spec shapes (an affricate is followed by [i], a loan with initial s+consonant takes the prothetic vowel, no coda [ʃ]), writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; the merge drops the secondary stress mark; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source"
+  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the readings; the entry takes the first printed reading that fits the pt-BR spec shapes (an affricate is followed by [i], a loan with initial s+consonant takes the prothetic vowel, no coda [ʃ]), writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; the merge drops the secondary stress mark; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source; a row whose source is 'regular plural of <word>' is the row of that word with s added to the word and to the reading, and it carries the URL and the printed string of that row"
  },
  "o2i_version": "7.119.3a1",
  "reason_basis": {
@@ -329,75 +581,117 @@
  },
  "reasons": {
   "app": "loanword",
+  "apps": "loanword",
   "backup": "loanword",
+  "backups": "loanword",
   "bug": "loanword",
+  "bugs": "unclassified",
   "chat": "loanword",
+  "chats": "unclassified",
   "chip": "loanword",
+  "chips": "unclassified",
   "colocam": "unclassified",
   "conseguem": "unclassified",
   "delivery": "loanword",
   "deram": "unclassified",
   "design": "unclassified",
+  "designs": "unclassified",
   "devem": "unclassified",
   "disseram": "unclassified",
   "download": "loanword",
+  "downloads": "loanword",
   "drive": "unclassified",
+  "drives": "unclassified",
   "email": "unclassified",
+  "emails": "unclassified",
   "eram": "unclassified",
   "fashion": "loanword",
   "feed": "loanword",
   "feedback": "loanword",
+  "feedbacks": "loanword",
+  "feeds": "loanword",
   "fitness": "unclassified",
   "fizeram": "unclassified",
   "game": "unclassified",
   "gamer": "unclassified",
+  "gamers": "unclassified",
+  "games": "unclassified",
   "hacker": "loanword",
+  "hackers": "loanword",
   "hardware": "loanword",
+  "hardwares": "loanword",
   "hashtag": "loanword",
+  "hashtags": "loanword",
   "internet": "loanword",
   "joga": "unclassified",
   "kit": "loanword",
+  "kits": "loanword",
   "laptop": "loanword",
+  "laptops": "unclassified",
   "layout": "loanword",
+  "layouts": "loanword",
   "levam": "unclassified",
   "levem": "unclassified",
   "link": "loanword",
+  "links": "loanword",
   "live": "unclassified",
+  "lives": "unclassified",
   "login": "unclassified",
+  "logins": "unclassified",
   "mail": "unclassified",
+  "mails": "unclassified",
   "marketing": "loanword",
   "melo": "unclassified",
   "mouse": "unclassified",
+  "mouses": "unclassified",
   "notebook": "loanword",
+  "notebooks": "loanword",
   "ok": "loanword",
   "olham": "unclassified",
   "olhem": "unclassified",
   "online": "unclassified",
   "parecem": "unclassified",
   "playlist": "loanword",
+  "playlists": "loanword",
   "podcast": "loanword",
+  "podcasts": "unclassified",
   "podem": "unclassified",
   "print": "loanword",
+  "prints": "unclassified",
   "puderam": "unclassified",
   "querem": "unclassified",
   "selfie": "unclassified",
+  "selfies": "unclassified",
   "sexy": "loanword",
   "shopping": "loanword",
+  "shoppings": "loanword",
   "show": "loanword",
+  "shows": "loanword",
   "site": "unclassified",
+  "sites": "unclassified",
   "smartphone": "loanword",
+  "smartphones": "loanword",
   "software": "loanword",
+  "softwares": "loanword",
   "spam": "loanword",
+  "spams": "loanword",
   "startup": "loanword",
+  "startups": "loanword",
   "story": "loanword",
   "streaming": "loanword",
+  "streamings": "loanword",
   "tablet": "loanword",
+  "tablets": "unclassified",
   "tiveram": "unclassified",
   "tivessem": "unclassified",
   "tocam": "unclassified",
   "transação": "unclassified",
   "update": "unclassified",
+  "updates": "unclassified",
   "upload": "loanword",
+  "uploads": "unclassified",
+  "videogame": "unclassified",
+  "videogames": "unclassified",
   "volte": "unclassified",
   "votem": "unclassified"
  },
