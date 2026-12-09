@@ -18,7 +18,8 @@ EXCEPTIONS = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 
 # The first Brazil reading that the en.wiktionary pt-IPA line of each word
 # prints (the oldid in the row URL of the input), without the syllable dots.
-# download is a reading that the maintainer fixed.
+# download and upload are readings that the maintainer fixed.
+# The rules read upload as uˈpload.
 # The rules read these words as: download dow̃ˈload, show ˈsow, site ˈsit͡ʃi,
 # software sofiˈtwaɾi, feedback feeˈd͡ʒibak, shopping ˈsopĩɡ, design ˈdeziɡn.
 EXPECTED = {
@@ -46,6 +47,7 @@ EXPECTED = {
     "internet": "ĩteɾˈnɛt͡ʃi",
     "hardware": "ˈʁaɾdwɛɾ",
     "download": "dawnˈlowd͡ʒi",
+    "upload": "aˈplowd͡ʒi",
 }
 
 
@@ -63,7 +65,7 @@ def test_every_input_row_is_in_the_patch_file_with_its_source():
     entries = dict(line.split("\t") for line in
                    (PATCHES / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((PATCHES / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(rows) == 44 and meta["loanword_rows"]["count"] == 44
+    assert len(rows) == 45 and meta["loanword_rows"]["count"] == 45
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _, _) in rows.items()}
     assert meta["gaps"]["site"] == (
         "lead: pt-BR English loan spelling; en.wiktionary revision 95868120 gives the reading; "
@@ -71,7 +73,7 @@ def test_every_input_row_is_in_the_patch_file_with_its_source():
     assert meta["loanword_rows"]["rows"]["site"]["url"] == (
         "https://en.wiktionary.org/w/index.php?title=site&oldid=95868120")
     assert "--loanwords loanwords.tsv" in meta["build_command"]
-    for word in ("download",):
+    for word in ("download", "upload"):
         assert meta["loanword_rows"]["rows"][word] == {
             "source": "maintainer decision", "url": "", "printed": ""}
         assert meta["gaps"][word] == (

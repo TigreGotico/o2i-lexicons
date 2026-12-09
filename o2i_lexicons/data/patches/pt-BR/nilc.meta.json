@@ -68,13 +68,14 @@
   "tocam": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "transação": "lead: the ⟨s⟩ of the prefix trans- before a vowel is [z]",
   "update": "lead: pt-BR English loan spelling; en.wiktionary revision 94594593 gives the reading; it prints /a.piˈdej.t͡ʃi/ [a.piˈdeɪ̯.t͡ʃi], /apˈdejt͡ʃ/ [apˈdeɪ̯t͡ʃ]",
+  "upload": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
   "volte": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "votem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form"
  },
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 44,
+  "count": 45,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
@@ -295,6 +296,11 @@
     "printed": "/a.piˈdej.t͡ʃi/ [a.piˈdeɪ̯.t͡ʃi], /apˈdejt͡ʃ/ [apˈdeɪ̯t͡ʃ]",
     "source": "en.wiktionary revision 94594593",
     "url": "https://en.wiktionary.org/w/index.php?title=update&oldid=94594593"
+   },
+   "upload": {
+    "printed": "",
+    "source": "maintainer decision",
+    "url": ""
    }
   },
   "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the reading; the entry takes the first reading of that line, writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source"
@@ -370,6 +376,7 @@
   "tocam": "unclassified",
   "transação": "unclassified",
   "update": "unclassified",
+  "upload": "loanword",
   "volte": "unclassified",
   "votem": "unclassified"
  },
