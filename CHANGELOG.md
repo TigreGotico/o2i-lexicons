@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.3a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.2a1...0.8.3a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): add the regular plurals of 41 English loanwords and the row of videogame [\#118](https://github.com/TigreGotico/o2i-lexicons/pull/118) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.2a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.1a1...0.8.2a1)
