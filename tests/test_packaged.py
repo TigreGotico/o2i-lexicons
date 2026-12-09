@@ -862,7 +862,7 @@ def test_the_pt_br_names_and_loan():
     # sexy, and the words of sources/pt-BR/loanwords.tsv with a loan spelling
     # (final ⟨b c d f g k p t⟩, ⟨sh⟩, ⟨w⟩, ⟨y⟩, ⟨ee⟩, final ⟨ng⟩, a doubled ⟨p⟩, initial ⟨s⟩ + consonant).
     assert words_of_class("pt-BR", "patch", "loanword") == {
-        "sexy", "app", "backup", "bug", "chat", "chip", "delivery", "fashion", "feed",
+        "sexy", "app", "backup", "bug", "download", "chat", "chip", "delivery", "fashion", "feed",
         "feedback", "hacker", "hardware", "hashtag", "internet", "kit", "laptop", "layout",
         "link", "marketing", "notebook", "playlist", "podcast", "print", "shopping", "show",
         "smartphone", "software", "spam", "startup", "story", "streaming", "tablet"}

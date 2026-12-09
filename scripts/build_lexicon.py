@@ -754,11 +754,13 @@ OPEN_VOWEL_SOURCES = {
 #: The pt-BR patch rows for English loanwords that the rules misread.
 #: ``sources/pt-BR/loanwords.tsv`` holds one row per word: the word, the
 #: reading in the pt-BR spec notation, the source, its URL and the string
-#: that the source prints.
+#: that the source prints. A row with the source "maintainer decision" has an
+#: empty URL and an empty printed string.
 LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary "
                  "entry prints the reading; the entry takes the first reading of that line, "
                  "writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], "
-                 "and drops the syllable dots")
+                 "and drops the syllable dots; a row whose source is 'maintainer decision' "
+                 "is a reading that the maintainer fixed, with no printed source")
 
 
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
@@ -835,7 +837,8 @@ def merge_loanwords(entries: dict[str, str], meta: dict, path: Path,
         raise SystemExit(f"the build already emits {len(clash)} loanwords: {clash[:10]}")
     for word, (ipa, source, _, printed) in rows.items():
         entries[word] = ipa
-        meta["gaps"][word] = f'{ek.loan_lead("pt-BR", word, source)}; it prints {printed}'
+        gap = ek.loan_lead("pt-BR", word, source)
+        meta["gaps"][word] = f"{gap}; it prints {printed}" if printed else gap
         meta["reasons"][word] = ek.pt_reason("pt-BR", word, "unclassified", "patch")
     meta["loanword_rows"] = {
         "count": len(rows), "rule": LOANWORD_RULE,

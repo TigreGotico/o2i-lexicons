@@ -14,6 +14,7 @@
   "design": "lead: pt-BR English loan spelling; en.wiktionary revision 95533677 gives the reading; it prints /deˈzaj.ni/ [deˈzaɪ̯.ni], /d͡ʒiˈzaj.ni/ [d͡ʒiˈzaɪ̯.ni]",
   "devem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
   "disseram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
+  "download": "lead: pt-BR English loan spelling; maintainer decision gives the reading",
   "drive": "lead: pt-BR English loan spelling; en.wiktionary revision 95739042 gives the reading; it prints /ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
   "eram": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "fashion": "lead: pt-BR English loan spelling; en.wiktionary revision 95938317 gives the reading; it prints /ˈfɛ.ʃjõ/, /ˈfɛ.ʃõ/",
@@ -73,7 +74,7 @@
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 43,
+  "count": 44,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
@@ -109,6 +110,11 @@
     "printed": "/deˈzaj.ni/ [deˈzaɪ̯.ni], /d͡ʒiˈzaj.ni/ [d͡ʒiˈzaɪ̯.ni]",
     "source": "en.wiktionary revision 95533677",
     "url": "https://en.wiktionary.org/w/index.php?title=design&oldid=95533677"
+   },
+   "download": {
+    "printed": "",
+    "source": "maintainer decision",
+    "url": ""
    },
    "drive": {
     "printed": "/ˈdɾaj.vi/ [ˈdɾaɪ̯.vi], /ˈdɾajv/ [ˈdɾaɪ̯v]",
@@ -291,7 +297,7 @@
     "url": "https://en.wiktionary.org/w/index.php?title=update&oldid=94594593"
    }
   },
-  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the reading; the entry takes the first reading of that line, writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots"
+  "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the reading; the entry takes the first reading of that line, writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source"
  },
  "o2i_version": "7.119.3a1",
  "reason_basis": {
@@ -310,6 +316,7 @@
   "design": "unclassified",
   "devem": "unclassified",
   "disseram": "unclassified",
+  "download": "loanword",
   "drive": "unclassified",
   "eram": "unclassified",
   "fashion": "loanword",
