@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.4a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.4a2) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.4a1...0.8.4a2)
+
+**Merged pull requests:**
+
+- docs\(pt-BR\): the spec keeps the final r of an infinitive [\#122](https://github.com/TigreGotico/o2i-lexicons/pull/122) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.4a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.3a1...0.8.4a1)
