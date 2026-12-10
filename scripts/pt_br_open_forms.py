@@ -148,6 +148,9 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
     noun that the unified lexicon spells with a capital or that has no other noun or adjective reading, an
     adverb or a numeral with no noun or adjective reading, or a verb form that Michaelis does not list as a
     headword (such a word has no plural).
+    When a pt-BR row of the unified lexicon gives a part of speech and none is a noun, an adjective or a
+    pronoun, the word is no base, whatever NILC tags (perto is an adverb, exceto a preposition). A word that
+    no pt-BR row tags keeps the NILC parts and the Michaelis headword test.
     A NILC line of the plural or the feminine counts as a reading of its lemma. A word with no tag is a
     base unless it is a rhizotonic form of a verb. The feminine is the form that NILC tags as the
     feminine of the adjective in -o, or the form in -a of an adjective in -o that a pt-BR row of the
@@ -172,6 +175,7 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
             kinds.setdefault(key, set()).add(tags[tag])
         if tag == "A" and code.startswith("fs") and lb.lexicon_key(lemma)[:-1] + "a" == word and lemma.endswith("o"):
             feminine[lb.lexicon_key(lemma)] = word
+    tagged: dict[str, set[str]] = {}
     lower: set[str] = set()
     capital: set[str] = set()
     adjective: set[str] = set()
@@ -179,6 +183,7 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
         word = row["word"].lower()
         if word in words and row["region"].startswith("pt-BR"):
             kinds.setdefault(word, set()).update(unified.get(p, "") for p in (row["pos"] or "").split(","))
+            tagged.setdefault(word, set()).update(unified.get(p, "") for p in (row["pos"] or "").split(",") if p)
             if "ADJ" in (row["pos"] or "").split(","):
                 adjective.add(word)
             (lower if row["word"] == word else capital).add(word)
@@ -190,7 +195,9 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
         listed = word in headword_set
         nominal = found & {"noun", "adj", "pron"} or listed
         verb_form = "verb" in found or bool(lb.rhizotonic_verb_forms(word, infinitives))
-        if ("propn" in found and (word in capital - lower or not found & {"noun", "adj"})) or (found & {"adv", "num"} and not found & {"noun", "adj"}) \
+        # a part of speech of the unified lexicon outranks NILC, which tags perto and exceto as nouns too
+        untyped = bool(tagged.get(word)) and not tagged[word] & {"noun", "adj", "pron"}
+        if untyped or ("propn" in found and (word in capital - lower or not found & {"noun", "adj"})) or (found & {"adv", "num"} and not found & {"noun", "adj"}) \
                 or (verb_form and not nominal):
             out[word] = ("-", "")
         else:

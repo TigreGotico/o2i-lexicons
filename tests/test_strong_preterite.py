@@ -34,7 +34,7 @@ ROWS = {
 }
 # ser and ir read close: no row, and the rules already give the close vowel.
 CLOSE_CONTROLS = {"fosse": "ˈfosi", "fora": "ˈfoɾɐ", "for": "ˈfoɾ", "foram": "ˈfoɾɐ̃w̃"}
-# The forms in -emos stay close in Brazil (Cunha & Cintra p. 85 obs. 3): no row. A written accent needs no row.
+# The forms in -emos stay close in Brazil (Cunha & Cintra p. 85, obs. 1.ª: the vowels before m and n are semifechadas): no row. A written accent needs no row.
 NO_ROW = ("fizemos", "tivemos", "pudemos", "tivéssemos", "pusemos")
 # A contraction or a dictionary headword with a close vowel keeps the form out.
 HOMOGRAPHS = ("desse", "desses", "deste", "destes")
@@ -123,4 +123,6 @@ def test_the_grammar_pages_print_the_accents_that_the_rows_infer():
         pytest.skip("the saved text of Cunha & Cintra is not on this machine")
     text = GRAMMAR.read_text(encoding="utf-8")
     assert "límpido, louvaríamos, público, úmbrico; lâmina, lâmpada, devêssemos, lêmures," in text
+    assert "português-padrão do Brasil, sempre semifechadas (em geral nasalizadas)" in text
+    assert "a forma demos pronuncia-se com e" in text
     assert "escrevêsseis, faríeis, férteis, fósseis, fôsseis, imóveis, jóquei, pênseis, pusésseis, \nquisésseis" in text

@@ -93,8 +93,9 @@ RHIZOTONIC = {
     "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
-# peça is also the subjunctive of pedir, whose height has no source; meta, logo, jogo and percebe are not rows.
-CLOSE_CONTROLS = ("bolo", "medo", "peça", "peças", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
+# meta, logo, jogo and percebe are not rows; pertos and excetos are no plurals of nouns (perto is an adverb, exceto
+# a preposition in the unified lexicon).
+CLOSE_CONTROLS = ("bolo", "medo", "pertos", "excetos", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
                   "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
 # The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
 GROUP_ONE = {
@@ -103,6 +104,8 @@ GROUP_ONE = {
     "submerso": "subiˈmɛɾsu", "estresse": "isˈtɾɛsi", "persa": "ˈpɛɾsɐ", "pote": "ˈpɔt͡ʃi", "erva": "ˈɛɾvɐ",
     "sequer": "seˈkɛɾ", "exposta": "esˈpɔstɐ", "expostas": "esˈpɔstɐs", "compostos": "kõˈpɔstus",
     "esforços": "isˈfɔɾsus",
+    # peça is also the present subjunctive of pedir, which has the open [ɛ] too (WikiPron pt-BR, Cunha & Cintra p. 434)
+    "peça": "ˈpɛsɐ", "peças": "ˈpɛsɐs",
 }
 
 
@@ -300,6 +303,23 @@ def test_a_form_of_an_open_row_keeps_the_open_vowel():
                                                               if w in rows}
 
 
+WIKIPRON = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "Orthography and Dictionaries" / "wikipron_por_latn_bz_broad.tsv"
+GRAMMAR = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "number-words" / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt"
+
+
+def test_peca_has_the_wikipron_reading_of_the_noun_and_the_subjunctive_of_pedir():
+    rows = bl.read_open_vowels(INPUT)
+    assert rows["peça"] == ("ˈpɛsɐ", "Michaelis, en.wiktionary revision 93020858, WikiPron pt-BR")
+    assert rows["peças"] == ("ˈpɛsɐs", "regular plural of peça")
+    if not (WIKIPRON.exists() and GRAMMAR.exists()):
+        pytest.skip("the saved WikiPron list or Cunha & Cintra is not on this machine")
+    lines = {tuple(line.split("\t")) for line in WIKIPRON.read_text(encoding="utf-8").splitlines()}
+    assert {("peça", "p ɛ s a"), ("peça", "p ɛ s ɐ"), ("peço", "p ɛ s o"), ("peço", "p ɛ s u")} <= lines
+    book = GRAMMAR.read_text(encoding="utf-8")
+    assert "peça, peças, peça, peçam, etc." in book and "peço , pedes, pede, pedem," in book
+    assert "Presente do subjuntivo. Forma-se do radical da l. a pessoa do presente" in book
+
+
 def test_a_form_of_a_close_masculine_has_no_row():
     """Never the reverse: the close feminine espessa of espesso, the plural of the close bolo, and the close morno
     that has an open feminine (morna has its row from the Infopédia path, and its plural has none)."""
@@ -332,7 +352,8 @@ def test_the_sidecar_counts_each_source_by_its_name():
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
     assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
     assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
-    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 1  # + senhora, which names Aulete Digital too
+    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 2  # + senhora (Aulete Digital too) and peça (WikiPron pt-BR too)
+    assert agreed["WikiPron pt-BR"] == 1
     assert agreed["Aulete Digital"] == 1
     assert agreed["Cunha & Cintra metaphony"] == 3
     assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
