@@ -1,4 +1,8 @@
-# Verb forms with no row although no headword of the unified lexicon has a close vowel for them: the adjective seca has the close vowel in Brazil, and the lexicon lists only a noun seca with the open vowel; tugaphone rewrites roes to róis before it reads the lexicon.
+# Verb forms with no row although no headword of the unified lexicon has a close vowel for them: the adjective seca has the close vowel in Brazil, and the lexicon lists only a noun seca with the open vowel; tugaphone rewrites roes to róis before it reads the lexicon; assessora and monitora are also the feminine of the nouns assessor and monitor, with the close vowel, and the lexicon has no headword for the feminine.
 seca
 secas
 roes
+assessora
+assessoras
+monitora
+monitoras
