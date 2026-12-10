@@ -1,5 +1,5 @@
 {
- "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv --open-vowels open_vowels.tsv --loanwords loanwords.tsv",
+ "build_command": "python scripts/build_lexicon.py pt-BR nilc --min-lead 10 --nilc unitex_sample_transcribed.txt --michaelis michaelis-snapshot.jsonl --homographs heterophonic_homographs.csv --open-vowels open_vowels.tsv --verb-forms verb_forms.tsv --loanwords loanwords.tsv",
  "code": "pt-BR",
  "gaps": {
   "app": "lead: pt-BR English loan spelling; en.wiktionary revision 95876955 gives the reading; it prints /ˈɛ.pi/, /ˌaˌpeˈpe/",

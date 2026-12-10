@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_lexicon as bl  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-BR" / "open_vowels.tsv"
+VERB_FORMS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-BR"
 
@@ -296,8 +297,10 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
+    bl.without_verb_forms(entries, meta)
     assert len(entries) == 51  # the rows that the build makes by itself
     bl.merge_open_vowels(entries, meta, INPUT, frozenset(packaged_rows(PATCHES)))
+    bl.merge_verb_forms(entries, meta, VERB_FORMS, frozenset(packaged_rows(PATCHES)))
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
@@ -328,7 +331,7 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 51 + 574
+    assert len(entries) == 51 + 574 + len(bl.read_verb_forms(VERB_FORMS))
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
     assert meta["open_vowel_rows"]["count"] == 574 and "pode" not in meta["open_vowel_rows"]["rows"]
 

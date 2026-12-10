@@ -25,6 +25,7 @@ A pt-PT input row whose source ends in "rule pending in orthography2ipa" is an
 exception that waits for a rule. When the rules read it right, it is stale like
 a patch: ``--write`` removes it from the file, the sidecar and
 ``sources/pt-PT/infopedia_rows.tsv``. A row of another class stays an exception.
+Every row of ``sources/pt-BR/verb_forms.tsv`` waits for a rule in the same way.
 
 An entry whose word the spec's ``word_exceptions`` hold never applies, because
 the spec wins over a lexicon. The check lists such a shadowed entry as it lists
@@ -43,6 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_ROWS = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
+VERB_FORM_ROWS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
 # The checkout goes on the path before any import of o2i_lexicons, which
 # lexicon_build makes, so an installed copy cannot take its place.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
@@ -53,6 +55,7 @@ from orthography2ipa.version import VERSION_STR  # noqa: E402
 
 import lexicon_build as lb  # noqa: E402
 import o2i_harness  # noqa: E402
+import pt_br_verb_forms as pvf  # noqa: E402
 import o2i_lexicons  # noqa: E402
 from o2i_lexicons.schema import validate_meta, validate_tsv  # noqa: E402
 
@@ -99,14 +102,15 @@ def shadowed_entries(code: str, entries: dict[str, str]) -> list[str]:
 def waiting_rows(meta: dict) -> set[str]:
     """The words of the sidecar's input rows that wait for a rule of orthography2ipa."""
     return {w for w, source in meta.get("infopedia_rows", {}).get("rows", {}).items()
-            if source.endswith(lb.PT_PT_PENDING)}
+            if source.endswith(lb.PT_PT_PENDING)} | set(meta.get("verb_form_rows", {}).get("rows", {}))
 
 
 def drop_input_rows(words: set[str]) -> None:
-    """Remove the rows of *words* from the pt-PT input, so that a merge does not add them again."""
-    lines = INPUT_ROWS.read_text(encoding="utf-8").splitlines(keepends=True)
-    INPUT_ROWS.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
-                          encoding="utf-8")
+    """Remove the rows of *words* from the inputs, so that a merge does not add them again."""
+    for path in (INPUT_ROWS, VERB_FORM_ROWS):
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        path.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
+                        encoding="utf-8")
 
 
 def forget(meta: dict, words: list[str]) -> None:
@@ -129,6 +133,12 @@ def forget(meta: dict, words: list[str]) -> None:
             del rows["rows"][word]
         rows["count"] = len(rows["rows"])
         rows["classes"] = dict(Counter(lb.pt_pt_row_class(s) for s in rows["rows"].values()))
+    rows = meta.get("verb_form_rows")
+    if rows:
+        for word in [w for w in words if w in rows["rows"]]:
+            del rows["rows"][word]
+        rows["count"] = len(rows["rows"])
+        rows["classes"] = dict(Counter(pvf.CONJUGATIONS[v[-2:]] for v in rows["rows"].values()))
     if "wiktionary_readings" in meta:
         meta["wiktionary_readings"] = [w for w in meta["wiktionary_readings"] if w not in words]
 

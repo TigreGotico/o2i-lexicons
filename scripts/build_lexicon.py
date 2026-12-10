@@ -138,6 +138,7 @@ from silabificador import morphology as silabificador_morphology
 import entry_kinds as ek
 import lexicon_build as lb
 import o2i_harness
+import pt_br_verb_forms as pvf
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -892,6 +893,93 @@ def rewrite_open_vowels(out_dir: Path, patch_dir: Path, path: Path) -> None:
     lb.write_lexicon(out_dir, "nilc", entries, meta)
 
 
+#: The pt-BR exception rows of ``sources/pt-BR/verb_forms.tsv``: the word, the reading,
+#: the source and the verbs. Each row is a stem-stressed present form of a verb, with the
+#: open vowel that Cunha & Cintra pp. 430-434 give and the rules read close. The rows are
+#: made by ``scripts/pt_br_verb_forms.py`` and leave the file when the rules read the word.
+VERB_FORM_CITATION = "Cunha & Cintra pp. 430-434"
+VERB_FORM_RULE = ('a row is a stem-stressed present form of a verb of the first, second or third conjugation whose '
+                  'stressed stem vowel is open by Cunha & Cintra pp. 430-434 in every verb that has the form; '
+                  'the reading is the o2i rules output with only the stressed e or o open; a word with a '
+                  'homograph (the bifonia list, a dictionary headword with a close stressed vowel) has no row; '
+                  'a row leaves when a release of orthography2ipa reads the word right (scripts/prune_check.py)')
+
+
+def read_verb_forms(path: Path) -> dict[str, tuple[str, str, str]]:
+    """The rows of the verb-form input as ``{word: (reading, source, verbs)}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    bad = [r[0] for r in rows if len(r) != 4]
+    if bad:
+        raise SystemExit(f"{path}: a row does not have four fields: {bad[:10]}")
+    words = [r[0] for r in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: "
+                         f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
+    for word, ipa, source, verbs in rows:
+        problem = pvf.row_problem(word, ipa, source, verbs)
+        if problem:
+            raise SystemExit(f"{path}: the row of {word} is wrong: {problem}")
+    return {word: (ipa, source, verbs) for word, ipa, source, verbs in rows}
+
+
+def verb_form_classes(verbs: Iterable[str]) -> dict[str, int]:
+    """The number of rows per conjugation of the verb that each row names."""
+    return dict(Counter(pvf.CONJUGATIONS[verb[-2:]] for verb in verbs))
+
+
+def merge_verb_forms(entries: dict[str, str], meta: dict, path: Path,
+                     other: frozenset[str] = frozenset()) -> None:
+    """Add the verb-form rows to a pt-BR exception part and its sidecar, in place.
+
+    *other* holds the words of the patch file. No row may repeat a word of either file.
+    """
+    rows = read_verb_forms(path)
+    clash = sorted(w for w in rows if w in entries or w in other)
+    if clash:
+        raise SystemExit(f"the build already emits {len(clash)} words of {path.name}: {clash[:20]}")
+    for word, (ipa, source, _) in rows.items():
+        entries[word] = ipa
+        meta["reasons"][word] = "irregular"
+        meta["citations"][word] = source
+    named = {word: pvf.SOURCE_RE.fullmatch(source)[1] for word, (_, source, _) in rows.items()}
+    meta["verb_form_rows"] = {"count": len(rows), "classes": verb_form_classes(named.values()),
+                              "rule": VERB_FORM_RULE, "rows": named}
+
+
+def without_verb_forms(entries: dict[str, str], meta: dict) -> None:
+    """Remove every verb-form row from a pt-BR exception part and its sidecar, in place."""
+    for word in meta["verb_form_rows"]["rows"]:
+        del entries[word]
+        del meta["citations"][word]
+        del meta["reasons"][word]
+    del meta["verb_form_rows"]
+
+
+def rewrite_verb_forms(out_dir: Path, patch_dir: Path, path: Path) -> None:
+    """Rebuild the packaged pt-BR exception file from its own base rows and the verb-form input.
+
+    Both sidecars carry the build command, because one build writes both files.
+    """
+    tsv = out_dir / "nilc.tsv"
+    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
+    meta = json.loads((out_dir / "nilc.meta.json").read_text(encoding="utf-8"))
+    patch_meta = json.loads((patch_dir / "nilc.meta.json").read_text(encoding="utf-8"))
+    patched = frozenset(line.split("\t")[0] for line in
+                        (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    if "verb_form_rows" in meta:
+        without_verb_forms(entries, meta)
+    merge_verb_forms(entries, meta, path, patched)
+    flag = f"--verb-forms {path.name}"
+    for m in (meta, patch_meta):
+        if flag not in m["build_command"]:
+            m["build_command"] = (m["build_command"].replace("--loanwords", f"{flag} --loanwords")
+                                  if "--loanwords" in m["build_command"] else f"{m['build_command']} {flag}")
+    lb.write_lexicon(out_dir, "nilc", entries, meta)
+    lb.write_lexicon(patch_dir, "nilc", dict(line.split("\t") for line in
+                                             (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines()),
+                     patch_meta)
+
+
 #: The pt-PT exception rows of ``sources/pt-PT/infopedia_rows.tsv``: the word,
 #: the reading, the source and the Infopédia URL of the word, or of the
 #: singular for a plural. The source names the class of the row.
@@ -1417,6 +1505,9 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "open_vowels" in inputs:
             merge_open_vowels(part, part_meta, inputs["open_vowels"],
                               frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "verb_forms" in inputs:
+            merge_verb_forms(part, part_meta, inputs["verb_forms"],
+                             frozenset(w for w in entries if kinds[w][0] == "patch"))
         if kind == "exception" and "pt_pt_rows" in inputs:
             merge_pt_pt_rows(part, part_meta, inputs["pt_pt_rows"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
@@ -1495,24 +1586,29 @@ def main(argv=None) -> None:
                     help="the sources/pt-BR/open_vowels.tsv of the pt-BR open-vowel rows")
     ap.add_argument("--loanwords", type=Path,
                     help="the sources/pt-BR/loanwords.tsv of the pt-BR loanword rows")
+    ap.add_argument("--verb-forms", type=Path, dest="verb_forms",
+                    help="the sources/pt-BR/verb_forms.tsv of the pt-BR stem-stressed verb forms")
     ap.add_argument("--pt-pt-rows", type=Path, dest="pt_pt_rows",
                     help="the sources/pt-PT/infopedia_rows.tsv of the pt-PT exception rows")
     ap.add_argument("--restore-loanword", action="append", default=[], metavar="WORD",
                     dest="restore_loanwords",
                     help="a loanword that the prune check removed: add its row again")
     ap.add_argument("--merge-only", action="store_true",
-                    help="with --open-vowels, --loanwords or --pt-pt-rows: redo only that "
+                    help="with --open-vowels, --verb-forms, --loanwords or --pt-pt-rows: redo only that "
                          "merge in the packaged files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
-    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "loanwords", "pt_pt_rows", "britfone")
+    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "loanwords", "pt_pt_rows", "britfone")
     if args.merge_only:
-        if not (args.open_vowels or args.loanwords or args.pt_pt_rows):
-            ap.error("--merge-only needs --open-vowels, --loanwords or --pt-pt-rows")
+        if not (args.open_vowels or args.verb_forms or args.loanwords or args.pt_pt_rows):
+            ap.error("--merge-only needs --open-vowels, --verb-forms, --loanwords or --pt-pt-rows")
         if args.open_vowels:
             rewrite_open_vowels(args.out / args.code, args.out / PATCH_DIR / args.code,
                                 args.open_vowels)
+        if args.verb_forms:
+            rewrite_verb_forms(args.out / args.code, args.out / PATCH_DIR / args.code,
+                               args.verb_forms)
         if args.pt_pt_rows:
             rewrite_pt_pt_rows(args.out / args.code, args.out / PATCH_DIR / args.code,
                                args.pt_pt_rows)

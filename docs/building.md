@@ -46,6 +46,7 @@ The builds need input files that the harness does not fetch:
 | `--preao` | `preao_words.txt` | a word list of the aspell `pt_PT-preao` dictionary, the European Portuguese spelling before AO90, one word per line |
 | `--nilc` | `unitex_sample_transcribed.txt` | `etc/unitex_sample_transcribed.txt` of [aeiouado_g2p](https://github.com/dash219/aeiouado_g2p), at the commit that the pt-BR `source_url` names |
 | `--open-vowels` | `open_vowels.tsv` | `sources/pt-BR/open_vowels.tsv` of this repository: the committed open-vowel rows of pt-BR, one per word, with the word, the reading and the agreeing sources |
+| `--verb-forms` | `verb_forms.tsv` | `sources/pt-BR/verb_forms.tsv` of this repository: the committed pt-BR rows of the stem-stressed verb forms, one per word, with the word, the reading, the source and the verbs |
 | `--pt-pt-rows` | `infopedia_rows.tsv` | `sources/pt-PT/infopedia_rows.tsv` of this repository: the committed pt-PT exception rows, one per word, with the word, the reading, the source and the URL |
 | `--loanwords` | `loanwords.tsv` | `sources/pt-BR/loanwords.tsv` of this repository: the committed loanword rows of pt-BR, one per word, with the word, the reading, the source, its URL and the printed string |
 | `--michaelis` | `michaelis-snapshot.jsonl` | `raw/entries.jsonl` of the dataset [TigreGotico/michaelis-brazilian-portuguese-transcriptions](https://huggingface.co/datasets/TigreGotico/michaelis-brazilian-portuguese-transcriptions), at revision `d8e5e0e4`; the Michaelis readings are all rights reserved |
@@ -57,6 +58,14 @@ The option `--open-vowels` with `--merge-only` redoes only the merge of the open
 ```bash
 python scripts/build_lexicon.py pt-BR nilc --open-vowels sources/pt-BR/open_vowels.tsv --merge-only
 ```
+
+The option `--verb-forms` with `--merge-only` redoes only the merge of the verb-form rows in the packaged pt-BR exception file:
+
+```bash
+python scripts/build_lexicon.py pt-BR nilc --verb-forms sources/pt-BR/verb_forms.tsv --merge-only
+```
+
+`scripts/pt_br_verb_forms.py` makes `verb_forms.tsv` again from the verb list, the homograph file and the packaged files. With `--lexicon <file>` it first makes the verb list and the homograph file again from the unified pronunciation lexicon at the revision that the header of the verb list names. [pt-BR](languages/pt-BR.md#verb-form-rows) states the rules.
 
 The option `--loanwords` with `--merge-only` does the same for the loanword rows in the packaged pt-BR patch file:
 

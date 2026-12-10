@@ -85,6 +85,36 @@ The reader accepts two such sources: `value of x: WikiPron pt-BR; rule pending i
 
 The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
+## Verb-form rows
+
+The exception file also holds one row for each stem-stressed present form of a verb whose stressed stem vowel is open. The rules read such a vowel close, so a form such as pesam needs a row. The rows live in `sources/pt-BR/verb_forms.tsv`, one row per word with the word, the reading, the source and the verbs. The build merges that file into the exception file after the open-vowel rows (`--verb-forms`). `scripts/pt_br_verb_forms.py` makes the file from the verb list `sources/pt-BR/verb_infinitives.txt` (the pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, in the dataset revision that its header names). The source of a row reads `stem-stressed form of <verb>: Cunha & Cintra pp. <pages>; rule pending in orthography2ipa`, and `scripts/prune_check.py` removes the row when the rules read the word right.
+
+Cunha & Cintra (Nova Gramática do Português Contemporâneo) give the height of the stem vowel by conjugation:
+
+| Class | Pages | The line | Rows |
+| :--- | :--- | :--- | :--- |
+| First conjugation, models levar and lograr | 430-431 | «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical» (p. 431); «Seguem o modelo de lograr os verbos da 1.ª conjugação que têm o gráfico no radical» (p. 431) | the forms in -o, -as, -a, -am, -e, -es, -em |
+| Second conjugation, models dever and mover | 432 | the present indicative has «a vogal semiaberta [ɛ] e [ɔ] da 2.ª e 3.ª pessoas do singular e da 3.ª do plural»; the first person and the whole subjunctive keep the close vowel | the forms in -es, -e, -em |
+| Third conjugation, models servir and dormir | 433-434 | the present indicative has «a vogal semiaberta [ɛ] ou [ɔ] da 2.ª e 3.ª pessoas do singular e da 3.ª do plural»; «Seguem o modelo de servir os verbos da 3.ª conjugação que têm e gráfico no infinitivo»; «Seguem o modelo de dormir os verbos da 3.ª conjugação que têm o gráfico no infinitivo: tossir, engolir, cobrir» | the forms in -es, -e, -em |
+| Third conjugation, model acudir | 435-436 | the verbs with ⟨u⟩ in the infinitive and ⟨o⟩ in these forms (acodes, acode, acodem) go «pelos modelos de servir e dormir» (p. 435); «Seguem o modelo de acudir os seguintes verbos: bulir, cuspir, fugir, subir, consumir, escapulir, sacudir, sumir», and «Na língua corrente é também esta a conjugação dos verbos entupir e desentupir» (p. 436) | the forms in -es, -e, -em, written with ⟨o⟩: foge, sobem, sacode |
+
+These forms have no row, because the pages give them the close vowel or do not decide the height (`lexicon_build.verb_form_height`):
+
+- A vowel in a diphthong (cheiro), before a nasal consonant m, n or nh (remo, tomo, ordeno, sonho), and ⟨e⟩ before ch, lh or j (fecho, desejo). In a second-conjugation or third-conjugation verb a vowel before a nasal is not decided: «no português do Brasil, dos verbos em que o e antecede uma consoante nasal, como temer» is close.
+- The verb chegar and its compounds (p. 431, Observações 2), and the verbs in -oar (voo, voa; p. 431, Observações 3.c).
+- The first person singular and the subjunctive of a second-conjugation verb (devo, deva), and the subjunctive of a third-conjugation verb (sirva).
+- The verbs agredir, denegrir, prevenir, progredir, regredir and transgredir write their forms with ⟨i⟩ (p. 434).
+- The verbs polir and sortir have [u] in these forms (pulo, pules; surto, surtes; p. 434), so a form with ⟨o⟩ is not a form of them.
+- The forms of consumir and sumir (consome, some): a nasal follows the vowel.
+
+The verbs invejar, embrechar, frechar and vexar have the open vowel before the palatal consonant (p. 431), and `verb_form_height` gives it.
+
+A form has a row only when `verb_form_height` gives `open` for every verb of the pt-BR list and of the pt-PT list that has the form, the rules read its stressed ⟨e⟩ or ⟨o⟩ close, the reading is inside the pt-BR inventory, and no pt-BR file holds the word. The row is the rules reading with only that vowel opened. A word with a homograph has no row:
+
+1. The word is in the bifonia list (`sources/bifonia_homographs.txt`).
+2. A headword of the unified lexicon, in any region, with a dictionary URL has the word, or the word without its final s for a form in -as, -es or -os, or the word without its es for a form in -es (flores, the plural of flor), and reads its stressed vowel close. The same holds for a form in -a or -as when a row tags the headword in -o as an adjective, that headword has a close dictionary reading, and no row gives the feminine an open vowel (espesso, espessa; not choco, choca). It holds also when each row of the word, or of the word without its s, in any region and with or without a dictionary URL, reads the vowel close (the noun transbordo, the adjective enferma). `sources/pt-BR/verb_form_homographs.tsv` holds each such headword with its reading. Each such word is a candidate for bifonia.
+3. The word is in `sources/pt-BR/verb_form_withheld.txt`. The file holds a word that the lexicon cannot show as a homograph: assessora and monitora are also the feminine of the nouns assessor and monitor, with the close vowel, and the lexicon has no headword for the feminine.
+
 ## Loanword rows
 
 The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
