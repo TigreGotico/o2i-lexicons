@@ -20,8 +20,8 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 196
-N_PLURAL = 5314
+N_HEIGHT = 195
+N_PLURAL = 5307
 N_X = 284
 N_X_WITH_VOWEL = 259
 N_X_PHONES_ONLY = 25
