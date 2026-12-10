@@ -112,7 +112,7 @@ A form has a row only when `verb_form_height` gives `open` for every verb of the
 
 1. The word is in the bifonia list (`sources/bifonia_homographs.txt`).
 2. A headword of the unified lexicon, in any region, with a dictionary URL has the word, or the word without its final s for a form in -as, -es or -os, or the word without its es for a form in -es (flores, the plural of flor), and reads its stressed vowel close. `sources/pt-BR/verb_form_homographs.tsv` holds each such headword with its reading. Each such word is a candidate for bifonia.
-3. The word is in `sources/pt-BR/verb_form_withheld.txt`.
+3. The word is in `sources/pt-BR/verb_form_withheld.txt`. The file holds a word that the lexicon cannot show as a homograph: assessora and monitora are also the feminine of the nouns assessor and monitor, with the close vowel, and the lexicon has no headword for the feminine.
 
 ## Loanword rows
 

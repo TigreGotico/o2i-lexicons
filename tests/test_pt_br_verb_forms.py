@@ -44,7 +44,8 @@ NO_ROW = {
 CLOSE_CONTROLS = ("fecha fecho chega deseja espelha toma rema ordena funciona come teme passeia voa perdoa "
                   "encontra tenta conta devo deva bebo movo corro roubo cheira").split()
 #: Words with a homograph of another height.
-HOMOGRAPH_CONTROLS = ("gosto peso seca secas cerca gelo troco jogo almoço começo acordo apoio colher forma").split()
+HOMOGRAPH_CONTROLS = ("gosto peso seca secas cerca gelo troco jogo almoço começo acordo apoio colher forma "
+                      "assessora assessoras monitora monitoras").split()
 
 RULES = pvf.rules_engine()
 FORMS_OF = lambda word: [r for r in INPUT.read_text(encoding="utf-8").splitlines()[1:] if r.startswith(word + "\t")]  # noqa: E731
