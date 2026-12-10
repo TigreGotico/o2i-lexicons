@@ -1079,14 +1079,16 @@ def cited_rule_reason(word: str, entry: str, listed: frozenset[str],
 RHIZOTONIC_ENDINGS = (
     ("ar", ("as", "am", "es", "em", "o", "a", "e")),    # levo, leve
     ("er", ("as", "am", "es", "em", "o", "a", "e")),    # devo, deves, deva
+    ("ir", ("es", "em", "e")),                           # serves, serve, servem
 )
 
 #: A stem before the ending and the infinitive stem it is spelled from, per
 #: infinitive ending: rogue, toque, comece (rogar, tocar, começar); conheço,
-#: proteja (conhecer, proteger).
+#: proteja (conhecer, proteger). The forms of a verb in -ir keep the stem.
 STEM_SPELLINGS = {
     "ar": (("qu", "c"), ("gu", "g"), ("c", "ç")),
     "er": (("ç", "c"), ("j", "g")),
+    "ir": (),
 }
 
 #: The last vowel letter of a stem, and the consonants after it. A stem can
@@ -1136,21 +1138,35 @@ def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
 _VERB_ENDING_RE = re.compile(r"([eo])((?:qu|gu|[^aeiouáéíóúâêôãõ])*?)(?:u(?=e))?(?:as|am|es|em|o|a|e)$")
 
 
+#: Third-conjugation verbs with ⟨e⟩ in the infinitive whose present forms have [i]
+#: (agrido, agride); Cunha & Cintra p. 434.
+I_FORM_VERBS = frozenset({"agredir", "denegrir", "prevenir", "progredir", "regredir", "transgredir"})
+
+
+#: First-conjugation verbs with ⟨e⟩ before a palatal consonant whose forms are open; p. 431.
+PALATAL_OPEN_VERBS = frozenset({"invejar", "embrechar", "frechar", "vexar"})
+
+
 def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
-    *infinitive*, as Cunha & Cintra pp. 430-433 give it, or ``None`` when the pages do not decide.
+    *infinitive*, as Cunha & Cintra pp. 430-434 give it, or ``None`` when the pages do not decide.
 
     In a first-conjugation verb the vowel is open, but close before a nasal consonant
-    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j), and close in chegar
-    and its compounds. In a second-conjugation verb it is close in the forms in -o, -a,
-    -as, -am and open in -e, -es, -em; before a nasal, and before ⟨x⟩, the pages do not decide.
+    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j), close in chegar
+    and its compounds, and close in a verb in -oar (p. 431, Observações 1 to 3); invejar, embrechar, frechar and vexar are open. In a
+    second-conjugation verb it is close in the forms in -o, -a, -as, -am and open in -e,
+    -es, -em. In a third-conjugation verb (servir, dormir; p. 433) the forms in -es, -e and
+    -em are open. In the second and third conjugations the pages do not decide the vowel before
+    a nasal. The six verbs of ``I_FORM_VERBS`` write the forms with ⟨i⟩.
     """
     match = _VERB_ENDING_RE.search(word)
     if not match:
         return None
     vowel, consonants = match.groups()
+    if infinitive in PALATAL_OPEN_VERBS:
+        return "open"
     if infinitive.endswith("ar"):
-        if consonants[:1] in ("m", "n"):
+        if consonants[:1] in ("m", "n") or infinitive.endswith("oar"):
             return "close"
         if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
             return "close"
@@ -1159,6 +1175,9 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
         return "close" if infinitive.endswith("chegar") else "open"
     if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
         return "close" if re.search(r"(o|a|as|am)$", word) else "open"
+    if (infinitive.endswith("ir") and infinitive not in I_FORM_VERBS and consonants[:1] not in ("m", "n")
+            and re.search(r"(es|em|e)$", word)):
+        return "open"
     return None
 
 

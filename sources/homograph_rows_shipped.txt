@@ -12,7 +12,6 @@ pt-BR	exception	esmolas
 pt-BR	exception	filoxera
 pt-BR	exception	flecha
 pt-BR	exception	flechas
-pt-BR	exception	inveja
 pt-BR	exception	oxidemos
 pt-BR	exception	paradoxo
 pt-BR	exception	prova
@@ -22,7 +21,6 @@ pt-BR	exception	reta
 pt-BR	exception	reto
 pt-BR	exception	sexas
 pt-BR	exception	sexo
-pt-PT	exception	açafroa
 pt-PT	exception	borboleta
 pt-PT	exception	briquete
 pt-PT	exception	chaveta
@@ -30,7 +28,6 @@ pt-PT	exception	descoco
 pt-PT	exception	embolso
 pt-PT	exception	feltro
 pt-PT	exception	filete
-pt-PT	exception	frecha
 pt-PT	exception	gazeta
 pt-PT	exception	gebre
 pt-PT	exception	interesse
@@ -45,10 +42,8 @@ pt-PT	exception	quela
 pt-PT	exception	quele
 pt-PT	exception	reconserto
 pt-PT	exception	repiquete
-pt-PT	exception	revoo
 pt-PT	exception	sacholo
 pt-PT	exception	tremoço
-pt-PT	exception	zaragatoa
 pt-PT	exception	zebra
 pt-PT	exception	zebro
 pt-PT	patch	baqueta

@@ -94,6 +94,9 @@ def test_the_guard_refuses_a_row_with_a_homograph(word, ipa, source, expected):
     ("temo", "temer", None), ("pego", "pegar", "open"), ("lembro", "lembrar", "close"),
     ("toque", "tocar", "open"), ("entregue", "entregar", "open"), ("afetam", "afetar", "open"),
     ("devem", "dever", "open"), ("devam", "dever", "close"), ("anexo", "anexar", None),
+    ("voa", "voar", "close"), ("perdoa", "perdoar", "close"), ("inveja", "invejar", "open"),
+    ("vexa", "vexar", "open"), ("serve", "servir", "open"), ("dormem", "dormir", "open"),
+    ("sirvo", "servir", None), ("agride", "agredir", None), ("gemem", "gemir", None),
 ])
 def test_verb_form_height_follows_cunha_and_cintra(word, infinitive, height):
     assert lb.verb_form_height(word, infinitive) == height
