@@ -31,7 +31,8 @@ def lines(path):
 
 
 BIFONIA = frozenset(lines(SOURCES / "bifonia_homographs.txt"))
-INFINITIVES = frozenset(lines(SOURCES / "pt-PT" / "infopedia_infinitives.txt"))
+NOT_A_VERB = {line.split("\t")[0] for line in lines(SOURCES / "pt-PT" / "not_a_verb.tsv")}
+INFINITIVES = frozenset(lines(SOURCES / "pt-PT" / "verb_infinitives.txt")) - NOT_A_VERB
 
 
 def reason(word, ipa):

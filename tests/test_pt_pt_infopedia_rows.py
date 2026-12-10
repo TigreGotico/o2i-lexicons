@@ -20,13 +20,13 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 195
-N_PLURAL = 5307
+N_HEIGHT = 185
+N_PLURAL = 5276
 N_X = 284
 N_X_WITH_VOWEL = 259
 N_X_PHONES_ONLY = 25
 N_INITIAL_EX = 130
-N_CLOSE_O = 10
+N_CLOSE_O = 8
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
 HEIGHT_SOURCE = bl.lb.PT_PT_HEIGHT_SOURCE
@@ -35,10 +35,10 @@ EX_SOURCE = "initial ex: Infopédia; rule pending in orthography2ipa"
 
 # What Infopédia prints for these words and the rules read otherwise
 # (rules: sono ˈsɔnu, pena ˈpɛnɐ,
-# valores vɐˈlɔɾɨʃ, mesas ˈmɛzɐʃ, vezes ˈvɛzɨʃ, meses ˈmɛzɨʃ, conexão kunɨˈʃɐ̃w̃, exame ezˈɐmɨ).
+# sabores sɐˈbɔɾɨʃ, mesas ˈmɛzɐʃ, pessoas pɨˈsɔɐʃ, meses ˈmɛzɨʃ, conexão kunɨˈʃɐ̃w̃, exame ezˈɐmɨ).
 EXPECTED = {
     "sono": "ˈsonu", "pena": "ˈpenɐ",
-    "valores": "vɐˈloɾɨʃ", "mesas": "ˈmezɐʃ", "vezes": "ˈvezɨʃ", "meses": "ˈmezɨʃ",
+    "sabores": "sɐˈboɾɨʃ", "mesas": "ˈmezɐʃ", "pessoas": "pɨˈsoɐʃ", "meses": "ˈmezɨʃ",
     "conexão": "kunɛkˈsɐ̃w̃",
 }
 
@@ -308,14 +308,14 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
                                "value of x": N_X, "initial ex": N_INITIAL_EX,
                                "close stressed o": N_CLOSE_O}
     assert rows["rows"]["sono"] == HEIGHT_SOURCE
-    assert rows["rows"]["valores"] == "regular plural of valor: Infopédia; rule pending in orthography2ipa"
+    assert rows["rows"]["sabores"] == "regular plural of sabor: Infopédia; rule pending in orthography2ipa"
     assert meta["reasons"]["sono"] == "irregular"
     assert meta["citations"]["sono"] == (
         "Cunha & Cintra p. 40; Infopédia gives the reading "
         "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/sono)")
-    assert meta["citations"]["valores"] == (
-        "regular plural of valor: Infopédia; rule pending in orthography2ipa "
-        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/valor)")
+    assert meta["citations"]["sabores"] == (
+        "regular plural of sabor: Infopédia; rule pending in orthography2ipa "
+        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/sabor)")
     assert "--pt-pt-rows infopedia_rows.tsv" in meta["build_command"]
     assert not set(read_rows()) & set(pt_pt_base())
 
