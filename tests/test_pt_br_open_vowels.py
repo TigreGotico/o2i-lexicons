@@ -58,7 +58,7 @@ HEADWORDS = {
 # vowel before ct and pt. The 9.1.8a2 rules read próximo ˈpɾɔʃimu, sexo ˈseʃu, adepta aˈdepitɐ.
 X_SOURCE = "value of x: WikiPron pt-BR; rule pending in orthography2ipa"
 CT_PT_SOURCE = "height before ct/pt: WikiPron pt-BR; rule pending in orthography2ipa"
-N_X = 634
+N_X = 632
 N_CT_PT = 20
 PENDING = {
     "próximo": "ˈpɾɔsimu",
@@ -294,7 +294,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 1272
+    assert len(rows) == 1270
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -303,7 +303,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 1272
+    assert meta["open_vowel_rows"]["count"] == 1270
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -330,9 +330,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 1271
+    assert len(entries) == 70 + 1269
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 1271 and "pode" not in meta["open_vowel_rows"]["rows"]
+    assert meta["open_vowel_rows"]["count"] == 1269 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():
