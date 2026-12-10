@@ -644,7 +644,7 @@ def nilc_to_pt_br(word: str, reading: str, rules: str, align: Callable) -> str:
     - A word-final sibilant is [s], where the file has [z] for ⟨z⟩: a citation
       form stands before a pause.
     - A word-final rhotic is [ɾ] where the rules keep it, and goes where the
-      rules drop a final ⟨r⟩, as they do in an infinitive.
+      rules have no final rhotic.
     - The word-internal coda rhotic and the unstressed vowels follow
       ``_fold_to_rules``.
 
@@ -757,7 +757,7 @@ def same_stress(left: str, right: str) -> bool:
 
     The sources differ in notation after the stress: a glide against a hiatus
     (vácuo [ˈvakwu], [ˈvakuu]), an epenthetic [i] (pacto [ˈpaktu], [ˈpakitu]), a
-    dropped infinitive ⟨r⟩. A count of nuclei reads each of those as a stress
+    missing final rhotic. A count of nuclei reads each of those as a stress
     difference. So the readings are aligned sound by sound, and the stress
     agrees when a cheapest alignment pairs the two stressed vowels.
     """

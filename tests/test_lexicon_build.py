@@ -433,9 +433,9 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     # the fricative coda is the tap of the spec, and the file's [ə] is [ɐ] at the end
     ("porta", "@PÓH-T6", "ˈpoɾtɐ", "ˈpɔɾtɐ"),
     ("tarde", "@TÁR-8I", "ˈtaɾd͡ʒi", "ˈtaɾd͡ʒi"),
-    # a final rhotic goes where the rules drop it, and stays a tap where they keep it
-    ("falar", "FÁ-@LÁH", "faˈla", "faˈla"),
-    ("fizer", "FÍ-@ZÉH", "fiˈze", "fiˈzɛ"),
+    # a final rhotic stays a tap where the rules keep it, as in an infinitive
+    ("falar", "FÁ-@LÁH", "faˈlaɾ", "faˈlaɾ"),
+    ("fizer", "FÍ-@ZÉH", "fiˈzeɾ", "fiˈzɛɾ"),
     ("mar", "@MÁH", "ˈmaɾ", "ˈmaɾ"),
     # the strong rhotic stays
     ("carro", "@KÁ-HU", "ˈkaʁu", "ˈkaʁu"),
@@ -443,7 +443,7 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     ("escola", "ÊS-@KÓ-L6", "isˈkolɐ", "isˈkɔlɐ"),
     ("essencial", "Ê-SẼ-SÍ-@ÁW", "esẽsiˈaw", "esẽsiˈaw"),
     ("este", "@ÊS-7I", "ˈest͡ʃi", "ˈest͡ʃi"),
-    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡa", "ĩtɾeˈɡa"),
+    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡaɾ", "ĩtɾeˈɡaɾ"),
     # ⟨ex⟩ takes no raising: the spec keeps [e], so the sibilant is the only change
     ("explica", "ÊS-@PLÍ-K6", "eʃˈplikɐ", "esˈplikɐ"),
     # the epenthetic [i] after a stop in the coda
@@ -508,7 +508,7 @@ def test_stressed_vowel(ipa, vowel):
     ("aˈdɛptu", "aˈdepitu"),         # adepto: the epenthetic [i] after the stress
     ("ˈpaktu", "ˈpakitu"),           # pacto
     ("eˈʒipsju", "eˈʒipisiu"),       # egípcio: epenthesis and a hiatus together
-    ("faˈlaɾ", "faˈla"),             # falar: a dropped infinitive ⟨r⟩
+    ("faˈlaɾ", "faˈla"),             # falar: a reading with no final rhotic
     ("ad͡ʒivoˈɡadu", "advoˈɡadu"),    # advogado: the epenthesis before the stress
     ("ˈtaksi", "ˈtaʃi"),             # táxi: the value of ⟨x⟩
     ("ˈvou", "ˈvoo"),                # a repeated vowel leaves a tie
