@@ -20,11 +20,11 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 185
-N_PLURAL = 5276
-N_X = 284
-N_X_WITH_VOWEL = 259
-N_X_PHONES_ONLY = 25
+N_HEIGHT = 182
+N_PLURAL = 4591
+N_X = 271
+N_X_WITH_VOWEL = 247
+N_X_PHONES_ONLY = 24
 N_INITIAL_EX = 130
 N_CLOSE_O = 8
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
@@ -110,10 +110,9 @@ def height_problem(word, ipa):
     return None
 
 
-def final_reading(word, own, base):
-    """The reading of a singular: an input row that is no plural, the reading of a singular
-    that has no row because it has a homograph, a build row, or the rules."""
-    return own.get(word) or SINGULARS.get(word) or base.get(word) or rules_of(word)
+def final_reading(word, own):
+    """The Infopédia reading of a singular: its input row, or its entry in the singulars file."""
+    return own.get(word) or SINGULARS[word]
 
 
 def plural_problem(word, ipa, singular, singular_reading):
@@ -219,7 +218,7 @@ def test_a_plural_row_takes_the_height_of_the_stressed_vowel_of_its_singular():
             continue
         singular = match.group(1)
         assert singular in own or singular not in rows
-        reading = final_reading(singular, own, base)
+        reading = final_reading(singular, own)
         if problem := plural_problem(word, ipa, singular, reading):
             problems[word] = problem
         ends[word[-2:]] += 1
@@ -400,8 +399,12 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
         assert (tmp_path / "pt-PT" / name).read_bytes() == (PACKAGED / name).read_bytes()
 
 
-def test_a_singular_of_the_singulars_file_has_no_row_and_the_other_height_of_the_rules():
+def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_reading_but_for_the_height():
     rows = read_rows()
-    assert len(SINGULARS) == 175
+    cited = {m.group(1) for _, source, _ in rows.values() if (m := bl.lb.PT_PT_PLURAL.fullmatch(source))}
+    assert len(SINGULARS) == 4469
     assert SINGULARS.keys() & rows.keys() == set()
-    assert {w: p for w, ipa in SINGULARS.items() if (p := height_problem(w, ipa))} == {}
+    assert SINGULARS.keys() <= cited
+    assert {w: p for w, ipa in SINGULARS.items()
+            if unicodedata.normalize("NFD", ipa) != unicodedata.normalize("NFD", rules_of(w))
+            and (p := height_problem(w, ipa))} == {}

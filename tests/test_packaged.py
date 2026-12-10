@@ -844,7 +844,7 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 2006 + 5883  # 5883: sources/pt-PT/infopedia_rows.tsv
+    assert len(other) == 2006 + 5182  # 5182: sources/pt-PT/infopedia_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 

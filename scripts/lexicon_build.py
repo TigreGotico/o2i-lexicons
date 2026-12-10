@@ -1089,9 +1089,10 @@ STEM_SPELLINGS = {
     "er": (("ç", "c"), ("j", "g")),
 }
 
-#: The last vowel letters of a stem, and the consonants after them. A stem
-#: can end in its vowel: voo, of voar.
-_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ]+)[^aeiouáéíóúâêôãõ]*$")
+#: The last vowel letter of a stem, and the consonants after it. A stem can
+#: end in its vowel: voo, of voar. The letter before it can be the u of qu or
+#: gu, or a vowel in hiatus: etiqueta, arieta, priora.
+_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ])[^aeiouáéíóúâêôãõ]*$")
 
 
 def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:

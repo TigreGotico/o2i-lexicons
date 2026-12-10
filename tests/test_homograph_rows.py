@@ -63,6 +63,11 @@ def test_the_pt_pt_input_has_no_word_with_a_homograph():
 @pytest.mark.parametrize("word, ipa, source, expected", [
     ("gosto", "ˈɡoʃtu", "stressed mid vowel: Infopédia", "in the bifonia list"),
     ("controlo", "kõˈtɾolu", "stressed mid vowel: Infopédia", "verb form with another height"),
+    ("etiqueta", "itiˈketɐ", "stressed mid vowel: Infopédia", "verb form with another height"),
+    ("etiquetas", "itiˈketɐʃ", "regular plural of etiqueta: Infopédia; rule pending in orthography2ipa",
+     "verb form with another height"),
+    ("priora", "pɾiˈoɾɐ", "stressed mid vowel: Infopédia", "verb form with another height"),
+    ("testo", "ˈteʃtu", "stressed mid vowel: Infopédia", "verb form with another height"),
     ("temos", "ˈtemuʃ", "regular plural of temo: Infopédia; rule pending in orthography2ipa",
      "plural of a verb form"),
     ("lobo", "ˈlobu", lb.PT_PT_CLOSE_O_SOURCE, "withdrawn"),
@@ -79,6 +84,8 @@ def test_the_guard_refuses_a_row_with_a_homograph(word, ipa, source, expected):
     ("chega", "chegar", "close"), ("devo", "dever", "close"), ("deva", "dever", "close"),
     ("deve", "dever", "open"), ("deves", "dever", "open"),
     ("temo", "temer", None), ("pego", "pegar", "open"), ("lembro", "lembrar", "close"),
+    ("toque", "tocar", "open"), ("entregue", "entregar", "open"), ("afetam", "afetar", "open"),
+    ("devem", "dever", "open"), ("devam", "dever", "close"), ("anexo", "anexar", None),
 ])
 def test_verb_form_height_follows_cunha_and_cintra(word, infinitive, height):
     assert lb.verb_form_height(word, infinitive) == height
