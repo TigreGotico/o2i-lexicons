@@ -42,8 +42,8 @@ FORMS = {
     "redor": "ʁeˈdɔɾ",
 }
 # The regular plural of a row is that row with s.
-N_PLURALS = 189
-N_FORMS = 120
+N_PLURALS = 182
+N_FORMS = 119
 # A headword that NILC and pt.wiktionary lack: Michaelis and every Brazil reading of its
 # en.wiktionary entry print the open vowel. The rules read correto koˈʁetu, direto d͡ʒiˈɾetu.
 N_HEADWORDS = 27
@@ -54,12 +54,12 @@ HEADWORDS = {
     "trajeto": "tɾaˈʒɛtu",
     "arquiteto": "aɾkiˈtɛtu",
 }
-# A row that waits for a rule of orthography2ipa: the value of a written x, and the open
-# vowel before ct and pt. The 9.1.8a2 rules read próximo ˈpɾɔʃimu, sexo ˈseʃu, adepta aˈdepitɐ.
+# A row that waits for a rule of orthography2ipa has one of these sources. The file holds
+# none: the rules read the value of a written x and the open vowel before ct and pt.
 X_SOURCE = "value of x: WikiPron pt-BR; rule pending in orthography2ipa"
 CT_PT_SOURCE = "height before ct/pt: WikiPron pt-BR; rule pending in orthography2ipa"
-N_X = 632
-N_CT_PT = 20
+N_X = 0
+N_CT_PT = 0
 PENDING = {
     "próximo": "ˈpɾɔsimu",
     "máximo": "ˈmasimu",
@@ -82,13 +82,9 @@ PLURALS = {
 # A rhizotonic present form of a first-conjugation verb with a written e in the stem:
 # Cunha & Cintra p. 429 «levo, levas, leva e levam, com e semiaberto [ɛ]», p. 431
 # «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical».
-# The rules read conecte koˈnekit͡ʃi and afeta aˈfetɐ.
-N_RHIZOTONIC = 53
+# The rules read injete ĩˈʒet͡ʃi and afeta aˈfetɐ.
+N_RHIZOTONIC = 25
 RHIZOTONIC = {
-    "conecte": "koˈnɛkit͡ʃi",
-    "conecta": "koˈnɛkitɐ",
-    "desconectem": "deskoˈnɛkitẽj̃",
-    "detectam": "deˈtɛkitɐ̃w̃",
     "injete": "ĩˈʒɛt͡ʃi",
     "afeta": "aˈfɛtɐ",
     "objetas": "obiˈʒɛtɐs",
@@ -136,9 +132,11 @@ def test_headwords_with_michaelis_and_en_wiktionary_get_the_open_vowel():
                for _, src in rows.values()) == N_HEADWORDS
 
 
-def test_rows_that_wait_for_a_rule_get_the_reading_of_the_rule():
-    lexicon = patched()
-    assert {w: lexicon.get(w) for w in PENDING} == PENDING
+def test_the_rules_read_the_words_of_the_two_pending_classes():
+    rules = o2i.G2P("pt-BR")
+    exceptions = o2i.packaged_lexicon("pt-BR")
+    assert {w: rules.transcribe(w) for w in PENDING} == PENDING
+    assert [w for w in PENDING if w in exceptions] == []
 
 
 X_CHANGES = {("ʃ", "ks"), ("ʃ", "s"), ("ʃ", "z"), ("z", "ks"), ("s", "ks")}
@@ -275,7 +273,7 @@ def test_the_sidecar_counts_each_source_by_its_name():
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
     assert agreed["regular plural"] == N_PLURALS
     assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS
-    assert agreed[X_SOURCE] == N_X and agreed[CT_PT_SOURCE] == N_CT_PT
+    assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
     assert agreed["rhizotonic form"] == N_RHIZOTONIC
     assert not [name for name in agreed if "revision" in name or name.startswith("regular plural of")]
 
@@ -294,16 +292,16 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 1270
+    assert len(rows) == 575
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
-    assert len(entries) == 70  # the rows that the build makes by itself
+    assert len(entries) == 51  # the rows that the build makes by itself
     bl.merge_open_vowels(entries, meta, INPUT, frozenset(packaged_rows(PATCHES)))
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 1270
+    assert meta["open_vowel_rows"]["count"] == 575
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -330,9 +328,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 1269
+    assert len(entries) == 51 + 574
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 1269 and "pode" not in meta["open_vowel_rows"]["rows"]
+    assert meta["open_vowel_rows"]["count"] == 574 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():

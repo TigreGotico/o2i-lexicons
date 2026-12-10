@@ -185,7 +185,6 @@ def test_the_pt_br_lexicon_holds_the_lexical_classes():
     # dictionaries for the rest. Each word is outside what the spelling shows.
     entries = all_entries("pt-BR")
     assert entries["foto"] == "ˈfɔtu"
-    assert entries["táxi"] == "ˈtaksi"
     assert entries["tórax"] == "ˈtɔɾaks"
 
 
@@ -427,7 +426,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     assert entries["epiblasto"] == "ɛpiˈblaʃtu"
     assert entries["anguífero"] == "ɐ̃ˈɡwifɨɾu"
     text = all_text("pt-BR")
-    assert dict(line.split("\t") for line in text.splitlines())["flexão"] == "flekˈsɐ̃w̃"
+    assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
     for code in o2i_lexicons.available_codes():
         text = all_text(code)
@@ -851,11 +850,11 @@ def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
 
 def test_the_pt_br_names_and_loan():
     # The NILC file tags each line of these words N+Pr: "teodoro,teodoro.N+Pr:",
-    # "humberto,humberto.N+Pr:", "félix,félix.N+Pr:ms".
-    assert words_of_class("pt-BR", "exception", "proper_noun") == {"félix", "humberto", "teodoro"}
+    # "humberto,humberto.N+Pr:".
+    assert words_of_class("pt-BR", "exception", "proper_noun") == {"humberto", "teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 67 + 1270  # 1270: sources/pt-BR/open_vowels.tsv
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + 575  # 575: sources/pt-BR/open_vowels.tsv
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word
