@@ -858,13 +858,16 @@ def test_the_pt_br_names_and_loan():
     assert words_of_class("pt-BR", "exception", "proper_noun") == {"humberto", "teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    verb_forms = len((Path(__file__).resolve().parent.parent / "sources" / "pt-BR" / "verb_forms.tsv").read_text(encoding="utf-8").splitlines()) - 1
-    # 575: sources/pt-BR/open_vowels.tsv; verb_forms: sources/pt-BR/verb_forms.tsv
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + 575 + verb_forms
+    sources = Path(__file__).resolve().parent.parent / "sources" / "pt-BR"
+    rows = {name: len((sources / f"{name}.tsv").read_text(encoding="utf-8").splitlines()) - 1
+            for name in ("open_vowels", "verb_forms", "strong_preterite", "infopedia_assumed")}
+    # 49: the rows that the build makes by itself; the others: one file of sources/pt-BR each
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + sum(rows.values())
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert ("Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation
-                or "Cunha & Cintra pp. 430-434" in citation or "stem-stressed form of" in citation), word
+                or "Cunha & Cintra pp. 430-434" in citation or "stem-stressed form of" in citation
+                or "strong preterite of" in citation), word
     # sexy, and the live words of sources/pt-BR/loanwords.tsv with a loan spelling,
     # as the reason_basis text states it: ⟨k w y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not
     # before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩ or a final

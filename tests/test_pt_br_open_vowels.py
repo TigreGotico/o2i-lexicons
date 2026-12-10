@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
+import pt_br_open_forms as pof  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-BR" / "open_vowels.tsv"
 VERB_FORMS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
@@ -42,12 +43,12 @@ FORMS = {
     "estiver": "ist͡ʃiˈvɛɾ",
     "redor": "ʁeˈdɔɾ",
 }
-# The regular plural of a row is that row with s.
-N_PLURALS = 182
+# The regular plural of an open row and the feminine of an open adjective in -o come from
+# scripts/pt_br_open_forms.py; the counts are the lines of the input with that source.
 N_FORMS = 119
 # A headword that NILC and pt.wiktionary lack: Michaelis and every Brazil reading of its
 # en.wiktionary entry print the open vowel. The rules read correto koˈʁetu, direto d͡ʒiˈɾetu.
-N_HEADWORDS = 27
+N_HEADWORDS = 41
 HEADWORDS = {
     "correto": "koˈʁɛtu",
     "direto": "d͡ʒiˈɾɛtu",
@@ -93,6 +94,10 @@ RHIZOTONIC = {
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
 CLOSE_CONTROLS = ("bolo", "medo")
+
+
+def generated(prefix):
+    return [line for line in INPUT.read_text(encoding="utf-8").splitlines()[1:] if line.split("\t")[2].startswith(prefix)]
 
 
 def patched():
@@ -243,37 +248,83 @@ def test_a_rhizotonic_row_of_a_verb_like_levar_reads(tmp_path):
     assert bl.read_open_vowels(path) == {"levo": ("ˈlɛvu", "rhizotonic form of levar; Cunha & Cintra p. 431")}
 
 
-def test_a_plural_row_is_its_singular_row_with_s():
+def test_the_form_rows_are_the_output_of_the_script():
+    """Every open row has its regular plural, and every open adjective in -o its feminine, unless the guard refuses it."""
     rows = bl.read_open_vowels(INPUT)
-    plurals = {w: row for w, row in rows.items() if row[1].startswith(bl.OPEN_VOWEL_PLURAL)}
-    assert len(plurals) == N_PLURALS
-    for word, (ipa, sources) in plurals.items():
-        singular = sources.removeprefix(bl.OPEN_VOWEL_PLURAL)
-        assert word == singular + "s" and ipa == rows[singular][0] + "s"
+    kept = {w for w, (_, src) in rows.items() if not pof.is_generated(src)}
+    bases = pof.base_rows()
+    evidence = {w: (parts, fem) for w, parts, fem in pof.orows.read_rows(pof.BASES)}
+    bifonia = frozenset(pof.orows.read_list(pof.orows.SOURCES / "bifonia_homographs.txt"))
+    infinitives = frozenset(pof.orows.read_list(pof.SOURCES / "verb_infinitives.txt")
+                            + pof.orows.read_list(pof.orows.SOURCES / "pt-PT" / "verb_infinitives.txt"))
+    shipped = frozenset(line.split("\t")[2] for line in pof.orows.read_list(pof.orows.SOURCES / "homograph_rows_shipped.txt")
+                        if line.startswith("pt-BR\texception"))
+    held = pof.held_words() | kept
+    made, left = pof.generate(bases, evidence, {r[0] for r in pof.orows.read_rows(pof.HOMOGRAPHS)}, bifonia,
+                              infinitives, held, shipped)
+    assert made == [(w, rows[w][0], rows[w][1]) for w in sorted(rows) if pof.is_generated(rows[w][1])]
+    assert len(made) == len(generated(bl.OPEN_VOWEL_PLURAL)) + len(generated(bl.OPEN_VOWEL_FEMININE))
+    assert {w for ws in left.values() for w in ws} >= {"retas"}
 
 
-@pytest.mark.parametrize("row", [
-    "portas\tˈpoɾtɐs\tregular plural of porta",      # another reading
-    "portass\tˈpɔɾtɐss\tregular plural of portas",   # the plural of a plural
-    "mesas\tˈmɛzɐs\tregular plural of mesa",         # no singular row
-    "papéis\tpaˈpɛjs\tregular plural of papel",      # not the singular with s
+FORM_ROWS = {
+    # Group 2 of the brief: the plural of a row that the exception file already held
+    "fotos": ("ˈfɔtus", "regular plural of foto"),
+    "atletas": ("atˈlɛtɐs", "regular plural of atleta"),
+    "maiores": ("maˈjɔɾis", "regular plural of maior"),
+    "rochas": ("ˈʁɔʃɐs", "regular plural of rocha"),
+    "nessas": ("ˈnɛsɐs", "regular plural of nessa"),
+    "modernas": ("moˈdɛɾnɐs", "regular plural of moderna"),
+    # the feminine of an open adjective in -o
+    "moderna": ("moˈdɛɾnɐ", "feminine of moderno"),
+    "sincera": ("sĩˈsɛɾɐ", "feminine of sincero"),
+    "sinceras": ("sĩˈsɛɾɐs", "regular plural of sincera"),
+}
+
+
+def test_a_form_of_an_open_row_keeps_the_open_vowel():
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in FORM_ROWS} == {w: ipa for w, (ipa, _) in FORM_ROWS.items()}
+    rows = bl.read_open_vowels(INPUT)
+    assert {w: rows[w][1] for w in FORM_ROWS if w in rows} == {w: src for w, (_, src) in FORM_ROWS.items()
+                                                              if w in rows}
+
+
+def test_a_form_of_a_close_masculine_has_no_row():
+    """Never the reverse: the close feminine espessa of espesso, the plural of the close bolo, and the close morno
+    that has an open feminine (morna has its row from the Infopédia path, and its plural has none)."""
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in ("espessa", "espessas", "bolos", "morno", "mornas")} == {
+        "espessa": None, "espessas": None, "bolos": None, "morno": None, "mornas": None}
+
+
+@pytest.mark.parametrize("row, message", [
+    ("portas\tˈpoɾtɐs\tregular plural of porta", "is not the regular plural of porta"),     # another reading
+    ("portass\tˈpɔɾtɐss\tregular plural of portas", "is not the regular plural of portas"),  # a plural of a plural
+    ("mesas\tˈmɛzɐs\tregular plural of mesa", "is not the regular plural of mesa"),        # no singular row
+    ("papéis\tpaˈpɛjs\tregular plural of papel", "is not the regular plural of papel"),     # not the plural
+    ("bolo\tˈbɔlu\tfeminine of bolu", "is not the feminine of bolu"),                       # no masculine row
+    ("festa\tˈfɛstɐ\tfeminine of festo", "is not the feminine of festo"),
 ])
-def test_a_plural_row_that_is_not_its_singular_with_s_stops_the_read(tmp_path, row):
+def test_a_form_row_that_is_not_a_form_of_its_open_row_stops_the_read(tmp_path, row, message):
     lines = [line for line in INPUT.read_text(encoding="utf-8").splitlines()
-             if not line.startswith("portas\t")]
-    if row.startswith("portass"):
+             if not line.split("\t")[0] in (row.split("\t")[0], "portas", "festa")]
+    if not row.startswith("portas\t"):
         lines.append("portas\tˈpɔɾtɐs\tregular plural of porta")
     path = tmp_path / "open_vowels.tsv"
     path.write_text("\n".join(lines + [row]) + "\n", encoding="utf-8")
-    with pytest.raises(SystemExit, match="is not the row of"):
+    with pytest.raises(SystemExit, match=message):
         bl.read_open_vowels(path)
 
 
 def test_the_sidecar_counts_each_source_by_its_name():
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
-    assert agreed["regular plural"] == N_PLURALS
-    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS
+    assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
+    assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
+    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 1  # + senhora, which names Aulete Digital too
+    assert agreed["Aulete Digital"] == 1
+    assert agreed["Cunha & Cintra metaphony"] == 3
     assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
     assert agreed["rhizotonic form"] == N_RHIZOTONIC
     assert not [name for name in agreed if "revision" in name or name.startswith("regular plural of")]
@@ -292,25 +343,32 @@ def packaged_rows(directory=PACKAGED):
 def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
+    n_rows = len(INPUT.read_text(encoding="utf-8").splitlines()) - 1
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 575
+    assert len(rows) == n_rows
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
-    bl.without_open_vowels(entries, meta)
-    bl.without_verb_forms(entries, meta)
+    for name in reversed(list(bl.ROW_CLASSES)):
+        bl.ROW_CLASSES[name][2](entries, meta)
     assert len(entries) == 51  # the rows that the build makes by itself
-    bl.merge_open_vowels(entries, meta, INPUT, frozenset(packaged_rows(PATCHES)))
-    bl.merge_verb_forms(entries, meta, VERB_FORMS, frozenset(packaged_rows(PATCHES)))
+    patched_words = frozenset(packaged_rows(PATCHES))
+    for name in bl.ROW_CLASSES:
+        bl.ROW_CLASSES[name][1](entries, meta, ROOT / "sources" / "pt-BR" / bl.ROW_FILES[name], patched_words)
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 575
+    assert meta["open_vowel_rows"]["count"] == n_rows
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
+
+
+def build_rows():
+    """The exception entries that no open-vowel row makes: the bases of the form rows."""
+    return {w: ipa for w, ipa in packaged_rows().items() if w not in bl.read_open_vowels(INPUT)}
 
 
 def test_merge_refuses_a_word_that_the_build_emits():
     with pytest.raises(SystemExit, match="already emits 1"):
-        bl.merge_open_vowels({"hora": "ˈoɾɐ"}, {"citations": {}, "reasons": {}}, INPUT)
+        bl.merge_open_vowels({**build_rows(), "hora": "ˈoɾɐ"}, {"citations": {}, "reasons": {}}, INPUT)
 
 
 def test_input_refuses_a_duplicate_word(tmp_path):
@@ -328,14 +386,18 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     (tmp_path / "open_vowels.tsv").write_text("".join(kept), encoding="utf-8")
     for name in ("nilc.tsv", "nilc.meta.json"):
         (tmp_path / name).write_bytes((PACKAGED / name).read_bytes())
-    bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
+    (tmp_path / "patch").mkdir()
+    for name in ("nilc.tsv", "nilc.meta.json"):
+        (tmp_path / "patch" / name).write_bytes((PATCHES / name).read_bytes())
+    bl.rewrite_pt_br_rows(tmp_path, tmp_path / "patch", {"open_vowels": tmp_path / "open_vowels.tsv"})
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 51 + 574 + len(bl.read_verb_forms(VERB_FORMS))
+    assert len(entries) == 51 + len(kept) - 1 + sum(
+        meta[key]["count"] for key in ("verb_form_rows", "strong_preterite_rows", "infopedia_assumed_rows"))
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 574 and "pode" not in meta["open_vowel_rows"]["rows"]
+    assert meta["open_vowel_rows"]["count"] == len(kept) - 1 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():
     with pytest.raises(SystemExit, match="already emits 1"):
-        bl.merge_open_vowels({}, {"citations": {}, "reasons": {}}, INPUT, frozenset({"hora"}))
+        bl.merge_open_vowels(build_rows(), {"citations": {}, "reasons": {}}, INPUT, frozenset({"hora"}))

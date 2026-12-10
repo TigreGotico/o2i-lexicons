@@ -138,9 +138,13 @@ from silabificador import morphology as silabificador_morphology
 import entry_kinds as ek
 import lexicon_build as lb
 import o2i_harness
+import pt_br_infopedia_assumed as pia
+import pt_br_open_forms as pof
 import pt_br_verb_forms as pvf
+import strong_preterite_rows as spr
 
 ROOT = Path(__file__).resolve().parent.parent
+PACKAGED_PT_BR = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 sys.path.insert(0, str(ROOT))
 from o2i_lexicons import PATCH_DIR  # noqa: E402
 from o2i_lexicons.schema import ALLOWED_TIERS, STRESS_MARKS  # noqa: E402
@@ -748,7 +752,8 @@ OPEN_VOWEL_RULE = ('a non-Portal source gives positive evidence of the open vowe
                    'and no non-Portal source disagrees; Michaelis alone never supplies a row; an inflected '
                    'form, which Michaelis does not list, has the open vowel in every Brazil reading of its '
                    'en.wiktionary entry and in NILC; a row whose source is "regular plural of <word>" is '
-                   'the row of that word with s added to the word and to the reading; a row whose source is '
+                   'the regular plural of an open row with the reading of the rules and the open vowel of that row, '
+                   'and "feminine of <word>" is the feminine in -a of an open adjective in -o; a row whose source is '
                    '"rhizotonic form of <verb>; Cunha & Cintra p. 431" is a rhizotonic present form of a '
                    'first-conjugation verb with a written e in the stem, which the grammar gives as [ɛ]; '
                    'a headword that NILC and pt.wiktionary lack gets a row when Michaelis gives the open vowel '
@@ -764,6 +769,8 @@ OPEN_VOWEL_SOURCES = {
     "en.wiktionary": "the Brazil line of the pt-IPA respelling in the en.wiktionary entry of the word, at the revision that the row names",
     "nilc": "dash219/aeiouado_g2p etc/unitex_sample_transcribed.txt at 92055ad7844ad7713bc115db4e6baec071ce7a9b",
     "pt.wiktionary": "the pt-BR rows of TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+    "Aulete Digital": "Aulete Digital (Lexikon Editora Digital, Rio de Janeiro), entry «senhora»: «(se.nho.ra)[ó] sf.», https://www.aulete.com.br/senhora",
+    "Cunha & Cintra metaphony": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, pp. 197-198: the nouns whose plural has the open [ɔ] (esforço, posto, imposto), and p. 267: the adjectives whose feminine has it (disposto, disposta); a row marked partial names the printed word that its own word follows",
     "cunha_cintra": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 429-431: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que esta vogal» is in the diphthong ei, or a nasal or a palatal consonant follows it (p. 431, Observações 1); chegar keeps [e] (p. 431, Observações 2)",
     "value of x": "WikiPron pt-BR (por_latn_bz_broad.tsv): the word, or a word of the same stem, prints the x with this value; Foigel & Roos 2021 p. 26 for the contexts",
     "height before ct/pt": "WikiPron pt-BR (por_latn_bz_broad.tsv) prints the open vowel; Cunha & Cintra p. 430-431 for the verb forms",
@@ -788,7 +795,11 @@ LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the e
                  "the printed string of that row")
 
 
-OPEN_VOWEL_PLURAL = "regular plural of "
+OPEN_VOWEL_PLURAL = pof.PLURAL
+OPEN_VOWEL_FEMININE = pof.FEMININE
+#: The sources of the metaphony rows: Cunha & Cintra pp. 197-198 list the nouns with an open vowel in the plural,
+#: and p. 267 lists disposto, disposta. A word that the pages do not print has the mark ``partial``.
+OPEN_VOWEL_METAPHONY = re.compile(r"Cunha & Cintra (?:pp\. 197-198|p\. 267): [\w, ]+?(?:; partial)?")
 OPEN_VOWEL_REVISION = re.compile(r"en\.wiktionary revision \d+")
 OPEN_VOWEL_RHIZOTONIC = re.compile(r"rhizotonic form of (\w+)ar; Cunha & Cintra p\. 431")
 #: Cunha & Cintra p. 431: the stem ⟨e⟩ is open unless it is in ⟨ei⟩ or a nasal or a
@@ -816,11 +827,12 @@ def is_rhizotonic_row(word: str, ipa: str, stem: str) -> bool:
     return "ˈ" in rules and stressed >= 0 and ipa == rules[:stressed] + "ɛ" + rules[stressed + 1:]
 
 
-def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
+def read_open_vowels(path: Path, base: dict[str, str] | None = None) -> dict[str, tuple[str, str]]:
     """The rows of the open-vowel input as ``{word: (reading, sources)}``.
 
-    A row with the source ``regular plural of <word>`` is the row of that
-    word with ``s`` added to the word and to the reading. A row with the source
+    A row with the source ``regular plural of <word>`` or ``feminine of <word>`` is a form of an open row
+    (``pt_br_open_forms.forms_of``). That row is in the file, or it is a row of *base*, the entries of the
+    exception file, which holds the open rows of NILC. A row with the source
     ``rhizotonic form of <verb>; Cunha & Cintra p. 431`` passes ``is_rhizotonic_row``.
     """
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
@@ -829,13 +841,17 @@ def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
         raise SystemExit(f"{path} lists a word twice: "
                          f"{sorted(w for w, n in Counter(words).items() if n > 1)}")
     by_word = {word: (ipa, sources) for word, ipa, sources in rows}
+    if base is None:
+        base = dict(line.split("\t") for line in (PACKAGED_PT_BR / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     for word, (ipa, sources) in by_word.items():
-        if sources.startswith(OPEN_VOWEL_PLURAL):
-            singular = sources.removeprefix(OPEN_VOWEL_PLURAL)
-            base = by_word.get(singular)
-            if (word != singular + "s" or base is None or base[1].startswith(OPEN_VOWEL_PLURAL)
-                    or ipa != base[0] + "s"):
-                raise SystemExit(f"{path}: the row of {word} is not the row of {singular} with s")
+        if sources.startswith((OPEN_VOWEL_PLURAL, OPEN_VOWEL_FEMININE)):
+            singular = sources.removeprefix(OPEN_VOWEL_PLURAL).removeprefix(OPEN_VOWEL_FEMININE)
+            own = by_word.get(singular)
+            singular_ipa = own[0] if own else base.get(singular)
+            made = [] if singular_ipa is None or (own and own[1].startswith(OPEN_VOWEL_PLURAL)) \
+                else pof.forms_of(singular, singular_ipa, singular[:-1] + "a" if singular.endswith("o") else "")
+            if (word, ipa, sources) not in made:
+                raise SystemExit(f"{path}: the row of {word} is not the {sources.split(' of ')[0]} of {singular}")
         verb = OPEN_VOWEL_RHIZOTONIC.fullmatch(sources)
         if sources.startswith("rhizotonic") and not (verb and is_rhizotonic_row(word, ipa, verb.group(1))):
             raise SystemExit(f"{path}: the row of {word} is not a rhizotonic form with the open vowel: {sources}")
@@ -846,9 +862,14 @@ def open_vowel_source_names(sources: str) -> list[str]:
     """The source names of a row, without the revision or the singular that the row names."""
     if sources.startswith(OPEN_VOWEL_PLURAL):
         return ["regular plural"]
+    if sources.startswith(OPEN_VOWEL_FEMININE):
+        return ["feminine"]
+    if OPEN_VOWEL_METAPHONY.fullmatch(sources):
+        return ["Cunha & Cintra metaphony"]
     if OPEN_VOWEL_RHIZOTONIC.fullmatch(sources):
         return ["rhizotonic form"]
-    return [OPEN_VOWEL_REVISION.sub("en.wiktionary", s) for s in sources.split(", ")]
+    return [OPEN_VOWEL_REVISION.sub("en.wiktionary", s).replace("Aulete Digital (Rio)", "Aulete Digital")
+            for s in sources.split(", ")]
 
 
 def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path,
@@ -857,7 +878,7 @@ def merge_open_vowels(entries: dict[str, str], meta: dict, path: Path,
 
     *other* holds the words of the patch file, which no row may repeat.
     """
-    rows = read_open_vowels(path)
+    rows = read_open_vowels(path, entries)
     clash = sorted(w for w in rows if w in entries or w in other)
     if clash:
         raise SystemExit(f"the build already emits {len(clash)} open-vowel words: {clash[:10]}")
@@ -879,18 +900,6 @@ def without_open_vowels(entries: dict[str, str], meta: dict) -> None:
         del meta["citations"][word]
         del meta["reasons"][word]
     del meta["open_vowel_rows"]
-
-
-def rewrite_open_vowels(out_dir: Path, patch_dir: Path, path: Path) -> None:
-    """Rebuild the packaged pt-BR exception file from its own base rows and the input."""
-    tsv = out_dir / "nilc.tsv"
-    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
-    meta = json.loads((out_dir / "nilc.meta.json").read_text(encoding="utf-8"))
-    patched = frozenset(line.split("\t")[0] for line in
-                        (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
-    without_open_vowels(entries, meta)
-    merge_open_vowels(entries, meta, path, patched)
-    lb.write_lexicon(out_dir, "nilc", entries, meta)
 
 
 #: The pt-BR exception rows of ``sources/pt-BR/verb_forms.tsv``: the word, the reading,
@@ -955,29 +964,152 @@ def without_verb_forms(entries: dict[str, str], meta: dict) -> None:
     del meta["verb_form_rows"]
 
 
-def rewrite_verb_forms(out_dir: Path, patch_dir: Path, path: Path) -> None:
-    """Rebuild the packaged pt-BR exception file from its own base rows and the verb-form input.
+#: The pt-BR exception rows of ``sources/pt-BR/strong_preterite.tsv``: the word, the reading, the source and the
+#: verbs. Each row is a form of a strong preterite stem with the open stressed ⟨e⟩ that Cunha & Cintra pp. 84 and 87
+#: give for the same tense with a written accent. ``scripts/strong_preterite_rows.py`` makes the file.
+STRONG_PRETERITE_KEY = "strong_preterite_rows"
+STRONG_PRETERITE_RULE = ('a row is a form of the pluperfect, the imperfect subjunctive or the future subjunctive of a verb '
+                         'with a strong preterite stem (fiz-, tiv-, pud-, pus-, quis-, ...) and a written e in the ending; '
+                         'the height is inferred from the accent that Cunha & Cintra p. 84 (rule 2.ª, devêssemos) and p. 87 '
+                         '(rule 8.ª, pusésseis and quisésseis against devêreis and escrevêsseis) write on the same tense; '
+                         'the reading is the o2i rules output with only the stressed e open; a form with a homograph, a '
+                         'form in -emos and a form that the rules read open have no row')
+STRONG_PRETERITE_CITATION = "Cunha & Cintra pp. 84 and 87"
 
-    Both sidecars carry the build command, because one build writes both files.
-    """
-    tsv = out_dir / "nilc.tsv"
-    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
+
+def read_strong_preterite(path: Path) -> dict[str, tuple[str, str, str]]:
+    """The rows of the strong-preterite input as ``{word: (reading, source, verbs)}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    bad = [r[0] for r in rows if len(r) != 4]
+    if bad:
+        raise SystemExit(f"{path}: a row does not have four fields: {bad[:10]}")
+    words = [r[0] for r in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: {sorted(w for w, n in Counter(words).items() if n > 1)}")
+    for word, ipa, source, verbs in rows:
+        problem = spr.row_problem("pt-BR", word, ipa, source, verbs)
+        if problem:
+            raise SystemExit(f"{path}: the row of {word} is wrong: {problem}")
+    return {word: (ipa, source, verbs) for word, ipa, source, verbs in rows}
+
+
+def merge_strong_preterite(entries: dict[str, str], meta: dict, path: Path,
+                           other: frozenset[str] = frozenset()) -> None:
+    """Add the strong-preterite rows to a pt-BR exception part and its sidecar, in place."""
+    rows = read_strong_preterite(path)
+    clash = sorted(w for w in rows if w in entries or w in other)
+    if clash:
+        raise SystemExit(f"the build already emits {len(clash)} words of {path.name}: {clash[:20]}")
+    for word, (ipa, source, _) in rows.items():
+        entries[word] = ipa
+        meta["reasons"][word] = "irregular"
+        meta["citations"][word] = source
+    meta[STRONG_PRETERITE_KEY] = {"count": len(rows), "rule": STRONG_PRETERITE_RULE,
+                                  "rows": {word: source for word, (_, source, _) in rows.items()}}
+
+
+def without_strong_preterite(entries: dict[str, str], meta: dict) -> None:
+    """Remove every strong-preterite row from a pt-BR exception part and its sidecar, in place."""
+    for word in meta[STRONG_PRETERITE_KEY]["rows"]:
+        del entries[word]
+        del meta["citations"][word]
+        del meta["reasons"][word]
+    del meta[STRONG_PRETERITE_KEY]
+
+
+#: The pt-BR exception rows of ``sources/pt-BR/infopedia_assumed.tsv``: a stressed ⟨e⟩ or ⟨o⟩ that Infopédia reads open
+#: for pt-PT, and that no Brazilian source contradicts. The reading is an assumption, not a Brazilian citation.
+#: The user wrote on 2026-12-09: «if only find a citation to a pt lect, it may still be reasonable to assume it for
+#: the others unless something contradicts it». The class has its own file, so that a count, a prune or a withdrawal
+#: names all its rows.
+ASSUMED_KEY = "infopedia_assumed_rows"
+ASSUMED_CITATION = "Cunha & Cintra p. 40; " + pia.SOURCE
+ASSUMED_RULE = ('a row is an unaccented stressed e or o that every Infopédia pt-PT reading reads open and that the pt-BR '
+                'rules read close; the reading is the rules output with only that vowel open; WikiPron pt-BR, NILC, '
+                'Michaelis and pt.wiktionary (Brazil) never read it close, and the homograph guard passes; the reading '
+                'is an assumption for pt-BR, not a Brazilian citation; a row never replaces a row of another class, '
+                'and it leaves the file when a Brazilian source reads the word close (the build skips such a word)')
+
+
+def read_assumed(path: Path) -> dict[str, str]:
+    """The rows of the assumed input as ``{word: reading}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    bad = [r[0] for r in rows if len(r) != 3]
+    if bad:
+        raise SystemExit(f"{path}: a row does not have three fields: {bad[:10]}")
+    words = [r[0] for r in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: {sorted(w for w, n in Counter(words).items() if n > 1)}")
+    for word, ipa, source in rows:
+        if source != pia.SOURCE or ipa != pia.orows.open_reading(word, "pt-BR"):
+            raise SystemExit(f"{path}: the row of {word} is not the rules reading with the open vowel, "
+                             f"with the source {pia.SOURCE!r}")
+    return {word: ipa for word, ipa, _ in rows}
+
+
+def merge_assumed(entries: dict[str, str], meta: dict, path: Path, other: frozenset[str] = frozenset()) -> None:
+    """Add the assumed rows to a pt-BR exception part and its sidecar, in place.
+
+    A word that another row or the patch file holds keeps that row: a Brazilian source wins over the assumption."""
+    rows = read_assumed(path)
+    kept = {word: ipa for word, ipa in rows.items() if word not in entries and word not in other}
+    for word, ipa in kept.items():
+        entries[word] = ipa
+        meta["reasons"][word] = "irregular"
+        meta["citations"][word] = ASSUMED_CITATION
+    meta[ASSUMED_KEY] = {"count": len(kept), "superseded": len(rows) - len(kept), "rule": ASSUMED_RULE,
+                         "source": pia.SOURCE, "rows": {word: pia.SOURCE for word in kept}}
+
+
+def without_assumed(entries: dict[str, str], meta: dict) -> None:
+    """Remove every assumed row from a pt-BR exception part and its sidecar, in place."""
+    for word in meta[ASSUMED_KEY]["rows"]:
+        del entries[word]
+        del meta["citations"][word]
+        del meta["reasons"][word]
+    del meta[ASSUMED_KEY]
+
+
+#: The classes of pt-BR input rows, in the order that the build merges them: the file of the class, the sidecar key of
+#: its rows, its merge, its removal and its option. A cited row of an earlier class beats a row of a later one.
+ROW_CLASSES = {
+    "open_vowels": ("open_vowel_rows", merge_open_vowels, without_open_vowels, "--open-vowels"),
+    "verb_forms": ("verb_form_rows", merge_verb_forms, without_verb_forms, "--verb-forms"),
+    "strong_preterite": (STRONG_PRETERITE_KEY, merge_strong_preterite, without_strong_preterite, "--strong-preterite"),
+    "infopedia_assumed": (ASSUMED_KEY, merge_assumed, without_assumed, "--infopedia-assumed"),
+}
+ROW_FILES = {"open_vowels": "open_vowels.tsv", "verb_forms": "verb_forms.tsv", "strong_preterite": "strong_preterite.tsv",
+             "infopedia_assumed": "infopedia_assumed.tsv"}
+
+
+def rewrite_pt_br_rows(out_dir: Path, patch_dir: Path, paths: dict[str, Path]) -> None:
+    """Rebuild the packaged pt-BR exception file from its own base rows and the input *paths* of some classes.
+
+    Each class that the build merges after the first named class is removed and merged again, from its
+    committed file when *paths* does not name it. Both sidecars carry the build command."""
+    entries = dict(line.split("\t") for line in (out_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((out_dir / "nilc.meta.json").read_text(encoding="utf-8"))
     patch_meta = json.loads((patch_dir / "nilc.meta.json").read_text(encoding="utf-8"))
-    patched = frozenset(line.split("\t")[0] for line in
-                        (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
-    if "verb_form_rows" in meta:
-        without_verb_forms(entries, meta)
-    merge_verb_forms(entries, meta, path, patched)
-    flag = f"--verb-forms {path.name}"
-    for m in (meta, patch_meta):
-        if flag not in m["build_command"]:
-            m["build_command"] = (m["build_command"].replace("--loanwords", f"{flag} --loanwords")
-                                  if "--loanwords" in m["build_command"] else f"{m['build_command']} {flag}")
+    patch_entries = dict(line.split("\t") for line in (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines())
+    order = list(ROW_CLASSES)
+    redo = order[min(order.index(name) for name in paths):]
+    done = [name for name in redo if ROW_CLASSES[name][0] in meta or name in paths]
+    for name in reversed(done):
+        if ROW_CLASSES[name][0] in meta:
+            ROW_CLASSES[name][2](entries, meta)
+    for name in done:
+        merge = ROW_CLASSES[name][1]
+        merge(entries, meta, paths.get(name, ROOT / "sources" / "pt-BR" / ROW_FILES[name]), frozenset(patch_entries))
+    patch_command = patch_meta["build_command"]
+    for name, path in paths.items():
+        flag = f"{ROW_CLASSES[name][3]} {path.name}"
+        for m in (meta, patch_meta):
+            if flag not in m["build_command"]:
+                m["build_command"] = (m["build_command"].replace("--loanwords", f"{flag} --loanwords")
+                                      if "--loanwords" in m["build_command"] else f"{m['build_command']} {flag}")
     lb.write_lexicon(out_dir, "nilc", entries, meta)
-    lb.write_lexicon(patch_dir, "nilc", dict(line.split("\t") for line in
-                                             (patch_dir / "nilc.tsv").read_text(encoding="utf-8").splitlines()),
-                     patch_meta)
+    if patch_meta["build_command"] != patch_command:
+        lb.write_lexicon(patch_dir, "nilc", patch_entries, patch_meta)
 
 
 #: The pt-PT exception rows of ``sources/pt-PT/infopedia_rows.tsv``: the word,
@@ -1508,6 +1640,12 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "verb_forms" in inputs:
             merge_verb_forms(part, part_meta, inputs["verb_forms"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "strong_preterite" in inputs:
+            merge_strong_preterite(part, part_meta, inputs["strong_preterite"],
+                                   frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "infopedia_assumed" in inputs:
+            merge_assumed(part, part_meta, inputs["infopedia_assumed"],
+                          frozenset(w for w in entries if kinds[w][0] == "patch"))
         if kind == "exception" and "pt_pt_rows" in inputs:
             merge_pt_pt_rows(part, part_meta, inputs["pt_pt_rows"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
@@ -1588,27 +1726,30 @@ def main(argv=None) -> None:
                     help="the sources/pt-BR/loanwords.tsv of the pt-BR loanword rows")
     ap.add_argument("--verb-forms", type=Path, dest="verb_forms",
                     help="the sources/pt-BR/verb_forms.tsv of the pt-BR stem-stressed verb forms")
+    ap.add_argument("--strong-preterite", type=Path, dest="strong_preterite",
+                    help="the sources/pt-BR/strong_preterite.tsv of the pt-BR strong-preterite forms")
+    ap.add_argument("--infopedia-assumed", type=Path, dest="infopedia_assumed",
+                    help="the sources/pt-BR/infopedia_assumed.tsv of the pt-BR rows that assume the Infopédia height")
     ap.add_argument("--pt-pt-rows", type=Path, dest="pt_pt_rows",
                     help="the sources/pt-PT/infopedia_rows.tsv of the pt-PT exception rows")
     ap.add_argument("--restore-loanword", action="append", default=[], metavar="WORD",
                     dest="restore_loanwords",
                     help="a loanword that the prune check removed: add its row again")
     ap.add_argument("--merge-only", action="store_true",
-                    help="with --open-vowels, --verb-forms, --loanwords or --pt-pt-rows: redo only that "
-                         "merge in the packaged files")
+                    help="with --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords "
+                         "or --pt-pt-rows: redo only that merge in the packaged files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
-    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "loanwords", "pt_pt_rows", "britfone")
+    names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "strong_preterite",
+             "infopedia_assumed", "loanwords", "pt_pt_rows", "britfone")
     if args.merge_only:
-        if not (args.open_vowels or args.verb_forms or args.loanwords or args.pt_pt_rows):
-            ap.error("--merge-only needs --open-vowels, --verb-forms, --loanwords or --pt-pt-rows")
-        if args.open_vowels:
-            rewrite_open_vowels(args.out / args.code, args.out / PATCH_DIR / args.code,
-                                args.open_vowels)
-        if args.verb_forms:
-            rewrite_verb_forms(args.out / args.code, args.out / PATCH_DIR / args.code,
-                               args.verb_forms)
+        classes = {name: getattr(args, name) for name in ROW_CLASSES if getattr(args, name)}
+        if not (classes or args.loanwords or args.pt_pt_rows):
+            ap.error("--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, "
+                     "--loanwords or --pt-pt-rows")
+        if classes:
+            rewrite_pt_br_rows(args.out / args.code, args.out / PATCH_DIR / args.code, classes)
         if args.pt_pt_rows:
             rewrite_pt_pt_rows(args.out / args.code, args.out / PATCH_DIR / args.code,
                                args.pt_pt_rows)
