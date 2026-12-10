@@ -62,6 +62,15 @@ An inflected form has no Michaelis entry, because Michaelis lists headwords. Suc
 
 The regular plural of a word that has a row gets a row with the source `regular plural of <word>`, such as portas, festas and abertos. The word is the singular with s, and the reading is the reading of the singular with [s]. The file reader rejects a plural row that differs from its singular row in any other way. The open vowel of a singular stays open in its plural, so the row needs no other source. A feminine form, or a plural whose singular has the close vowel (novo, novos), changes the height inside the paradigm. Such a form needs the two sources of an inflected form.
 
+A rhizotonic present form of a verb of the first conjugation gets a row with the source `rhizotonic form of <verb>; Cunha & Cintra p. 431`, such as conecte, conecta, detectam and afeta. Cunha & Cintra give the stem vowel of these forms as open in Brazil: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429), and «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical» (p. 431, Observações 1). The page gives three exceptions: the vowel is in the diphthong ⟨ei⟩ (cheiro), a nasal consonant follows it (remo), or a palatal consonant follows it (fecho, desejo). The verb chegar and its derivatives keep the close vowel (p. 431, Observações 2). The file reader accepts such a row only when all of these hold:
+
+1. The verb ends in ⟨ar⟩, and the last vowel of its stem is a written ⟨e⟩ with only consonants after it.
+2. The consonant after that ⟨e⟩ is not ⟨m⟩, ⟨n⟩, ⟨ch⟩, ⟨lh⟩, ⟨j⟩ or ⟨x⟩, the stem does not end in ⟨c⟩, ⟨ç⟩ or ⟨g⟩, and the verb is not chegar or a derivative of it.
+3. The word is the stem with one of the endings o, as, a, am, e, es and em.
+4. The reading is the rules output with only the stressed [e] set to [ɛ].
+
+A form that is also a noun or an adjective with the close vowel gets no row: colete and coletes are forms of coletar and also the noun colete. The reader does not make this test. The person who adds the row makes it.
+
 The reading is the rules output with only the stressed vowel set to the agreed height. It is never the Michaelis transcription. A Michaelis reading never supplies a row alone. The rows live in `sources/pt-BR/open_vowels.tsv`, one row per word with the word, the reading and the agreeing sources. The build merges that file into the exception file after its own rows. The height of a stressed mid vowel is lexical, so each row has the class citation of the other exceptions in the `citations` map. It stops when the build already emits a word of the file, in either file, or when the file lists a word twice. The sidecar field `open_vowel_rows` gives the revisions of the sources, the number of rows that each source confirms, and in `rows` the sources that agree for each word.
 
 ## Loanword rows
