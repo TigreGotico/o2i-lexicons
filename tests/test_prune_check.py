@@ -277,3 +277,25 @@ def test_a_permanent_row_that_the_rules_read_fails_and_stays(packaged, monkeypat
     assert prune_check.main(["--cache", str(root), "--write"]) == 1
     assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "cat\tkæt\n"
     assert "cat" in path.read_text(encoding="utf-8")
+
+
+VERB_FORM = "stem-stressed form of levar: Cunha & Cintra pp. 430-432; rule pending in orthography2ipa"
+
+
+def test_a_verb_form_row_leaves_when_the_rules_read_the_word(packaged, monkeypatch, tmp_path):
+    # The rules read cat /kæt/, so its verb-form row is stale; colonel stays wrong and its row stays.
+    root = packaged({"cat": "kæt", "colonel": "kɜːnəl"}, {}, exception_meta={
+        "verb_form_rows": {"count": 2, "classes": {"first": 2}, "rule": "r",
+                           "rows": {"cat": "levar", "colonel": "levar"}}})
+    path = tmp_path / "verb_forms.tsv"
+    path.write_text("word\tipa\tsource\tverbs\n" + "".join(
+        f"{w}\t{i}\t{VERB_FORM}\tlevar\n" for w, i in (("cat", "kæt"), ("colonel", "kɜːnəl"))), encoding="utf-8")
+    monkeypatch.setattr(prune_check, "VERB_FORM_ROWS", path)
+    monkeypatch.setattr(prune_check, "INPUT_ROWS", tmp_path / "none.tsv")
+    (tmp_path / "none.tsv").write_text("word\tipa\tsource\turl\n", encoding="utf-8")
+    assert prune_check.main(["--cache", str(root)]) == 1
+    assert prune_check.main(["--cache", str(root), "--write"]) == 0
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    meta = json.loads((root / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
+    assert meta["verb_form_rows"] == {"count": 1, "classes": {"first": 1}, "rule": "r", "rows": {"colonel": "levar"}}
+    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "colonel"]
