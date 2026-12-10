@@ -73,6 +73,8 @@ def test_the_pt_pt_input_has_no_word_with_a_homograph():
     ("priora", "pɾiˈoɾɐ", "stressed mid vowel: Infopédia", "verb form with another height"),
     ("testo", "ˈteʃtu", "stressed mid vowel: Infopédia", "verb form with another height"),
     ("coma", "ˈkomɐ", "stressed mid vowel: Infopédia", "verb form that the pages do not decide"),
+    ("tomo", "ˈtomu", "stressed mid vowel: Infopédia", "verb form that the pages do not decide"),
+    ("sono", "ˈsonu", "stressed mid vowel: Infopédia", "verb form that the pages do not decide"),
     ("exegeta", "izɨˈʒɛtɐ", "initial ex: Infopédia; rule pending in orthography2ipa", "two heights in the source"),
     ("termidores", "tɨɾmiˈdoɾɨʃ", "regular plural of termidor: Infopédia; rule pending in orthography2ipa",
      "two heights in the source"),
@@ -88,10 +90,10 @@ def test_the_guard_refuses_a_row_with_a_homograph(word, ipa, source, expected):
 
 @pytest.mark.parametrize("word, infinitive, height", [
     ("levo", "levar", "open"), ("leva", "levar", "open"),
-    ("remo", "remar", "close"), ("fecho", "fechar", "close"), ("desejo", "desejar", "close"),
+    ("remo", "remar", None), ("toma", "tomar", None), ("fecho", "fechar", "close"), ("desejo", "desejar", "close"),
     ("chega", "chegar", "close"), ("devo", "dever", "close"), ("deva", "dever", "close"),
     ("deve", "dever", "open"), ("deves", "dever", "open"),
-    ("temo", "temer", None), ("pego", "pegar", "open"), ("lembro", "lembrar", "close"),
+    ("temo", "temer", None), ("pego", "pegar", "open"), ("sonho", "sonhar", None),
     ("toque", "tocar", "open"), ("entregue", "entregar", "open"), ("afetam", "afetar", "open"),
     ("devem", "dever", "open"), ("devam", "dever", "close"), ("anexo", "anexar", None),
 ])

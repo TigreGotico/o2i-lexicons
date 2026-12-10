@@ -1140,10 +1140,11 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
     *infinitive*, as Cunha & Cintra pp. 430-433 give it, or ``None`` when the pages do not decide.
 
-    In a first-conjugation verb the vowel is open, but close before a nasal consonant
-    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j), and close in chegar
-    and its compounds. In a second-conjugation verb it is close in the forms in -o, -a,
-    -as, -am and open in -e, -es, -em; before a nasal, and before ⟨x⟩, the pages do not decide.
+    In a first-conjugation verb the vowel is open, but close for ⟨e⟩ before a palatal
+    (ch, lh, j) and close in chegar and its compounds. In a second-conjugation verb it is
+    close in the forms in -o, -a, -as, -am and open in -e, -es, -em. Before a nasal
+    consonant letter and before ⟨x⟩ the height is not decided: for Portugal p. 431 gives
+    tomo and remo as close, p. 85 obs. 1 gives both heights, and Infopédia reads toma open.
     """
     match = _VERB_ENDING_RE.search(word)
     if not match:
@@ -1151,7 +1152,7 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     vowel, consonants = match.groups()
     if infinitive.endswith("ar"):
         if consonants[:1] in ("m", "n"):
-            return "close"
+            return None
         if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
             return "close"
         if consonants == "x":    # [ʃ] or [ks]: the page names no ⟨x⟩ verb
