@@ -1151,13 +1151,15 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
     *infinitive*, as Cunha & Cintra pp. 430-434 give it, or ``None`` when the pages do not decide.
 
-    In a first-conjugation verb the vowel is open, but close before a nasal consonant
-    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j), close in chegar
-    and its compounds, and close in a verb in -oar (p. 431, Observações 1 to 3); invejar, embrechar, frechar and vexar are open. In a
+    In a first-conjugation verb the vowel is open, but close for ⟨e⟩ before a palatal
+    (ch, lh, j), close in chegar and its compounds, and close in a verb in -oar (p. 431,
+    Observações 1 to 3); invejar, embrechar, frechar and vexar are open. In a
     second-conjugation verb it is close in the forms in -o, -a, -as, -am and open in -e,
     -es, -em. In a third-conjugation verb (servir, dormir; p. 433) the forms in -es, -e and
-    -em are open. In the second and third conjugations the pages do not decide the vowel before
-    a nasal. The six verbs of ``I_FORM_VERBS`` write the forms with ⟨i⟩.
+    -em are open. Before a nasal consonant letter the height is not decided in any
+    conjugation, and before ⟨x⟩ in the first: for Portugal p. 431 gives tomo and remo as
+    close, p. 85 obs. 1 gives both heights, and Infopédia reads toma open. The six verbs of
+    ``I_FORM_VERBS`` write the forms with ⟨i⟩.
     """
     match = _VERB_ENDING_RE.search(word)
     if not match:
@@ -1166,8 +1168,10 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     if infinitive in PALATAL_OPEN_VERBS:
         return "open"
     if infinitive.endswith("ar"):
-        if consonants[:1] in ("m", "n") or infinitive.endswith("oar"):
+        if infinitive.endswith("oar"):
             return "close"
+        if consonants[:1] in ("m", "n"):
+            return None
         if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
             return "close"
         if consonants == "x":    # [ʃ] or [ks]: the page names no ⟨x⟩ verb
