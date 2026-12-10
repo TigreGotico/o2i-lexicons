@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.6a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.5a1...0.8.6a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): rows for the value of x, open vowels before ct/pt and in -eto words, and watt [\#126](https://github.com/TigreGotico/o2i-lexicons/pull/126) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.5a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.4a2...0.8.5a1)
