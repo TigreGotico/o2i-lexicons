@@ -1,5 +1,6 @@
 """The pt-BR exception file gives an open stressed vowel to words whose sources agree on it."""
 import json
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -57,7 +58,7 @@ HEADWORDS = {
 # vowel before ct and pt. The 9.1.8a2 rules read próximo ˈpɾɔʃimu, sexo ˈseʃu, adepta aˈdepitɐ.
 X_SOURCE = "value of x: WikiPron pt-BR; rule pending in orthography2ipa"
 CT_PT_SOURCE = "height before ct/pt: WikiPron pt-BR; rule pending in orthography2ipa"
-N_X = 639
+N_X = 634
 N_CT_PT = 20
 PENDING = {
     "próximo": "ˈpɾɔsimu",
@@ -140,10 +141,29 @@ def test_rows_that_wait_for_a_rule_get_the_reading_of_the_rule():
     assert {w: lexicon.get(w) for w in PENDING} == PENDING
 
 
-def fold(ipa, x):
-    """The reading without its stress marks and mid-vowel heights, and with one symbol for the phones of an x."""
-    ipa = ipa.replace("ɛ", "e").replace("ɔ", "o").replace("ˈ", "").replace("ˌ", "")
-    return re.sub("kis|ks|ɡz|ʃ|s|z", "X", ipa) if x else ipa
+X_CHANGES = {("ʃ", "ks"), ("ʃ", "s"), ("ʃ", "z"), ("z", "ks"), ("s", "ks")}
+VOWELS = frozenset("aeiouɛɔɐ")
+
+
+def fold(ipa):
+    """The reading without its stress marks and mid-vowel heights."""
+    return ipa.replace("ɛ", "e").replace("ɔ", "o").replace("ˈ", "").replace("ˌ", "")
+
+
+def vowels_before_stress(ipa):
+    return sum(c in VOWELS for c in ipa[:ipa.index("ˈ")])
+
+
+def x_changes(rules, row):
+    """The ``(rules phones, row phones)`` pairs where the folded readings differ."""
+    a, b = fold(rules), fold(row)
+    changes = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "insert" and b[j1:j2] == "k" and a[i1:i1 + 1] == "s":
+            changes.append(("s", "ks"))
+        elif tag != "equal":
+            changes.append((a[i1:i2], b[j1:j2]))
+    return changes
 
 
 def test_a_pending_row_differs_from_the_rules_only_where_its_rule_acts():
@@ -153,8 +173,30 @@ def test_a_pending_row_differs_from_the_rules_only_where_its_rule_acts():
     ct_pt_rows = {w: ipa for w, (ipa, src) in rows.items() if src == CT_PT_SOURCE}
     assert (len(x_rows), len(ct_pt_rows)) == (N_X, N_CT_PT)
     assert [w for w in x_rows if "x" not in w] == []
-    assert [w for w, ipa in x_rows.items() if fold(rules.transcribe(w), True) != fold(ipa, True)] == []
-    assert [w for w, ipa in ct_pt_rows.items() if fold(rules.transcribe(w), False) != fold(ipa, False)] == []
+    bad = []
+    for word, ipa in x_rows.items():
+        read = rules.transcribe(word)
+        changes = x_changes(read, ipa)
+        if (not changes or not set(changes) <= X_CHANGES
+                or vowels_before_stress(read) != vowels_before_stress(ipa)):
+            bad.append((word, read, ipa))
+    assert bad == []
+    assert [w for w, ipa in ct_pt_rows.items()
+            if fold(rules.transcribe(w)) != fold(ipa) or rules.transcribe(w) == ipa
+            or vowels_before_stress(rules.transcribe(w)) != vowels_before_stress(ipa)] == []
+
+
+@pytest.mark.parametrize("word, wrong", [
+    ("fixo", "ˈfiʃu"),          # the x keeps the value of the rules
+    ("próximo", "ˈpɾɔʒimu"),    # a value that no x has
+    ("anexar", "aˈneksaɾ"),     # the stress on another vowel
+    ("anexar", "anekisˈaɾ"),    # a vowel that the rules do not have
+])
+def test_the_guard_refuses_a_row_with_a_wrong_value_or_stress(word, wrong):
+    read = o2i.G2P("pt-BR").transcribe(word)
+    changes = x_changes(read, wrong)
+    assert (not changes or not set(changes) <= X_CHANGES
+            or vowels_before_stress(read) != vowels_before_stress(wrong))
 
 
 def test_rhizotonic_forms_get_the_open_vowel():
@@ -252,7 +294,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 1277
+    assert len(rows) == 1272
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -261,7 +303,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 1277
+    assert meta["open_vowel_rows"]["count"] == 1272
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -288,9 +330,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 1276
+    assert len(entries) == 70 + 1271
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 1276 and "pode" not in meta["open_vowel_rows"]["rows"]
+    assert meta["open_vowel_rows"]["count"] == 1271 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():
