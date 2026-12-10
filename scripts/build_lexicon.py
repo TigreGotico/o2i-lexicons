@@ -774,6 +774,7 @@ OPEN_VOWEL_SOURCES = {
     "cunha_cintra": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 429-431: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que esta vogal» is in the diphthong ei, or a nasal or a palatal consonant follows it (p. 431, Observações 1); chegar keeps [e] (p. 431, Observações 2)",
     "value of x": "WikiPron pt-BR (por_latn_bz_broad.tsv): the word, or a word of the same stem, prints the x with this value; Foigel & Roos 2021 p. 26 for the contexts",
     "height before ct/pt": "WikiPron pt-BR (por_latn_bz_broad.tsv) prints the open vowel; Cunha & Cintra p. 430-431 for the verb forms",
+    "WikiPron pt-BR": "WikiPron pt-BR (por_latn_bz_broad.tsv) prints peça [ˈpɛsɐ] and peço [ˈpɛsu]; the present subjunctive takes the stem of the first person singular of the present indicative (Cunha & Cintra p. 404), and pedir has the open [ɛ] in the stem of both (p. 434: «peço, pedes, pede, pedem, peça, peças, peça, peçam»)",
     "volp": "ABL VOLP queries saved as abl-volp-timbre-top500-queries.jsonl and abl-volp-timbre-x-probe-queries.jsonl in Papers/Languages/Portuguese/Orthography and Dictionaries"
 }
 
