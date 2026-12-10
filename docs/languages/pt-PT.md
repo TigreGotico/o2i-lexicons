@@ -81,6 +81,40 @@ AO90 Base IV 1.º b) drops a ⟨c p⟩ that is mute in every cultivated pronunci
 
 An ending is in `DOMINANT_ENDINGS` when its stressed vowel takes one value in at least 90% of at least 25 single-word Infopédia rows. The spelling then shows the value, so a rule could take it. The sidecars give the exact citation or gap of each word.
 
+## Rows from the input file
+
+The file `sources/pt-PT/infopedia_rows.tsv` holds 6,587 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
+
+An Infopédia row that a test of the packaged files refuses is not in the file (eh, oh, cupé, abordo, choro, achego, corro, desvelo, the words of the second-source conflict list and the plurals of these words). Three plurals with the nasal glide [j̃] or [w̃] are out, because the pt-PT inventory does not hold these symbols. exitoso is out, because Infopédia prints [ɨ] where the class holds [i].
+
+### Stressed height
+
+666 rows. The word differs from the rules and the lexicon only in the height of the stressed ⟨e⟩ or ⟨o⟩, on the same stressed syllable (boca [ˈbokɐ], rede [ˈʁedɨ], modelo [muˈdelu], folha, sono, pena). The source is `stressed mid vowel: Infopédia`, and the URL is the Infopédia page of the word. The height of a stressed mid vowel is lexical (Cunha & Cintra p. 40), so the row stays when the rules change. Guard: the row equals the rules output except one vowel, the stressed one, and e and ɛ or o and ɔ swap.
+
+The rules for the height of a stressed vowel in plurals and verb forms are tracked in TigreGotico/orthography2ipa#3224.
+
+A word can also be a verb form with the other height (controlo, gosto, aposto, começo). The row holds the reading of the noun or adjective, and the rules keep no knowledge of the sentence.
+
+### Regular plurals
+
+5,492 rows. By the end of the plural: -ores 2,642, -as 1,118, -eres 627 (inflected infinitives), -os 555 (a stressed e), -es 261, -eses 168, -ezes 121. The plural of an Infopédia headword with a close stressed vowel takes that vowel, where the rules open it (valor [vɐˈloɾ], valores [vɐˈloɾɨʃ]; mesas, vezes, meses). The source is `regular plural of <singular>: Infopédia; rule pending in orthography2ipa`, with the URL of the singular. No grammar page is cited for this class. A row leaves the file when the rules read the word right (TigreGotico/orthography2ipa#3224). The Ciberdúvidas answer 35539 states for the e-words: «A regra não se aplica aos nomes e adjetivos que tenham e fechado no radical, o que significa que a vogal se mantém fechada mesmo no plural: … mês/meses, vez/vezes … modelo/modelos, selo/selos, termo/termos» (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-dos-plurais-de-mes-e-vez/35539).
+
+The plurals of -o words with a stressed [o] are not in the class, because their plural can open (ovos, portos). Guard: the word is the singular with s, with es after r or z, or with eses for -ês; the singular is not an -o word with a stressed [o]; the row equals the rules output of the plural except the stressed vowel, which has the height of the stressed vowel of the singular reading (a row, a build entry or the rules).
+
+### The value of x
+
+284 rows, 259 of them with a changed vowel before the x. The row changes the phones of the ⟨x⟩ ([ʃ] to [ks], [s], [z] or [ɡz]) and the vowel before it (conexão [kunɛkˈsɐ̃w̃], próximo [ˈpɾɔsimu]). The source is `value of x: Infopédia; rule pending in orthography2ipa`, with the URL of the word. The rule is TigreGotico/orthography2ipa#3223. Guard: only the phones of the x and the one vowel before it differ from the rules output, and the stress stays on the same vowel.
+
+### Initial ex
+
+130 rows. The initial ⟨e⟩ of an exame-type word is [i] (exame [iˈzɐmɨ], exigir). The source is `initial ex: Infopédia; rule pending in orthography2ipa`. The rule is TigreGotico/orthography2ipa#3225. Guard: only the initial vowel differs from the rules output, and it becomes [i].
+
+### Close stressed o
+
+15 rows. Cunha & Cintra list 36 nouns that keep the close [o] in the plural: the list is printed on p. 198 of the 7th edition of the *Nova Gramática do Português Contemporâneo*. The citations session read it on the page image. The Ciberdúvidas answer 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697) quotes the same list from p. 184 of the 1995 Lisbon edition, and the URL of the rows is that open copy. The sentence of the page is: «Note-se, porém, que muitos substantivos conservam no plural o o fechado do singular.» The source is `close stressed o: Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 198`. The class holds the plurals that the rules read open (colmos, gostos, morros) and the nouns and plurals that the rules read open in both numbers (lobo, molho, repolho, restolho, rosto, suborno). It is a list and stays when the rules change. Guard: the word is a listed noun or its plural, and the row equals the rules output except the stressed vowel, which is [o].
+
+lobo and molho have a second sense with the open vowel (the lobe, the bundle). The row is the sense that the list names (the animal, the sauce). The page notes that the two senses of molho keep their vowels in the plural. bifonia marks both senses of the singular in context (`lôbo` and `lóbo`, `môlho` and `mólho`), so the row sets only the reading of the unmarked word. The bifonia homograph list holds molho and gosto.
+
 ## Known limits
 
 Some exception citations support the class more weakly than the contract asks. Cunha & Cintra p. 40 show that the height of a stressed mid vowel is distinctive. They do not state that no ending predicts it. For an unstressed initial vowel, the cited pages state the class or a variation, and the reading of the word comes from Infopédia.
