@@ -212,21 +212,62 @@ def lexicon_verbs(path: Path) -> list[str]:
 
 
 def dictionary_homographs(path: Path, verbs: frozenset[str], known: frozenset[str]) -> list[list[str]]:
-    """The close readings of the dictionary headwords that spell a candidate form, a form without its s, or a form in -es without its es."""
+    """The close readings that make a candidate form a homograph.
+
+    A dictionary headword spells the form, the form without its s, or the form in -es without its es. An adjective
+    in -o with a close dictionary reading has the form as its feminine (espesso, espessa), and no row gives the
+    feminine an open vowel (choco, choca). Or each row of the form, or of the form without its s, of any region,
+    has a close vowel (the noun transbordo, the adjective enferma).
+    """
     spellings: dict[str, set[str]] = {}
-    for form in candidate_forms(verbs, known):
+    masculines: dict[str, set[str]] = {}
+    candidates = candidate_forms(verbs, known)
+    for form in candidates:
         spellings.setdefault(form, set()).add(form)
         if form.endswith(("as", "es", "os")):
             spellings.setdefault(form[:-1], set()).add(form)
         if form.endswith("es"):    # flores is the plural of flor
             spellings.setdefault(form[:-2], set()).add(form)
-    rows = set()
+        if form.endswith(("a", "as")):
+            masculines.setdefault(form.removesuffix("s")[:-1] + "o", set()).add(form)
+    singulars = {form.removesuffix("s") for form in candidates}
+    found: dict[str, list[dict]] = {}
     for r in lexicon_rows(path):
         word = r["word"].lower()
-        if word in spellings and (r["michaelis_url"] or r["infopedia_url"] or r["wiktionary_url"]):
-            if lb.stressed_vowel(r["ipa_narrow"]) in ("e", "o"):
-                rows.update((form, r["word"], r["region"], r["pos"] or "-", r["ipa_narrow"])
-                            for form in spellings[word])
+        if word in spellings or word in masculines or word in singulars:
+            found.setdefault(word, []).append(r)
+
+    def height(r: dict) -> str | None:
+        vowel = lb.stressed_vowel(r["ipa_narrow"])
+        return "close" if vowel in ("e", "o") else "open" if vowel in ("ɛ", "ɔ") else None
+
+    def dictionary_close(word: str) -> list[dict]:
+        return [r for r in found.get(word, ())
+                if (r["michaelis_url"] or r["infopedia_url"] or r["wiktionary_url"]) and height(r) == "close"]
+
+    rows = set()
+
+    def evidence(form: str, r: dict) -> None:
+        rows.add((form, r["word"], r["region"], r["pos"] or "-", r["ipa_narrow"]))
+
+    for word, forms in spellings.items():
+        for r in dictionary_close(word):
+            for form in forms:
+                evidence(form, r)
+    for masculine, forms in masculines.items():
+        if any("ADJ" in (r["pos"] or "") for r in found.get(masculine, ())):
+            for form in forms:
+                if not any(height(r) == "open" for word in {form, form.removesuffix("s")} for r in found.get(word, ())):
+                    for r in dictionary_close(masculine):
+                        evidence(form, r)
+    decided = {row[0] for row in rows}
+    for form in candidates:
+        own = [r for word in {form, form.removesuffix("s")} for r in found.get(word, ())]
+        heights = {height(r) for r in own}
+        if form not in decided and "close" in heights and "open" not in heights:
+            for r in own:
+                if height(r) == "close":
+                    evidence(form, r)
     return [list(r) for r in sorted(rows)]
 
 

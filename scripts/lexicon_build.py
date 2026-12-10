@@ -1128,7 +1128,7 @@ def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
             for base in stems:
                 vowel = _STEM_VOWEL_RE.search(base)
                 if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
-                        and base + infinitive not in found):
+                        and base + infinitive not in found and base + infinitive not in U_FORM_VERBS):
                     found.append(base + infinitive)
     for ending in ("es", "em", "e"):
         stem = word[:-len(ending)]
@@ -1154,6 +1154,11 @@ U_STEM_VERBS = frozenset({"acudir", "bulir", "consumir", "cuspir", "desentupir",
 #: Third-conjugation verbs with ⟨e⟩ in the infinitive whose present forms have [i]
 #: (agrido, agride); Cunha & Cintra p. 434.
 I_FORM_VERBS = frozenset({"agredir", "denegrir", "prevenir", "progredir", "regredir", "transgredir"})
+
+
+#: Third-conjugation verbs with ⟨o⟩ in the infinitive whose rhizotonic forms have [u]
+#: (pulo, pules; surto, surtes); Cunha & Cintra p. 434. A form with ⟨o⟩ is not theirs.
+U_FORM_VERBS = frozenset({"polir", "sortir"})
 
 
 #: First-conjugation verbs with ⟨e⟩ before a palatal consonant whose forms are open; p. 431.

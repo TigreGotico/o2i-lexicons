@@ -104,6 +104,7 @@ These forms have no row, because the pages give them the close vowel or do not d
 - The verb chegar and its compounds (p. 431, Observações 2), and the verbs in -oar (voo, voa; p. 431, Observações 3.c).
 - The first person singular and the subjunctive of a second-conjugation verb (devo, deva), and the subjunctive of a third-conjugation verb (sirva).
 - The verbs agredir, denegrir, prevenir, progredir, regredir and transgredir write their forms with ⟨i⟩ (p. 434).
+- The verbs polir and sortir have [u] in these forms (pulo, pules; surto, surtes; p. 434), so a form with ⟨o⟩ is not a form of them.
 - The forms of consumir and sumir (consome, some): a nasal follows the vowel.
 
 The verbs invejar, embrechar, frechar and vexar have the open vowel before the palatal consonant (p. 431), and `verb_form_height` gives it.
@@ -111,7 +112,7 @@ The verbs invejar, embrechar, frechar and vexar have the open vowel before the p
 A form has a row only when `verb_form_height` gives `open` for every verb of the pt-BR list and of the pt-PT list that has the form, the rules read its stressed ⟨e⟩ or ⟨o⟩ close, the reading is inside the pt-BR inventory, and no pt-BR file holds the word. The row is the rules reading with only that vowel opened. A word with a homograph has no row:
 
 1. The word is in the bifonia list (`sources/bifonia_homographs.txt`).
-2. A headword of the unified lexicon, in any region, with a dictionary URL has the word, or the word without its final s for a form in -as, -es or -os, or the word without its es for a form in -es (flores, the plural of flor), and reads its stressed vowel close. `sources/pt-BR/verb_form_homographs.tsv` holds each such headword with its reading. Each such word is a candidate for bifonia.
+2. A headword of the unified lexicon, in any region, with a dictionary URL has the word, or the word without its final s for a form in -as, -es or -os, or the word without its es for a form in -es (flores, the plural of flor), and reads its stressed vowel close. The same holds for a form in -a or -as when a row tags the headword in -o as an adjective, that headword has a close dictionary reading, and no row gives the feminine an open vowel (espesso, espessa; not choco, choca). It holds also when each row of the word, or of the word without its s, in any region and with or without a dictionary URL, reads the vowel close (the noun transbordo, the adjective enferma). `sources/pt-BR/verb_form_homographs.tsv` holds each such headword with its reading. Each such word is a candidate for bifonia.
 3. The word is in `sources/pt-BR/verb_form_withheld.txt`. The file holds a word that the lexicon cannot show as a homograph: assessora and monitora are also the feminine of the nouns assessor and monitor, with the close vowel, and the lexicon has no headword for the feminine.
 
 ## Loanword rows

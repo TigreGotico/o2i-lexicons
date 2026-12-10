@@ -45,7 +45,10 @@ CLOSE_CONTROLS = ("fecha fecho chega deseja espelha toma rema ordena funciona co
                   "encontra tenta conta devo deva bebo movo corro roubo cheira").split()
 #: Words with a homograph of another height.
 HOMOGRAPH_CONTROLS = ("gosto peso seca secas cerca gelo troco jogo almoço começo acordo apoio colher forma "
-                      "assessora assessoras monitora monitoras").split()
+                      "assessora assessoras monitora monitoras "
+                      "espessa espessas lesa lesas enferma enfermas transbordo desforro").split()
+#: The feminine of an adjective whose row in the lexicon is open keeps its row (choco, choca).
+FEMININE_ROWS = "choca chocas externa externas".split()
 
 RULES = pvf.rules_engine()
 FORMS_OF = lambda word: [r for r in INPUT.read_text(encoding="utf-8").splitlines()[1:] if r.startswith(word + "\t")]  # noqa: E731
@@ -191,6 +194,28 @@ def test_no_row_has_a_homograph():
 def test_a_form_of_a_verb_like_acudir_names_the_verb_with_u(word, verbs):
     known = frozenset({"fugir", "subir", "sobar", "sacudir", "comer", "resumir"})
     assert lb.rhizotonic_verb_forms(word, known) == verbs
+
+
+@pytest.mark.parametrize("word, verbs", [
+    ("pole", ["polar"]), ("polem", ["polar"]),    # polir has pule, pulem (p. 434)
+    ("sortes", []), ("sortem", []),               # sortir has surtes, surtem (p. 434)
+    ("dorme", ["dormir"]),
+])
+def test_a_form_in_o_is_no_form_of_polir_or_sortir(word, verbs):
+    known = frozenset({"polar", "polir", "sortir", "dormir"})
+    assert lb.rhizotonic_verb_forms(word, known) == verbs
+
+
+def test_no_row_names_polir_or_sortir():
+    rows = [line.split("\t") for line in pvf.ROWS.read_text(encoding="utf-8").splitlines()[1:]]
+    assert not {"polir", "sortir"} & {verb for row in rows for verb in row[3].split(",")}
+    assert not [row[0] for row in rows if "form of polir:" in row[2] or "form of sortir:" in row[2]]
+
+
+@pytest.mark.parametrize("word", FEMININE_ROWS)
+def test_the_feminine_of_an_adjective_with_an_open_row_keeps_its_row(word):
+    rows = {line.split("\t")[0] for line in pvf.ROWS.read_text(encoding="utf-8").splitlines()[1:]}
+    assert word in rows
 
 
 def test_the_rows_of_a_verb_like_acudir_cite_its_pages():
