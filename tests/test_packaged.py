@@ -844,7 +844,7 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 2006 + 6587  # 6587: sources/pt-PT/infopedia_rows.tsv
+    assert len(other) == 2006 + 5934  # 5934: sources/pt-PT/infopedia_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 
@@ -859,7 +859,7 @@ def test_the_pt_br_names_and_loan():
     assert words_of_class("pt-BR", "exception", "proper_noun") == {"félix", "humberto", "teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 67 + 1272  # 1272: sources/pt-BR/open_vowels.tsv
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 67 + 1271  # 1271: sources/pt-BR/open_vowels.tsv
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word

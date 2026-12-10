@@ -20,13 +20,13 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 666
-N_PLURAL = 5492
+N_HEIGHT = 196
+N_PLURAL = 5314
 N_X = 284
 N_X_WITH_VOWEL = 259
 N_X_PHONES_ONLY = 25
 N_INITIAL_EX = 130
-N_CLOSE_O = 15
+N_CLOSE_O = 10
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
 HEIGHT_SOURCE = bl.lb.PT_PT_HEIGHT_SOURCE
@@ -34,10 +34,9 @@ X_SOURCE = "value of x: Infopédia; rule pending in orthography2ipa"
 EX_SOURCE = "initial ex: Infopédia; rule pending in orthography2ipa"
 
 # What Infopédia prints for these words and the rules read otherwise
-# (rules: boca ˈbɔkɐ, rede ˈʁɛdɨ, modelo muˈdɛlu, folha ˈfɔʎɐ, sono ˈsɔnu, pena ˈpɛnɐ,
+# (rules: sono ˈsɔnu, pena ˈpɛnɐ,
 # valores vɐˈlɔɾɨʃ, mesas ˈmɛzɐʃ, vezes ˈvɛzɨʃ, meses ˈmɛzɨʃ, conexão kunɨˈʃɐ̃w̃, exame ezˈɐmɨ).
 EXPECTED = {
-    "boca": "ˈbokɐ", "rede": "ˈʁedɨ", "modelo": "muˈdelu", "folha": "ˈfoʎɐ",
     "sono": "ˈsonu", "pena": "ˈpenɐ",
     "valores": "vɐˈloɾɨʃ", "mesas": "ˈmezɐʃ", "vezes": "ˈvezɨʃ", "meses": "ˈmezɨʃ",
     "conexão": "kunɛkˈsɐ̃w̃",
@@ -47,6 +46,9 @@ VOWELS = frozenset("aɐeɛɨioɔu")
 MARKS = str.maketrans("", "", "ˈˌ.")
 HEIGHT_PAIRS = {("e", "ɛ"), ("ɛ", "e"), ("o", "ɔ"), ("ɔ", "o")}
 X_PHONES = frozenset("ʃszkɡ")
+
+SINGULARS = dict(line.split("\t") for line in
+                 (ROOT / "sources" / "pt-PT" / "infopedia_singulars.tsv").read_text(encoding="utf-8").splitlines()[1:])
 
 RULES = G2P("pt-PT", expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
 
@@ -109,8 +111,9 @@ def height_problem(word, ipa):
 
 
 def final_reading(word, own, base):
-    """The reading of a singular: an input row that is no plural, a build row, or the rules."""
-    return own.get(word) or base.get(word) or rules_of(word)
+    """The reading of a singular: an input row that is no plural, the reading of a singular
+    that has no row because it has a homograph, a build row, or the rules."""
+    return own.get(word) or SINGULARS.get(word) or base.get(word) or rules_of(word)
 
 
 def plural_problem(word, ipa, singular, singular_reading):
@@ -227,7 +230,8 @@ def test_a_plural_row_takes_the_height_of_the_stressed_vowel_of_its_singular():
 def test_a_close_o_row_is_a_listed_noun_or_its_plural_with_the_rules_reading_and_a_close_stressed_o():
     rows = rows_of(lambda s: s == bl.lb.PT_PT_CLOSE_O_SOURCE)
     assert len(rows) == N_CLOSE_O
-    assert rows["colmos"] == "ˈkoɫmuʃ" and rows["lobo"] == "ˈlobu" and rows["molhos"] == "ˈmoʎuʃ"
+    assert rows["colmos"] == "ˈkoɫmuʃ" and rows["rosto"] == "ˈʁoʃtu" and rows["subornos"] == "suˈboɾnuʃ"
+    assert rows.keys().isdisjoint({"lobo", "lobos", "molho", "molhos", "suborno"})
     assert len(bl.lb.PT_PT_CLOSE_O_NOUNS) == 36
     for word, ipa in rows.items():
         assert {word, word[:-1]} & bl.lb.PT_PT_CLOSE_O_NOUNS, word
@@ -293,7 +297,7 @@ def test_the_initial_ex_guard_refuses_a_wrong_row(word, wrong):
 def test_the_packaged_exceptions_give_the_customer_words():
     exceptions = packaged_lexicon("pt-PT")
     assert {w: exceptions.get(w) for w in EXPECTED} == EXPECTED
-    assert RULES.transcribe("boca") == "ˈbɔkɐ"
+    assert RULES.transcribe("sono") == "ˈsɔnu"
 
 
 def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
@@ -303,12 +307,12 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
                                "value of x": N_X, "initial ex": N_INITIAL_EX,
                                "close stressed o": N_CLOSE_O}
-    assert rows["rows"]["boca"] == HEIGHT_SOURCE
+    assert rows["rows"]["sono"] == HEIGHT_SOURCE
     assert rows["rows"]["valores"] == "regular plural of valor: Infopédia; rule pending in orthography2ipa"
-    assert meta["reasons"]["boca"] == "irregular"
-    assert meta["citations"]["boca"] == (
+    assert meta["reasons"]["sono"] == "irregular"
+    assert meta["citations"]["sono"] == (
         "Cunha & Cintra p. 40; Infopédia gives the reading "
-        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/boca)")
+        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/sono)")
     assert meta["citations"]["valores"] == (
         "regular plural of valor: Infopédia; rule pending in orthography2ipa "
         "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/valor)")
@@ -334,10 +338,10 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
 
 def test_merge_refuses_a_word_that_the_build_emits():
     with pytest.raises(SystemExit, match="already emits 1 words"):
-        bl.merge_pt_pt_rows({"boca": "ˈbokɐ"}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT)
+        bl.merge_pt_pt_rows({"sono": "ˈsonu"}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT)
     with pytest.raises(SystemExit, match="already emits 1 words"):
         bl.merge_pt_pt_rows({}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT,
-                            frozenset({"boca"}))
+                            frozenset({"sono"}))
 
 
 def test_the_reader_refuses_a_close_o_row_of_an_unlisted_noun(tmp_path):
@@ -354,14 +358,14 @@ def test_the_reader_refuses_a_duplicate_a_wrong_source_and_a_wrong_url(tmp_path)
     url = "https://www.infopedia.pt/dicionarios/lingua-portuguesa/"
     path = tmp_path / "infopedia_rows.tsv"
     head = "word\tipa\tsource\turl\n"
-    line = f"boca\tˈbokɐ\t{HEIGHT_SOURCE}\t{url}boca\n"
+    line = f"sono\tˈsonu\t{HEIGHT_SOURCE}\t{url}sono\n"
     path.write_text(head + line + line, encoding="utf-8")
     with pytest.raises(SystemExit, match="lists a word twice"):
         bl.read_pt_pt_rows(path)
-    path.write_text(head + f"boca\tˈbokɐ\tWikiPron\t{url}boca\n", encoding="utf-8")
+    path.write_text(head + f"sono\tˈsonu\tWikiPron\t{url}sono\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="has the source"):
         bl.read_pt_pt_rows(path)
-    path.write_text(head + f"boca\tˈbokɐ\t{HEIGHT_SOURCE}\t{url}rede\n", encoding="utf-8")
+    path.write_text(head + f"sono\tˈsonu\t{HEIGHT_SOURCE}\t{url}rede\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="URL"):
         bl.read_pt_pt_rows(path)
     plural = "regular plural of valor: Infopédia; rule pending in orthography2ipa"
@@ -372,7 +376,7 @@ def test_the_reader_refuses_a_duplicate_a_wrong_source_and_a_wrong_url(tmp_path)
 
 def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     lines = INPUT.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [line for line in lines if not line.startswith("boca\t")]
+    kept = [line for line in lines if not line.startswith("sono\t")]
     assert len(kept) == len(lines) - 1
     (tmp_path / "infopedia_rows.tsv").write_text("".join(kept), encoding="utf-8")
     for name in ("infopedia.tsv", "infopedia.meta.json"):
@@ -381,8 +385,8 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     entries = dict(line.split("\t") for line in
                    (tmp_path / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "infopedia.meta.json").read_text(encoding="utf-8"))
-    assert "boca" not in entries and "boca" not in meta["citations"] and "boca" not in meta["reasons"]
-    assert meta["infopedia_rows"]["count"] == N_ROWS - 1 and "boca" not in meta["infopedia_rows"]["rows"]
+    assert "sono" not in entries and "sono" not in meta["citations"] and "sono" not in meta["reasons"]
+    assert meta["infopedia_rows"]["count"] == N_ROWS - 1 and "sono" not in meta["infopedia_rows"]["rows"]
 
 
 def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
@@ -394,3 +398,10 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
     bl.main(["pt-PT", "infopedia", "--merge-only", "--pt-pt-rows", str(INPUT), "--out", str(tmp_path)])
     for name in ("infopedia.tsv", "infopedia.meta.json"):
         assert (tmp_path / "pt-PT" / name).read_bytes() == (PACKAGED / name).read_bytes()
+
+
+def test_a_singular_of_the_singulars_file_has_no_row_and_the_other_height_of_the_rules():
+    rows = read_rows()
+    assert len(SINGULARS) == 175
+    assert SINGULARS.keys() & rows.keys() == set()
+    assert {w: p for w, ipa in SINGULARS.items() if (p := height_problem(w, ipa))} == {}

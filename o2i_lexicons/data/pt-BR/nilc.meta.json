@@ -1326,7 +1326,6 @@
   "voz": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "vozes": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "vórtex": "Cunha & Cintra p. 40; orthography2ipa#1824",
-  "x": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "xarope": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "xeque": "Cunha & Cintra p. 40; orthography2ipa#1824",
   "xerox": "Cunha & Cintra p. 40; orthography2ipa#1824",
@@ -1349,7 +1348,7 @@
  "licence": "CC-BY-SA-4.0",
  "o2i_version": "7.136.3a2",
  "open_vowel_rows": {
-  "count": 1272,
+  "count": 1271,
   "rows": {
    "abaxial": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
    "abaxialmente": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
@@ -2608,7 +2607,6 @@
    "voxel": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
    "vozes": "en.wiktionary revision 66237661, NILC",
    "vórtex": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
-   "x": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
    "xarope": "en.wiktionary revision 91246431, NILC",
    "xerox": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
    "xérox": "value of x: WikiPron pt-BR; rule pending in orthography2ipa",
@@ -2632,7 +2630,7 @@
    "pt.wiktionary": 39,
    "regular plural": 189,
    "rhizotonic form": 53,
-   "value of x: WikiPron pt-BR; rule pending in orthography2ipa": 634
+   "value of x: WikiPron pt-BR; rule pending in orthography2ipa": 633
   },
   "rule": "a non-Portal source gives positive evidence of the open vowel (pt.wiktionary or NILC) and no non-Portal source disagrees; Michaelis alone never supplies a row; an inflected form, which Michaelis does not list, has the open vowel in every Brazil reading of its en.wiktionary entry and in NILC; a row whose source is \"regular plural of <word>\" is the row of that word with s added to the word and to the reading; a row whose source is \"rhizotonic form of <verb>; Cunha & Cintra p. 431\" is a rhizotonic present form of a first-conjugation verb with a written e in the stem, which the grammar gives as [ɛ]; a headword that NILC and pt.wiktionary lack gets a row when Michaelis gives the open vowel and every Brazil reading of its en.wiktionary entry prints it too; a row whose source ends in \"rule pending in orthography2ipa\" holds the reading that a rule of orthography2ipa gives when that rule is released, and it leaves the file when the rules read the word: the value of a written x ([ks], [s] or [z]) with the open vowel before [ks], or the open vowel before written ct and pt, each as WikiPron pt-BR prints it; the IPA is the o2i rules output with the stressed vowel set to the agreed height, and in an x row with the phones of the x set to the agreed value",
   "sources": {
@@ -3976,7 +3974,6 @@
   "voz": "irregular",
   "vozes": "irregular",
   "vórtex": "irregular",
-  "x": "irregular",
   "xarope": "irregular",
   "xeque": "irregular",
   "xerox": "irregular",

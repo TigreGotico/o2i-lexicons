@@ -19,6 +19,8 @@ The build scripts write every packaged file. A rebuild writes the TSV file and i
 5. Run `python -m pytest -q tests` and `python scripts/prune_check.py`.
 6. Open a pull request to `dev`. Give it a conventional commit title, such as `fix(pt-PT): ...`, because the release workflow reads the title.
 
+A word that has a homograph gets no row, because bifonia decides its reading in context and the lexicon key is the spelling before the mark stage. [pt-PT](languages/pt-PT.md) defines a homograph for this repository.
+
 Never take a reading from the output of a language model, or from a system that o2i benchmarks against. The schema refuses a source on a tier that cannot gate a quality decision in o2i.
 
 A build input that lives in this repository is `sources/pt-BR/open_vowels.tsv`. To add or remove an open-vowel row of pt-BR, change that file, then run the merge command in [Building and pruning](building.md). Never edit the packaged exception file.

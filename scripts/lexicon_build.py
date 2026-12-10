@@ -1122,6 +1122,63 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
     return None
 
 
+_VERB_ENDING_RE = re.compile(r"([eo])([^aeiouáéíóúâêôãõ]*)[aeo]s?$")
+
+
+def verb_form_height(word: str, infinitive: str) -> Optional[str]:
+    """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
+    *infinitive*, as Cunha & Cintra pp. 430-433 give it, or ``None`` when the pages do not decide.
+
+    In a first-conjugation verb the vowel is open, but close before a nasal consonant
+    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j, x), and close in chegar
+    and its compounds. In a second-conjugation verb it is close in the forms in -o, -a,
+    -as, -am and open in -e, -es, -em; before a nasal the pages do not decide.
+    """
+    match = _VERB_ENDING_RE.search(word)
+    if not match:
+        return None
+    vowel, consonants = match.groups()
+    if infinitive.endswith("ar"):
+        if consonants[:1] in ("m", "n"):
+            return "close"
+        if vowel == "e" and (consonants in ("ch", "lh", "x") or consonants.startswith("j")):
+            return "close"
+        return "close" if infinitive.endswith("chegar") else "open"
+    if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
+        return "close" if re.search(r"(o|a|as|am)$", word) else "open"
+    return None
+
+
+HOMOGRAPH_REASONS = ("in the bifonia list", "verb form with another height",
+                     "verb form that the pages do not decide",
+                     "first person plural of a first-conjugation verb")
+
+
+def homograph_reason(word: str, ipa: str, bifonia: frozenset[str],
+                     infinitives: frozenset[str]) -> Optional[tuple[str, Optional[str]]]:
+    """``(reason, infinitive)`` when *word* has a homograph, or ``None``.
+
+    A word has a homograph when it is in the bifonia list, or it is the present
+    subjunctive in -emos of a first-conjugation verb, or it is a rhizotonic
+    present form of a verb and the row's stressed mid vowel has another height than
+    the form of the verb (``verb_form_height``) or the pages do not decide it.
+    """
+    if word in bifonia:
+        return HOMOGRAPH_REASONS[0], None
+    if word.endswith("emos") and word[:-4] + "ar" in infinitives:
+        return HOMOGRAPH_REASONS[3], word[:-4] + "ar"
+    infinitive = rhizotonic_verb_form(word, infinitives)
+    vowel = stressed_vowel(ipa)
+    if infinitive is None or vowel not in ("e", "ɛ", "o", "ɔ"):
+        return None
+    height = verb_form_height(word, infinitive)
+    if height is None:
+        return HOMOGRAPH_REASONS[2], infinitive
+    if height != ("close" if vowel in ("e", "o") else "open"):
+        return HOMOGRAPH_REASONS[1], infinitive
+    return None
+
+
 def with_stressed_vowel(rules: str, vowel: str) -> str:
     """*rules* with *vowel* as the letter of its stressed mid vowel."""
     mark = rules.index("ˈ")
