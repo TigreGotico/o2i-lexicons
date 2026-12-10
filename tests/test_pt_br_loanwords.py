@@ -169,7 +169,7 @@ def plural_rows():
 def test_a_plural_row_is_its_singular_row_with_s():
     rows = bl.read_loanwords(INPUT)
     plurals = plural_rows()
-    assert len(plurals) == 41
+    assert len(plurals) == 43
     for word, (ipa, source, url, printed) in plurals.items():
         singular = source.removeprefix(bl.LOANWORD_PLURAL)
         assert word == singular + "s"

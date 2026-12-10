@@ -750,13 +750,22 @@ OPEN_VOWEL_RULE = ('a non-Portal source gives positive evidence of the open vowe
                    'the row of that word with s added to the word and to the reading; a row whose source is '
                    '"rhizotonic form of <verb>; Cunha & Cintra p. 431" is a rhizotonic present form of a '
                    'first-conjugation verb with a written e in the stem, which the grammar gives as [ɛ]; '
-                   'the IPA is the o2i rules output with the stressed vowel set to the agreed height')
+                   'a headword that NILC and pt.wiktionary lack gets a row when Michaelis gives the open vowel '
+                   'and every Brazil reading of its en.wiktionary entry prints it too; '
+                   'a row whose source ends in "rule pending in orthography2ipa" holds the reading that a rule '
+                   'of orthography2ipa gives when that rule is released, and it leaves the file when the rules '
+                   'read the word: the value of a written x ([ks], [s] or [z]) with the open vowel before [ks], '
+                   'or the open vowel before written ct and pt, each as WikiPron pt-BR prints it; '
+                   'the IPA is the o2i rules output with the stressed vowel set to the agreed height, and in '
+                   'an x row with the phones of the x set to the agreed value')
 OPEN_VOWEL_SOURCES = {
     "michaelis": "TigreGotico/michaelis-brazilian-portuguese-transcriptions, raw/entries.jsonl at d8e5e0e4; heights read from TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
     "en.wiktionary": "the Brazil line of the pt-IPA respelling in the en.wiktionary entry of the word, at the revision that the row names",
     "nilc": "dash219/aeiouado_g2p etc/unitex_sample_transcribed.txt at 92055ad7844ad7713bc115db4e6baec071ce7a9b",
     "pt.wiktionary": "the pt-BR rows of TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
     "cunha_cintra": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 429-431: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que esta vogal» is in the diphthong ei, or a nasal or a palatal consonant follows it (p. 431, Observações 1); chegar keeps [e] (p. 431, Observações 2)",
+    "value of x": "WikiPron pt-BR (por_latn_bz_broad.tsv): the word, or a word of the same stem, prints the x with this value; Foigel & Roos 2021 p. 26 for the contexts",
+    "height before ct/pt": "WikiPron pt-BR (por_latn_bz_broad.tsv) prints the open vowel; Cunha & Cintra p. 430-431 for the verb forms",
     "volp": "ABL VOLP queries saved as abl-volp-timbre-top500-queries.jsonl and abl-volp-timbre-x-probe-queries.jsonl in Papers/Languages/Portuguese/Orthography and Dictionaries"
 }
 
