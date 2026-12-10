@@ -426,6 +426,24 @@ def held_out_words(leads: list[Lead]) -> set[str]:
     return {w for lead in leads for w in lead.words}
 
 
+#: The end of the source of a row that waits for a rule of orthography2ipa.
+PT_PT_PENDING = "; rule pending in orthography2ipa"
+PT_PT_HEIGHT_SOURCE = "stressed mid vowel: Infopédia"
+PT_PT_PLURAL = re.compile(r"regular plural of (\S+): Infopédia" + re.escape(PT_PT_PENDING))
+
+
+def pt_pt_row_class(source: str) -> str:
+    """The class of a row of the pt-PT input, from its source."""
+    if source == PT_PT_HEIGHT_SOURCE:
+        return "stressed mid vowel"
+    if PT_PT_PLURAL.fullmatch(source):
+        return "regular plural"
+    for cls in ("value of x", "initial ex"):
+        if source == f"{cls}: Infopédia{PT_PT_PENDING}":
+            return cls
+    raise ValueError(source)
+
+
 def write_lexicon(out_dir: Path, source: str, entries: dict[str, str],
                   meta: dict) -> tuple[Path, Path]:
     """Write ``<source>.tsv`` (sorted) and ``<source>.meta.json`` into *out_dir*."""

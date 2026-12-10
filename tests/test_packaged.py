@@ -580,9 +580,13 @@ def test_an_en_gb_inflection_names_its_own_gap():
 
 def test_each_pt_exception_cites_a_page_or_a_section():
     import re
+    # A pt-PT row that waits for a rule cites the source of the row instead.
+    waiting = {w for w, source in FILES["exception"][1]("pt-PT")["infopedia_rows"]["rows"].items()
+               if source.endswith("; rule pending in orthography2ipa")}
     for code in ("pt-PT", "pt-BR"):
         uncited = {w: c for w, c in notes(code, "exception").items()
-                   if not re.search(r"pp?\. \d|Base [IVX]+", c)}
+                   if not re.search(r"pp?\. \d|Base [IVX]+", c)
+                   and not (code == "pt-PT" and w in waiting)}
         assert uncited == {}, code
 
 
@@ -840,7 +844,7 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 2006
+    assert len(other) == 2006 + 6572  # 6572: sources/pt-PT/infopedia_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 

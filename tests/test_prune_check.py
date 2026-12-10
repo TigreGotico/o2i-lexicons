@@ -82,11 +82,12 @@ def packaged(tmp_path, monkeypatch):
     monkeypatch.setattr(o2i_lexicons, "DATA_DIR", tmp_path)
     monkeypatch.setattr(prune_check.o2i_harness, "load_benchmark", lambda cache: BENCH)
 
-    def make(exceptions, patches, code="en-GB", stress="rules", patch_meta=None):
+    def make(exceptions, patches, code="en-GB", stress="rules", patch_meta=None, exception_meta=None):
         write_file(tmp_path / code, code, "".join(f"{w}\t{i}\n" for w, i in exceptions.items()),
                    {**SIDECAR, "kind": "exception", "code": code, "stress": stress,
                     "reasons": dict.fromkeys(exceptions, "unclassified"),
-                    "citations": dict.fromkeys(exceptions, "a cited source")})
+                    "citations": dict.fromkeys(exceptions, "a cited source"),
+                    **(exception_meta or {})})
         write_file(tmp_path / "patches" / code, code,
                    "".join(f"{w}\t{i}\n" for w, i in patches.items()),
                    {**SIDECAR, "kind": "patch", "code": code, "stress": stress,
@@ -235,3 +236,44 @@ def test_a_shadowed_exception_fails_and_stays(packaged):
     root = packaged({"prove": "pɹuːv"}, {})
     assert prune_check.main(["--cache", str(root), "--write"]) == 1
     assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "prove\tpɹuːv\n"
+
+
+WAITING = "value of x: Infopédia; rule pending in orthography2ipa"
+PERMANENT = "stressed mid vowel: Infopédia"
+
+
+def input_rows(path, rows):
+    path.write_text("word\tipa\tsource\turl\n" + "".join(
+        f"{w}\t{i}\t{s}\thttps://www.infopedia.pt/dicionarios/lingua-portuguesa/{w}\n"
+        for w, i, s in rows), encoding="utf-8")
+
+
+def test_a_row_that_waits_for_a_rule_leaves_like_a_patch(packaged, monkeypatch, tmp_path):
+    # The rules read cat /kæt/. The row of cat waits for a rule; the row of colonel is permanent.
+    rows = {"cat": WAITING, "colonel": PERMANENT}
+    root = packaged({"cat": "kæt", "colonel": "kɜːnəl"}, {}, exception_meta={
+        "infopedia_rows": {"count": 2, "classes": {"value of x": 1, "stressed mid vowel": 1},
+                           "rule": "r", "rows": rows}})
+    path = tmp_path / "infopedia_rows.tsv"
+    input_rows(path, [("cat", "kæt", WAITING), ("colonel", "kɜːnəl", PERMANENT)])
+    monkeypatch.setattr(prune_check, "INPUT_ROWS", path)
+    assert prune_check.main(["--cache", str(root)]) == 1
+    assert prune_check.main(["--cache", str(root), "--write"]) == 0
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    meta = json.loads((root / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
+    assert meta["infopedia_rows"]["rows"] == {"colonel": PERMANENT}
+    assert meta["infopedia_rows"]["count"] == 1
+    assert meta["infopedia_rows"]["classes"] == {"stressed mid vowel": 1}
+    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "colonel"]
+
+
+def test_a_permanent_row_that_the_rules_read_fails_and_stays(packaged, monkeypatch, tmp_path):
+    root = packaged({"cat": "kæt"}, {}, exception_meta={
+        "infopedia_rows": {"count": 1, "classes": {"stressed mid vowel": 1}, "rule": "r",
+                           "rows": {"cat": PERMANENT}}})
+    path = tmp_path / "infopedia_rows.tsv"
+    input_rows(path, [("cat", "kæt", PERMANENT)])
+    monkeypatch.setattr(prune_check, "INPUT_ROWS", path)
+    assert prune_check.main(["--cache", str(root), "--write"]) == 1
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "cat\tkæt\n"
+    assert "cat" in path.read_text(encoding="utf-8")
