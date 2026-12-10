@@ -429,6 +429,13 @@ def held_out_words(leads: list[Lead]) -> set[str]:
 #: The end of the source of a row that waits for a rule of orthography2ipa.
 PT_PT_PENDING = "; rule pending in orthography2ipa"
 PT_PT_HEIGHT_SOURCE = "stressed mid vowel: Infopédia"
+#: Cunha & Cintra 1995 p. 184 list these nouns as keeping the close [o] in the plural.
+PT_PT_CLOSE_PLURAL_SOURCE = "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697"
+PT_PT_CLOSE_PLURAL_URL = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697"
+PT_PT_CLOSE_PLURAL_NOUNS = frozenset(
+    "acordo adorno bojo bolo cachorro coco colmo consolo dorso encosto engodo estojo ferrolho globo "
+    "golfo gosto lobo logro moço molho morro mosto namoro piloto piolho poldro potro reboco repolho "
+    "restolho rolo rosto sopro suborno topo".split())
 PT_PT_PLURAL = re.compile(r"regular plural of (\S+): Infopédia" + re.escape(PT_PT_PENDING))
 
 
@@ -438,6 +445,8 @@ def pt_pt_row_class(source: str) -> str:
         return "stressed mid vowel"
     if PT_PT_PLURAL.fullmatch(source):
         return "regular plural"
+    if source == PT_PT_CLOSE_PLURAL_SOURCE:
+        return "plural keeps the close vowel"
     for cls in ("value of x", "initial ex"):
         if source == f"{cls}: Infopédia{PT_PT_PENDING}":
             return cls

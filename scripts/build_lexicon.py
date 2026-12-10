@@ -894,7 +894,8 @@ PT_PT_ROW_RULE = ('a row with the source "stressed mid vowel: Infopédia" is the
                   'reads the word right (scripts/prune_check.py): "regular plural of <word>" is the regular '
                   'plural of an Infopédia headword with a close stressed vowel, and the plural takes that '
                   'height; "value of x" holds the phones of the x and the vowel before it; "initial ex" '
-                  'holds the [i] of an initial ex')
+                  'holds the [i] of an initial ex; "plural keeps the close vowel" is the plural of a noun '
+                  'that Cunha & Cintra 1995 p. 184 list as keeping the close [o], and stays')
 
 
 def regular_plural(singular: str) -> str:
@@ -922,6 +923,10 @@ def read_pt_pt_rows(path: Path) -> dict[str, tuple[str, str, str]]:
             lb.pt_pt_row_class(source)
         except ValueError:
             raise SystemExit(f"{path}: the row of {word} has the source {source!r}") from None
+        if source == lb.PT_PT_CLOSE_PLURAL_SOURCE:
+            if url != lb.PT_PT_CLOSE_PLURAL_URL or word[:-1] not in lb.PT_PT_CLOSE_PLURAL_NOUNS:
+                raise SystemExit(f"{path}: the row of {word} is not a plural from the list of p. 184")
+            continue
         plural = lb.PT_PT_PLURAL.fullmatch(source)
         singular = plural.group(1) if plural else word
         if (url != PT_PT_ROW_URL + singular or (plural and word != regular_plural(singular))):

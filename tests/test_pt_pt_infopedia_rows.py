@@ -26,7 +26,8 @@ N_X = 284
 N_X_WITH_VOWEL = 259
 N_X_PHONES_ONLY = 25
 N_INITIAL_EX = 130
-N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX
+N_CLOSE_PLURAL = 3
+N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_PLURAL
 
 HEIGHT_SOURCE = bl.lb.PT_PT_HEIGHT_SOURCE
 X_SOURCE = "value of x: Infopédia; rule pending in orthography2ipa"
@@ -184,14 +185,18 @@ def test_the_input_has_the_counts_of_its_classes():
     rows = read_rows()
     classes = Counter(source for _, source, _ in rows.values())
     plural = sum(n for s, n in classes.items() if s.startswith("regular plural of "))
-    assert (classes[HEIGHT_SOURCE], plural, classes[X_SOURCE], classes[EX_SOURCE]) == (
-        N_HEIGHT, N_PLURAL, N_X, N_INITIAL_EX)
+    assert (classes[HEIGHT_SOURCE], plural, classes[X_SOURCE], classes[EX_SOURCE],
+            classes[bl.lb.PT_PT_CLOSE_PLURAL_SOURCE]) == (
+        N_HEIGHT, N_PLURAL, N_X, N_INITIAL_EX, N_CLOSE_PLURAL)
     assert len(rows) == N_ROWS
 
 
 def test_every_url_is_an_infopedia_page():
     prefix = "https://www.infopedia.pt/dicionarios/lingua-portuguesa/"
-    assert [w for w, (_, _, url) in read_rows().items() if not url.startswith(prefix)] == []
+    # The one Ciberdúvidas page is the source of the plural-keeps-close-vowel class only.
+    assert [w for w, (_, source, url) in read_rows().items()
+            if not url.startswith(prefix) and not (
+                source == bl.lb.PT_PT_CLOSE_PLURAL_SOURCE and url == bl.lb.PT_PT_CLOSE_PLURAL_URL)] == []
 
 
 def test_a_height_row_is_the_rules_reading_with_the_other_height_of_its_stressed_vowel():
@@ -217,6 +222,17 @@ def test_a_plural_row_takes_the_height_of_the_stressed_vowel_of_its_singular():
         ends[word[-2:]] += 1
     assert problems == {}
     assert sum(ends.values()) == N_PLURAL
+
+
+def test_a_close_plural_row_is_the_rules_reading_of_a_listed_plural_with_a_close_stressed_vowel():
+    rows = rows_of(lambda s: s == bl.lb.PT_PT_CLOSE_PLURAL_SOURCE)
+    assert rows == {"colmos": "ˈkoɫmuʃ", "gostos": "ˈɡoʃtuʃ", "morros": "ˈmoʁuʃ"}
+    for word, ipa in rows.items():
+        assert word[:-1] in bl.lb.PT_PT_CLOSE_PLURAL_NOUNS
+        diff = changes(rules_of(word), ipa)
+        k = stressed_index(ipa)
+        assert [(d[0], d[1], d[2]) for d in diff] == [(k, "ɔ", "o")], word
+        assert stressed_index(rules_of(word)) == k
 
 
 def test_an_x_row_differs_from_the_rules_only_in_the_phones_of_its_x_and_the_vowel_before_it():
@@ -283,7 +299,8 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     rows = meta["infopedia_rows"]
     assert rows["count"] == N_ROWS
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
-                               "value of x": N_X, "initial ex": N_INITIAL_EX}
+                               "value of x": N_X, "initial ex": N_INITIAL_EX,
+                               "plural keeps the close vowel": N_CLOSE_PLURAL}
     assert rows["rows"]["boca"] == HEIGHT_SOURCE
     assert rows["rows"]["valores"] == "regular plural of valor: Infopédia; rule pending in orthography2ipa"
     assert meta["reasons"]["boca"] == "irregular"
@@ -319,6 +336,16 @@ def test_merge_refuses_a_word_that_the_build_emits():
     with pytest.raises(SystemExit, match="already emits 1 words"):
         bl.merge_pt_pt_rows({}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT,
                             frozenset({"boca"}))
+
+
+def test_the_reader_refuses_a_close_plural_of_an_unlisted_noun(tmp_path):
+    path = tmp_path / "infopedia_rows.tsv"
+    row = f"{{}}\tˈfɔʃ\t{bl.lb.PT_PT_CLOSE_PLURAL_SOURCE}\t{bl.lb.PT_PT_CLOSE_PLURAL_URL}\n"
+    path.write_text("word\tipa\tsource\turl\n" + row.format("ovos"), encoding="utf-8")
+    with pytest.raises(SystemExit, match="list of p. 184"):
+        bl.read_pt_pt_rows(path)
+    path.write_text("word\tipa\tsource\turl\n" + row.format("gostos"), encoding="utf-8")
+    assert list(bl.read_pt_pt_rows(path)) == ["gostos"]
 
 
 def test_the_reader_refuses_a_duplicate_a_wrong_source_and_a_wrong_url(tmp_path):

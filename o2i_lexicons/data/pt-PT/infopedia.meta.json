@@ -2523,6 +2523,7 @@
   "colisionadores": "regular plural of colisionador: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/colisionador)",
   "colisores": "regular plural of colisor: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/colisor)",
   "colmo": "Cunha & Cintra p. 40; Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/colmo)",
+  "colmos": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697)",
   "colocadores": "regular plural of colocador: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/colocador)",
   "colono": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "colores": "regular plural of color: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/color)",
@@ -5377,6 +5378,7 @@
   "gorra": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "gorras": "regular plural of gorra: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/gorra)",
   "gosto": "Cunha & Cintra p. 40; Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/gosto)",
+  "gostos": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697)",
   "gotejadores": "regular plural of gotejador: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/gotejador)",
   "goto": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "governadores": "regular plural of governador: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/governador)",
@@ -6424,6 +6426,7 @@
   "morremorreres": "regular plural of morremorrer: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/morremorrer)",
   "morreres": "regular plural of morrer: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/morrer)",
   "morro": "Cunha & Cintra p. 40; Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/morro)",
+  "morros": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697)",
   "morso": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "mosca": "Cunha & Cintra p. 40; Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/mosca)",
   "moscas": "regular plural of mosca: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/mosca)",
@@ -8597,11 +8600,12 @@
  "infopedia_rows": {
   "classes": {
    "initial ex": 130,
+   "plural keeps the close vowel": 3,
    "regular plural": 5492,
    "stressed mid vowel": 666,
    "value of x": 284
   },
-  "count": 6572,
+  "count": 6575,
   "rows": {
    "abactores": "regular plural of abactor: Infopédia; rule pending in orthography2ipa",
    "abadessa": "stressed mid vowel: Infopédia",
@@ -10545,6 +10549,7 @@
    "colisionadores": "regular plural of colisionador: Infopédia; rule pending in orthography2ipa",
    "colisores": "regular plural of colisor: Infopédia; rule pending in orthography2ipa",
    "colmo": "stressed mid vowel: Infopédia",
+   "colmos": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697",
    "colocadores": "regular plural of colocador: Infopédia; rule pending in orthography2ipa",
    "colores": "regular plural of color: Infopédia; rule pending in orthography2ipa",
    "colunetas": "regular plural of coluneta: Infopédia; rule pending in orthography2ipa",
@@ -12742,6 +12747,7 @@
    "goro": "stressed mid vowel: Infopédia",
    "gorras": "regular plural of gorra: Infopédia; rule pending in orthography2ipa",
    "gosto": "stressed mid vowel: Infopédia",
+   "gostos": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697",
    "gotejadores": "regular plural of gotejador: Infopédia; rule pending in orthography2ipa",
    "governadores": "regular plural of governador: Infopédia; rule pending in orthography2ipa",
    "governo": "stressed mid vowel: Infopédia",
@@ -13550,6 +13556,7 @@
    "morremorreres": "regular plural of morremorrer: Infopédia; rule pending in orthography2ipa",
    "morreres": "regular plural of morrer: Infopédia; rule pending in orthography2ipa",
    "morro": "stressed mid vowel: Infopédia",
+   "morros": "plural keeps the close vowel: Cunha & Cintra 1995 p. 184, quoted by Ciberdúvidas 12697",
    "mosca": "stressed mid vowel: Infopédia",
    "moscas": "regular plural of mosca: Infopédia; rule pending in orthography2ipa",
    "mosquedos": "regular plural of mosquedo: Infopédia; rule pending in orthography2ipa",
@@ -15176,7 +15183,7 @@
    "íbex": "value of x: Infopédia; rule pending in orthography2ipa",
    "índex": "value of x: Infopédia; rule pending in orthography2ipa"
   },
-  "rule": "a row with the source \"stressed mid vowel: Infopédia\" is the o2i rules output with only the stressed e or o set to the height that Infopédia prints, and stays; a row whose source ends in \"rule pending in orthography2ipa\" leaves when a release of orthography2ipa reads the word right (scripts/prune_check.py): \"regular plural of <word>\" is the regular plural of an Infopédia headword with a close stressed vowel, and the plural takes that height; \"value of x\" holds the phones of the x and the vowel before it; \"initial ex\" holds the [i] of an initial ex"
+  "rule": "a row with the source \"stressed mid vowel: Infopédia\" is the o2i rules output with only the stressed e or o set to the height that Infopédia prints, and stays; a row whose source ends in \"rule pending in orthography2ipa\" leaves when a release of orthography2ipa reads the word right (scripts/prune_check.py): \"regular plural of <word>\" is the regular plural of an Infopédia headword with a close stressed vowel, and the plural takes that height; \"value of x\" holds the phones of the x and the vowel before it; \"initial ex\" holds the [i] of an initial ex; \"plural keeps the close vowel\" is the plural of a noun that Cunha & Cintra 1995 p. 184 list as keeping the close [o], and stays"
  },
  "kind": "exception",
  "lexical_classes": {
@@ -25743,6 +25750,7 @@
   "colisionadores": "irregular",
   "colisores": "irregular",
   "colmo": "irregular",
+  "colmos": "irregular",
   "colocadores": "irregular",
   "colono": "irregular",
   "colores": "irregular",
@@ -28597,6 +28605,7 @@
   "gorra": "irregular",
   "gorras": "irregular",
   "gosto": "irregular",
+  "gostos": "irregular",
   "gotejadores": "irregular",
   "goto": "irregular",
   "governadores": "irregular",
@@ -29644,6 +29653,7 @@
   "morremorreres": "irregular",
   "morreres": "irregular",
   "morro": "irregular",
+  "morros": "irregular",
   "morso": "irregular",
   "mosca": "irregular",
   "moscas": "irregular",
