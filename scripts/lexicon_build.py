@@ -1122,7 +1122,9 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
     return None
 
 
-_VERB_ENDING_RE = re.compile(r"([eo])([^aeiouáéíóúâêôãõ]*)[aeo]s?$")
+#: The stressed stem vowel of a rhizotonic form, the consonants after it, and the
+#: ending. ⟨qu⟩ and ⟨gu⟩ before the ending spell a stem in c or g (toque, entregue).
+_VERB_ENDING_RE = re.compile(r"([eo])((?:qu|gu|[^aeiouáéíóúâêôãõ])*?)(?:u(?=e))?(?:as|am|es|em|o|a|e)$")
 
 
 def verb_form_height(word: str, infinitive: str) -> Optional[str]:
@@ -1130,9 +1132,9 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     *infinitive*, as Cunha & Cintra pp. 430-433 give it, or ``None`` when the pages do not decide.
 
     In a first-conjugation verb the vowel is open, but close before a nasal consonant
-    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j, x), and close in chegar
+    letter (m, n, nh), close for ⟨e⟩ before a palatal (ch, lh, j), and close in chegar
     and its compounds. In a second-conjugation verb it is close in the forms in -o, -a,
-    -as, -am and open in -e, -es, -em; before a nasal the pages do not decide.
+    -as, -am and open in -e, -es, -em; before a nasal, and before ⟨x⟩, the pages do not decide.
     """
     match = _VERB_ENDING_RE.search(word)
     if not match:
@@ -1141,8 +1143,10 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     if infinitive.endswith("ar"):
         if consonants[:1] in ("m", "n"):
             return "close"
-        if vowel == "e" and (consonants in ("ch", "lh", "x") or consonants.startswith("j")):
+        if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
             return "close"
+        if consonants == "x":    # [ʃ] or [ks]: the page names no ⟨x⟩ verb
+            return None
         return "close" if infinitive.endswith("chegar") else "open"
     if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
         return "close" if re.search(r"(o|a|as|am)$", word) else "open"
