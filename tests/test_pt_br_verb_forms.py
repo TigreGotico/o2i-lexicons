@@ -32,13 +32,13 @@ OPENED = {
     "considere": "kõsiˈdɛɾi", "desconsidere": "deskõsiˈdɛɾi", "reserve": "ʁeˈzɛɾvi", "decore": "deˈkɔɾi",
     "sugerem": "suˈʒɛɾẽj̃", "divergem": "d͡ʒiˈvɛɾʒẽj̃", "ingere": "ĩˈʒɛɾi", "sofrem": "ˈsɔfɾẽj̃",
     "fortalece": "foɾtaˈlɛsi", "enfraquecem": "ĩfɾaˈkɛsẽj̃", "levam": "ˈlɛvɐ̃w̃", "levo": "ˈlɛvu",
+    "foge": "ˈfɔʒi", "fogem": "ˈfɔʒẽj̃", "sacode": "saˈkɔd͡ʒi", "cospe": "ˈkɔspi", "acodem": "aˈkɔdẽj̃",
 }
 #: A word of the defect list with no row, and why.
 NO_ROW = {
     "pesa": "a pt-PT headword of the unified lexicon reads it close",
     "olha": "a pt-PT headword of the unified lexicon reads it close",
     "solta": "a pt-PT headword of the unified lexicon reads it close",
-    "foge": "fugir has ⟨u⟩ in the infinitive: the pages name no such class",
 }
 #: Forms of the first, second and third conjugations that the pages leave close or do not decide.
 CLOSE_CONTROLS = ("fecha fecho chega deseja espelha toma rema ordena funciona come teme passeia voa perdoa "
@@ -143,6 +143,8 @@ def test_the_verb_list_names_its_dataset_revision_and_holds_only_infinitives():
     ("conhecer", {"conheço", "conheces", "conhece", "conhecem", "conheça", "conheças", "conheçam"}),
     ("proteger", {"protejo", "proteges", "protege", "protegem", "proteja", "protejas", "protejam"}),
     ("seguir", {"segues", "segue", "seguem"}),
+    ("fugir", {"foges", "foge", "fogem"}),
+    ("sacudir", {"sacodes", "sacode", "sacodem"}),
     ("passear", {"passeio", "passeias", "passeia", "passeiam", "passeie", "passeies", "passeiem"}),
 ])
 def test_the_forms_of_a_verb_are_spelled_like_its_stem(verb, forms):
@@ -155,6 +157,7 @@ def test_the_forms_of_a_verb_are_spelled_like_its_stem(verb, forms):
     ("gemem", "gemir", None), ("agride", "agredir", None), ("sirvo", "servir", None),
     ("voa", "voar", "close"), ("perdoa", "perdoar", "close"), ("inveja", "invejar", "open"),
     ("vexa", "vexar", "open"), ("fecha", "fechar", "close"), ("move", "mover", "open"),
+    ("foge", "fugir", "open"), ("sobem", "subir", "open"), ("consome", "consumir", None), ("some", "sumir", None),
 ])
 def test_the_height_of_a_third_conjugation_form_and_the_exceptions_of_the_first(word, verbs, height):
     assert lb.verb_form_height(word, verbs) == height
@@ -176,6 +179,24 @@ def test_no_row_has_a_homograph():
     assert set(rows) & (bifonia | homographs | set(pvf.read_list(pvf.WITHHELD))) == set()
     infinitives = pvf.known_verbs(frozenset(pvf.read_list(pvf.VERBS)))
     assert {w for w, (ipa, _, _) in rows.items() if lb.homograph_reason(w, ipa, bifonia, infinitives)} == set()
+
+
+@pytest.mark.parametrize("word, verbs", [
+    ("foge", ["fugir"]), ("sobem", ["sobar", "subir"]), ("sacodes", ["sacudir"]),
+    ("come", ["comer"]),       # cumir is no verb of the class
+    ("resume", []),            # resumir keeps its u (p. 436, Observações 3): the form has no o
+    ("fuja", []),              # not a form in -es, -e or -em
+])
+def test_a_form_of_a_verb_like_acudir_names_the_verb_with_u(word, verbs):
+    known = frozenset({"fugir", "subir", "sobar", "sacudir", "comer", "resumir"})
+    assert lb.rhizotonic_verb_forms(word, known) == verbs
+
+
+def test_the_rows_of_a_verb_like_acudir_cite_its_pages():
+    rows = input_rows()
+    assert rows["foge"][1] == SOURCE.format("fugir", "435-436")
+    assert rows["sacode"][1] == SOURCE.format("sacudir", "435-436")
+    assert "consome" not in rows and "some" not in rows    # a nasal follows: not decided
 
 
 def test_the_sidecar_counts_the_rows_by_conjugation():

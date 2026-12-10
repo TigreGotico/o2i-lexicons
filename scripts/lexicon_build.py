@@ -1130,12 +1130,25 @@ def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
                 if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
                         and base + infinitive not in found):
                     found.append(base + infinitive)
+    for ending in ("es", "em", "e"):
+        stem = word[:-len(ending)]
+        at = stem.rfind("o")
+        if word.endswith(ending) and at >= 0 and not _STEM_VOWEL_RE.search(stem[at + 1:]):
+            infinitive = stem[:at] + "u" + stem[at + 1:] + "ir"
+            if infinitive in U_STEM_VERBS and infinitive in headwords and infinitive not in found:
+                found.append(infinitive)
     return found
 
 
 #: The stressed stem vowel of a rhizotonic form, the consonants after it, and the
 #: ending. ⟨qu⟩ and ⟨gu⟩ before the ending spell a stem in c or g (toque, entregue).
 _VERB_ENDING_RE = re.compile(r"([eo])((?:qu|gu|[^aeiouáéíóúâêôãõ])*?)(?:u(?=e))?(?:as|am|es|em|o|a|e)$")
+
+
+#: Third-conjugation verbs with ⟨u⟩ in the infinitive whose forms in -es, -e and -em have
+#: ⟨o⟩ (acodes, foge, sobem) and follow dormir; Cunha & Cintra pp. 435-436, model acudir.
+U_STEM_VERBS = frozenset({"acudir", "bulir", "consumir", "cuspir", "desentupir", "entupir",
+                          "escapulir", "fugir", "sacudir", "subir", "sumir"})
 
 
 #: Third-conjugation verbs with ⟨e⟩ in the infinitive whose present forms have [i]

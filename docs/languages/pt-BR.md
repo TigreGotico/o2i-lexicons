@@ -96,6 +96,7 @@ Cunha & Cintra (Nova Gramática do Português Contemporâneo) give the height of
 | First conjugation, models levar and lograr | 430-431 | «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical» (p. 431); «Seguem o modelo de lograr os verbos da 1.ª conjugação que têm o gráfico no radical» (p. 431) | the forms in -o, -as, -a, -am, -e, -es, -em |
 | Second conjugation, models dever and mover | 432 | the present indicative has «a vogal semiaberta [ɛ] e [ɔ] da 2.ª e 3.ª pessoas do singular e da 3.ª do plural»; the first person and the whole subjunctive keep the close vowel | the forms in -es, -e, -em |
 | Third conjugation, models servir and dormir | 433-434 | the present indicative has «a vogal semiaberta [ɛ] ou [ɔ] da 2.ª e 3.ª pessoas do singular e da 3.ª do plural»; «Seguem o modelo de servir os verbos da 3.ª conjugação que têm e gráfico no infinitivo»; «Seguem o modelo de dormir os verbos da 3.ª conjugação que têm o gráfico no infinitivo: tossir, engolir, cobrir» | the forms in -es, -e, -em |
+| Third conjugation, model acudir | 435-436 | the verbs with ⟨u⟩ in the infinitive and ⟨o⟩ in these forms (acodes, acode, acodem) go «pelos modelos de servir e dormir» (p. 435); «Seguem o modelo de acudir os seguintes verbos: bulir, cuspir, fugir, subir, consumir, escapulir, sacudir, sumir», and «Na língua corrente é também esta a conjugação dos verbos entupir e desentupir» (p. 436) | the forms in -es, -e, -em, written with ⟨o⟩: foge, sobem, sacode |
 
 These forms have no row, because the pages give them the close vowel or do not decide the height (`lexicon_build.verb_form_height`):
 
@@ -103,7 +104,7 @@ These forms have no row, because the pages give them the close vowel or do not d
 - The verb chegar and its compounds (p. 431, Observações 2), and the verbs in -oar (voo, voa; p. 431, Observações 3.c).
 - The first person singular and the subjunctive of a second-conjugation verb (devo, deva), and the subjunctive of a third-conjugation verb (sirva).
 - The verbs agredir, denegrir, prevenir, progredir, regredir and transgredir write their forms with ⟨i⟩ (p. 434).
-- A verb with ⟨u⟩ in the infinitive and ⟨o⟩ in the forms (subir, fugir): the pages name no such class, except the model dormir and the verbs cobrir, engolir and tossir.
+- The forms of consumir and sumir (consome, some): a nasal follows the vowel.
 
 The verbs invejar, embrechar, frechar and vexar have the open vowel before the palatal consonant (p. 431), and `verb_form_height` gives it.
 

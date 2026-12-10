@@ -42,6 +42,7 @@ DATA = ROOT / "o2i_lexicons" / "data"
 REVISION = "23898e1437dc77e84681bb7ce5580a9b3e2d04ba"
 SOURCE = "stem-stressed form of {verb}: Cunha & Cintra pp. {pages}; rule pending in orthography2ipa"
 PAGES = {"ar": "430-432", "er": "432-433", "ir": "433-434"}
+U_STEM_PAGES = "435-436"
 OPEN = {"e": "ɛ", "o": "ɔ"}
 HEADER = ["word", "ipa", "source", "verbs"]
 HOMOGRAPH_HEADER = ["word", "headword", "region", "pos", "reading"]
@@ -70,6 +71,9 @@ def spelled_forms(verb: str) -> set[str]:
             base = stem[:-1] + {"c": "qu", "g": "gu", "ç": "c"}.get(stem[-1:], stem[-1:])
         elif kind == "er" and ending in ("o", "a", "as", "am"):
             base = stem[:-1] + {"c": "ç", "g": "j"}.get(stem[-1:], stem[-1:])
+        elif verb in lb.U_STEM_VERBS and ending in ("e", "es", "em"):
+            at = stem.rindex("u")    # fugir: foge
+            base = stem[:at] + "o" + stem[at + 1:]
         forms.add(base + ending)
     return forms
 
@@ -82,6 +86,11 @@ def candidate_forms(verbs: frozenset[str], known: frozenset[str]) -> dict[str, l
             if verb in (every := lb.rhizotonic_verb_forms(form, known)):
                 found[form] = every
     return found
+
+
+def pages(verb: str) -> str:
+    """The pages of Cunha & Cintra that give the stem vowel of *verb*."""
+    return U_STEM_PAGES if verb in lb.U_STEM_VERBS else PAGES[verb[-2:]]
 
 
 def stressed_index(rules: str) -> int | None:
@@ -116,7 +125,7 @@ def row_problem(word: str, ipa: str, source: str, verbs: str) -> str | None:
     """Why the row is not a form of its verbs with the open vowel, or ``None``."""
     match = SOURCE_RE.fullmatch(source)
     listed = verbs.split(",")
-    if not match or match[1] not in listed or PAGES[match[1][-2:]] != match[2]:
+    if not match or match[1] not in listed or pages(match[1]) != match[2]:
         return f"the source {source!r} does not fit the verbs {verbs}"
     if word not in spelled_forms(match[1]):
         return f"{word} is not a present form of {match[1]}"
@@ -156,7 +165,7 @@ def generate(verbs: frozenset[str], known: frozenset[str], homographs: set[str],
             leave("a pt-BR file holds the word", form)
         else:
             verb = min(v for v in found if form in spelled_forms(v))
-            rows.append((form, ipa, SOURCE.format(verb=verb, pages=PAGES[verb[-2:]]), ",".join(sorted(found))))
+            rows.append((form, ipa, SOURCE.format(verb=verb, pages=pages(verb)), ",".join(sorted(found))))
     return rows, left
 
 
