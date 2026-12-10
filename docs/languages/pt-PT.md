@@ -81,6 +81,49 @@ AO90 Base IV 1.º b) drops a ⟨c p⟩ that is mute in every cultivated pronunci
 
 An ending is in `DOMINANT_ENDINGS` when its stressed vowel takes one value in at least 90% of at least 25 single-word Infopédia rows. The spelling then shows the value, so a rule could take it. The sidecars give the exact citation or gap of each word.
 
+## Rows from the input file
+
+The file `sources/pt-PT/infopedia_rows.tsv` holds 5,069 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
+
+An Infopédia row that a test of the packaged files refuses is not in the file (eh, oh, cupé, abordo, choro, achego, corro, desvelo, the words of the second-source conflict list and the plurals of these words). Three plurals with the nasal glide [j̃] or [w̃] are out, because the pt-PT inventory does not hold these symbols. exitoso is out, because Infopédia prints [ɨ] where the class holds [i].
+
+### A word with a homograph gets no row
+
+orthography2ipa looks up a word in the lexicon by its spelling before the mark stage of bifonia. So a row beats a mark of bifonia, and the row would give the wrong reading to the other word of the pair (gosto, the verb, in "Eu gosto"). A word that has a homograph gets no row. bifonia decides its reading in context. In this repository a word has a homograph when one of these holds:
+
+1. The word is in the homograph list of bifonia (`sources/bifonia_homographs.txt`, a copy of the word column of `bifonia/data/heterophonic_homographs.csv` at the commit that its first line names).
+2. The source prints two stressed-vowel heights for the word, or for the singular of a plural row. `sources/pt-PT/infopedia_two_heights.txt` lists the 88 Infopédia headwords with two readings that differ in the height of the stressed ⟨e⟩ or ⟨o⟩ (exegeta, termidor, bola, cor).
+3. The word is a stem-stressed present form of a verb, of any verb that has the form (coma is a form of comar and of comer), and the height of the stressed vowel of that form differs from the row, or Cunha & Cintra pp. 430-433 do not decide it (`lexicon_build.homograph_reason`). The verbs come from `sources/pt-PT/verb_infinitives.txt`: the Infopédia headwords in -ar and -er, and each row of the unified lexicon with the part of speech VERB and one of those endings, in any region. `sources/pt-PT/not_a_verb.tsv` lists the entries of that file that are no verb, with a reason for each, and the test ignores them. In a verb of the first conjugation the vowel is open, close for ⟨e⟩ before a palatal (ch, lh, j), and close in chegar and its compounds. Before ⟨x⟩ the pages do not decide. Before a nasal consonant letter (m, n, nh) the height is not decided, because the sources disagree for Portugal: Cunha & Cintra p. 431 give tomo and remo as close, p. 85 gives both heights, and Infopédia reads toma open. So a noun that is also such a form has no row (sono, pena, zona, tomo). In a verb of the second conjugation the vowel is close in the forms in -o, -a, -as and -am, and open in the forms in -e, -es and -em. Before a nasal the pages do not decide it. A form in -emos of a first-conjugation verb counts too.
+4. The row is a plural, and the plural word itself meets 1 or 3, or the word is a form of a verb and not the plural of a noun. The test lists these singulars: temo, demo, ver, for, perder (temos is a form of ter, not the plural of temo).
+
+The test knows the verbs in -ar and -er only. A stem-stressed form of a verb in -ir is not tested.
+
+The test `tests/test_homograph_rows.py` refuses a row of the input file that meets one of these. It also reads the rows that the packaged files hold; the words that meet the rule today are in `sources/homograph_rows_shipped.txt`. That list only shrinks. The file `sources/pt-PT/infopedia_singulars.tsv` holds the Infopédia reading of each singular that has a plural row and no row of its own (4,456 singulars). The guard of the plural rows reads the height of the singular from the row of the singular or from that file, and from no other place.
+
+### Stressed height
+
+124 rows. The word differs from the rules and the lexicon only in the height of the stressed ⟨e⟩ or ⟨o⟩, on the same stressed syllable (idioma [iˈdjomɐ], maratona [mɐɾɐˈtonɐ], erva [ˈɛɾvɐ]). The source is `stressed mid vowel: Infopédia`, and the URL is the Infopédia page of the word. The height of a stressed mid vowel is lexical (Cunha & Cintra p. 40), so the row stays when the rules change. Guard: the row equals the rules output except one vowel, the stressed one, and e and ɛ or o and ɔ swap. The rules for the height of a stressed vowel in plurals and verb forms are tracked in TigreGotico/orthography2ipa#3224.
+
+### Regular plurals
+
+4,537 rows. By the end of the plural: -ores 2,112, -as 884, -os 547 (a stressed e), -eres 527 (inflected infinitives), -es 222, -eses 139, -ezes 106. The plural of an Infopédia headword with a close stressed vowel takes that vowel, where the rules open it (sabor [sɐˈboɾ], sabores [sɐˈboɾɨʃ]; mesas, pessoas, meses). A plural has a row only when the rules output of its singular equals an Infopédia reading of the singular, or differs from it only in the height of the stressed ⟨e⟩ or ⟨o⟩. When the singular differs from Infopédia in another sound or in the place of the stress (indexador, variador, blazer), the plural has no row: the reading of the row would contradict its source outside the stressed vowel, and the word waits for the rule. The source is `regular plural of <singular>: Infopédia; rule pending in orthography2ipa`, with the URL of the singular. No grammar page is cited for this class. A row leaves the file when the rules read the word right (TigreGotico/orthography2ipa#3224). The Ciberdúvidas answer 35539 states for the e-words: «A regra não se aplica aos nomes e adjetivos que tenham e fechado no radical, o que significa que a vogal se mantém fechada mesmo no plural: … mês/meses, vez/vezes … modelo/modelos, selo/selos, termo/termos» (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-dos-plurais-de-mes-e-vez/35539).
+
+The plurals of -o words with a stressed [o] are not in the class, because their plural can open (ovos, portos). Guard: the word is the singular with s, with es after r or z, or with eses for -ês; the singular is not an -o word with a stressed [o]; the row equals the rules output of the plural except the stressed vowel, which has the height of the stressed vowel of the singular reading (a row, a singulars-file entry, a build entry or the rules).
+
+### The value of x
+
+271 rows, 247 of them with a changed vowel before the x. A word has a row only when each Infopédia reading of the word gives the same consonants (intoxicar and maximizar have two values of the x, and no row). The row changes the phones of the ⟨x⟩ ([ʃ] to [ks], [s], [z] or [ɡz]) and the vowel before it (conexão [kunɛkˈsɐ̃w̃], próximo [ˈpɾɔsimu]). The source is `value of x: Infopédia; rule pending in orthography2ipa`, with the URL of the word. The rule is TigreGotico/orthography2ipa#3223. Guard: only the phones of the x and the one vowel before it differ from the rules output, and the stress stays on the same vowel.
+
+### Initial ex
+
+129 rows. The initial ⟨e⟩ of an exame-type word is [i] (exame [iˈzɐmɨ], exigir). The source is `initial ex: Infopédia; rule pending in orthography2ipa`. The rule is TigreGotico/orthography2ipa#3225. Guard: only the initial vowel differs from the rules output, and it becomes [i].
+
+### Close stressed o
+
+8 rows. Cunha & Cintra list 36 nouns that keep the close [o] in the plural: the list is printed on p. 198 of the 7th edition of the *Nova Gramática do Português Contemporâneo*. The citations session read it on the page image. The Ciberdúvidas answer 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697) quotes the same list from p. 184 of the 1995 Lisbon edition, and the URL of the rows is that open copy. The sentence of the page is: «Note-se, porém, que muitos substantivos conservam no plural o o fechado do singular.» The source is `close stressed o: Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 198`. The class holds the plurals that the rules read open (colmos, gostos, morros) and the nouns and plurals that the rules read open in both numbers (repolho, restolho, rosto, subornos). It is a list and stays when the rules change. Guard: the word is a listed noun or its plural, and the row equals the rules output except the stressed vowel, which is [o].
+
+lobo and molho have a second sense with the open vowel (the lobe, the bundle), and the page notes that the two senses of molho keep their vowels in the plural. So lobo, molho and their plurals have no row. suborno is also a verb form with the open vowel, so only its plural has a row. bifonia marks both senses in context (`lôbo` and `lóbo`, `môlho` and `mólho`).
+
 ## Known limits
 
 Some exception citations support the class more weakly than the contract asks. Cunha & Cintra p. 40 show that the height of a stressed mid vowel is distinctive. They do not state that no ending predicts it. For an unstressed initial vowel, the cited pages state the class or a variation, and the reading of the word comes from Infopédia.

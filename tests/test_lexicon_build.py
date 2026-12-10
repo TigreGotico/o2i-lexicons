@@ -739,6 +739,11 @@ def test_pt_pt_has_no_nasal_closing_rule():
     assert lb.cited_rule_reason("fome", "ˈfɔmi", frozenset()) is not None
 
 
+def test_a_word_can_be_a_form_of_two_verbs():
+    assert lb.rhizotonic_verb_forms("coma", frozenset({"comar", "comer"})) == ["comar", "comer"]
+    assert lb.rhizotonic_verb_forms("mesa", frozenset({"comar"})) == []
+
+
 # Cunha & Cintra pp. 429-433 give the stem vowel of these verb forms.
 @pytest.mark.parametrize("word, headwords, infinitive", [
     ("rogo", {"rogar"}, "rogar"),        # lograr: rogo [ɔ]

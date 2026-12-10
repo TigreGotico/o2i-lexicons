@@ -426,6 +426,35 @@ def held_out_words(leads: list[Lead]) -> set[str]:
     return {w for lead in leads for w in lead.words}
 
 
+#: The end of the source of a row that waits for a rule of orthography2ipa.
+PT_PT_PENDING = "; rule pending in orthography2ipa"
+PT_PT_HEIGHT_SOURCE = "stressed mid vowel: Infopédia"
+#: Cunha & Cintra p. 198 (7th edition) list these nouns as keeping the close [o] in the plural;
+#: Ciberdúvidas 12697 quotes the list from p. 184 of the 1995 edition. The class holds each noun
+#: and its plural whose stressed vowel the rules read open.
+PT_PT_CLOSE_O_SOURCE = "close stressed o: Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 198"
+PT_PT_CLOSE_O_URL = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697"
+PT_PT_CLOSE_O_NOUNS = frozenset(
+    "acordo adorno bojo bolo cachorro coco colmo consolo dorso encosto engodo estojo ferrolho globo "
+    "golfo gosto lobo logro moço molho morro mosto namoro piloto piolho poldro polvo potro reboco repolho "
+    "restolho rolo rosto sopro suborno topo".split())
+PT_PT_PLURAL = re.compile(r"regular plural of (\S+): Infopédia" + re.escape(PT_PT_PENDING))
+
+
+def pt_pt_row_class(source: str) -> str:
+    """The class of a row of the pt-PT input, from its source."""
+    if source == PT_PT_HEIGHT_SOURCE:
+        return "stressed mid vowel"
+    if PT_PT_PLURAL.fullmatch(source):
+        return "regular plural"
+    if source == PT_PT_CLOSE_O_SOURCE:
+        return "close stressed o"
+    for cls in ("value of x", "initial ex"):
+        if source == f"{cls}: Infopédia{PT_PT_PENDING}":
+            return cls
+    raise ValueError(source)
+
+
 def write_lexicon(out_dir: Path, source: str, entries: dict[str, str],
                   meta: dict) -> tuple[Path, Path]:
     """Write ``<source>.tsv`` (sorted) and ``<source>.meta.json`` into *out_dir*."""
@@ -1060,9 +1089,10 @@ STEM_SPELLINGS = {
     "er": (("ç", "c"), ("j", "g")),
 }
 
-#: The last vowel letters of a stem, and the consonants after them. A stem
-#: can end in its vowel: voo, of voar.
-_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ]+)[^aeiouáéíóúâêôãõ]*$")
+#: The last vowel letter of a stem, and the consonants after it. A stem can
+#: end in its vowel: voo, of voar. The letter before it can be the u of qu or
+#: gu, or a vowel in hiatus: etiqueta, arieta, priora.
+_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ])[^aeiouáéíóúâêôãõ]*$")
 
 
 def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
@@ -1078,6 +1108,13 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
     (rogo, gosto), so a lexicon entry cannot stand for every use of the word.
     *headwords* holds the headwords of the source, the infinitives among them.
     """
+    return next(iter(rhizotonic_verb_forms(word, headwords)), None)
+
+
+def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
+    """Every infinitive of which *word* is a rhizotonic present form
+    (``rhizotonic_verb_form``): coma is a form of comar and of comer."""
+    found = []
     for infinitive, endings in RHIZOTONIC_ENDINGS:
         for ending in endings:
             stem = word[:-len(ending)]
@@ -1088,8 +1125,71 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
                               if stem.endswith(spelled)]
             for base in stems:
                 vowel = _STEM_VOWEL_RE.search(base)
-                if vowel and vowel[1] in ("e", "o") and base + infinitive in headwords:
-                    return base + infinitive
+                if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
+                        and base + infinitive not in found):
+                    found.append(base + infinitive)
+    return found
+
+
+#: The stressed stem vowel of a rhizotonic form, the consonants after it, and the
+#: ending. ⟨qu⟩ and ⟨gu⟩ before the ending spell a stem in c or g (toque, entregue).
+_VERB_ENDING_RE = re.compile(r"([eo])((?:qu|gu|[^aeiouáéíóúâêôãõ])*?)(?:u(?=e))?(?:as|am|es|em|o|a|e)$")
+
+
+def verb_form_height(word: str, infinitive: str) -> Optional[str]:
+    """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
+    *infinitive*, as Cunha & Cintra pp. 430-433 give it, or ``None`` when the pages do not decide.
+
+    In a first-conjugation verb the vowel is open, but close for ⟨e⟩ before a palatal
+    (ch, lh, j) and close in chegar and its compounds. In a second-conjugation verb it is
+    close in the forms in -o, -a, -as, -am and open in -e, -es, -em. Before a nasal
+    consonant letter and before ⟨x⟩ the height is not decided: for Portugal p. 431 gives
+    tomo and remo as close, p. 85 obs. 1 gives both heights, and Infopédia reads toma open.
+    """
+    match = _VERB_ENDING_RE.search(word)
+    if not match:
+        return None
+    vowel, consonants = match.groups()
+    if infinitive.endswith("ar"):
+        if consonants[:1] in ("m", "n"):
+            return None
+        if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
+            return "close"
+        if consonants == "x":    # [ʃ] or [ks]: the page names no ⟨x⟩ verb
+            return None
+        return "close" if infinitive.endswith("chegar") else "open"
+    if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
+        return "close" if re.search(r"(o|a|as|am)$", word) else "open"
+    return None
+
+
+HOMOGRAPH_REASONS = ("in the bifonia list", "verb form with another height",
+                     "verb form that the pages do not decide",
+                     "first person plural of a first-conjugation verb")
+
+
+def homograph_reason(word: str, ipa: str, bifonia: frozenset[str],
+                     infinitives: frozenset[str]) -> Optional[tuple[str, Optional[str]]]:
+    """``(reason, infinitive)`` when *word* has a homograph, or ``None``.
+
+    A word has a homograph when it is in the bifonia list, or it is the present
+    subjunctive in -emos of a first-conjugation verb, or it is a rhizotonic
+    present form of a verb and the row's stressed mid vowel has another height than
+    the form of the verb (``verb_form_height``) or the pages do not decide it.
+    """
+    if word in bifonia:
+        return HOMOGRAPH_REASONS[0], None
+    if word.endswith("emos") and word[:-4] + "ar" in infinitives:
+        return HOMOGRAPH_REASONS[3], word[:-4] + "ar"
+    vowel = stressed_vowel(ipa)
+    if vowel not in ("e", "ɛ", "o", "ɔ"):
+        return None
+    for infinitive in rhizotonic_verb_forms(word, infinitives):
+        height = verb_form_height(word, infinitive)
+        if height is None:
+            return HOMOGRAPH_REASONS[2], infinitive
+        if height != ("close" if vowel in ("e", "o") else "open"):
+            return HOMOGRAPH_REASONS[1], infinitive
     return None
 
 

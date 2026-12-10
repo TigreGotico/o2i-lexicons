@@ -21,6 +21,11 @@ wrong, because the spelling does give its reading. The check lists it and
 exits 1, also with ``--write``, and never removes it: a person decides where
 the word goes.
 
+A pt-PT input row whose source ends in "rule pending in orthography2ipa" is an
+exception that waits for a rule. When the rules read it right, it is stale like
+a patch: ``--write`` removes it from the file, the sidecar and
+``sources/pt-PT/infopedia_rows.tsv``. A row of another class stays an exception.
+
 An entry whose word the spec's ``word_exceptions`` hold never applies, because
 the spec wins over a lexicon. The check lists such a shadowed entry as it lists
 a stale one: ``--write`` removes a shadowed patch, and a shadowed exception
@@ -33,9 +38,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+INPUT_ROWS = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 # The checkout goes on the path before any import of o2i_lexicons, which
 # lexicon_build makes, so an installed copy cannot take its place.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
@@ -89,6 +96,19 @@ def shadowed_entries(code: str, entries: dict[str, str]) -> list[str]:
     return sorted(w for w in entries if w in exceptions)
 
 
+def waiting_rows(meta: dict) -> set[str]:
+    """The words of the sidecar's input rows that wait for a rule of orthography2ipa."""
+    return {w for w, source in meta.get("infopedia_rows", {}).get("rows", {}).items()
+            if source.endswith(lb.PT_PT_PENDING)}
+
+
+def drop_input_rows(words: set[str]) -> None:
+    """Remove the rows of *words* from the pt-PT input, so that a merge does not add them again."""
+    lines = INPUT_ROWS.read_text(encoding="utf-8").splitlines(keepends=True)
+    INPUT_ROWS.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
+                          encoding="utf-8")
+
+
 def forget(meta: dict, words: list[str]) -> None:
     """Remove from the sidecar *meta* each record of *words*."""
     for word in words:
@@ -103,6 +123,12 @@ def forget(meta: dict, words: list[str]) -> None:
             del rows["rows"][word]
         rows["count"] = len(rows["rows"])
         rows["pruned"] = sorted({*rows.get("pruned", ()), *gone})
+    rows = meta.get("infopedia_rows")
+    if rows:
+        for word in [w for w in words if w in rows["rows"]]:
+            del rows["rows"][word]
+        rows["count"] = len(rows["rows"])
+        rows["classes"] = dict(Counter(lb.pt_pt_row_class(s) for s in rows["rows"].values()))
     if "wiktionary_readings" in meta:
         meta["wiktionary_readings"] = [w for w in meta["wiktionary_readings"] if w not in words]
 
@@ -121,6 +147,7 @@ def main(argv=None) -> int:
     report = {"o2i_version": VERSION_STR, "codes": {}}
     files = {"exception": (o2i_lexicons.tsv_path, o2i_lexicons.meta_path),
              "patch": (o2i_lexicons.patch_tsv_path, o2i_lexicons.patch_meta_path)}
+    droppable = blocking = 0
     for kind, (tsv_of, meta_of) in files.items():
         for code in o2i_lexicons.available_codes(kind):
             tsv = tsv_of(code)
@@ -135,11 +162,16 @@ def main(argv=None) -> int:
                   f"word_exceptions")
             for word in stale + shadowed:
                 print(f"  {word}\t{entries[word]}")
-            removed = sorted({*stale, *shadowed})
-            if kind == "patch" and args.write and removed:
+            waiting = waiting_rows(meta)
+            removed = sorted(w for w in {*stale, *shadowed} if kind == "patch" or w in waiting)
+            droppable += len(removed)
+            blocking += len(stale) + len(shadowed) - len(removed)
+            if args.write and removed:
                 for word in removed:
                     del entries[word]
                 forget(meta, removed)
+                if waiting:
+                    drop_input_rows(set(removed) & waiting)
                 meta["o2i_version"] = VERSION_STR
                 written = lb.write_lexicon(tsv.parent, tsv.stem, entries, meta)
                 problems = written_problems(*written, code, kind)
@@ -149,13 +181,10 @@ def main(argv=None) -> int:
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                encoding="utf-8")
-    stale = {kind: sum(len(c[kind]["stale"]) + len(c[kind]["shadowed"])
-                       for c in report["codes"].values() if kind in c)
-             for kind in files}
-    if stale["exception"]:
-        print(f"{stale['exception']} exceptions are right under the rules or shadowed by the "
+    if blocking:
+        print(f"{blocking} exceptions are right under the rules or shadowed by the "
               f"spec, so their class is wrong; move each one by hand")
-    return 1 if stale["exception"] or (stale["patch"] and not args.write) else 0
+    return 1 if blocking or (droppable and not args.write) else 0
 
 
 if __name__ == "__main__":
