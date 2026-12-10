@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.8a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.7a1...0.8.8a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): remove the rows that orthography2ipa 9.1.10a2 reads right [\#132](https://github.com/TigreGotico/o2i-lexicons/pull/132) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.7a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.7a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.6a1...0.8.7a1)
