@@ -7,12 +7,17 @@ pt-BR	exception	boxes
 pt-BR	exception	complexa
 pt-BR	exception	complexas
 pt-BR	exception	complexo
+pt-BR	exception	esmola
+pt-BR	exception	esmolas
 pt-BR	exception	filoxera
 pt-BR	exception	flecha
 pt-BR	exception	flechas
 pt-BR	exception	inveja
 pt-BR	exception	oxidemos
 pt-BR	exception	paradoxo
+pt-BR	exception	prova
+pt-BR	exception	provas
+pt-BR	exception	quero
 pt-BR	exception	reta
 pt-BR	exception	reto
 pt-BR	exception	sexas

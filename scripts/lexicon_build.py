@@ -1108,6 +1108,13 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
     (rogo, gosto), so a lexicon entry cannot stand for every use of the word.
     *headwords* holds the headwords of the source, the infinitives among them.
     """
+    return next(iter(rhizotonic_verb_forms(word, headwords)), None)
+
+
+def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
+    """Every infinitive of which *word* is a rhizotonic present form
+    (``rhizotonic_verb_form``): coma is a form of comar and of comer."""
+    found = []
     for infinitive, endings in RHIZOTONIC_ENDINGS:
         for ending in endings:
             stem = word[:-len(ending)]
@@ -1118,9 +1125,10 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
                               if stem.endswith(spelled)]
             for base in stems:
                 vowel = _STEM_VOWEL_RE.search(base)
-                if vowel and vowel[1] in ("e", "o") and base + infinitive in headwords:
-                    return base + infinitive
-    return None
+                if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
+                        and base + infinitive not in found):
+                    found.append(base + infinitive)
+    return found
 
 
 #: The stressed stem vowel of a rhizotonic form, the consonants after it, and the
@@ -1172,15 +1180,15 @@ def homograph_reason(word: str, ipa: str, bifonia: frozenset[str],
         return HOMOGRAPH_REASONS[0], None
     if word.endswith("emos") and word[:-4] + "ar" in infinitives:
         return HOMOGRAPH_REASONS[3], word[:-4] + "ar"
-    infinitive = rhizotonic_verb_form(word, infinitives)
     vowel = stressed_vowel(ipa)
-    if infinitive is None or vowel not in ("e", "ɛ", "o", "ɔ"):
+    if vowel not in ("e", "ɛ", "o", "ɔ"):
         return None
-    height = verb_form_height(word, infinitive)
-    if height is None:
-        return HOMOGRAPH_REASONS[2], infinitive
-    if height != ("close" if vowel in ("e", "o") else "open"):
-        return HOMOGRAPH_REASONS[1], infinitive
+    for infinitive in rhizotonic_verb_forms(word, infinitives):
+        height = verb_form_height(word, infinitive)
+        if height is None:
+            return HOMOGRAPH_REASONS[2], infinitive
+        if height != ("close" if vowel in ("e", "o") else "open"):
+            return HOMOGRAPH_REASONS[1], infinitive
     return None
 
 

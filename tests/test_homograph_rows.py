@@ -31,6 +31,8 @@ def lines(path):
 
 
 BIFONIA = frozenset(lines(SOURCES / "bifonia_homographs.txt"))
+#: The Infopédia headwords with two readings that differ in the height of the stressed e or o.
+TWO_HEIGHTS = frozenset(lines(SOURCES / "pt-PT" / "infopedia_two_heights.txt"))
 NOT_A_VERB = {line.split("\t")[0] for line in lines(SOURCES / "pt-PT" / "not_a_verb.tsv")}
 INFINITIVES = frozenset(lines(SOURCES / "pt-PT" / "verb_infinitives.txt")) - NOT_A_VERB
 
@@ -44,6 +46,8 @@ def input_problem(word, ipa, source):
     if word in WITHDRAWN:
         return "withdrawn"
     plural = lb.PT_PT_PLURAL.fullmatch(source)
+    if (plural.group(1) if plural else word) in TWO_HEIGHTS:
+        return "two heights in the source"
     if plural and plural.group(1) in NOT_A_NOUN_SINGULAR:
         return "plural of a verb form"
     return reason(word, ipa)
@@ -68,6 +72,10 @@ def test_the_pt_pt_input_has_no_word_with_a_homograph():
      "verb form with another height"),
     ("priora", "pɾiˈoɾɐ", "stressed mid vowel: Infopédia", "verb form with another height"),
     ("testo", "ˈteʃtu", "stressed mid vowel: Infopédia", "verb form with another height"),
+    ("coma", "ˈkomɐ", "stressed mid vowel: Infopédia", "verb form that the pages do not decide"),
+    ("exegeta", "izɨˈʒɛtɐ", "initial ex: Infopédia; rule pending in orthography2ipa", "two heights in the source"),
+    ("termidores", "tɨɾmiˈdoɾɨʃ", "regular plural of termidor: Infopédia; rule pending in orthography2ipa",
+     "two heights in the source"),
     ("temos", "ˈtemuʃ", "regular plural of temo: Infopédia; rule pending in orthography2ipa",
      "plural of a verb form"),
     ("lobo", "ˈlobu", lb.PT_PT_CLOSE_O_SOURCE, "withdrawn"),
