@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.9.0a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.8a1...0.9.0a1)
+
+**Merged pull requests:**
+
+- feat\(pt-PT\): Infopédia rows for stressed height, regular plurals, x and initial ex [\#127](https://github.com/TigreGotico/o2i-lexicons/pull/127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.8a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.7a1...0.8.8a1)
