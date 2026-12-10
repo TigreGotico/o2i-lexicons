@@ -82,6 +82,8 @@
   "prints": "lead: pt-BR English loan spelling; regular plural of print gives the reading; it prints /ˈpɾĩ.t͡ʃi/, /ˈpɾĩt͡ʃ/",
   "puderam": "lead: the stem vowel of a pt-BR preterite or imperfect form",
   "querem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
+  "quilowatt": "lead: pt-BR English loan spelling; en.wiktionary revision 92099475 gives the reading; it prints /ki.loˈwɔ.t͡ʃi/",
+  "quilowatts": "lead: pt-BR English loan spelling; regular plural of quilowatt gives the reading; it prints /ki.loˈwɔ.t͡ʃi/",
   "selfie": "lead: pt-BR English loan spelling; en.wiktionary revision 95632139 gives the reading; it prints /ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
   "selfies": "lead: pt-BR English loan spelling; regular plural of selfie gives the reading; it prints /ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
   "sexy": "lead: pt-BR English loan spelling; NILC gives the reading",
@@ -115,12 +117,14 @@
   "videogame": "lead: pt-BR English loan spelling; en.wiktionary revision 92193576 gives the reading; it prints /ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
   "videogames": "lead: pt-BR English loan spelling; regular plural of videogame gives the reading; it prints /ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
   "volte": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
-  "votem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form"
+  "votem": "Cunha & Cintra pp. 429-433: the stem vowel of a rhizotonic verb form",
+  "watt": "lead: pt-BR English loan spelling; en.wiktionary revision 93116454 gives the reading; it prints /ˈwɔ.t͡ʃi/, /ˈwɔt͡ʃ/, /ˈwa.t͡ʃi/, /ˈwat͡ʃ/, /ˈva.t͡ʃi/, /ˈvat͡ʃ/",
+  "watts": "lead: pt-BR English loan spelling; regular plural of watt gives the reading; it prints /ˈwɔ.t͡ʃi/, /ˈwɔt͡ʃ/, /ˈwa.t͡ʃi/, /ˈwat͡ʃ/, /ˈva.t͡ʃi/, /ˈvat͡ʃ/"
  },
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 90,
+  "count": 94,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
@@ -437,6 +441,16 @@
     "source": "regular plural of print",
     "url": "https://en.wiktionary.org/w/index.php?title=print&oldid=95819970"
    },
+   "quilowatt": {
+    "printed": "/ki.loˈwɔ.t͡ʃi/",
+    "source": "en.wiktionary revision 92099475",
+    "url": "https://en.wiktionary.org/w/index.php?title=quilowatt&oldid=92099475"
+   },
+   "quilowatts": {
+    "printed": "/ki.loˈwɔ.t͡ʃi/",
+    "source": "regular plural of quilowatt",
+    "url": "https://en.wiktionary.org/w/index.php?title=quilowatt&oldid=92099475"
+   },
    "selfie": {
     "printed": "/ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
     "source": "en.wiktionary revision 95632139",
@@ -571,6 +585,16 @@
     "printed": "/ˌvi.de.oˈɡej.mi/ [ˌvi.de.oˈɡeɪ̯.mi], /ˌvi.d͡ʒi.oˈɡej.mi/ [ˌvi.d͡ʒi.oˈɡeɪ̯.mi], (faster) /ˌvi.d͡ʒjoˈɡej.mi/ [ˌvi.d͡ʒjoˈɡeɪ̯.mi]",
     "source": "regular plural of videogame",
     "url": "https://en.wiktionary.org/w/index.php?title=videogame&oldid=92193576"
+   },
+   "watt": {
+    "printed": "/ˈwɔ.t͡ʃi/, /ˈwɔt͡ʃ/, /ˈwa.t͡ʃi/, /ˈwat͡ʃ/, /ˈva.t͡ʃi/, /ˈvat͡ʃ/",
+    "source": "en.wiktionary revision 93116454",
+    "url": "https://en.wiktionary.org/w/index.php?title=watt&oldid=93116454"
+   },
+   "watts": {
+    "printed": "/ˈwɔ.t͡ʃi/, /ˈwɔt͡ʃ/, /ˈwa.t͡ʃi/, /ˈwat͡ʃ/, /ˈva.t͡ʃi/, /ˈvat͡ʃ/",
+    "source": "regular plural of watt",
+    "url": "https://en.wiktionary.org/w/index.php?title=watt&oldid=93116454"
    }
   },
   "rule": "the Brazil line of the hand-written pt-IPA respelling in the en.wiktionary entry prints the readings; the entry takes the first printed reading that fits the pt-BR spec shapes (an affricate is followed by [i], a loan with initial s+consonant takes the prothetic vowel, no coda [ʃ]), writes the strong rhotic [ʁ] only word-initially and the coda rhotic as [ɾ], and drops the syllable dots; the merge drops the secondary stress mark; a row whose source is 'maintainer decision' is a reading that the maintainer fixed, with no printed source; a row whose source is 'regular plural of <word>' is the row of that word with s added to the word and to the reading, and it carries the URL and the printed string of that row"
@@ -660,6 +684,8 @@
   "prints": "unclassified",
   "puderam": "unclassified",
   "querem": "unclassified",
+  "quilowatt": "loanword",
+  "quilowatts": "loanword",
   "selfie": "unclassified",
   "selfies": "unclassified",
   "sexy": "loanword",
@@ -693,7 +719,9 @@
   "videogame": "unclassified",
   "videogames": "unclassified",
   "volte": "unclassified",
-  "votem": "unclassified"
+  "votem": "unclassified",
+  "watt": "loanword",
+  "watts": "loanword"
  },
  "source": "nilc",
  "source_url": "https://github.com/dash219/aeiouado_g2p/blob/92055ad7844ad7713bc115db4e6baec071ce7a9b/etc/unitex_sample_transcribed.txt",
