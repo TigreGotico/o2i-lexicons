@@ -33,15 +33,35 @@ FORMS = {
     "posso": "ˈpɔsu",
     "novos": "ˈnɔvus",
     "olhos": "ˈɔʎus",
+    # a final r keeps its tap: the rules read tiver t͡ʃiˈveɾ, redor ʁeˈdoɾ
+    "tiver": "t͡ʃiˈvɛɾ",
+    "quiser": "kiˈzɛɾ",
+    "estiver": "ist͡ʃiˈvɛɾ",
+    "redor": "ʁeˈdɔɾ",
 }
 # The regular plural of a row is that row with s.
 N_PLURALS = 189
-N_FORMS = 112
+N_FORMS = 120
 PLURALS = {
     "portas": "ˈpɔɾtɐs",
     "festas": "ˈfɛstɐs",
     "horas": "ˈɔɾɐs",
     "abertos": "aˈbɛɾtus",
+}
+# A rhizotonic present form of a first-conjugation verb with a written e in the stem:
+# Cunha & Cintra p. 429 «levo, levas, leva e levam, com e semiaberto [ɛ]», p. 431
+# «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical».
+# The rules read conecte koˈnekit͡ʃi and afeta aˈfetɐ.
+N_RHIZOTONIC = 53
+RHIZOTONIC = {
+    "conecte": "koˈnɛkit͡ʃi",
+    "conecta": "koˈnɛkitɐ",
+    "desconectem": "deskoˈnɛkitẽj̃",
+    "detectam": "deˈtɛkitɐ̃w̃",
+    "injete": "ĩˈʒɛt͡ʃi",
+    "afeta": "aˈfɛtɐ",
+    "objetas": "obiˈʒɛtɐs",
+    "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
 CLOSE_CONTROLS = ("bolo", "medo")
@@ -77,6 +97,51 @@ def test_a_form_row_names_the_revision_of_its_en_wiktionary_page():
         assert bl.OPEN_VOWEL_REVISION.fullmatch(rows[word][1].removesuffix(", NILC")), word
 
 
+def test_rhizotonic_forms_get_the_open_vowel():
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in RHIZOTONIC} == RHIZOTONIC
+    # colete is also the noun, with the close vowel, so the verb form has no row
+    assert lexicon.get("colete") is None and lexicon.get("coletes") is None
+
+
+def test_a_rhizotonic_row_is_a_form_of_its_verb_with_only_the_height_changed():
+    rows = bl.read_open_vowels(INPUT)
+    forms = {w: row for w, row in rows.items() if row[1].startswith("rhizotonic")}
+    assert len(forms) == N_RHIZOTONIC
+    for word, (ipa, sources) in forms.items():
+        stem = bl.OPEN_VOWEL_RHIZOTONIC.fullmatch(sources).group(1)
+        assert word in {stem + ending for ending in bl.RHIZOTONIC_ENDINGS}
+        assert ipa.replace("ɛ", "e") == bl.pt_br_rules().transcribe(word) and ipa.count("ɛ") == 1
+
+
+@pytest.mark.parametrize("row", [
+    "chego\tˈʃɛɡu\trhizotonic form of chegar; Cunha & Cintra p. 431",        # p. 431, Observações 2
+    "aconchego\takõˈʃɛɡu\trhizotonic form of aconchegar; Cunha & Cintra p. 431",
+    "fecho\tˈfɛʃu\trhizotonic form of fechar; Cunha & Cintra p. 431",        # a palatal follows
+    "desejo\tdeˈzɛʒu\trhizotonic form of desejar; Cunha & Cintra p. 431",
+    "remo\tˈʁɛmu\trhizotonic form of remar; Cunha & Cintra p. 431",          # a nasal follows
+    "tento\tˈtɛ̃tu\trhizotonic form of tentar; Cunha & Cintra p. 431",
+    "cheiro\tˈʃɛjɾu\trhizotonic form of cheirar; Cunha & Cintra p. 431",     # the diphthong ei
+    "seco\tˈsɛku\trhizotonic form of secar; Cunha & Cintra p. 431",          # seque: the stem changes its spelling
+    "levamos\tleˈvɐ̃mus\trhizotonic form of levar; Cunha & Cintra p. 431",   # not a rhizotonic form
+    "levo\tˈlɛvo\trhizotonic form of levar; Cunha & Cintra p. 431",          # another reading
+    "logo\tˈlɔɡu\trhizotonic form of logar; Cunha & Cintra p. 431",          # the stem vowel is o
+    "bebo\tˈbɛbu\trhizotonic form of beber; Cunha & Cintra p. 431",          # not the first conjugation
+    "levo\tˈlɛvu\trhizotonic form of levar",                                # no page
+])
+def test_a_row_that_is_not_a_rhizotonic_form_with_the_open_vowel_stops_the_read(tmp_path, row):
+    path = tmp_path / "open_vowels.tsv"
+    path.write_text("word\tipa\tsources\n" + row + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="not a rhizotonic form"):
+        bl.read_open_vowels(path)
+
+
+def test_a_rhizotonic_row_of_a_verb_like_levar_reads(tmp_path):
+    path = tmp_path / "open_vowels.tsv"
+    path.write_text("word\tipa\tsources\nlevo\tˈlɛvu\trhizotonic form of levar; Cunha & Cintra p. 431\n", encoding="utf-8")
+    assert bl.read_open_vowels(path) == {"levo": ("ˈlɛvu", "rhizotonic form of levar; Cunha & Cintra p. 431")}
+
+
 def test_a_plural_row_is_its_singular_row_with_s():
     rows = bl.read_open_vowels(INPUT)
     plurals = {w: row for w, row in rows.items() if row[1].startswith(bl.OPEN_VOWEL_PLURAL)}
@@ -108,6 +173,7 @@ def test_the_sidecar_counts_each_source_by_its_name():
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
     assert agreed["regular plural"] == N_PLURALS
     assert agreed["en.wiktionary"] == N_FORMS
+    assert agreed["rhizotonic form"] == N_RHIZOTONIC
     assert not [name for name in agreed if "revision" in name or name.startswith("regular plural of")]
 
 
@@ -125,7 +191,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     entries = packaged_rows()
     meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
     rows = bl.read_open_vowels(INPUT)
-    assert len(rows) == 530
+    assert len(rows) == 591
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
     assert {w: entries[w] for w in OPEN} == OPEN
     bl.without_open_vowels(entries, meta)
@@ -134,7 +200,7 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
-    assert meta["open_vowel_rows"]["count"] == 530
+    assert meta["open_vowel_rows"]["count"] == 591
     assert "--open-vowels open_vowels.tsv" in meta["build_command"]
 
 
@@ -161,9 +227,9 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     bl.rewrite_open_vowels(tmp_path, PATCHES, tmp_path / "open_vowels.tsv")
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert len(entries) == 70 + 529
+    assert len(entries) == 70 + 590
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
-    assert meta["open_vowel_rows"]["count"] == 529 and "pode" not in meta["open_vowel_rows"]["rows"]
+    assert meta["open_vowel_rows"]["count"] == 590 and "pode" not in meta["open_vowel_rows"]["rows"]
 
 
 def test_merge_refuses_a_word_that_the_patch_file_holds():

@@ -747,13 +747,16 @@ OPEN_VOWEL_RULE = ('a non-Portal source gives positive evidence of the open vowe
                    'and no non-Portal source disagrees; Michaelis alone never supplies a row; an inflected '
                    'form, which Michaelis does not list, has the open vowel in every Brazil reading of its '
                    'en.wiktionary entry and in NILC; a row whose source is "regular plural of <word>" is '
-                   'the row of that word with s added to the word and to the reading; the IPA is the o2i '
-                   'rules output with the stressed vowel set to the agreed height')
+                   'the row of that word with s added to the word and to the reading; a row whose source is '
+                   '"rhizotonic form of <verb>; Cunha & Cintra p. 431" is a rhizotonic present form of a '
+                   'first-conjugation verb with a written e in the stem, which the grammar gives as [ɛ]; '
+                   'the IPA is the o2i rules output with the stressed vowel set to the agreed height')
 OPEN_VOWEL_SOURCES = {
     "michaelis": "TigreGotico/michaelis-brazilian-portuguese-transcriptions, raw/entries.jsonl at d8e5e0e4; heights read from TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
     "en.wiktionary": "the Brazil line of the pt-IPA respelling in the en.wiktionary entry of the word, at the revision that the row names",
     "nilc": "dash219/aeiouado_g2p etc/unitex_sample_transcribed.txt at 92055ad7844ad7713bc115db4e6baec071ce7a9b",
     "pt.wiktionary": "the pt-BR rows of TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba",
+    "cunha_cintra": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 429-431: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429); «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical, a menos que esta vogal» is in the diphthong ei, or a nasal or a palatal consonant follows it (p. 431, Observações 1); chegar keeps [e] (p. 431, Observações 2)",
     "volp": "ABL VOLP queries saved as abl-volp-timbre-top500-queries.jsonl and abl-volp-timbre-x-probe-queries.jsonl in Papers/Languages/Portuguese/Orthography and Dictionaries"
 }
 
@@ -777,13 +780,38 @@ LOANWORD_RULE = ("the Brazil line of the hand-written pt-IPA respelling in the e
 
 OPEN_VOWEL_PLURAL = "regular plural of "
 OPEN_VOWEL_REVISION = re.compile(r"en\.wiktionary revision \d+")
+OPEN_VOWEL_RHIZOTONIC = re.compile(r"rhizotonic form of (\w+)ar; Cunha & Cintra p\. 431")
+#: Cunha & Cintra p. 431: the stem ⟨e⟩ is open unless it is in ⟨ei⟩ or a nasal or a
+#: palatal consonant follows, and chegar keeps [e]. A stem in ⟨c ç g⟩ changes its
+#: spelling in the subjunctive, so the reader refuses it.
+RHIZOTONIC_STEM = re.compile(r"e(?![mn]|ch|lh|[jx])[b-df-hj-np-tv-z]*[bdfhj-np-tv-z]")
+RHIZOTONIC_ENDINGS = ("o", "as", "a", "am", "e", "es", "em")
+
+
+@functools.cache
+def pt_br_rules() -> orthography2ipa.G2P:
+    return orthography2ipa.G2P("pt-BR", expose_ambiguous_endings=False,
+                               pipeline=orthography2ipa.Pipeline(lexicon={}))
+
+
+def is_rhizotonic_row(word: str, ipa: str, stem: str) -> bool:
+    """True when *word* is a rhizotonic present form of the verb *stem* + ar that the
+    grammar gives as [ɛ], and *ipa* is the rules reading with its stressed [e] as [ɛ]."""
+    last_e = stem.rfind("e")
+    if (last_e < 0 or not RHIZOTONIC_STEM.fullmatch(stem, last_e) or stem.endswith("cheg")
+            or word not in {stem + ending for ending in RHIZOTONIC_ENDINGS}):
+        return False
+    rules = pt_br_rules().transcribe(word)
+    stressed = rules.find("e", rules.find("ˈ"))
+    return "ˈ" in rules and stressed >= 0 and ipa == rules[:stressed] + "ɛ" + rules[stressed + 1:]
 
 
 def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
     """The rows of the open-vowel input as ``{word: (reading, sources)}``.
 
     A row with the source ``regular plural of <word>`` is the row of that
-    word with ``s`` added to the word and to the reading.
+    word with ``s`` added to the word and to the reading. A row with the source
+    ``rhizotonic form of <verb>; Cunha & Cintra p. 431`` passes ``is_rhizotonic_row``.
     """
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
     words = [word for word, _, _ in rows]
@@ -798,6 +826,9 @@ def read_open_vowels(path: Path) -> dict[str, tuple[str, str]]:
             if (word != singular + "s" or base is None or base[1].startswith(OPEN_VOWEL_PLURAL)
                     or ipa != base[0] + "s"):
                 raise SystemExit(f"{path}: the row of {word} is not the row of {singular} with s")
+        verb = OPEN_VOWEL_RHIZOTONIC.fullmatch(sources)
+        if sources.startswith("rhizotonic") and not (verb and is_rhizotonic_row(word, ipa, verb.group(1))):
+            raise SystemExit(f"{path}: the row of {word} is not a rhizotonic form with the open vowel: {sources}")
     return by_word
 
 
@@ -805,6 +836,8 @@ def open_vowel_source_names(sources: str) -> list[str]:
     """The source names of a row, without the revision or the singular that the row names."""
     if sources.startswith(OPEN_VOWEL_PLURAL):
         return ["regular plural"]
+    if OPEN_VOWEL_RHIZOTONIC.fullmatch(sources):
+        return ["rhizotonic form"]
     return [OPEN_VOWEL_REVISION.sub("en.wiktionary", s) for s in sources.split(", ")]
 
 
