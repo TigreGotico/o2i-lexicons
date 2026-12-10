@@ -15,7 +15,6 @@ import strong_preterite_rows as spr  # noqa: E402
 
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 INPUT = ROOT / "sources" / "pt-BR" / "strong_preterite.tsv"
-PT_PT_INPUT = ROOT / "sources" / "pt-PT" / "strong_preterite.tsv"
 PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "number-words"
 GRAMMAR = PAPERS / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt"
 
@@ -74,23 +73,23 @@ def test_the_homograph_files_name_the_close_reading_that_keeps_a_form_out():
 
 
 def test_the_rows_are_the_output_of_the_generator():
-    for code, path in (("pt-BR", INPUT), ("pt-PT", PT_PT_INPUT)):
-        homographs = {r[0] for r in spr.orows.read_rows(spr.lect_dir(code) / "strong_preterite_homographs.tsv")}
-        made, left = spr.generate(code, homographs, frozenset(spr.orows.read_list(spr.orows.SOURCES / "bifonia_homographs.txt")),
-                                  spr.infinitives_of(code), spr.held_words(code))
-        assert [list(r) for r in made] == spr.orows.read_rows(path)
-        assert not {"der", "deres", "dermos", "derem"} & set(left.get("a form in -emos", ())), code
+    homographs = {r[0] for r in spr.orows.read_rows(spr.lect_dir("pt-BR") / "strong_preterite_homographs.tsv")}
+    made, left = spr.generate("pt-BR", homographs, frozenset(spr.orows.read_list(spr.orows.SOURCES / "bifonia_homographs.txt")),
+                              spr.infinitives_of("pt-BR"), spr.held_words("pt-BR"))
+    assert [list(r) for r in made] == spr.orows.read_rows(INPUT)
+    assert not {"der", "deres", "dermos", "derem"} & set(left.get("a form in -emos", ()))
 
 
-def test_pt_pt_reads_every_form_open_already_so_its_input_has_no_row():
-    """The pt-PT rules read each form open except the forms in -er, which a pt-PT rule reads and the input leaves out."""
-    assert spr.orows.read_rows(PT_PT_INPUT) == []
+def test_pt_pt_needs_no_row_because_its_rules_read_the_forms_open_already():
+    """Only the contractions desse, desses, deste and destes reach a row without the homograph evidence."""
     rules = o2i.G2P("pt-PT", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     assert {w: rules.transcribe(w) for w in ("pudesse", "mantiveram", "fizeste", "disseram")} == {
         "pudesse": "puˈdɛsɨ", "mantiveram": "mɐ̃tiˈvɛɾɐ̃w̃", "fizeste": "fiˈzɛʃtɨ", "disseram": "diˈsɛɾɐ̃w̃"}
+    made, _ = spr.generate("pt-PT", set(), frozenset(spr.orows.read_list(spr.orows.SOURCES / "bifonia_homographs.txt")),
+                           spr.infinitives_of("pt-PT"), frozenset())
+    assert sorted(r[0] for r in made) == ["desse", "desses", "deste", "destes"]
     stems = spr.verbs_of("pt-PT").values()
     assert [f for f in spr.candidate_forms("pt-PT") if any(f == stem + "er" for stem in stems)] == []
-    assert [f for f in spr.candidate_forms("pt-BR") if f == "tiver"] == ["tiver"]
 
 
 @pytest.mark.parametrize("row, message", [

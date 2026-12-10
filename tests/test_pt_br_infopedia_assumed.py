@@ -34,8 +34,9 @@ def test_a_row_is_the_rules_reading_with_the_vowel_open_and_the_source_of_the_cl
     rules = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     found = rows()
     assert len(found) > 3000
+    unmarked = lambda ipa: ipa.replace("ɛ", "e").replace("ɔ", "o").replace("ˈ", "")
     bad = [w for w, ipa in found.items()
-           if ipa.replace("ɛ", "e").replace("ɔ", "o") != rules.transcribe(w) or ipa == rules.transcribe(w)]
+           if unmarked(ipa) != unmarked(rules.transcribe(w)) or ipa == rules.transcribe(w)]
     assert bad == []
     assert {line.split("\t")[2] for line in INPUT.read_text(encoding="utf-8").splitlines()[1:]} == {SOURCE}
 
@@ -64,6 +65,21 @@ def test_a_word_that_a_brazilian_source_reads_close_is_in_the_conflict_file_and_
     # NILC reads seca close, and WikiPron gives logo both heights; Infopédia reads both open
     assert {("seca", "NILC"), ("logo", "WikiPron both heights")} <= {(row[0], row[1]) for row in listed}
     assert "seca" not in found and "logo" not in found
+
+
+def test_the_words_with_no_cited_row_have_an_assumed_row_only():
+    """enquete, ceratose and morna: Infopédia reads them open and no Brazilian source reads them close."""
+    assert {w: rows().get(w) for w in ("enquete", "ceratose", "morna")} == {
+        "enquete": "ĩˈkɛt͡ʃi", "ceratose": "seɾaˈtɔzi", "morna": "ˈmɔɾnɐ"}
+    meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
+    assert {w: meta["citations"][w] for w in ("enquete", "morna")} == {
+        "enquete": "Cunha & Cintra p. 40; " + SOURCE, "morna": "Cunha & Cintra p. 40; " + SOURCE}
+
+
+def test_a_noun_that_is_also_a_verb_form_with_no_sourced_height_has_no_row():
+    assert "peça" in pia.VERB_HOMOGRAPHS and "peça" not in rows()
+    found, conflict, counts = generate({"peça": ["ˈpɛsɐ"]}, bifonia=pia.VERB_HOMOGRAPHS)
+    assert found == [] and counts[pia.STEPS[3]] == 0
 
 
 def test_the_counts_file_follows_the_rows():

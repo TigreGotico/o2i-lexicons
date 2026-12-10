@@ -48,7 +48,7 @@ FORMS = {
 N_FORMS = 119
 # A headword that NILC and pt.wiktionary lack: Michaelis and every Brazil reading of its
 # en.wiktionary entry print the open vowel. The rules read correto koˈʁetu, direto d͡ʒiˈɾetu.
-N_HEADWORDS = 41
+N_HEADWORDS = 40
 HEADWORDS = {
     "correto": "koˈʁɛtu",
     "direto": "d͡ʒiˈɾɛtu",
@@ -93,7 +93,18 @@ RHIZOTONIC = {
     "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
-CLOSE_CONTROLS = ("bolo", "medo")
+# enquete, ceratose and morna have no cited row, and only an assumed row (test_pt_br_infopedia_assumed.py).
+# peça is also the subjunctive of pedir, whose height has no source; meta, logo, jogo and percebe are not rows.
+CLOSE_CONTROLS = ("bolo", "medo", "peça", "peças", "meta", "logo", "jogo", "percebe",
+                  "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
+# The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
+GROUP_ONE = {
+    "senhora": "sẽˈɲɔɾɐ", "dezenove": "dezeˈnɔvi", "dezessete": "dezeˈsɛt͡ʃi", "meteoro": "meteˈɔɾu",
+    "delta": "ˈdɛwtɐ", "embora": "ĩˈbɔɾɐ", "calote": "kaˈlɔt͡ʃi", "haltere": "awˈtɛɾi", "sincero": "sĩˈsɛɾu",
+    "submerso": "subiˈmɛɾsu", "estresse": "isˈtɾɛsi", "persa": "ˈpɛɾsɐ", "pote": "ˈpɔt͡ʃi", "erva": "ˈɛɾvɐ",
+    "sequer": "seˈkɛɾ", "exposta": "esˈpɔstɐ", "expostas": "esˈpɔstɐs", "compostos": "kõˈpɔstus",
+    "esforços": "isˈfɔɾsus",
+}
 
 
 def generated(prefix):
@@ -270,7 +281,7 @@ def test_the_form_rows_are_the_output_of_the_script():
 FORM_ROWS = {
     # Group 2 of the brief: the plural of a row that the exception file already held
     "fotos": ("ˈfɔtus", "regular plural of foto"),
-    "atletas": ("atˈlɛtɐs", "regular plural of atleta"),
+    "atletas": ("aˈtlɛtɐs", "regular plural of atleta"),
     "maiores": ("maˈjɔɾis", "regular plural of maior"),
     "rochas": ("ˈʁɔʃɐs", "regular plural of rocha"),
     "nessas": ("ˈnɛsɐs", "regular plural of nessa"),
@@ -332,7 +343,15 @@ def test_the_sidecar_counts_each_source_by_its_name():
 
 def test_words_with_a_close_or_mixed_height_have_no_open_row():
     lexicon = patched()
-    assert {w: lexicon.get(w) for w in CLOSE_CONTROLS} == {"bolo": None, "medo": None}
+    assert {w: lexicon.get(w) for w in CLOSE_CONTROLS} == dict.fromkeys(CLOSE_CONTROLS)
+
+
+def test_the_headwords_of_the_brief_and_the_metaphony_forms_have_their_row():
+    lexicon = patched()
+    assert {w: lexicon.get(w) for w in GROUP_ONE} == GROUP_ONE
+    # the singulars of the metaphony forms stay close
+    assert {w: lexicon.get(w) for w in ("esforço", "posto", "composto", "porto")} == dict.fromkeys(
+        ("esforço", "posto", "composto", "porto"))
 
 
 def packaged_rows(directory=PACKAGED):
@@ -363,7 +382,8 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
 
 def build_rows():
     """The exception entries that no open-vowel row makes: the bases of the form rows."""
-    return {w: ipa for w, ipa in packaged_rows().items() if w not in bl.read_open_vowels(INPUT)}
+    own = {line.split("\t")[0] for line in INPUT.read_text(encoding="utf-8").splitlines()[1:]}
+    return {w: ipa for w, ipa in packaged_rows().items() if w not in own}
 
 
 def test_merge_refuses_a_word_that_the_build_emits():

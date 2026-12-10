@@ -74,7 +74,7 @@ Each class of pt-BR input rows has a generator in `scripts/`. A generator that n
 | Script | Rows | Evidence files |
 | :--- | :--- | :--- |
 | `pt_br_open_forms.py` | the regular plurals and the feminines of the open rows, written into `open_vowels.tsv` | `form_bases.tsv`, `form_homographs.tsv` |
-| `strong_preterite_rows.py` | `strong_preterite.tsv` for pt-BR and pt-PT | `strong_preterite_homographs.tsv` of each lect |
+| `strong_preterite_rows.py` | `strong_preterite.tsv` | `strong_preterite_homographs.tsv` |
 | `pt_br_infopedia_assumed.py` | `infopedia_assumed.tsv` | `infopedia_assumed_conflicts.tsv`, `infopedia_assumed_counts.tsv` |
 
 The generators read the packaged files to find the words that another class holds. The rows of one class change what the others see, so run the generators and the merge in turn until no file changes: the generators first, then `build_lexicon.py pt-BR nilc --open-vowels open_vowels.tsv --strong-preterite strong_preterite.tsv --infopedia-assumed infopedia_assumed.tsv --merge-only`, then the generators again. `--merge-only` with any of the pt-BR row options removes the later classes, merges the named classes and merges the later classes again from their committed files. [pt-BR](languages/pt-BR.md) states the rules of each class.

@@ -1,4 +1,4 @@
-"""Generate the rows of the strong-preterite forms with an open stressed ⟨e⟩, for pt-BR and pt-PT.
+"""Generate the rows of the strong-preterite forms with an open stressed ⟨e⟩, for pt-BR.
 
     python scripts/strong_preterite_rows.py --lexicon portuguese_pronunciation_lexicon.jsonl   # homograph evidence
     python scripts/strong_preterite_rows.py                                                    # the rows
@@ -145,10 +145,11 @@ def infinitives_of(code: str) -> frozenset[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--lexicon", type=Path, help="the unified lexicon file; rewrites the homograph files")
+    ap.add_argument("--lect", choices=sorted(CODES), default="pt-BR", help="the lect (pt-PT needs no row)")
     ap.add_argument("--left-out", type=Path, help="write each form without a row, with its reason, here")
     args = ap.parse_args(argv)
     bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt"))
-    for code in CODES:
+    for code in (args.lect,):
         homograph_file = lect_dir(code) / "strong_preterite_homographs.tsv"
         if args.lexicon:
             orows.write_tsv(homograph_file, HOMOGRAPH_HEADER,

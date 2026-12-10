@@ -91,6 +91,10 @@ def forms_of(word: str, ipa: str, feminine: str) -> list[tuple[str, str, str]]:
     out = []
     for form, expected, source in made:
         reading = orows.open_reading(form, CODE)
+        if reading is not None and expected is None and word.endswith(("a", "e", "o")):
+            # the singular row fixes the place of the stress mark (atleta aˈtlɛtɐ, atletas aˈtlɛtɐs)
+            if reading.replace("ˈ", "") == (ipa + "s").replace("ˈ", ""):
+                reading = ipa + "s"
         if reading is not None and (expected is None or reading == expected):
             out.append((form, reading, source))
     return out

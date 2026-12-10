@@ -42,6 +42,8 @@ SOURCE = "Infopédia pt-PT reading, assumed for pt-BR"
 CODE = "pt-BR"
 #: The nouns of Cunha & Cintra pp. 197-198 whose plural has the open [ɔ] (the list of p. 197-198 «Apontem-se os
 #: seguintes»), and the three that obs. 3 names as open in Portugal and close in Brazil.
+#: A noun spelled like a verb form whose pt-BR height has no source: the guard treats it as a homograph.
+VERB_HOMOGRAPHS = frozenset({"peça"})  # peça is also the subjunctive of pedir
 METAPHONY_NOUNS = frozenset(
     "olho abrolho caroço escolho esforço osso rogo sobrolho contorno estorvo corcovo fogo coro forno corno foro corpo "
     "fosso corvo imposto despojo jogo destroço miolo ovo socorro poço tijolo porco toco porto tojo posto tordo povo "
@@ -51,6 +53,13 @@ NASAL_CONSONANTS = frozenset("mnɲ")
 STEPS = ("a Infopédia reads the stressed e or o open", "b no accent and no nasal consonant after the vowel",
          "c the rules read it close and no file holds it", "d the homograph guard passes",
          "e no Brazilian source contradicts it", "f not a metaphony plural or a form in -emos")
+
+
+def assumed_reading(word: str) -> str | None:
+    """The rules reading with the stressed vowel open and the stress mark before the onset of its syllable."""
+    import build_lexicon as bl  # build_lexicon imports this module
+    ipa = orows.open_reading(word, CODE)
+    return None if ipa is None else lb.onset_stress(ipa, bl.prefix_seam(word)) or ipa
 
 
 def infopedia_readings(lexicon: Path) -> dict[str, list[str]]:
@@ -208,7 +217,7 @@ def generate(infopedia: dict[str, list[str]], two_heights: frozenset[str], bifon
         if WRITTEN_ACCENT.search(word) or nasal_context(reading):
             continue
         counts[STEPS[1]] += 1
-        ipa = orows.open_reading(word, CODE)
+        ipa = assumed_reading(word)
         if ipa is None or word in held or orows.inventory_problem(word, ipa, CODE):
             continue
         counts[STEPS[2]] += 1
@@ -253,7 +262,7 @@ def main(argv=None) -> int:
     two_heights = frozenset(orows.read_list(orows.SOURCES / "pt-PT" / "infopedia_two_heights.txt"))
     infinitives = frozenset(orows.read_list(SOURCES / "verb_infinitives.txt")
                             + orows.read_list(orows.SOURCES / "pt-PT" / "verb_infinitives.txt"))
-    bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt"))
+    bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt")) | VERB_HOMOGRAPHS
     rows, conflicts, counts = generate(
         infopedia, two_heights, bifonia, infinitives, frozenset(held - own), volp_entries(args.volp),
         read_wikipron(args.wikipron), read_nilc(args.nilc), michaelis, wiktionary)

@@ -66,7 +66,7 @@ A headword that the NILC file and pt.wiktionary lack, such as correto, direto, d
 2. Every Brazil reading of its en.wiktionary entry prints the open vowel. The row names the revision of the page.
 3. Tests 3, 4 and 5 of the first list hold.
 
-A headword with no NILC line and no pt.wiktionary line, for example senhora, meteoro, delta, estresse and pote, gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. NILC prints both heights for senhora and embora. The rows follow the ruling of the maintainer, who accepts the Michaelis reading and the en.wiktionary Brazil lines against that NILC line. The row of senhora also names Aulete Digital (Rio), which prints «(se.nho.ra)[ó]». A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets no row (enquete, ceratose, Diego).
+A headword with no NILC line and no pt.wiktionary line, for example senhora, meteoro, delta, estresse and pote, gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. NILC prints both heights for senhora and embora. The rows follow the ruling of the maintainer, who accepts the Michaelis reading and the en.wiktionary Brazil lines against that NILC line. The row of senhora also names Aulete Digital (Rio), which prints «(se.nho.ra)[ó]». A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets no row (enquete, ceratose, Diego). A noun that is also a verb form with no source for the height of the verb gets no row: peça is also the subjunctive of pedir.
 
 The rows of a metaphony form cite Cunha & Cintra. Pages 197-198 list the nouns whose plural has the open vowel (esforço), and p. 267 lists the adjectives whose feminine has it (disposto, disposta). The source of a word that the pages do not print names the word that it follows and ends with `partial`: compostos follows posto and imposto, and exposta follows disposta.
 
@@ -140,7 +140,7 @@ These forms have no row:
 - fosse, fora, for and foram, which are forms of ser and ir with a close vowel.
 - A form that the homograph guard refuses. desse, desses, deste and destes are also the contractions of de and esse or este, which have the close vowel. `sources/pt-BR/strong_preterite_homographs.tsv` holds the dictionary readings.
 
-The pt-PT rules read every form of this class open, except the forms in -er (tiver, fizer), which a rule of o2i reads. The pt-PT rows live in `sources/pt-PT/infopedia_rows.tsv`, each with its Infopédia URL, and `--pt-pt-rows` merges them. The strong-preterite file of pt-PT is `sources/pt-PT/strong_preterite.tsv`. It has no row: the script leaves out the forms in -er, and the guard refuses the other close forms.
+The pt-PT rules read every form of this class open already, so pt-PT has no strong-preterite row. A test pins that for a few forms. The script leaves out the forms in -er for pt-PT, and the guard refuses desse, desses, deste and destes there.
 
 ## Infopédia assumed rows
 

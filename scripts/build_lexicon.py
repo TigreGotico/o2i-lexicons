@@ -1041,7 +1041,7 @@ def read_assumed(path: Path) -> dict[str, str]:
     if len(set(words)) != len(words):
         raise SystemExit(f"{path} lists a word twice: {sorted(w for w, n in Counter(words).items() if n > 1)}")
     for word, ipa, source in rows:
-        if source != pia.SOURCE or ipa != pia.orows.open_reading(word, "pt-BR"):
+        if source != pia.SOURCE or ipa != pia.assumed_reading(word):
             raise SystemExit(f"{path}: the row of {word} is not the rules reading with the open vowel, "
                              f"with the source {pia.SOURCE!r}")
     return {word: ipa for word, ipa, _ in rows}
