@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.9.1a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.9.0a1...0.9.1a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): open the stressed vowel of stem-stressed verb forms [\#131](https://github.com/TigreGotico/o2i-lexicons/pull/131) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.9.0a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.8a1...0.9.0a1)
