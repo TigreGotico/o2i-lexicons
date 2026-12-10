@@ -22,10 +22,11 @@ PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
 N_HEIGHT = 124
 N_PLURAL = 4537
-N_X = 271
-N_X_WITH_VOWEL = 247
-N_X_PHONES_ONLY = 24
-N_INITIAL_EX = 129
+N_X = 66
+N_X_WITH_VOWEL = 53
+N_X_PHONES_ONLY = 13
+# The rules read an initial ex before a vowel, so the file holds no row of that class.
+N_INITIAL_EX = 0
 N_CLOSE_O = 8
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
@@ -35,11 +36,23 @@ EX_SOURCE = "initial ex: Infopédia; rule pending in orthography2ipa"
 
 # What Infopédia prints for these words and the rules read otherwise
 # (rules: idioma iˈdjɔmɐ, maratona mɐɾɐˈtɔnɐ,
-# sabores sɐˈbɔɾɨʃ, mesas ˈmɛzɐʃ, pessoas pɨˈsɔɐʃ, meses ˈmɛzɨʃ, conexão kunɨˈʃɐ̃w̃, exame ezˈɐmɨ).
+# sabores sɐˈbɔɾɨʃ, mesas ˈmɛzɐʃ, pessoas pɨˈsɔɐʃ, meses ˈmɛzɨʃ).
 EXPECTED = {
     "idioma": "iˈdjomɐ", "maratona": "mɐɾɐˈtonɐ",
     "sabores": "sɐˈboɾɨʃ", "mesas": "ˈmezɐʃ", "pessoas": "pɨˈsoɐʃ", "meses": "ˈmezɨʃ",
-    "conexão": "kunɛkˈsɐ̃w̃",
+}
+# What Infopédia prints for these words and the rules read now: the value of a written x
+# and an initial ex before a vowel. The file holds no row of them.
+RULES_READ = {
+    "conexão": "kunɛkˈsɐ̃w̃", "abaxial": "ɐbɐkˈsjaɫ", "alexia": "ɐlɛkˈsiɐ",
+    "exacerbar": "izɐsɨɾˈbaɾ", "exagerado": "izɐʒɨˈɾadu", "exame": "iˈzɐmɨ",
+}
+# A singular that the rules read in another x than Infopédia does, as the changes
+# from the rules reading to the Infopédia reading. Its plural row has the same changes.
+X_SINGULARS_THE_RULES_MISREAD = {
+    "exumador": [(0, "i", "e", "z")],
+    "pexe": [(1, "ɛks", "eʃ", "ɨ")],
+    "rexelo": [(1, "ɛksɛ", "ɨʃe", "l")],
 }
 
 VOWELS = frozenset("aɐeɛɨioɔu")
@@ -123,25 +136,30 @@ def plural_problem(word, ipa, singular, singular_reading):
     if singular.endswith("o") and want == "o":
         return "plural of an -o word with a stressed [o]"
     rules = rules_of(word)
-    diff = changes(rules, ipa)
-    k = stressed_index(rules)
-    if len(plain(rules)) != len(plain(ipa)) or len(diff) != 1 or diff[0][0] != k:
+    own = {d[:3] for d in changes(rules_of(singular), singular_reading)} & X_SINGULARS_CHANGES
+    diff = [d for d in changes(rules, ipa) if d[:3] not in own]
+    if len(diff) > 1:
         return f"differs from the rules at {diff}"
-    if diff[0][2] != want or (diff[0][1], diff[0][2]) not in HEIGHT_PAIRS:
-        return f"the stressed vowel is {diff[0][2]}, the singular has {want}"
-    if stressed_index(ipa) != k:
-        return "the stress moves"
+    if diff and ((diff[0][1], diff[0][2]) not in HEIGHT_PAIRS or diff[0][2] != want
+                 or diff[0][0] != stressed_index(rules)):
+        return f"the change {diff[0][1]}>{diff[0][2]} is not the height of the singular, {want}"
+    if not diff and not own:
+        return "the row equals the rules"
+    if stressed_char(ipa) != want or vowels_before_stress(ipa) != vowels_before_stress(rules):
+        return "the stress moves or the stressed vowel has not the height of the singular"
     return None
 
+
+X_SINGULARS_CHANGES = {d[:3] for ds in X_SINGULARS_THE_RULES_MISREAD.values() for d in ds}
 
 X_CHANGE = re.compile(r"([aɐeɛɨioɔu]\u0303?)?([ʃszkɡ]*)")
 
 
-def x_problem(word, ipa, initial_ex=False):
+def x_problem(word, ipa):
     """Why *ipa* differs from the rules reading of *word* in more than the phones of its x.
 
     A change is a run of x phones, or a vowel followed by a run of x phones. The vowel
-    is the one before the x. An initial-ex row changes only its first vowel, to [i].
+    is the one before the x.
     """
     rules = rules_of(word)
     if "ˈ" not in rules or "ˈ" not in ipa:
@@ -151,10 +169,6 @@ def x_problem(word, ipa, initial_ex=False):
     diff = changes(rules, ipa)
     if not diff:
         return "the row equals the rules"
-    if initial_ex:
-        first = diff[0]
-        return None if (len(diff) == 1 and word.startswith("ex") and first[0] == 0
-                        and first[1] in VOWELS and first[2] == "i") else f"changes {diff}"
     vowel_changes = 0
     phone_changes = 0
     for _, old, new, after in diff:
@@ -250,10 +264,18 @@ def test_an_x_row_differs_from_the_rules_only_in_the_phones_of_its_x_and_the_vow
     assert (len(with_vowel), len(rows) - len(with_vowel)) == (N_X_WITH_VOWEL, N_X_PHONES_ONLY)
 
 
-def test_an_initial_ex_row_differs_from_the_rules_only_in_the_initial_vowel():
-    rows = rows_of(lambda s: s == EX_SOURCE)
-    assert len(rows) == N_INITIAL_EX
-    assert {w: p for w, ipa in rows.items() if (p := x_problem(w, ipa, True))} == {}
+def test_the_rules_read_the_words_of_the_x_and_initial_ex_classes_that_left_the_file():
+    exceptions = packaged_lexicon("pt-PT")
+    assert {w: rules_of(w) for w in RULES_READ} == RULES_READ
+    assert [w for w in RULES_READ if w in exceptions] == []
+    assert rows_of(lambda s: s == EX_SOURCE) == {}
+
+
+def test_the_rules_misread_three_singulars_whose_plural_rows_keep_the_x_of_the_singular():
+    assert {w: changes(rules_of(w), SINGULARS[w]) for w in X_SINGULARS_THE_RULES_MISREAD} == \
+        X_SINGULARS_THE_RULES_MISREAD
+    rows = read_rows()
+    assert {bl.regular_plural(w) for w in X_SINGULARS_THE_RULES_MISREAD} <= rows.keys()
 
 
 @pytest.mark.parametrize("word, wrong", [
@@ -277,7 +299,7 @@ def test_the_plural_guard_refuses_a_wrong_row(word, wrong, singular, singular_re
 
 
 @pytest.mark.parametrize("word, wrong", [
-    ("conexão", "kunɨˈʃɐ̃w̃"),         # the rules reading itself
+    ("conexão", "kunɛkˈsɐ̃w̃"),         # the rules reading itself
     ("conexão", "kunɛˈtsɐ̃w̃"),          # a phone that no x has
     ("conexão", "kunˈɛksɐ̃w̃"),          # the stress on another vowel
     ("conexão", "kunɛkˈsɐ̃"),           # a phone of the diphthong lost
@@ -287,15 +309,11 @@ def test_the_x_guard_refuses_a_wrong_row(word, wrong):
     assert x_problem(word, wrong) is not None
 
 
-@pytest.mark.parametrize("word, wrong", [
-    ("exame", "ezˈɐmɨ"), ("exame", "iˈzamɨ"), ("exame", "iʒˈɐmɨ")])
-def test_the_initial_ex_guard_refuses_a_wrong_row(word, wrong):
-    assert x_problem(word, wrong, True) is not None
-
-
 def test_the_packaged_exceptions_give_the_customer_words():
     exceptions = packaged_lexicon("pt-PT")
     assert {w: exceptions.get(w) for w in EXPECTED} == EXPECTED
+    engine = G2P("pt-PT", expose_ambiguous_endings=False)
+    assert engine.transcribe("conexão") == "kunɛkˈsɐ̃w̃"
     assert RULES.transcribe("idioma") == "iˈdjɔmɐ"
 
 
@@ -304,8 +322,7 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     rows = meta["infopedia_rows"]
     assert rows["count"] == N_ROWS
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
-                               "value of x": N_X, "initial ex": N_INITIAL_EX,
-                               "close stressed o": N_CLOSE_O}
+                               "value of x": N_X, "close stressed o": N_CLOSE_O}
     assert rows["rows"]["idioma"] == HEIGHT_SOURCE
     assert rows["rows"]["sabores"] == "regular plural of sabor: Infopédia; rule pending in orthography2ipa"
     assert meta["reasons"]["idioma"] == "irregular"
@@ -326,7 +343,7 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     rows = read_rows()
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
     bl.without_pt_pt_rows(entries, meta)
-    assert len(entries) == 2019
+    assert len(entries) == 1901
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
@@ -406,5 +423,6 @@ def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_r
     assert SINGULARS.keys() & rows.keys() == set()
     assert SINGULARS.keys() <= cited
     assert {w: p for w, ipa in SINGULARS.items()
-            if unicodedata.normalize("NFD", ipa) != unicodedata.normalize("NFD", rules_of(w))
+            if w not in X_SINGULARS_THE_RULES_MISREAD
+            and unicodedata.normalize("NFD", ipa) != unicodedata.normalize("NFD", rules_of(w))
             and (p := height_problem(w, ipa))} == {}
