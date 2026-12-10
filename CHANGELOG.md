@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.5a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.4a2...0.8.5a1)
+
+**Merged pull requests:**
+
+- fix\(pt-BR\): open stressed vowel in 53 rhizotonic verb forms and 8 forms in final r [\#124](https://github.com/TigreGotico/o2i-lexicons/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.4a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.4a2) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.4a1...0.8.4a2)
