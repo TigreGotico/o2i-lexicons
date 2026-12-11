@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.10.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.10.0a1...0.10.1a1)
+
+**Merged pull requests:**
+
+- fix: pt-BR open forms of medir, pedir, despedir, impedir and three pt-PT x rows [\#143](https://github.com/TigreGotico/o2i-lexicons/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.10.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.9.3a1...0.10.0a1)
