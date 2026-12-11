@@ -20,7 +20,6 @@ pt-PT	exception	gebre
 pt-PT	exception	interesse
 pt-PT	exception	joguete
 pt-PT	exception	morcego
-pt-PT	exception	mordomo
 pt-PT	exception	palheta
 pt-PT	exception	perdigota
 pt-PT	exception	perdigoto
@@ -34,7 +33,6 @@ pt-PT	exception	sacholo
 pt-PT	exception	tremoço
 pt-PT	exception	zebra
 pt-PT	exception	zebro
-pt-PT	patch	azeitona
 pt-PT	patch	baqueta
 pt-PT	patch	breja
 pt-PT	patch	brejo
@@ -43,7 +41,5 @@ pt-PT	patch	etiqueta
 pt-PT	patch	fragmento
 pt-PT	patch	piqueta
 pt-PT	patch	quedo
-pt-PT	patch	querena
 pt-PT	patch	relho
 pt-PT	patch	trambolho
-pt-PT	patch	xona

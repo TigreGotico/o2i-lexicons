@@ -93,10 +93,8 @@ RHIZOTONIC = {
     "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
-# enquete, ceratose and morna have no cited row, and only an assumed row (test_pt_br_infopedia_assumed.py).
-# meta, logo, jogo and percebe are not rows; pertos and excetos are no plurals of nouns (perto is an adverb, exceto
-# a preposition in the unified lexicon).
-CLOSE_CONTROLS = ("bolo", "medo", "pertos", "excetos", "meta", "logo", "jogo", "percebe",
+# meta, logo, jogo and percebe are not rows; pertos has no row (perto is an adverb, with no source for a noun or an adjective).
+CLOSE_CONTROLS = ("bolo", "medo", "pertos", "meta", "logo", "jogo", "percebe", "ceratose",
                   "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
 # The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
 GROUP_ONE = {
@@ -321,12 +319,52 @@ def test_peca_has_the_wikipron_reading_of_the_noun_and_the_subjunctive_of_pedir(
     assert "Presente do subjuntivo. Forma-se do radical da l. a pessoa do presente" in book
 
 
+AULETE = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "Orthography and Dictionaries" / "aulete_exceto.html"
+
+
+def test_excetos_has_its_row_because_aulete_gives_exceto_as_an_adjective_and_a_noun():
+    assert patched().get("excetos") == "eˈsɛtus"
+    assert o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={})).transcribe("excetos") == "eˈsetus"
+    rows = bl.read_open_vowels(INPUT)
+    assert rows["excetos"] == ("eˈsɛtus", "regular plural of exceto")
+    override = pof.orows.read_rows(pof.OVERRIDES)
+    assert override == [
+        ["diego", "-", "en.wiktionary revision 94588628, entry Diego: «Proper noun»; a proper name has no plural row"],
+        ["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"],
+        ["morna", "adj,noun", "Aulete Digital, entry morno: «[Fem.: ó.Pl.: ó.]»; en.wiktionary, entry morna: noun (music) and adjective feminine of morno"],
+        ["mornos", "-", "Aulete Digital, entry morno: «[Pl.: ó.]»; mornos is the plural of morno, so it has no plural row"],
+    ]
+    assert "excetos" in bl.OPEN_VOWEL_SOURCES["Aulete Digital"]
+
+
+def test_without_the_override_exceto_is_no_base_and_has_no_plural(tmp_path, monkeypatch):
+    path = tmp_path / "overrides.tsv"
+    path.write_text("word\tparts\tsource\n", encoding="utf-8")
+    monkeypatch.setattr(pof, "OVERRIDES", path)
+    lexicon = next(Path.home().glob(".cache/huggingface/hub/datasets--TigreGotico--portuguese-unified-pronunciation-lexicon/snapshots/*/portuguese_pronunciation_lexicon.jsonl"), None)
+    nilc = Path.home() / "tmp" / "ptbr-nouns-data" / "unitex.txt"
+    if lexicon is None or not nilc.exists():
+        pytest.skip("the unified lexicon or the NILC file is not on this machine")
+    infinitives = frozenset(pof.orows.read_list(pof.SOURCES / "verb_infinitives.txt"))
+    assert pof.parts_of_speech(lexicon, nilc, infinitives, {"exceto", "perto"})["exceto"][0] == "-"
+
+
+def test_the_saved_aulete_page_holds_the_three_strings_of_the_exceto_entry():
+    if not AULETE.exists():
+        pytest.skip("the saved Aulete page is not on this machine")
+    import html
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", AULETE.read_bytes().decode("utf-8", errors="replace"))).split())
+    assert "exceto (ex.ce.to)[é]" in text
+    assert "|| -, adj. excetuado." in text
+    assert "|| -, s. m. (jur.) aquele contra quem se opôs uma exceção jurídica." in text
+
+
 def test_a_form_of_a_close_masculine_has_no_row():
     """Never the reverse: the close feminine espessa of espesso, the plural of the close bolo, and the close morno
-    that has an open feminine (morna has its row from the Infopédia path, and its plural has none)."""
+    that has an open feminine."""
     lexicon = patched()
-    assert {w: lexicon.get(w) for w in ("espessa", "espessas", "bolos", "morno", "mornas")} == {
-        "espessa": None, "espessas": None, "bolos": None, "morno": None, "mornas": None}
+    assert {w: lexicon.get(w) for w in ("espessa", "espessas", "bolos", "morno")} == {
+        "espessa": None, "espessas": None, "bolos": None, "morno": None}
 
 
 @pytest.mark.parametrize("row, message", [
@@ -353,9 +391,9 @@ def test_the_sidecar_counts_each_source_by_its_name():
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
     assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
     assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
-    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 2  # + senhora (Aulete Digital too) and peça (WikiPron pt-BR too)
-    assert agreed["WikiPron pt-BR"] == 1
-    assert agreed["Aulete Digital"] == 1
+    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 4  # + senhora (Aulete Digital too), peça (WikiPron pt-BR too), morna and diego
+    assert agreed["WikiPron pt-BR"] == 2  # peça, morna (diego stands on en.wiktionary alone)
+    assert agreed["Aulete Digital"] == 4  # senhora, morna, mornos, enquete
     assert agreed["Cunha & Cintra metaphony"] == 3
     assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
     assert agreed["rhizotonic form"] == N_RHIZOTONIC
@@ -442,3 +480,29 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
 def test_merge_refuses_a_word_that_the_patch_file_holds():
     with pytest.raises(SystemExit, match="already emits 1"):
         bl.merge_open_vowels(build_rows(), {"citations": {}, "reasons": {}}, INPUT, frozenset({"hora"}))
+
+
+#: word: (rules reading, packaged reading). Aulete Digital or WikiPron pt-BR gives the open stressed vowel.
+OPEN_BY_BRAZILIAN_DICTIONARY = {
+    "morna": ("ˈmoɾnɐ", "ˈmɔɾnɐ"),
+    "mornos": ("ˈmoɾnus", "ˈmɔɾnus"),
+    "mornas": ("ˈmoɾnɐs", "ˈmɔɾnɐs"),
+    "enquete": ("ĩˈket͡ʃi", "ĩˈkɛt͡ʃi"),
+    "enquetes": ("ĩˈket͡ʃis", "ĩˈkɛt͡ʃis"),
+    "Diego": ("d͡ʒiˈeɡu", "d͡ʒiˈɛɡu"),
+}
+
+
+@pytest.mark.parametrize("word", OPEN_BY_BRAZILIAN_DICTIONARY)
+def test_morna_mornos_mornas_enquete_enquetes_and_diego_read_open(word):
+    rules, packaged = OPEN_BY_BRAZILIAN_DICTIONARY[word]
+    rules_only = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
+    engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
+    assert rules_only.transcribe(word) == rules
+    assert engine.transcribe(word) == packaged
+
+
+def test_morno_stays_close():
+    engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
+    assert engine.transcribe("morno") == "ˈmoɾnu"
+    assert "morno" not in patched()

@@ -1,18 +1,18 @@
 step	words
 a Infopédia reads the stressed e or o open	9858
 b no accent and no nasal consonant after the vowel	4789
-c the rules read it close and no file holds it	3241
-d the homograph guard passes	3216
-e the spelling is native	3120
-f no Brazilian source contradicts the reading	3009
-g not a metaphony plural or a form in -emos	3009
+c the rules read it close and no file holds it	3239
+d the homograph guard passes	3214
+e the spelling is native	3118
+f no Brazilian source contradicts the reading	3007
+g not a metaphony plural or a form in -emos	3007
 h the class of the word ships	352
 a, but Infopédia and the rules stress another vowel	1712
-covered words that agree, before the class step	807
+covered words that agree, before the class step	806
 covered words that conflict, before the class step	101
 classes cut for a conflict share above 20 percent	2
-candidates in the cut classes	145
-covered words that agree, after the cut	756
+candidates in the cut classes	144
+covered words that agree, after the cut	755
 covered words that conflict, after the cut	85
 classes shipped	2
 covered words that agree, in the shipped classes	85

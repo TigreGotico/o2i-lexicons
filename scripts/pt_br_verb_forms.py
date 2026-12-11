@@ -40,9 +40,11 @@ ROWS = SOURCES / "pt-BR" / "verb_forms.tsv"
 EXCLUDED = SOURCES / "pt-BR" / "verb_form_excluded.tsv"
 DATA = ROOT / "o2i_lexicons" / "data"
 REVISION = "23898e1437dc77e84681bb7ce5580a9b3e2d04ba"
-SOURCE = "stem-stressed form of {verb}: Cunha & Cintra pp. {pages}; rule pending in orthography2ipa"
-PAGES = {"ar": "430-432", "er": "432-433", "ir": "433-434"}
-U_STEM_PAGES = "435-436"
+SOURCE = "stem-stressed form of {verb}: Cunha & Cintra {pages}; rule pending in orthography2ipa"
+PAGES = {"ar": "pp. 430-432", "er": "pp. 432-433", "ir": "pp. 433-434"}
+U_STEM_PAGES = "pp. 435-436"
+D_STEM_MODEL_PAGES = "p. 434"
+D_STEM_DERIVED_PAGES = "pp. 434 and 452"
 OPEN = {"e": "ɛ", "o": "ɔ"}
 HEADER = ["word", "ipa", "source", "verbs"]
 HOMOGRAPH_HEADER = ["word", "headword", "region", "pos", "reading"]
@@ -65,8 +67,13 @@ def spelled_forms(verb: str) -> set[str]:
     if verb.endswith("ear"):
         stem += "i"    # passear: passeio, passeie
     forms = set()
-    for ending in dict(lb.RHIZOTONIC_ENDINGS)[kind]:
+    endings = dict(lb.RHIZOTONIC_ENDINGS)[kind]
+    if verb in lb.D_STEM_VERBS:
+        endings += lb.D_STEM_ENDINGS
+    for ending in endings:
         base = stem
+        if verb in lb.D_STEM_VERBS and ending in lb.D_STEM_ENDINGS:
+            base = stem[:-1] + "ç"    # peço
         if kind == "ar" and ending in ("e", "es", "em"):
             base = stem[:-1] + {"c": "qu", "g": "gu", "ç": "c"}.get(stem[-1:], stem[-1:])
         elif kind == "er" and ending in ("o", "a", "as", "am"):
@@ -90,6 +97,10 @@ def candidate_forms(verbs: frozenset[str], known: frozenset[str]) -> dict[str, l
 
 def pages(verb: str) -> str:
     """The pages of Cunha & Cintra that give the stem vowel of *verb*."""
+    if verb in lb.D_STEM_MODEL_VERBS:
+        return D_STEM_MODEL_PAGES
+    if verb in lb.D_STEM_VERBS:
+        return D_STEM_DERIVED_PAGES
     return U_STEM_PAGES if verb in lb.U_STEM_VERBS else PAGES[verb[-2:]]
 
 
@@ -118,7 +129,7 @@ def open_reading(word: str, rules: G2P) -> str | None:
 
 
 CONJUGATIONS = {"ar": "first", "er": "second", "ir": "third"}
-SOURCE_RE = re.compile(r"stem-stressed form of (\w+): Cunha & Cintra pp\. (\d+-\d+); rule pending in orthography2ipa")
+SOURCE_RE = re.compile(r"stem-stressed form of (\w+): Cunha & Cintra (pp?\. \d+(?:-\d+| and \d+)?); rule pending in orthography2ipa")
 
 
 def row_problem(word: str, ipa: str, source: str, verbs: str) -> str | None:
@@ -197,7 +208,7 @@ def lexicon_rows(path: Path):
 
 
 def lexicon_verbs(path: Path) -> list[str]:
-    """The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags as VERB.
+    """The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags as VERB, and the verbs of ``lexicon_build.D_STEM_VERBS`` that a row tags VERB.
 
     The Michaelis row has no part of speech for most of them (pesar), so the tag comes from the other rows.
     """
@@ -208,7 +219,7 @@ def lexicon_verbs(path: Path) -> list[str]:
                 headwords.add(r["word"])
             if r["pos"] == "VERB":
                 tagged.add(r["word"])
-    return sorted(headwords & tagged)
+    return sorted(headwords & tagged | lb.D_STEM_VERBS & tagged)
 
 
 def dictionary_homographs(path: Path, verbs: frozenset[str], known: frozenset[str]) -> list[list[str]]:
@@ -292,7 +303,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.lexicon:
         verbs = lexicon_verbs(args.lexicon)
-        VERBS.write_text(f"# The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, in "
+        VERBS.write_text(f"# The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, and the verbs of D_STEM_VERBS that a row tags VERB, in "
                          f"TigreGotico/portuguese-unified-pronunciation-lexicon at {REVISION}.\n"
                          + "".join(v + "\n" for v in verbs), encoding="utf-8")
         write_tsv(HOMOGRAPHS, HOMOGRAPH_HEADER,

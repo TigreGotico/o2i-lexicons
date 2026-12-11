@@ -2,7 +2,7 @@ class	agree	conflict	agreement	uncovered	shipped
 ec[ao]	18	2	0.900	37	no
 er[ao]	26	4	0.867	53	no
 et[ao]	20	7	0.741	47	no
-ete	31	9	0.775	31	no
+ete	31	9	0.775	30	no
 oc[ao]	31	2	0.939	63	no
 oide	43	0	1.000	139	yes
 ol[ao]	42	2	0.955	128	yes
@@ -11,4 +11,4 @@ orme	19	2	0.905	231	no
 ose	52	5	0.912	172	no
 ot[ao]	34	2	0.944	69	no
 ote	36	3	0.923	108	no
-other	434	59	0.880	1068	no
+other	433	59	0.880	1068	no

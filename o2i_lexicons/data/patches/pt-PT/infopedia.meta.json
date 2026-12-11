@@ -2,130 +2,63 @@
  "build_command": "python scripts/build_lexicon.py pt-PT infopedia --min-lead 10 --homographs heterophonic_homographs.csv --preao preao_words.txt",
  "code": "pt-PT",
  "gaps": {
-  "abertona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "abideno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "abreteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "abroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "absonante": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "absonar": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "acarinhável": "docs/leads.md § coda l",
   "aceso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "acetaminofeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "acetileno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "acetona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "acnegénico": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "acolpado": "docs/leads.md § coda l",
-  "acufeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "adactilia": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "adenolipoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "adenoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "adeso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "adipoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "adramiteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "aduncirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "agalactia": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "agareno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "agelena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "aicona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "alabandeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "albedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "albena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "albirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "albuminólise": "docs/leads.md § coda l",
-  "alcacereno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "alcalena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "alcaptona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "alcedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "alceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "aldemenos": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "aleurona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "alferena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "alfrecha": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
   "alfredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "alilacetona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "almenos": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "alpedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "alqueno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "altermagnetismo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "altermagnético": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "altirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "alvoredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "amanteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "amazona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "ameno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "amileno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "amona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "analgognosia": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
-  "anazarbeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "androma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "anfisbena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "angulirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "angustirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "anona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "antecena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "antecâmara": "no lead: the rules miss the word outside every class and lead",
   "anteposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "anterrosto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "antidumping": "lead: pt-PT English loan spelling (final ⟨-ing⟩); Infopédia gives the reading",
   "antieconómico": "no lead: the rules miss the word outside every class and lead",
   "antimagnético": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "antiveneno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "antraceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "antreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "apireno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "apotegmatismo": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
   "apotegmatista": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
   "apotegmatístico": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
   "apotegmático": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
-  "argomas": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "ariquena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "arjamolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "arqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "arrepeso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "arromeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "arvoredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "asarona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "ascoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "aseno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "asneiredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "astaceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "asteroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "atafona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "ateroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "atoledo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "atrirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "avena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "azeitona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "azeredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "azulona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "açucena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "baiqueno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "balsedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "banqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "baqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "barbirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "barbiteso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "barona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "barqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "barredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "barrigona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "basebol": "no lead: the rules miss the word outside every class and lead",
   "batmófobo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "benzeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "berrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "bichona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "bicolpado": "docs/leads.md § coda l",
-  "bizona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "blanqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "blastoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "bleso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "boiona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "boldreguice": "docs/leads.md § coda l",
-  "boma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "bombena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "boutique": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints buˈtik(ə)",
   "branqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "braquidoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "brecha": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
   "bredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "breja": "no lead: the rules miss the word outside every class and lead",
@@ -135,73 +68,35 @@
   "brusqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "bruxedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "brístol": "docs/leads.md § coda l",
-  "bujarrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "bundona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "bunhedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "cabeçorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
-  "cachena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "cacoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "cadelona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "cafona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "caiena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "calafona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "calcorros": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "caleche": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "caleno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "calequeta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "cambona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "camena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "campeche": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
   "canafrecha": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "canfeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "cantilena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "caolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "caporro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "captor": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "captura": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "capturar": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "capturável": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "caranchona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "carcinoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "carmona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "carona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "caroteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "carragena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "carregável": "docs/leads.md § coda l",
   "casaredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "cascarrolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "casqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "cassungueno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "castanhedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "catazona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "catena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "catequeta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "catorzeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "cavirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "celoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "cena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "ceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "centafolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "ceratoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "cerefolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "cerirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "cetona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "chacona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "chacrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "chamorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "chanqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "chançarona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "chena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "chilena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "chileno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "chinaredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "chinchona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "chinchorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "choldraboldra": "docs/leads.md § coda l",
-  "cifistoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "cinchona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "citaredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "ciziceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "coadquirente": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "coadquirir": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "coeso": "no lead: the rules miss the word outside every class and lead",
@@ -218,39 +113,22 @@
   "colportagem": "docs/leads.md § coda l",
   "colportor": "docs/leads.md § coda l",
   "colquicina": "docs/leads.md § coda l",
-  "comenos": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "comichona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "cona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "condiloma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "contractivo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "contractura": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "contracturante": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "contragosto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
-  "contramezena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "contraveneno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "corifena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "corona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "cortisona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "cosseno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "costo": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "cowboy": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints kawˈbɔj",
   "crassirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "cremona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "croissant": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints krwaˈsɐ̃",
   "crosto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "crucirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "culatrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "cultrirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "cuneirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "curcumeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "curvirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "dacomas": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "damasceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "dedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "defeso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "dentoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "deposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
-  "desameno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "descarregável": "docs/leads.md § coda l",
   "descomposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "desfragmentar": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
@@ -258,17 +136,8 @@
   "design": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints diˈzajn",
   "desimpregnar": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
   "desvolvado": "docs/leads.md § coda l",
-  "dezena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "diamagnético": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "dimetilcetona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "diploteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "disseno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "distena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "diterpeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "dolménico": "docs/leads.md § coda l",
-  "dona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "dondona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "dozena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "ebrié": "lead: Mateus & d'Andrade 1998 p. 26 (b) give a word-initial unstressed /e ɛ/ as [i] with no coda",
   "ebriés": "lead: Mateus & d'Andrade 1998 p. 26 (b) give a word-initial unstressed /e ɛ/ as [i] with no coda",
   "eca": "lead: ⟨-eca⟩ takes [ɛ] in at least 90% of the Infopédia words",
@@ -407,7 +276,6 @@
   "etologia": "docs/leads.md § word-initial e",
   "etologista": "docs/leads.md § word-initial e",
   "etológico": "docs/leads.md § word-initial e",
-  "evangelho": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
   "eólico": "no lead: the rules miss the word outside every class and lead",
   "fabriqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "factitividade": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
@@ -416,26 +284,14 @@
   "factoto": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "factível": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "factótum": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "faena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "fagedena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "falena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "falqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "fanchona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "fantoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "farroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "favona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "feedback": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints fidˈbɛk",
   "felpado": "docs/leads.md § coda l",
   "felpar": "docs/leads.md § coda l",
-  "fena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "feno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "ferrimagnetismo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "filirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "filoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "fiolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "flavedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "flitena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "flurona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "folclore": "docs/leads.md § coda l",
   "folclorismo": "docs/leads.md § coda l",
   "folclorista": "docs/leads.md § coda l",
@@ -448,11 +304,8 @@
   "folgosinho": "docs/leads.md § coda l",
   "folguedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "folhedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "fona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "formeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "formiguedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "forqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "fosfeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "fractura": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "fracturamento": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "fracturar": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
@@ -465,41 +318,17 @@
   "fraguedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "frangolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "freelance": "lead: pt-PT English loan spelling; Infopédia gives the reading",
-  "fregona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "frutedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "fucamena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "gabeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "gadareno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "gaiorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
-  "gaitona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "galena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "galeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "gambadonas": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "gatorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
-  "genoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "geolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "germinoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "glaucoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "glena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "gnoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "golpada": "docs/leads.md § coda l",
-  "gonfrena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "gongrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "gracilirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "grafeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "granuloma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "groma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "habena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "hacker": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈɛkɐr",
   "hacpólique": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "hadji": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "hapteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "hardware": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints arˈdwɛr",
-  "hidrazona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "higroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "histona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "holiganismo": "lead: the stems honest- and honor- take an initial [u]",
-  "homa": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "homenzarrão": "no lead: the rules miss the word outside every class and lead",
   "homenzinho": "no lead: the rules miss the word outside every class and lead",
   "honestador": "lead: the stems honest- and honor- take an initial [u]",
@@ -511,8 +340,6 @@
   "honorificar": "lead: the stems honest- and honor- take an initial [u]",
   "honorável": "lead: the stems honest- and honor- take an initial [u]",
   "honorífico": "lead: the stems honest- and honor- take an initial [u]",
-  "ibuprofeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "iceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "ileso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
   "impacção": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "impregnabilidade": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
@@ -527,14 +354,10 @@
   "indemnidade": "lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar'. The entry pronounces the [m]",
   "indemnizar": "lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar'. The entry pronounces the [m]",
   "indemnização": "lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar'. The entry pronounces the [m]",
-  "indona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "infactível": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "inolvidável": "docs/leads.md § coda l",
-  "intentona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "internet": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ĩtɛrˈnɛt",
   "interposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
-  "istrorromeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "japona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "jaqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "jeans": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈʒinəʃ",
   "jogging": "lead: pt-PT English loan spelling (final ⟨-ing⟩); Infopédia gives the reading",
@@ -546,19 +369,9 @@
   "laptop": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints lapˈtɔp",
   "latirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
   "ledo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "lena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "limoneno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "lipoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "livedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "lona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "longirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "loreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "macareno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "macoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "maculirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "madalena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "madona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "madrileno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "magnete": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "magnetismo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "magnetita": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
@@ -578,96 +391,40 @@
   "magnífica": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "magnífico": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "magníloquo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "maisena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "maledo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "mamona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "mantalona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "marafona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "maranhona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "marcona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "margarona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "marketing": "lead: pt-PT English loan spelling (final ⟨-ing⟩); Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈmarktĩɡ",
-  "maroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "marrolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "matona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "matrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "mazorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "medo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "melanoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "melena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "menequenos": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "merendona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "mestrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "mezena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "micetoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "mirolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "mirtedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "mocedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "moitedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "moledo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "molguir": "docs/leads.md § coda l",
-  "mona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "montmorilonite": "no lead: the rules miss the word outside every class and lead",
   "moqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "moreiredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "morena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "moreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "mosquedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "mosqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "moteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "mulherona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "naasseno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "nafteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "nazareno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "nena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "neurinoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "nevriloma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "niceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "nisorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
-  "nitazeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "noma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "nona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "nonas": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "norreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "obeso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
   "obra": "no lead: the rules miss the word outside every class and lead",
-  "olimpiceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "olivedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "online": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ɔnˈlajn",
   "oposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "ordeirismo": "lead: the stems honest- and honor- take an initial [u]",
   "ose": "lead: ⟨-ose⟩ takes [ɔ] in at least 90% of the Infopédia words",
-  "osmazoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "ouropeso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "ozena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "pailona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "pamparrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "pangenoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "pantalonas": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "paramagnético": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "paretaceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "password": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈpaswɐrd(ə)",
-  "patamona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "patena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "patrona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "pedigolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "pelteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "penedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "pequena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "pequeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "pernona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "peuceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "pichorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "picolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "pineno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "piqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "piramidona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "plaqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "platirrostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "pleistoceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "pleno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "plicoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "plistoceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "polcar": "docs/leads.md § coda l",
   "polho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "poliqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
@@ -684,56 +441,26 @@
   "pressuposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
   "prognosticar": "lead: the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full",
   "proibição": "no lead: the rules miss the word outside every class and lead",
-  "propanona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "propeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "proptoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "puzzle": "lead: pt-PT English loan spelling (⟨zz⟩); Infopédia gives the reading",
   "quedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "quelembequeta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
-  "quena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "querena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "quimamena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "quinona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "rabona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "rachedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "raiona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "ramona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "rap": "lead: pt-PT English loan spelling; Infopédia gives the reading",
   "raptor": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "rasqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "recapturado": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "recapturar": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
-  "redoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "regalona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
-  "regateirona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "relho": "no lead: the rules miss the word outside every class and lead",
   "relvedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "rena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "repleno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "rizoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "robledo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "roboredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "rochedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "roncolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "rostro": "lead: ⟨-ostro⟩ takes [o] in at least 90% of the Infopédia words",
-  "ruteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "sacaveno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "saciedade": "no lead: the rules miss the word outside every class and lead",
-  "safena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "safeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "samoiedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "sanfeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "sangoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "sarraceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "secretoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "seminoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "semissoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "sena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "senceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "seno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "sequoia": "no lead: the rules miss the word outside every class and lead",
   "shorts": "lead: pt-PT English loan spelling; Infopédia gives the reading",
-  "sinceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "site": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈsajt(ə)",
   "skinhead": "lead: pt-PT English loan spelling; Infopédia gives the reading",
   "sobpor": "lead: the source has a close mid vowel before a coda stop, where orthography2ipa#2218 gives an open one",
@@ -748,73 +475,33 @@
   "tactura": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "taoismo": "no lead: the rules miss the word outside every class and lead",
   "tejo": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "temeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "tercena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "teredo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "terena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "tereso": "lead: ⟨-eso⟩ takes [e] in at least 90% of the Infopédia words",
-  "terpeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "terreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "terçolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "tiloma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "timing": "lead: pt-PT English loan spelling (final ⟨-ing⟩); Infopédia gives the reading",
-  "tirreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "toldeia": "docs/leads.md § coda l",
   "tolteca": "docs/leads.md § coda l",
   "torpedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "tracoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "trambolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "transposto": "lead: ⟨-osto⟩ takes [o] in at least 90% of the Infopédia words",
-  "trezena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "treçolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "tricolpado": "docs/leads.md § coda l",
-  "tricoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
   "triunfante": "no lead: the rules miss the word outside every class and lead",
   "trolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
-  "turcomeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "turquemeno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "vaguedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "vaqueta": "lead: ⟨-queta⟩ takes [e] in at least 90% of the Infopédia words",
   "vargedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
   "veemente": "no lead: the rules miss the word outside every class and lead",
   "veja": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "velha": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "velho": "PT_STRESSED_E_PREPALATAL_CLOSE misfires",
-  "venena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "veneno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "verbena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
   "vinhedo": "lead: ⟨-edo⟩ takes [e] in at least 90% of the Infopédia words",
-  "vinteno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
-  "vintequatreno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "windsurf": "lead: pt-PT English loan spelling; Infopédia gives the reading",
   "workshop": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints wɐrkˈʃɔp",
-  "xantena": "lead: ⟨-ena⟩ takes [e] in at least 90% of the Infopédia words",
-  "xantoma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "xeroma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "xiloma": "lead: ⟨-oma⟩ takes [o] in at least 90% of the Infopédia words",
-  "xona": "lead: ⟨-ona⟩ takes [o] in at least 90% of the Infopédia words",
   "zanolho": "lead: ⟨-olho⟩ takes [o] in at least 90% of the Infopédia words",
   "zorro": "lead: ⟨-orro⟩ takes [o] in at least 90% of the Infopédia words",
   "êxtase": "no lead: the rules miss the word outside every class and lead"
  },
  "kind": "patch",
  "lexical_classes": {
-  "abertona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "abideno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "abreteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "abroma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "absonante": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
@@ -831,18 +518,6 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+merged+portal_lisbon"
   },
-  "acetaminofeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "acetileno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "acetona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
   "acnegénico": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
@@ -851,31 +526,11 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "acufeno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "adactilia": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "adenolipoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "adenoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "adeso": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "adipoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "adramiteno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -887,27 +542,7 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "agareno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "agelena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "aicona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "alabandeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "albedo": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "albena": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
   },
@@ -919,37 +554,9 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "alcacereno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "alcalena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "alcaptona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "alcedo": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
-  },
-  "alceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "aldemenos": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "aleurona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "alferena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "alfrecha": {
    "class": "stressed mid vowel",
@@ -959,19 +566,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "alilacetona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "almenos": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "alpedo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "alqueno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -991,41 +586,9 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "amanteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "amazona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "ameno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "amileno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "amona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "analgognosia": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
-  },
-  "anazarbeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "androma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "anfisbena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
   },
   "angulirrostro": {
    "class": "stressed mid vowel",
@@ -1034,14 +597,6 @@
   "angustirrostro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "anona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged+portal_lisbon"
-  },
-  "antecena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
   },
   "anteposto": {
    "class": "stressed mid vowel",
@@ -1054,22 +609,6 @@
   "antimagnético": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "wikipron"
-  },
-  "antiveneno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "antraceno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "antreno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "apireno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "apotegmatismo": {
    "class": "unstressed vowel before a coda stop",
@@ -1087,14 +626,6 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "argomas": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ariquena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "arjamolho": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
@@ -1107,45 +638,13 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "arromeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "arvoredo": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
   },
-  "asarona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ascoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "aseno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "asneiredo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "astaceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "asteroma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "atafona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "ateroma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
   },
   "atoledo": {
    "class": "stressed mid vowel",
@@ -1155,29 +654,9 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "avena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "azeitona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "azeredo": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
-  },
-  "azulona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "açucena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "baiqueno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "balsedo": {
    "class": "stressed mid vowel",
@@ -1199,10 +678,6 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "barona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "barqueta": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
@@ -1211,39 +686,15 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "barrigona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "batmófobo": {
    "class": "unstressed vowel before a coda stop",
-   "second_source": "no second source"
-  },
-  "benzeno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "berrona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "bichona": {
-   "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "bicolpado": {
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "bizona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "blanqueta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "blastoma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1251,27 +702,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "boiona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "boldreguice": {
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "boma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "bombena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "branqueta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "braquidoma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1303,43 +738,11 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "bujarrona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "bundona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "bunhedo": {
    "class": "stressed mid vowel",
    "second_source": "wikipron"
   },
   "cabeçorro": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cachena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cacoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cadelona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cafona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "caiena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "calafona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1351,19 +754,7 @@
    "class": "stressed mid vowel",
    "second_source": "wiktionary+portal_lisbon"
   },
-  "caleno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "calequeta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cambona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "camena": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1374,14 +765,6 @@
   "canafrecha": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "canfeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cantilena": {
-   "class": "stressed mid vowel",
-   "second_source": "merged+portal_lisbon"
   },
   "caolho": {
    "class": "stressed mid vowel",
@@ -1407,30 +790,6 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "caranchona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "carcinoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "carmona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "carona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "caroteno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "carragena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "carregável": {
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
@@ -1447,27 +806,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "cassungueno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "castanhedo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "catazona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "catena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "catequeta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "catorzeno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1475,23 +818,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "celoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged+portal_lisbon"
-  },
-  "ceno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "centafolho": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ceratoma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1503,18 +830,6 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "cetona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "chacona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "chacrona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "chamorro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
@@ -1523,27 +838,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "chançarona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "chena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "chilena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "chileno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "chinaredo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "chinchona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1555,19 +850,7 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "cifistoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cinchona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "citaredo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ciziceno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1631,22 +914,6 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "comenos": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "comichona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "cona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+wiktionary+portal_lisbon"
-  },
-  "condiloma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "contractivo": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
@@ -1663,30 +930,6 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
   },
-  "contramezena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "contraveneno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "corifena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "corona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "cortisona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged"
-  },
-  "cosseno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged"
-  },
   "costo": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
@@ -1695,19 +938,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "cremona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "crosto": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "crucirrostro": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "culatrona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -1719,21 +954,9 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "curcumeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "curvirrostro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "dacomas": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "damasceno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
   },
   "dedo": {
    "class": "stressed mid vowel",
@@ -1743,17 +966,9 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
   },
-  "dentoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "deposto": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
-  },
-  "desameno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
   },
   "descarregável": {
    "class": "unstressed vowel before a coda ⟨l⟩",
@@ -1779,49 +994,13 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "dezena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "diamagnético": {
    "class": "unstressed vowel before a coda stop",
-   "second_source": "no second source"
-  },
-  "dimetilcetona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "diploteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "disseno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "distena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "diterpeno": {
-   "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "dolménico": {
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
-  },
-  "dona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "dondona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "dozena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
   },
   "ebrié": {
    "class": "unstressed initial ⟨e⟩",
@@ -2363,10 +1542,6 @@
    "class": "unstressed initial ⟨e⟩",
    "second_source": "portal_lisbon"
   },
-  "evangelho": {
-   "class": "stressed mid vowel",
-   "second_source": "wiktionary"
-  },
   "fabriqueta": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
@@ -2395,35 +1570,7 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "wikipron"
   },
-  "faena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fagedena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "falena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "falqueta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fanchona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fantoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "farroma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "favona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2435,14 +1582,6 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "fena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "feno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged+portal_lisbon"
-  },
   "ferrimagnetismo": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
@@ -2451,23 +1590,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "filoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "fiolho": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "flavedo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "flitena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "flurona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2519,23 +1646,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "fona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "formeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "formiguedo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "forqueta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fosfeno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2583,23 +1698,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "fregona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "frutedo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fucamena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "gabeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "gadareno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2607,47 +1706,11 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "gaitona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "galena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "galeno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "gambadonas": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "gatorro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "genoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
   "geolho": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "germinoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "glaucoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+merged+portal_lisbon"
-  },
-  "glena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "gnoma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2655,31 +1718,7 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "gonfrena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "gongrona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "gracilirrostro": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "grafeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "granuloma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "groma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "habena": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -2691,29 +1730,9 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "wikipron"
   },
-  "hapteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "hidrazona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "higroma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "histona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "holiganismo": {
    "class": "unstressed initial ⟨o⟩",
    "second_source": "portal_lisbon"
-  },
-  "homa": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "honestador": {
    "class": "unstressed initial ⟨o⟩",
@@ -2750,14 +1769,6 @@
   "honorífico": {
    "class": "unstressed initial ⟨o⟩",
    "second_source": "wiktionary+portal_lisbon"
-  },
-  "ibuprofeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "iceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "ileso": {
    "class": "stressed mid vowel",
@@ -2803,10 +1814,6 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+wiktionary+portal_lisbon"
   },
-  "indona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "infactível": {
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
@@ -2815,21 +1822,9 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "portal_lisbon"
   },
-  "intentona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "interposto": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
-  },
-  "istrorromeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "japona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
   },
   "jaqueta": {
    "class": "stressed mid vowel",
@@ -2859,57 +1854,17 @@
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
   },
-  "lena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "limoneno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "lipoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "livedo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "lona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
   "longirrostro": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "loreno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "macareno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "macoma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "maculirrostro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "madalena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "madona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "madrileno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
   },
   "magnete": {
    "class": "unstressed vowel before a coda stop",
@@ -2987,53 +1942,13 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "maisena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "maledo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "mamona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "mantalona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "marafona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "maranhona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "marcona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "margarona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "maroma": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "marrolho": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "matona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "matrona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
   },
   "mazorro": {
    "class": "stressed mid vowel",
@@ -3042,34 +1957,6 @@
   "medo": {
    "class": "stressed mid vowel",
    "second_source": "wiktionary"
-  },
-  "melanoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "melena": {
-   "class": "stressed mid vowel",
-   "second_source": "wiktionary+portal_lisbon"
-  },
-  "menequenos": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "merendona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "mestrona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "mezena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "micetoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "mirolho": {
    "class": "stressed mid vowel",
@@ -3095,10 +1982,6 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "mona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
   "moqueta": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
@@ -3106,14 +1989,6 @@
   "moreiredo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "morena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "moreno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
   },
   "mosquedo": {
    "class": "stressed mid vowel",
@@ -3123,73 +1998,13 @@
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
   },
-  "moteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "mulherona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "naasseno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "nafteno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "nazareno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "nena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "neurinoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "nevriloma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "niceno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "nisorro": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "nitazeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "noma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "nona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "nonas": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "norreno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "obeso": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+merged+portal_lisbon"
-  },
-  "olimpiceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "olivedo": {
    "class": "stressed mid vowel",
@@ -3207,31 +2022,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "osmazoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "ouropeso": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ozena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pailona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pamparrona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pangenoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pantalonas": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3239,49 +2030,13 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "wikipron"
   },
-  "paretaceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "patamona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "patena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+wiktionary+portal_lisbon"
-  },
-  "patrona": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "pedigolho": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pelteno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
   "penedo": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+wiktionary+portal_lisbon"
-  },
-  "pequena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "pequeno": {
-   "class": "stressed mid vowel",
-   "second_source": "wiktionary+portal_lisbon"
-  },
-  "pernona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "peuceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "pichorro": {
    "class": "stressed mid vowel",
@@ -3291,15 +2046,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "pineno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "piqueta": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "piramidona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3308,22 +2055,6 @@
    "second_source": "wikipron+merged+portal_lisbon"
   },
   "platirrostro": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pleistoceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "pleno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "plicoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "plistoceno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3387,18 +2118,6 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "merged+portal_lisbon"
   },
-  "propanona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "propeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "proptoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "quedo": {
    "class": "stressed mid vowel",
    "second_source": "merged+portal_lisbon"
@@ -3407,35 +2126,7 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "quena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "querena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "quimamena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "quinona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "rabona": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "rachedo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "raiona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "ramona": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3455,33 +2146,9 @@
    "class": "unstressed vowel before a coda stop",
    "second_source": "no second source"
   },
-  "redoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "regalona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "regateirona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "relvedo": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
-  },
-  "rena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "repleno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "rizoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
   },
   "robledo": {
    "class": "stressed mid vowel",
@@ -3503,65 +2170,9 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "ruteno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "sacaveno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "safena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "safeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "samoiedo": {
    "class": "stressed mid vowel",
    "second_source": "wikipron"
-  },
-  "sanfeno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "sangoma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "sarraceno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "secretoma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "seminoma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "semissoma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "sena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
-  "senceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "seno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+wiktionary+portal_lisbon"
-  },
-  "sinceno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "sobpor": {
    "class": "unstressed vowel before a coda stop",
@@ -3591,19 +2202,7 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
   },
-  "temeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "tercena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
   "teredo": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "terena": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3611,25 +2210,9 @@
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
   },
-  "terpeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "terreno": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
   "terçolho": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
-  },
-  "tiloma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "tirreno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "toldeia": {
    "class": "unstressed vowel before a coda ⟨l⟩",
@@ -3643,10 +2226,6 @@
    "class": "stressed mid vowel",
    "second_source": "wikipron+merged"
   },
-  "tracoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron+portal_lisbon"
-  },
   "trambolho": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
@@ -3654,10 +2233,6 @@
   "transposto": {
    "class": "stressed mid vowel",
    "second_source": "wikipron+portal_lisbon"
-  },
-  "trezena": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
   },
   "treçolho": {
    "class": "stressed mid vowel",
@@ -3667,19 +2242,7 @@
    "class": "unstressed vowel before a coda ⟨l⟩",
    "second_source": "no second source"
   },
-  "tricoma": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "trolho": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "turcomeno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "turquemeno": {
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
@@ -3699,57 +2262,9 @@
    "class": "stressed mid vowel",
    "second_source": "no second source"
   },
-  "velha": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "velho": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "venena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "veneno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "verbena": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
   "vinhedo": {
    "class": "stressed mid vowel",
    "second_source": "portal_lisbon"
-  },
-  "vinteno": {
-   "class": "stressed mid vowel",
-   "second_source": "portal_lisbon"
-  },
-  "vintequatreno": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "xantena": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "xantoma": {
-   "class": "stressed mid vowel",
-   "second_source": "wikipron"
-  },
-  "xeroma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "xiloma": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "xona": {
-   "class": "stressed mid vowel",
-   "second_source": "no second source"
   },
   "zanolho": {
    "class": "stressed mid vowel",
@@ -3761,136 +2276,69 @@
   }
  },
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "9.1.11a2",
+ "o2i_version": "9.1.14a6",
  "reason_basis": {
   "loanword": "The spelling of the word is outside the native system (entry_kinds.LOAN_SPELLING): it has ⟨k⟩, ⟨w⟩ or ⟨y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩, or a final ⟨b c d f g k p t⟩.",
   "proper_noun": "The Infopédia headword starts with a capital letter and is not written in capitals only. The class rests on the capital."
  },
  "reasons": {
-  "abertona": "unclassified",
-  "abideno": "unclassified",
-  "abreteno": "unclassified",
-  "abroma": "unclassified",
   "absonante": "unclassified",
   "absonar": "unclassified",
   "acarinhável": "unclassified",
   "aceso": "unclassified",
-  "acetaminofeno": "unclassified",
-  "acetileno": "unclassified",
-  "acetona": "unclassified",
   "acnegénico": "unclassified",
   "acolpado": "unclassified",
-  "acufeno": "unclassified",
   "adactilia": "unclassified",
-  "adenolipoma": "unclassified",
-  "adenoma": "unclassified",
   "adeso": "unclassified",
-  "adipoma": "unclassified",
-  "adramiteno": "unclassified",
   "aduncirrostro": "unclassified",
   "agalactia": "unclassified",
-  "agareno": "unclassified",
-  "agelena": "unclassified",
-  "aicona": "unclassified",
-  "alabandeno": "unclassified",
   "albedo": "unclassified",
-  "albena": "unclassified",
   "albirrostro": "unclassified",
   "albuminólise": "unclassified",
-  "alcacereno": "unclassified",
-  "alcalena": "unclassified",
-  "alcaptona": "unclassified",
   "alcedo": "unclassified",
-  "alceno": "unclassified",
-  "aldemenos": "unclassified",
-  "aleurona": "unclassified",
-  "alferena": "unclassified",
   "alfrecha": "unclassified",
   "alfredo": "unclassified",
-  "alilacetona": "unclassified",
-  "almenos": "unclassified",
   "alpedo": "unclassified",
-  "alqueno": "unclassified",
   "altermagnetismo": "unclassified",
   "altermagnético": "unclassified",
   "altirrostro": "unclassified",
   "alvoredo": "unclassified",
-  "amanteno": "unclassified",
-  "amazona": "unclassified",
-  "ameno": "unclassified",
-  "amileno": "unclassified",
-  "amona": "unclassified",
   "analgognosia": "unclassified",
-  "anazarbeno": "unclassified",
-  "androma": "unclassified",
-  "anfisbena": "unclassified",
   "angulirrostro": "unclassified",
   "angustirrostro": "unclassified",
-  "anona": "unclassified",
-  "antecena": "unclassified",
   "antecâmara": "unclassified",
   "anteposto": "unclassified",
   "anterrosto": "unclassified",
   "antidumping": "loanword",
   "antieconómico": "unclassified",
   "antimagnético": "unclassified",
-  "antiveneno": "unclassified",
-  "antraceno": "unclassified",
-  "antreno": "unclassified",
-  "apireno": "unclassified",
   "apotegmatismo": "unclassified",
   "apotegmatista": "unclassified",
   "apotegmatístico": "unclassified",
   "apotegmático": "unclassified",
-  "argomas": "unclassified",
-  "ariquena": "unclassified",
   "arjamolho": "unclassified",
   "arqueta": "unclassified",
   "arrepeso": "unclassified",
-  "arromeno": "unclassified",
   "arvoredo": "unclassified",
-  "asarona": "unclassified",
-  "ascoma": "unclassified",
-  "aseno": "unclassified",
   "asneiredo": "unclassified",
-  "astaceno": "unclassified",
-  "asteroma": "unclassified",
-  "atafona": "unclassified",
-  "ateroma": "unclassified",
   "atoledo": "unclassified",
   "atrirrostro": "unclassified",
-  "avena": "unclassified",
-  "azeitona": "unclassified",
   "azeredo": "unclassified",
-  "azulona": "unclassified",
-  "açucena": "unclassified",
-  "baiqueno": "unclassified",
   "balsedo": "unclassified",
   "banqueta": "unclassified",
   "baqueta": "unclassified",
   "barbirrostro": "unclassified",
   "barbiteso": "unclassified",
-  "barona": "unclassified",
   "barqueta": "unclassified",
   "barredo": "unclassified",
-  "barrigona": "unclassified",
   "basebol": "unclassified",
   "batmófobo": "unclassified",
-  "benzeno": "unclassified",
-  "berrona": "unclassified",
-  "bichona": "unclassified",
   "bicolpado": "unclassified",
-  "bizona": "unclassified",
   "blanqueta": "unclassified",
-  "blastoma": "unclassified",
   "bleso": "unclassified",
-  "boiona": "unclassified",
   "boldreguice": "unclassified",
-  "boma": "unclassified",
-  "bombena": "unclassified",
   "boutique": "unclassified",
   "branqueta": "unclassified",
-  "braquidoma": "unclassified",
   "brecha": "unclassified",
   "bredo": "unclassified",
   "breja": "unclassified",
@@ -3900,73 +2348,35 @@
   "brusqueta": "unclassified",
   "bruxedo": "unclassified",
   "brístol": "unclassified",
-  "bujarrona": "unclassified",
-  "bundona": "unclassified",
   "bunhedo": "unclassified",
   "cabeçorro": "unclassified",
-  "cachena": "unclassified",
-  "cacoma": "unclassified",
-  "cadelona": "unclassified",
-  "cafona": "unclassified",
-  "caiena": "unclassified",
-  "calafona": "unclassified",
   "calcorros": "unclassified",
   "caleche": "unclassified",
-  "caleno": "unclassified",
   "calequeta": "unclassified",
-  "cambona": "unclassified",
-  "camena": "unclassified",
   "campeche": "unclassified",
   "canafrecha": "unclassified",
-  "canfeno": "unclassified",
-  "cantilena": "unclassified",
   "caolho": "unclassified",
   "caporro": "unclassified",
   "captor": "unclassified",
   "captura": "unclassified",
   "capturar": "unclassified",
   "capturável": "unclassified",
-  "caranchona": "unclassified",
-  "carcinoma": "unclassified",
-  "carmona": "unclassified",
-  "carona": "unclassified",
-  "caroteno": "unclassified",
-  "carragena": "unclassified",
   "carregável": "unclassified",
   "casaredo": "unclassified",
   "cascarrolho": "unclassified",
   "casqueta": "unclassified",
-  "cassungueno": "unclassified",
   "castanhedo": "unclassified",
-  "catazona": "unclassified",
-  "catena": "unclassified",
   "catequeta": "unclassified",
-  "catorzeno": "unclassified",
   "cavirrostro": "unclassified",
-  "celoma": "unclassified",
-  "cena": "unclassified",
-  "ceno": "unclassified",
   "centafolho": "unclassified",
-  "ceratoma": "unclassified",
   "cerefolho": "unclassified",
   "cerirrostro": "unclassified",
-  "cetona": "unclassified",
-  "chacona": "unclassified",
-  "chacrona": "unclassified",
   "chamorro": "unclassified",
   "chanqueta": "unclassified",
-  "chançarona": "unclassified",
-  "chena": "unclassified",
-  "chilena": "unclassified",
-  "chileno": "unclassified",
   "chinaredo": "unclassified",
-  "chinchona": "unclassified",
   "chinchorro": "unclassified",
   "choldraboldra": "unclassified",
-  "cifistoma": "unclassified",
-  "cinchona": "unclassified",
   "citaredo": "unclassified",
-  "ciziceno": "unclassified",
   "coadquirente": "unclassified",
   "coadquirir": "unclassified",
   "coeso": "unclassified",
@@ -3983,39 +2393,22 @@
   "colportagem": "unclassified",
   "colportor": "unclassified",
   "colquicina": "unclassified",
-  "comenos": "unclassified",
-  "comichona": "unclassified",
-  "cona": "unclassified",
-  "condiloma": "unclassified",
   "contractivo": "unclassified",
   "contractura": "unclassified",
   "contracturante": "unclassified",
   "contragosto": "unclassified",
-  "contramezena": "unclassified",
-  "contraveneno": "unclassified",
-  "corifena": "unclassified",
-  "corona": "unclassified",
-  "cortisona": "unclassified",
-  "cosseno": "unclassified",
   "costo": "unclassified",
   "cowboy": "loanword",
   "crassirrostro": "unclassified",
-  "cremona": "unclassified",
   "croissant": "loanword",
   "crosto": "unclassified",
   "crucirrostro": "unclassified",
-  "culatrona": "unclassified",
   "cultrirrostro": "unclassified",
   "cuneirrostro": "unclassified",
-  "curcumeno": "unclassified",
   "curvirrostro": "unclassified",
-  "dacomas": "unclassified",
-  "damasceno": "unclassified",
   "dedo": "unclassified",
   "defeso": "unclassified",
-  "dentoma": "unclassified",
   "deposto": "unclassified",
-  "desameno": "unclassified",
   "descarregável": "unclassified",
   "descomposto": "unclassified",
   "desfragmentar": "unclassified",
@@ -4023,17 +2416,8 @@
   "design": "unclassified",
   "desimpregnar": "unclassified",
   "desvolvado": "unclassified",
-  "dezena": "unclassified",
   "diamagnético": "unclassified",
-  "dimetilcetona": "unclassified",
-  "diploteno": "unclassified",
-  "disseno": "unclassified",
-  "distena": "unclassified",
-  "diterpeno": "unclassified",
   "dolménico": "unclassified",
-  "dona": "unclassified",
-  "dondona": "unclassified",
-  "dozena": "unclassified",
   "ebrié": "unclassified",
   "ebriés": "proper_noun",
   "eca": "unclassified",
@@ -4172,7 +2556,6 @@
   "etologia": "unclassified",
   "etologista": "unclassified",
   "etológico": "unclassified",
-  "evangelho": "proper_noun",
   "eólico": "unclassified",
   "fabriqueta": "unclassified",
   "factitividade": "unclassified",
@@ -4181,26 +2564,14 @@
   "factoto": "unclassified",
   "factível": "unclassified",
   "factótum": "unclassified",
-  "faena": "unclassified",
-  "fagedena": "unclassified",
-  "falena": "unclassified",
   "falqueta": "unclassified",
-  "fanchona": "unclassified",
-  "fantoma": "unclassified",
-  "farroma": "unclassified",
-  "favona": "unclassified",
   "feedback": "loanword",
   "felpado": "unclassified",
   "felpar": "unclassified",
-  "fena": "unclassified",
-  "feno": "unclassified",
   "ferrimagnetismo": "unclassified",
   "filirrostro": "unclassified",
-  "filoma": "unclassified",
   "fiolho": "unclassified",
   "flavedo": "unclassified",
-  "flitena": "unclassified",
-  "flurona": "unclassified",
   "folclore": "unclassified",
   "folclorismo": "unclassified",
   "folclorista": "unclassified",
@@ -4213,11 +2584,8 @@
   "folgosinho": "unclassified",
   "folguedo": "unclassified",
   "folhedo": "unclassified",
-  "fona": "unclassified",
-  "formeno": "unclassified",
   "formiguedo": "unclassified",
   "forqueta": "unclassified",
-  "fosfeno": "unclassified",
   "fractura": "unclassified",
   "fracturamento": "unclassified",
   "fracturar": "unclassified",
@@ -4230,41 +2598,17 @@
   "fraguedo": "unclassified",
   "frangolho": "unclassified",
   "freelance": "loanword",
-  "fregona": "unclassified",
   "frutedo": "unclassified",
-  "fucamena": "unclassified",
-  "gabeno": "unclassified",
-  "gadareno": "unclassified",
   "gaiorro": "unclassified",
-  "gaitona": "unclassified",
-  "galena": "unclassified",
-  "galeno": "unclassified",
-  "gambadonas": "unclassified",
   "gatorro": "unclassified",
-  "genoma": "unclassified",
   "geolho": "unclassified",
-  "germinoma": "unclassified",
-  "glaucoma": "unclassified",
-  "glena": "unclassified",
-  "gnoma": "unclassified",
   "golpada": "unclassified",
-  "gonfrena": "unclassified",
-  "gongrona": "unclassified",
   "gracilirrostro": "unclassified",
-  "grafeno": "unclassified",
-  "granuloma": "unclassified",
-  "groma": "unclassified",
-  "habena": "unclassified",
   "hacker": "loanword",
   "hacpólique": "unclassified",
   "hadji": "unclassified",
-  "hapteno": "unclassified",
   "hardware": "loanword",
-  "hidrazona": "unclassified",
-  "higroma": "unclassified",
-  "histona": "unclassified",
   "holiganismo": "unclassified",
-  "homa": "unclassified",
   "homenzarrão": "unclassified",
   "homenzinho": "unclassified",
   "honestador": "unclassified",
@@ -4276,8 +2620,6 @@
   "honorificar": "unclassified",
   "honorável": "unclassified",
   "honorífico": "unclassified",
-  "ibuprofeno": "unclassified",
-  "iceno": "unclassified",
   "ileso": "unclassified",
   "impacção": "unclassified",
   "impregnabilidade": "unclassified",
@@ -4292,14 +2634,10 @@
   "indemnidade": "unclassified",
   "indemnizar": "unclassified",
   "indemnização": "unclassified",
-  "indona": "unclassified",
   "infactível": "unclassified",
   "inolvidável": "unclassified",
-  "intentona": "unclassified",
   "internet": "loanword",
   "interposto": "unclassified",
-  "istrorromeno": "unclassified",
-  "japona": "unclassified",
   "jaqueta": "unclassified",
   "jeans": "unclassified",
   "jogging": "loanword",
@@ -4311,19 +2649,9 @@
   "laptop": "loanword",
   "latirrostro": "unclassified",
   "ledo": "unclassified",
-  "lena": "unclassified",
-  "limoneno": "unclassified",
-  "lipoma": "unclassified",
   "livedo": "unclassified",
-  "lona": "unclassified",
   "longirrostro": "unclassified",
-  "loreno": "unclassified",
-  "macareno": "unclassified",
-  "macoma": "unclassified",
   "maculirrostro": "unclassified",
-  "madalena": "unclassified",
-  "madona": "unclassified",
-  "madrileno": "unclassified",
   "magnete": "unclassified",
   "magnetismo": "unclassified",
   "magnetita": "unclassified",
@@ -4343,96 +2671,40 @@
   "magnífica": "unclassified",
   "magnífico": "unclassified",
   "magníloquo": "unclassified",
-  "maisena": "unclassified",
   "maledo": "unclassified",
-  "mamona": "unclassified",
-  "mantalona": "unclassified",
-  "marafona": "unclassified",
-  "maranhona": "unclassified",
-  "marcona": "unclassified",
-  "margarona": "unclassified",
   "marketing": "loanword",
-  "maroma": "unclassified",
   "marrolho": "unclassified",
-  "matona": "unclassified",
-  "matrona": "unclassified",
   "mazorro": "unclassified",
   "medo": "unclassified",
-  "melanoma": "unclassified",
-  "melena": "unclassified",
-  "menequenos": "unclassified",
-  "merendona": "unclassified",
-  "mestrona": "unclassified",
-  "mezena": "unclassified",
-  "micetoma": "unclassified",
   "mirolho": "unclassified",
   "mirtedo": "unclassified",
   "mocedo": "unclassified",
   "moitedo": "unclassified",
   "moledo": "unclassified",
   "molguir": "unclassified",
-  "mona": "unclassified",
   "montmorilonite": "unclassified",
   "moqueta": "unclassified",
   "moreiredo": "unclassified",
-  "morena": "unclassified",
-  "moreno": "unclassified",
   "mosquedo": "unclassified",
   "mosqueta": "unclassified",
-  "moteno": "unclassified",
-  "mulherona": "unclassified",
-  "naasseno": "unclassified",
-  "nafteno": "unclassified",
-  "nazareno": "unclassified",
-  "nena": "unclassified",
-  "neurinoma": "unclassified",
-  "nevriloma": "unclassified",
-  "niceno": "unclassified",
   "nisorro": "unclassified",
-  "nitazeno": "unclassified",
-  "noma": "unclassified",
-  "nona": "unclassified",
-  "nonas": "unclassified",
-  "norreno": "unclassified",
   "obeso": "unclassified",
   "obra": "unclassified",
-  "olimpiceno": "unclassified",
   "olivedo": "unclassified",
   "online": "unclassified",
   "oposto": "unclassified",
   "ordeirismo": "unclassified",
   "ose": "unclassified",
-  "osmazoma": "unclassified",
   "ouropeso": "unclassified",
-  "ozena": "unclassified",
-  "pailona": "unclassified",
-  "pamparrona": "unclassified",
-  "pangenoma": "unclassified",
-  "pantalonas": "unclassified",
   "paramagnético": "unclassified",
-  "paretaceno": "unclassified",
   "password": "loanword",
-  "patamona": "unclassified",
-  "patena": "unclassified",
-  "patrona": "unclassified",
   "pedigolho": "unclassified",
-  "pelteno": "unclassified",
   "penedo": "unclassified",
-  "pequena": "unclassified",
-  "pequeno": "unclassified",
-  "pernona": "unclassified",
-  "peuceno": "unclassified",
   "pichorro": "unclassified",
   "picolho": "unclassified",
-  "pineno": "unclassified",
   "piqueta": "unclassified",
-  "piramidona": "unclassified",
   "plaqueta": "unclassified",
   "platirrostro": "unclassified",
-  "pleistoceno": "proper_noun",
-  "pleno": "unclassified",
-  "plicoma": "unclassified",
-  "plistoceno": "proper_noun",
   "polcar": "unclassified",
   "polho": "unclassified",
   "poliqueta": "unclassified",
@@ -4449,56 +2721,26 @@
   "pressuposto": "unclassified",
   "prognosticar": "unclassified",
   "proibição": "unclassified",
-  "propanona": "unclassified",
-  "propeno": "unclassified",
-  "proptoma": "unclassified",
   "puzzle": "loanword",
   "quedo": "unclassified",
   "quelembequeta": "unclassified",
-  "quena": "unclassified",
-  "querena": "unclassified",
-  "quimamena": "unclassified",
-  "quinona": "unclassified",
-  "rabona": "unclassified",
   "rachedo": "unclassified",
-  "raiona": "unclassified",
-  "ramona": "unclassified",
   "rap": "loanword",
   "raptor": "unclassified",
   "rasqueta": "unclassified",
   "recapturado": "unclassified",
   "recapturar": "unclassified",
-  "redoma": "unclassified",
-  "regalona": "unclassified",
-  "regateirona": "unclassified",
   "relho": "unclassified",
   "relvedo": "unclassified",
-  "rena": "unclassified",
-  "repleno": "unclassified",
-  "rizoma": "unclassified",
   "robledo": "unclassified",
   "roboredo": "unclassified",
   "rochedo": "unclassified",
   "roncolho": "unclassified",
   "rostro": "unclassified",
-  "ruteno": "unclassified",
-  "sacaveno": "unclassified",
   "saciedade": "unclassified",
-  "safena": "unclassified",
-  "safeno": "unclassified",
   "samoiedo": "unclassified",
-  "sanfeno": "unclassified",
-  "sangoma": "unclassified",
-  "sarraceno": "unclassified",
-  "secretoma": "unclassified",
-  "seminoma": "unclassified",
-  "semissoma": "unclassified",
-  "sena": "unclassified",
-  "senceno": "unclassified",
-  "seno": "unclassified",
   "sequoia": "unclassified",
   "shorts": "loanword",
-  "sinceno": "unclassified",
   "site": "unclassified",
   "skinhead": "loanword",
   "sobpor": "unclassified",
@@ -4513,51 +2755,27 @@
   "tactura": "unclassified",
   "taoismo": "unclassified",
   "tejo": "unclassified",
-  "temeno": "unclassified",
-  "tercena": "unclassified",
   "teredo": "unclassified",
-  "terena": "unclassified",
   "tereso": "unclassified",
-  "terpeno": "unclassified",
-  "terreno": "unclassified",
   "terçolho": "unclassified",
-  "tiloma": "unclassified",
   "timing": "loanword",
-  "tirreno": "unclassified",
   "toldeia": "unclassified",
   "tolteca": "unclassified",
   "torpedo": "unclassified",
-  "tracoma": "unclassified",
   "trambolho": "unclassified",
   "transposto": "unclassified",
-  "trezena": "unclassified",
   "treçolho": "unclassified",
   "tricolpado": "unclassified",
-  "tricoma": "unclassified",
   "triunfante": "unclassified",
   "trolho": "unclassified",
-  "turcomeno": "unclassified",
-  "turquemeno": "unclassified",
   "vaguedo": "unclassified",
   "vaqueta": "unclassified",
   "vargedo": "unclassified",
   "veemente": "unclassified",
   "veja": "unclassified",
-  "velha": "unclassified",
-  "velho": "unclassified",
-  "venena": "unclassified",
-  "veneno": "unclassified",
-  "verbena": "unclassified",
   "vinhedo": "unclassified",
-  "vinteno": "unclassified",
-  "vintequatreno": "unclassified",
   "windsurf": "loanword",
   "workshop": "loanword",
-  "xantena": "unclassified",
-  "xantoma": "unclassified",
-  "xeroma": "unclassified",
-  "xiloma": "unclassified",
-  "xona": "unclassified",
   "zanolho": "unclassified",
   "zorro": "unclassified",
   "êxtase": "unclassified"

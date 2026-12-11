@@ -20,13 +20,13 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 124
-N_PLURAL = 4537
+N_HEIGHT = 96
+N_PLURAL = 1602
 N_X = 66
 N_X_WITH_VOWEL = 53
 N_X_PHONES_ONLY = 13
-# The rules read an initial ex before a vowel, so the file holds no row of that class.
-N_INITIAL_EX = 0
+# The rules read an initial ex before a vowel in most words, so the file holds only exumador.
+N_INITIAL_EX = 1
 N_CLOSE_O = 8
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
@@ -35,17 +35,19 @@ X_SOURCE = "value of x: Infopédia; rule pending in orthography2ipa"
 EX_SOURCE = "initial ex: Infopédia; rule pending in orthography2ipa"
 
 # What Infopédia prints for these words and the rules read otherwise
-# (rules: idioma iˈdjɔmɐ, maratona mɐɾɐˈtɔnɐ,
-# sabores sɐˈbɔɾɨʃ, mesas ˈmɛzɐʃ, pessoas pɨˈsɔɐʃ, meses ˈmɛzɨʃ).
+# (rules: abioto ɐˈbjɔtu, aconchego ɐkõˈʃɛɡu, abafaretes ɐbɐfɐˈɾɛtɨʃ, abateres ɐbɐˈtɛɾɨʃ).
 EXPECTED = {
-    "idioma": "iˈdjomɐ", "maratona": "mɐɾɐˈtonɐ",
-    "sabores": "sɐˈboɾɨʃ", "mesas": "ˈmezɐʃ", "pessoas": "pɨˈsoɐʃ", "meses": "ˈmezɨʃ",
+    "abioto": "ɐˈbjotu", "aconchego": "ɐkõˈʃeɡu",
+    "abafaretes": "ɐbɐfɐˈɾetɨʃ", "abateres": "ɐbɐˈteɾɨʃ",
 }
-# What Infopédia prints for these words and the rules read now: the value of a written x
-# and an initial ex before a vowel. The file holds no row of them.
+# What Infopédia prints for these words and the rules read now: the value of a written x,
+# an initial ex before a vowel, and the height of a stressed mid vowel. The file holds no
+# row of them.
 RULES_READ = {
     "conexão": "kunɛkˈsɐ̃w̃", "abaxial": "ɐbɐkˈsjaɫ", "alexia": "ɐlɛkˈsiɐ",
     "exacerbar": "izɐsɨɾˈbaɾ", "exagerado": "izɐʒɨˈɾadu", "exame": "iˈzɐmɨ",
+    "idioma": "iˈdjomɐ", "maratona": "mɐɾɐˈtonɐ",
+    "sabores": "sɐˈboɾɨʃ", "mesas": "ˈmezɐʃ", "pessoas": "pɨˈsoɐʃ", "meses": "ˈmezɨʃ",
 }
 # A singular that the rules read in another x than Infopédia does, as the changes
 # from the rules reading to the Infopédia reading. Its plural row has the same changes.
@@ -268,21 +270,32 @@ def test_the_rules_read_the_words_of_the_x_and_initial_ex_classes_that_left_the_
     exceptions = packaged_lexicon("pt-PT")
     assert {w: rules_of(w) for w in RULES_READ} == RULES_READ
     assert [w for w in RULES_READ if w in exceptions] == []
-    assert rows_of(lambda s: s == EX_SOURCE) == {}
+
+
+def test_the_initial_ex_row_is_the_rules_reading_of_exumador_with_the_initial_e_open_to_e():
+    rows = rows_of(lambda s: s == EX_SOURCE)
+    assert rows == {"exumador": "ezumɐˈdoɾ"}
+    assert rules_of("exumador") == "izumɐˈdoɾ"
+    assert changes(rules_of("exumador"), rows["exumador"]) == [(0, "i", "e", "z")]
+    assert packaged_lexicon("pt-PT")["exumador"] == "ezumɐˈdoɾ"
 
 
 def test_the_rules_misread_three_singulars_whose_plural_rows_keep_the_x_of_the_singular():
-    assert {w: changes(rules_of(w), SINGULARS[w]) for w in X_SINGULARS_THE_RULES_MISREAD} == \
+    own = {w: ipa for w, (ipa, _, _) in read_rows().items()}
+    assert {w: changes(rules_of(w), final_reading(w, own)) for w in X_SINGULARS_THE_RULES_MISREAD} == \
         X_SINGULARS_THE_RULES_MISREAD
     rows = read_rows()
     assert {bl.regular_plural(w) for w in X_SINGULARS_THE_RULES_MISREAD} <= rows.keys()
+    packaged = packaged_lexicon("pt-PT")
+    assert {w: packaged[w] for w in X_SINGULARS_THE_RULES_MISREAD} == {
+        "exumador": "ezumɐˈdoɾ", "pexe": "ˈpeʃɨ", "rexelo": "ʁɨˈʃelu"}
 
 
 @pytest.mark.parametrize("word, wrong", [
-    ("boca", "ˈbɔkɐ"),          # the rules reading itself
-    ("boca", "ˈbukɐ"),          # a vowel that is not a height
-    ("boca", "ˈbɔkɐs"),         # a phone more
-    ("idioma", "idjoˈmɐ"),      # the stress moves
+    ("achega", "ɐˈʃɛɡɐ"),       # the rules reading itself
+    ("achega", "ɐˈʃuɡɐ"),       # a vowel that is not a height
+    ("achega", "ɐˈʃɛɡɐs"),      # a phone more
+    ("abioto", "ɐbjoˈtu"),      # the stress moves
 ])
 def test_the_height_guard_refuses_a_wrong_row(word, wrong):
     assert height_problem(word, wrong) is not None
@@ -313,8 +326,7 @@ def test_the_packaged_exceptions_give_the_customer_words():
     exceptions = packaged_lexicon("pt-PT")
     assert {w: exceptions.get(w) for w in EXPECTED} == EXPECTED
     engine = G2P("pt-PT", expose_ambiguous_endings=False)
-    assert engine.transcribe("conexão") == "kunɛkˈsɐ̃w̃"
-    assert RULES.transcribe("idioma") == "iˈdjɔmɐ"
+    assert {w: engine.transcribe(w) for w in RULES_READ} == RULES_READ
 
 
 def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
@@ -322,16 +334,17 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     rows = meta["infopedia_rows"]
     assert rows["count"] == N_ROWS
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
-                               "value of x": N_X, "close stressed o": N_CLOSE_O}
-    assert rows["rows"]["idioma"] == HEIGHT_SOURCE
-    assert rows["rows"]["sabores"] == "regular plural of sabor: Infopédia; rule pending in orthography2ipa"
-    assert meta["reasons"]["idioma"] == "irregular"
-    assert meta["citations"]["idioma"] == (
+                               "value of x": N_X, "initial ex": N_INITIAL_EX,
+                                   "close stressed o": N_CLOSE_O}
+    assert rows["rows"]["abioto"] == HEIGHT_SOURCE
+    assert rows["rows"]["abafaretes"] == "regular plural of abafarete: Infopédia; rule pending in orthography2ipa"
+    assert meta["reasons"]["abioto"] == "irregular"
+    assert meta["citations"]["abioto"] == (
         "Cunha & Cintra p. 40; Infopédia gives the reading "
-        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/idioma)")
-    assert meta["citations"]["sabores"] == (
-        "regular plural of sabor: Infopédia; rule pending in orthography2ipa "
-        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/sabor)")
+        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/abioto)")
+    assert meta["citations"]["abafaretes"] == (
+        "regular plural of abafarete: Infopédia; rule pending in orthography2ipa "
+        "(https://www.infopedia.pt/dicionarios/lingua-portuguesa/abafarete)")
     assert "--pt-pt-rows infopedia_rows.tsv" in meta["build_command"]
     assert not set(read_rows()) & set(pt_pt_base())
 
@@ -343,7 +356,7 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     rows = read_rows()
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
     bl.without_pt_pt_rows(entries, meta)
-    assert len(entries) == 1901
+    assert len(entries) == 1808
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
@@ -354,10 +367,10 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
 
 def test_merge_refuses_a_word_that_the_build_emits():
     with pytest.raises(SystemExit, match="already emits 1 words"):
-        bl.merge_pt_pt_rows({"idioma": "iˈdjomɐ"}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT)
+        bl.merge_pt_pt_rows({"abioto": "ɐˈbjotu"}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT)
     with pytest.raises(SystemExit, match="already emits 1 words"):
         bl.merge_pt_pt_rows({}, {"citations": {}, "reasons": {}, "build_command": ""}, INPUT,
-                            frozenset({"idioma"}))
+                            frozenset({"abioto"}))
 
 
 def test_the_reader_refuses_a_close_o_row_of_an_unlisted_noun(tmp_path):
@@ -392,7 +405,7 @@ def test_the_reader_refuses_a_duplicate_a_wrong_source_and_a_wrong_url(tmp_path)
 
 def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     lines = INPUT.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [line for line in lines if not line.startswith("idioma\t")]
+    kept = [line for line in lines if not line.startswith("abioto\t")]
     assert len(kept) == len(lines) - 1
     (tmp_path / "infopedia_rows.tsv").write_text("".join(kept), encoding="utf-8")
     for name in ("infopedia.tsv", "infopedia.meta.json"):
@@ -401,8 +414,8 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     entries = dict(line.split("\t") for line in
                    (tmp_path / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "infopedia.meta.json").read_text(encoding="utf-8"))
-    assert "idioma" not in entries and "idioma" not in meta["citations"] and "idioma" not in meta["reasons"]
-    assert meta["infopedia_rows"]["count"] == N_ROWS - 1 and "idioma" not in meta["infopedia_rows"]["rows"]
+    assert "abioto" not in entries and "abioto" not in meta["citations"] and "abioto" not in meta["reasons"]
+    assert meta["infopedia_rows"]["count"] == N_ROWS - 1 and "abioto" not in meta["infopedia_rows"]["rows"]
 
 
 def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
@@ -419,7 +432,7 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
 def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_reading_but_for_the_height():
     rows = read_rows()
     cited = {m.group(1) for _, source, _ in rows.values() if (m := bl.lb.PT_PT_PLURAL.fullmatch(source))}
-    assert len(SINGULARS) == 4456
+    assert len(SINGULARS) == 1547
     assert SINGULARS.keys() & rows.keys() == set()
     assert SINGULARS.keys() <= cited
     assert {w: p for w, ipa in SINGULARS.items()

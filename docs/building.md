@@ -73,7 +73,7 @@ Each class of pt-BR input rows has a generator in `scripts/`. A generator that n
 
 | Script | Rows | Evidence files |
 | :--- | :--- | :--- |
-| `pt_br_open_forms.py` | the regular plurals and the feminines of the open rows, written into `open_vowels.tsv` | `form_bases.tsv`, `form_homographs.tsv` |
+| `pt_br_open_forms.py` | the regular plurals and the feminines of the open rows, written into `open_vowels.tsv` | `form_bases.tsv`, `form_homographs.tsv`, and the hand file `form_base_overrides.tsv` (word, parts, source: a word class from a dictionary) |
 | `strong_preterite_rows.py` | `strong_preterite.tsv` | `strong_preterite_homographs.tsv` |
 | `pt_br_infopedia_assumed.py` | `infopedia_assumed.tsv` | `infopedia_assumed_conflicts.tsv`, `infopedia_assumed_counts.tsv` |
 
