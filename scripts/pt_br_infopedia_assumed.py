@@ -13,9 +13,12 @@ a. every Infopédia pt-PT reading of the word reads its stressed ⟨e⟩ or ⟨o
 b. the stressed vowel has no written accent and does not stand before a nasal consonant (m, n, nh);
 c. the pt-BR rules read the vowel close, and no packaged pt-BR file holds the word;
 d. the homograph guard passes: the bifonia list, two VOLP entries, a verb form with another height;
-e. WikiPron pt-BR agrees with one reading of the open vowel when it has the word, and NILC, Michaelis and pt.wiktionary
+e. the spelling is native (``native_spelling``): the rules misread the consonants, the stress or the final vowel of a loan;
+f. WikiPron pt-BR agrees with the whole reading when it has the word (``compare``), and NILC, Michaelis and pt.wiktionary
    (Brazil) do not read the vowel close; a contradicting word goes to the conflict file;
-f. the word is not a plural in -os of a noun of the metaphony class (Cunha & Cintra pp. 197-198, obs. 3), and has no -emos.
+g. the word is not a plural in -os of a noun of the metaphony class (Cunha & Cintra pp. 197-198, obs. 3), and has no -emos;
+h. the class of the word ships (``decide``): the class is the stressed rime, and a class ships when its agreement with
+   WikiPron reaches the threshold of the portuguese-nlp session.
 
 The reading is an assumption, not a Brazilian citation.
 """
@@ -23,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 import unicodedata
@@ -38,12 +42,20 @@ SOURCES = orows.SOURCES / "pt-BR"
 ROWS = SOURCES / "infopedia_assumed.tsv"
 CONFLICTS = SOURCES / "infopedia_assumed_conflicts.tsv"
 COUNTS = SOURCES / "infopedia_assumed_counts.tsv"
+CLASSES = SOURCES / "infopedia_assumed_classes.tsv"
+SAMPLE = SOURCES / "infopedia_assumed_sample.tsv"
 SOURCE = "Infopédia pt-PT reading, assumed for pt-BR"
+#: The thresholds are the ones of the portuguese-nlp session, not a rule of the maintainer. A class that ships with no
+#: Brazilian source for each word must show 95 % agreement with WikiPron, and a class with fewer than 20 covered words
+#: cannot show it (one conflict in 19 words is 94.7 %), so such classes form one pool, ``other``.
+THRESHOLD = 0.95
+MIN_COVERED = 20
+CUT_SHARE = 0.20
+SAMPLE_SIZE = 100
+SAMPLE_SEED = 20261210
 CODE = "pt-BR"
 #: The nouns of Cunha & Cintra pp. 197-198 whose plural has the open [ɔ] (the list of p. 197-198 «Apontem-se os
 #: seguintes»), and the three that obs. 3 names as open in Portugal and close in Brazil.
-#: A noun spelled like a verb form whose pt-BR height has no source: the guard treats it as a homograph.
-VERB_HOMOGRAPHS = frozenset({"peça"})  # peça is also the subjunctive of pedir
 METAPHONY_NOUNS = frozenset(
     "olho abrolho caroço escolho esforço osso rogo sobrolho contorno estorvo corcovo fogo coro forno corno foro corpo "
     "fosso corvo imposto despojo jogo destroço miolo ovo socorro poço tijolo porco toco porto tojo posto tordo povo "
@@ -52,7 +64,87 @@ WRITTEN_ACCENT = re.compile("[éêóô]")
 NASAL_CONSONANTS = frozenset("mnɲ")
 STEPS = ("a Infopédia reads the stressed e or o open", "b no accent and no nasal consonant after the vowel",
          "c the rules read it close and no file holds it", "d the homograph guard passes",
-         "e no Brazilian source contradicts it", "f not a metaphony plural or a form in -emos")
+         "e the spelling is native", "f no Brazilian source contradicts the reading",
+         "g not a metaphony plural or a form in -emos", "h the class of the word ships")
+
+
+VOWEL_LETTERS = "aeiouáàâãéêíóôõúü"
+#: A word with one of these spellings is a loan or a name whose reading the rules get wrong (the consonants, the
+#: stress, the final vowel): k, w, y; sh, th, ck, ph; a double consonant other than rr and ss; a final consonant other
+#: than l, m, n, r, s, z (so also x and h); an initial s before a consonant; an initial dj.
+NON_NATIVE = re.compile(
+    r"[kwy]|sh|th|ck|ph|^dj|(?!rr|ss)([b-df-hj-np-tv-zç])\1|^s[^aeiouáàâãéêíóôõúüh]|[^aeiouáàâãéêíóôõúülmnrsz]s?$|"
+    r"[^aeiouáàâãéêíóôõúülmnrz]s$")
+
+
+def native_spelling(word: str) -> bool:
+    return NON_NATIVE.search(word) is None
+
+
+def rime_class(word: str) -> str:
+    """The stressed rime of an unaccented *word*, without a plural s, and a final a or o as ``[ao]``.
+
+    The stressed vowel is the last vowel group for a word that ends in a consonant other than s, or in a vowel
+    with i or u (an oxytone), and the second last group for the other words (a paroxytone)."""
+    stem = re.sub(r"([qg])u(?=[eiéêí])", r"\1", word[:-1] if word.endswith("s") and len(word) > 3 else word)
+    groups = list(re.finditer(rf"[{VOWEL_LETTERS}]+", stem))
+    oxytone = not stem.endswith(("a", "e", "o", "am", "em", "en"))
+    group = groups[-1] if oxytone or len(groups) < 2 else groups[-2]
+    rime = stem[group.start():]
+    return re.sub(r"[ao]$", "[ao]", rime)
+
+
+#: The folds of ``skeleton``: the phones that two Brazilian notations write alike.
+RHOTICS = "rɾɹɻʁxhɽʀχ"
+VOWELS_FOLDED = "aeiouɛɔɐəɪʊɨɯ"
+SIBILANTS = "szʃʒ"
+
+
+def skeleton(reading: str) -> tuple[str, list[str]]:
+    """The consonant and glide skeleton of *reading*, and its vowels, with the notation folded.
+
+    Stress marks, syllable dots, ties, length and nasal marks drop. t͡ʃ and d͡ʒ become C and J, every rhotic
+    becomes R, a sibilant in the coda becomes S, a coda l becomes w, ɪ and ʊ become i and u, and ɐ and ə
+    become a. The ⟨ʊ̯⟩ and ⟨ɪ̯⟩ glides become w and j. An i or u before a vowel is a glide. An i between two
+    consonants drops: the rules write the epenthetic [i] of a cluster and WikiPron does not."""
+    text = unicodedata.normalize("NFD", reading)
+    text = re.sub("[ˈˌ.ː\u0361\u0303\u0325ʰ‿ʲ]", "", text).replace("ʊ\u032f", "w").replace("ɪ\u032f", "j")
+    text = text.replace("\u032f", "").replace("tʃ", "C").replace("dʒ", "J")
+    folded = {"ɪ": "i", "ʊ": "u", "ɐ": "a", "ə": "a", "ɨ": "i", "ɯ": "u"}
+    phones = ["R" if ch in RHOTICS else folded.get(ch, ch) for ch in text]
+    vowel = "aeiouɛɔ"
+    kept: list[str] = []
+    for i, ch in enumerate(phones):
+        before = phones[i - 1] if i else ""
+        after = phones[i + 1] if i + 1 < len(phones) else ""
+        if ch == "i" and before and before not in vowel + "wj" and after and after not in vowel + "wj":
+            continue
+        kept.append(("j" if ch == "i" else "w") if ch in "iu" and after and after in vowel else ch)
+    out: list[str] = []
+    vowels: list[str] = []
+    for i, ch in enumerate(kept):
+        coda = i + 1 == len(kept) or kept[i + 1] not in vowel + "wj"
+        if ch in vowel:
+            vowels.append(ch)
+            out.append("V")
+        elif ch in SIBILANTS and coda:
+            out.append("S")
+        elif ch == "l" and coda:
+            out.append("w")
+        else:
+            out.append(ch)
+    return "".join(out), vowels
+
+
+def compare(row: str, reading: str) -> str:
+    """How a WikiPron *reading* meets the *row* reading: ``open`` or ``close`` when the skeletons and the number
+    of vowels agree and the vowel in the stressed place is open or close, else ``mismatch``."""
+    mine, mine_vowels = skeleton(row)
+    theirs, their_vowels = skeleton(reading)
+    if mine != theirs or len(mine_vowels) != len(their_vowels):
+        return "mismatch"
+    vowel = their_vowels[next(i for i, v in enumerate(mine_vowels) if v in "ɛɔ")]
+    return "open" if vowel in "ɛɔ" else "close" if vowel in "eo" else "mismatch"
 
 
 def assumed_reading(word: str) -> str | None:
@@ -196,14 +288,60 @@ def brazilian_readings(lexicon: Path, words: set[str]) -> tuple[dict[str, list[s
     return michaelis, wiktionary
 
 
-def generate(infopedia: dict[str, list[str]], two_heights: frozenset[str], bifonia: frozenset[str],
+def decide(candidates: list[dict]) -> tuple[list[dict], list[list], dict[str, int]]:
+    """The candidates that ship, the class table and the counts of the decision.
+
+    Each candidate has its ``class``, and ``covered`` (WikiPron has the word) with ``agrees`` (the whole reading
+    agrees) or not. A class with fewer than ``MIN_COVERED`` covered words joins the pool ``other``. A class
+    with a conflict share above ``CUT_SHARE`` is cut. When the covered words of the rest agree at ``THRESHOLD`` or
+    more, the rest ships. Otherwise only the classes that reach ``THRESHOLD`` ship."""
+    stats: dict[str, Counter] = {}
+    for c in candidates:
+        stats.setdefault(c["class"], Counter())["covered" if c["covered"] else "uncovered"] += 1
+        if c["covered"]:
+            stats[c["class"]]["agree" if c["agrees"] else "conflict"] += 1
+    small = {k for k, v in stats.items() if v["covered"] < MIN_COVERED}
+    for c in candidates:
+        c["pool"] = "other" if c["class"] in small else c["class"]
+    table: dict[str, Counter] = {}
+    for c in candidates:
+        row = table.setdefault(c["pool"], Counter())
+        row["uncovered" if not c["covered"] else "agree" if c["agrees"] else "conflict"] += 1
+    kept = {k for k, v in table.items() if v["conflict"] <= CUT_SHARE * (v["agree"] + v["conflict"])}
+    agree = sum(table[k]["agree"] for k in kept)
+    covered = sum(table[k]["agree"] + table[k]["conflict"] for k in kept)
+    if covered and agree / covered >= THRESHOLD:
+        shipped = kept
+    else:
+        shipped = {k for k in kept if table[k]["agree"] and
+                   table[k]["agree"] >= THRESHOLD * (table[k]["agree"] + table[k]["conflict"])}
+    cut = set(table) - kept
+    summary = {
+        "covered words that agree, before the class step": sum(v["agree"] for v in table.values()),
+        "covered words that conflict, before the class step": sum(v["conflict"] for v in table.values()),
+        "classes cut for a conflict share above 20 percent": len(cut),
+        "candidates in the cut classes": sum(sum(table[k].values()) for k in cut),
+        "covered words that agree, after the cut": agree,
+        "covered words that conflict, after the cut": covered - agree,
+        "classes shipped": len(shipped),
+        "covered words that agree, in the shipped classes": sum(table[k]["agree"] for k in shipped),
+        "covered words that conflict, in the shipped classes": sum(table[k]["conflict"] for k in shipped),
+    }
+    rows = [[k, v["agree"], v["conflict"], f"{v['agree'] / ((v['agree'] + v['conflict']) or 1):.3f}", v["uncovered"],
+             "yes" if k in shipped else "no"] for k, v in sorted(table.items(), key=lambda kv: (kv[0] == "other", kv[0]))]
+    return [c for c in candidates if c["pool"] in shipped], rows, summary
+
+
+def candidate_words(infopedia: dict[str, list[str]], two_heights: frozenset[str], bifonia: frozenset[str],
              infinitives: frozenset[str], held: frozenset[str], volp: Counter, wikipron: dict[str, list[str]],
              nilc: dict[str, list[str]], michaelis: dict[str, list[str]], wiktionary: dict[str, list[str]]):
-    """The rows ``(word, ipa, source)``, the conflict rows ``(word, source, reading)`` and the count per step."""
+    """The words that pass tests a to g as dicts, the conflict rows ``(word, source, reading)`` and the count per step.
+    A word that WikiPron covers and reads against the row stays as a candidate with ``drop`` set, so that its class
+    counts the conflict."""
     rules = orows.rules_engine(CODE)
     counts = {step: 0 for step in STEPS}
-    counts.update({"a, but Infopédia and the rules stress another vowel": 0, "wikipron agrees": 0, "no wikipron entry": 0, "wikipron has no aligned e or o": 0})
-    rows, conflicts = [], []
+    counts.update({"a, but Infopédia and the rules stress another vowel": 0})
+    candidates, conflicts = [], []
     for word in sorted(infopedia):
         readings = infopedia[word]
         vowel = open_by_infopedia(readings)
@@ -224,25 +362,44 @@ def generate(infopedia: dict[str, list[str]], two_heights: frozenset[str], bifon
         if (word in bifonia or volp[word] > 1 or lb.homograph_reason(word, ipa, bifonia, infinitives)):
             continue
         counts[STEPS[3]] += 1
-        found = {"WikiPron": wikipron.get(word, []), "NILC": nilc.get(word, []), "Michaelis": michaelis.get(word, []),
-                 "pt.wiktionary": wiktionary.get(word, [])}
-        wp = unstressed_heights(reading, found["WikiPron"])
-        contradiction = [(word, name, r) for name, rs in found.items() if name != "WikiPron" for r in rs
-                         if "close" in stressed_heights(reading, [r])]
-        if "close" in wp:
-            contradiction.append((word, "WikiPron" if wp == {"close"} else "WikiPron both heights",
-                                  ",".join(found["WikiPron"])))
-        if contradiction:
-            conflicts += contradiction
+        if not native_spelling(word):
             continue
         counts[STEPS[4]] += 1
-        if (word.endswith("os") and word[:-1] in METAPHONY_NOUNS) or word.endswith("emos"):
+        found = {"NILC": nilc.get(word, []), "Michaelis": michaelis.get(word, []), "pt.wiktionary": wiktionary.get(word, [])}
+        contradiction = [(word, name, r) for name, rs in found.items() for r in rs
+                         if "close" in stressed_heights(reading, [r])]
+        kinds = [compare(ipa, r) for r in wikipron.get(word, [])]
+        if "close" in kinds:
+            contradiction.append((word, "WikiPron" if "open" not in kinds else "WikiPron both heights",
+                                  ",".join(wikipron[word])))
+        elif kinds and "open" not in kinds:
+            contradiction.append((word, "WikiPron whole reading", ",".join(wikipron[word])))
+        if contradiction:
+            conflicts += contradiction
+            if kinds:  # a conflict of a covered word counts against its class
+                candidates.append({"word": word, "ipa": ipa, "class": rime_class(word), "covered": True,
+                                   "agrees": False, "drop": True})
             continue
         counts[STEPS[5]] += 1
-        counts["wikipron agrees" if wp == {"open"} else "no wikipron entry" if not found["WikiPron"]
-               else "wikipron has no aligned e or o"] += 1
-        rows.append((word, ipa, SOURCE))
-    return rows, conflicts, counts
+        if (word.endswith("os") and word[:-1] in METAPHONY_NOUNS) or word.endswith("emos"):
+            continue
+        counts[STEPS[6]] += 1
+        candidates.append({"word": word, "ipa": ipa, "class": rime_class(word), "covered": bool(kinds),
+                           "agrees": bool(kinds), "drop": False})
+    return candidates, conflicts, counts
+
+
+def generate(*args):
+    """The rows ``(word, ipa, source)``, the conflict rows, the count per step, the class table and the shipped
+    candidates."""
+    candidates, conflicts, counts = candidate_words(*args)
+    shipped, table, summary = decide(candidates)
+    shipped = [c for c in shipped if not c["drop"]]
+    counts.update(summary)
+    counts[STEPS[7]] = len(shipped)
+    counts["wikipron agrees"] = sum(c["covered"] for c in shipped)
+    counts["no wikipron entry"] = sum(not c["covered"] for c in shipped)
+    return [(c["word"], c["ipa"], SOURCE) for c in shipped], conflicts, counts, table, shipped
 
 
 def main(argv=None) -> int:
@@ -254,24 +411,32 @@ def main(argv=None) -> int:
     infopedia = infopedia_readings(args.lexicon)
     words = set(infopedia)
     michaelis, wiktionary = brazilian_readings(args.lexicon, words)
-    held_path = ROWS
-    own = {r[0] for r in orows.read_rows(held_path)} if held_path.exists() else set()
+    meta = json.loads((orows.DATA / CODE / "nilc.meta.json").read_text(encoding="utf-8"))
+    own = set(meta.get("infopedia_assumed_rows", {}).get("rows", ()))  # the rows of the last build are not held words
     held = set()
     for base in (orows.DATA / CODE, orows.DATA / "patches" / CODE):
         held |= {line.split("\t")[0] for line in (base / "nilc.tsv").read_text(encoding="utf-8").splitlines()}
     two_heights = frozenset(orows.read_list(orows.SOURCES / "pt-PT" / "infopedia_two_heights.txt"))
     infinitives = frozenset(orows.read_list(SOURCES / "verb_infinitives.txt")
                             + orows.read_list(orows.SOURCES / "pt-PT" / "verb_infinitives.txt"))
-    bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt")) | VERB_HOMOGRAPHS
-    rows, conflicts, counts = generate(
+    bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt"))
+    rows, conflicts, counts, table, shipped = generate(
         infopedia, two_heights, bifonia, infinitives, frozenset(held - own), volp_entries(args.volp),
         read_wikipron(args.wikipron), read_nilc(args.nilc), michaelis, wiktionary)
     orows.write_tsv(ROWS, ["word", "ipa", "source"], [list(r) for r in rows])
     orows.write_tsv(CONFLICTS, ["word", "source", "reading"], [list(c) for c in sorted(set(conflicts))])
     orows.write_tsv(COUNTS, ["step", "words"], [[k, str(v)] for k, v in counts.items()])
+    orows.write_tsv(CLASSES, ["class", "agree", "conflict", "agreement", "uncovered", "shipped"],
+                    [[str(x) for x in r] for r in table])
+    uncovered = sorted(c["word"] for c in shipped if not c["covered"])
+    sample = random.Random(SAMPLE_SEED).sample(uncovered, min(SAMPLE_SIZE, len(uncovered)))
+    ipas = {c["word"]: c["ipa"] for c in shipped}
+    orows.write_tsv(SAMPLE, ["word", "ipa", "class"], [[w, ipas[w], rime_class(w)] for w in sorted(sample)])
     print(f"{len(infopedia)} Infopédia headwords in, {len(rows)} rows out, {len({c[0] for c in conflicts})} words in conflict")
     for step, n in counts.items():
         print(f"  {n:6d}  {step}")
+    for r in table:
+        print("  ", *r)
     return 0
 
 

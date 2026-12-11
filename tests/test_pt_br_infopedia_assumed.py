@@ -1,6 +1,8 @@
 """The rows that assume the Infopédia pt-PT height for pt-BR: the class has its own file and a Brazilian source beats it."""
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -17,28 +19,39 @@ PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-BR"
 SOURCES = ROOT / "sources" / "pt-BR"
 INPUT = SOURCES / "infopedia_assumed.tsv"
 CONFLICTS = SOURCES / "infopedia_assumed_conflicts.tsv"
+CLASSES = SOURCES / "infopedia_assumed_classes.tsv"
+SAMPLE = SOURCES / "infopedia_assumed_sample.tsv"
 SOURCE = "Infopédia pt-PT reading, assumed for pt-BR"
 USER_SENTENCE = ("if only find a citation to a pt lect, it may still be reasonable to assume it for the others "
                  "unless something contradicts it")
+# The rows that the review of the first version asked to remove, and the single rows named with them.
+REVIEWED_OUT = (
+    "aigrette aikidoka allegro alpenstock antidoping blog body bodyboard bort bot boy camembert chebat chef cowboy "
+    "coworker doping erg ethernet ferry fog fot foxtrot freezer funboard iceberg jammer jeggings job jogging kerma "
+    "khmer khmers khoisan kilohertz kitchenette kota kwashiorkor leishmaniose lek lobby loft mobbing net netsplit oh "
+    "outsourcing poh pop reg rock rocker rocket rollerderby self set short shorts shot skinhead slot smog snob "
+    "snowboard soft step stock stokes stop strogonoff sweater toilette top uolof vodka workshop wrestling alcacer "
+    "alquicer alquiler alter alvener camber ecler rater salter argironeta arreiteta muteta orcaneta septupleta "
+    "setupleta tripleta vendeta isopleta recoleta maometa stereo remora djolas underscore facocero").split()
 
 
 def rows():
     return bl.read_assumed(INPUT)
 
 
-def conflicts():
-    return [line.split("\t") for line in CONFLICTS.read_text(encoding="utf-8").splitlines()[1:]]
+def tsv(path):
+    return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
 
 
 def test_a_row_is_the_rules_reading_with_the_vowel_open_and_the_source_of_the_class():
     rules = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     found = rows()
-    assert len(found) > 3000
+    assert len(found) > 300
     unmarked = lambda ipa: ipa.replace("ɛ", "e").replace("ɔ", "o").replace("ˈ", "")
     bad = [w for w, ipa in found.items()
            if unmarked(ipa) != unmarked(rules.transcribe(w)) or ipa == rules.transcribe(w)]
     assert bad == []
-    assert {line.split("\t")[2] for line in INPUT.read_text(encoding="utf-8").splitlines()[1:]} == {SOURCE}
+    assert {line[2] for line in tsv(INPUT)} == {SOURCE}
 
 
 def test_a_row_has_no_accent_no_nasal_consonant_no_metaphony_plural_and_no_emos():
@@ -57,37 +70,100 @@ def test_the_metaphony_nouns_are_the_nouns_of_cunha_and_cintra_pp_197_to_198():
     assert len(pia.METAPHONY_NOUNS) == 43
 
 
+@pytest.mark.parametrize("word, native", [
+    ("caverna", True), ("copa", True), ("enquete", True), ("morna", True), ("ceratose", True), ("freezer", True),
+    ("chope", True), ("terra", True), ("passa", True), ("sinopse", True), ("amor", True), ("pote", True),
+    ("job", False), ("top", False), ("shorts", False), ("stop", False), ("oh", False), ("blog", False),
+    ("sweater", False), ("workshop", False), ("allegro", False), ("stereo", False),
+    ("djolas", False), ("kerma", False), ("rock", False), ("chef", False), ("set", False), ("body", False),
+])
+def test_a_native_spelling_has_no_loan_letters_and_no_final_consonant_but_lmnrsz(word, native):
+    assert pia.native_spelling(word) is native
+
+
+@pytest.mark.parametrize("word, wikipron, verdict", [
+    ("job", "d͡ʒɔbi", "mismatch"), ("top", "t͡ʃɔpi", "mismatch"), ("shorts", "ʃɔɾt͡ʃis", "mismatch"),
+    ("stop", "isˈtɔpi", "mismatch"), ("freezer", "fɾizeʁ", "mismatch"),
+    ("caverna", "kavɛɾnɐ", "open"), ("copa", "kɔpa", "open"), ("morna", "mɔɻnɐ", "open"),
+    ("caverna", "kaveɾnɐ", "close"),          # the vowel in the stressed place is close
+    ("iota", "jɔtɐ", "open"),                 # i before a vowel is a glide
+    ("sinopse", "sinɔpsi", "open"),           # the epenthetic [i] of a cluster is not written
+    ("abscesso", "absɛso", "open"),
+    ("guelfo", "ɡwɛwfu", "mismatch"),         # a w that the rules do not write
+])
+def test_the_whole_reading_of_wikipron_is_compared_after_the_notation_folds(word, wikipron, verdict):
+    assert pia.compare(pia.assumed_reading(word), wikipron) == verdict
+
+
+def test_the_folds_keep_the_consonants_and_the_number_of_vowels():
+    assert pia.skeleton("ˈkɔpɐ") == pia.skeleton("kɔpa") == ("kVpV", ["ɔ", "a"])
+    assert pia.skeleton("ɡaˈʁɔt͡ʃi")[0] == pia.skeleton("ɡaʁɔtʃi")[0] == "gVRVCV".replace("g", "ɡ")
+    assert pia.skeleton("ˈdɛwtɐ") == pia.skeleton("dɛltɐ".replace("l", "w"))
+    assert pia.skeleton("ˈvɛɾɡɐ")[0] != pia.skeleton("ˈvɛɾɡɐ".replace("ɡ", "k"))[0]
+
+
+@pytest.mark.parametrize("word, rime", [
+    ("caverna", "ern[ao]"), ("cavernas", "ern[ao]"), ("pote", "ote"), ("amor", "or"), ("enquete", "ete"),
+    ("sinopse", "opse"), ("copa", "op[ao]"),
+])
+def test_the_class_of_a_word_is_its_stressed_rime_without_the_plural_s(word, rime):
+    assert pia.rime_class(word) == rime
+
+
+def test_the_class_table_is_the_one_ruling_of_the_session_applied_to_its_own_numbers():
+    table = tsv(CLASSES)
+    assert table and [r[0] for r in table][-1] == "other"
+    for name, agree, conflict, share, uncovered, shipped in table:
+        agree, conflict = int(agree), int(conflict)
+        assert (agree + conflict >= pia.MIN_COVERED) or name == "other"
+        assert float(share) == round(agree / ((agree + conflict) or 1), 3)
+        reaches = agree and agree >= pia.THRESHOLD * (agree + conflict)
+        assert shipped == ("yes" if reaches else "no")
+
+
+def test_every_row_belongs_to_a_shipped_class_and_the_sample_is_a_seeded_draw_of_uncovered_rows():
+    table = {r[0]: r for r in tsv(CLASSES)}
+    shipped = {k for k, r in table.items() if r[5] == "yes"}
+    pooled = lambda word: pia.rime_class(word) if pia.rime_class(word) in table else "other"
+    found = rows()
+    assert {pooled(w) for w in found} <= shipped
+    assert Counter(pooled(w) for w in found).keys() == shipped
+    sample = tsv(SAMPLE)
+    assert len(sample) == pia.SAMPLE_SIZE and {r[0] for r in sample} <= set(found)
+    assert all(found[w] == ipa and pia.rime_class(w) == cls for w, ipa, cls in sample)
+    wikipron = pia.read_wikipron(Path.home() / ".cache" / "orthography2ipa" / "benchmark" / "por_latn_bz_broad.tsv") \
+        if (Path.home() / ".cache" / "orthography2ipa" / "benchmark" / "por_latn_bz_broad.tsv").exists() else None
+    if wikipron is not None:
+        assert [w for w, _, _ in sample if w in wikipron] == []
+
+
+def test_the_rows_that_the_review_asked_to_remove_have_no_row():
+    found = rows()
+    assert [w for w in REVIEWED_OUT if w in found] == []
+    assert len(REVIEWED_OUT) == len(set(REVIEWED_OUT)) == 102
+
+
 def test_a_word_that_a_brazilian_source_reads_close_is_in_the_conflict_file_and_has_no_row():
     found = rows()
-    listed = conflicts()
-    assert {row[1] for row in listed} == {"Michaelis", "NILC", "pt.wiktionary", "WikiPron", "WikiPron both heights"}
+    listed = tsv(CONFLICTS)
+    assert {row[1] for row in listed} == {"Michaelis", "NILC", "pt.wiktionary", "WikiPron", "WikiPron both heights",
+                                          "WikiPron whole reading"}
     assert [row[0] for row in listed if row[0] in found] == []
-    # NILC reads seca close, and WikiPron gives logo both heights; Infopédia reads both open
-    assert {("seca", "NILC"), ("logo", "WikiPron both heights")} <= {(row[0], row[1]) for row in listed}
-    assert "seca" not in found and "logo" not in found
+    assert {("seca", "NILC"), ("logo", "WikiPron both heights"), ("anguiforme", "WikiPron whole reading")} <= {
+        (row[0], row[1]) for row in listed}
 
 
-def test_the_words_with_no_cited_row_have_an_assumed_row_only():
-    """enquete, ceratose and morna: Infopédia reads them open and no Brazilian source reads them close."""
-    assert {w: rows().get(w) for w in ("enquete", "ceratose", "morna")} == {
-        "enquete": "ĩˈkɛt͡ʃi", "ceratose": "seɾaˈtɔzi", "morna": "ˈmɔɾnɐ"}
-    meta = json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))
-    assert {w: meta["citations"][w] for w in ("enquete", "morna")} == {
-        "enquete": "Cunha & Cintra p. 40; " + SOURCE, "morna": "Cunha & Cintra p. 40; " + SOURCE}
-
-
-def test_a_noun_that_is_also_a_verb_form_with_no_sourced_height_has_no_row():
-    assert "peça" in pia.VERB_HOMOGRAPHS and "peça" not in rows()
-    found, conflict, counts = generate({"peça": ["ˈpɛsɐ"]}, bifonia=pia.VERB_HOMOGRAPHS)
-    assert found == [] and counts[pia.STEPS[3]] == 0
-
-
-def test_the_counts_file_follows_the_rows():
-    counts = {line.split("\t")[0]: int(line.split("\t")[1])
-              for line in (SOURCES / "infopedia_assumed_counts.tsv").read_text(encoding="utf-8").splitlines()[1:]}
-    assert counts[pia.STEPS[5]] == len(rows())
-    assert counts["wikipron agrees"] + counts["no wikipron entry"] + counts["wikipron has no aligned e or o"] == len(rows())
-    assert list(counts.values())[:6] == sorted(list(counts.values())[:6], reverse=True)
+def test_the_counts_file_follows_the_rows_and_the_ruling():
+    counts = {line[0]: int(line[1]) for line in tsv(SOURCES / "infopedia_assumed_counts.tsv")}
+    assert counts[pia.STEPS[7]] == len(rows())
+    assert counts["wikipron agrees"] + counts["no wikipron entry"] == len(rows())
+    steps = [counts[s] for s in pia.STEPS[:7]]
+    assert steps == sorted(steps, reverse=True)
+    agree, conflict = (counts[f"covered words that {w}, before the class step"] for w in ("agree", "conflict"))
+    assert agree / (agree + conflict) < pia.THRESHOLD  # the pool fails, so only the classes that reach it ship
+    assert counts["covered words that agree, in the shipped classes"] / (
+        counts["covered words that agree, in the shipped classes"]
+        + counts["covered words that conflict, in the shipped classes"]) >= pia.THRESHOLD
 
 
 def test_the_build_merges_the_class_with_its_own_source_and_citation():
@@ -99,7 +175,9 @@ def test_the_build_merges_the_class_with_its_own_source_and_citation():
                                   meta["citations"][w] == "Cunha & Cintra p. 40; " + SOURCE}
     assert block["superseded"] == 0
     lexicon = o2i.packaged_lexicon("pt-BR")
-    assert {w: lexicon.get(w) for w in ("morna", "herege")} == {"morna": "ˈmɔɾnɐ", "herege": "eˈɾɛʒi"}
+    first = dict(list(found.items())[:5])
+    assert {w: lexicon.get(w) for w in first} == first
+    assert {w: lexicon.get(w) for w in ("peça", "senhora")} == {"peça": "ˈpɛsɐ", "senhora": "sẽˈɲɔɾɐ"}
 
 
 def test_a_cited_row_beats_an_assumed_row(tmp_path):
@@ -129,35 +207,37 @@ def test_the_reader_refuses_a_row_that_is_not_the_open_rules_reading(tmp_path, r
         bl.read_assumed(path)
 
 
-def generate(infopedia, nilc=(), wikipron=(), michaelis=(), wiktionary=(), volp=None, held=frozenset(), bifonia=frozenset()):
-    from collections import Counter
+def words(infopedia, nilc=(), wikipron=(), michaelis=(), wiktionary=(), volp=None, held=frozenset(), bifonia=frozenset()):
     as_dict = lambda found: {w: list(r) for w, r in dict(found).items()}
-    return pia.generate(infopedia, frozenset(), bifonia, frozenset(), held, Counter(volp or {}),
-                        as_dict(wikipron), as_dict(nilc), as_dict(michaelis), as_dict(wiktionary))
+    return pia.candidate_words(infopedia, frozenset(), bifonia, frozenset(), held, Counter(volp or {}),
+                               as_dict(wikipron), as_dict(nilc), as_dict(michaelis), as_dict(wiktionary))
 
 
-def test_the_generator_makes_a_row_from_an_open_infopedia_reading():
-    found, conflict, counts = generate({"pote": ["ˈpɔtɨ"]})
-    assert found == [("pote", "ˈpɔt͡ʃi", SOURCE)] and conflict == []
-    assert counts[pia.STEPS[5]] == 1 and counts["no wikipron entry"] == 1
+def test_the_generator_makes_a_candidate_from_an_open_infopedia_reading():
+    found, conflict, counts = words({"pote": ["ˈpɔtɨ"]})
+    assert [(c["word"], c["ipa"], c["class"], c["covered"]) for c in found] == [("pote", "ˈpɔt͡ʃi", "ote", False)]
+    assert conflict == [] and counts[pia.STEPS[6]] == 1
 
 
 @pytest.mark.parametrize("name, kwargs", [
     ("NILC", {"nilc": {"pote": ["ˈpo.te"]}}),
     ("Michaelis", {"michaelis": {"pote": ["ˈpoti"]}}),
     ("pt.wiktionary", {"wiktionary": {"pote": ["ˈpot͡ʃi"]}}),
-    ("WikiPron", {"wikipron": {"pote": ["pote", "pot͡ʃi"]}}),
-    ("WikiPron both heights", {"wikipron": {"pote": ["pɔte", "pote"]}}),
+    ("WikiPron", {"wikipron": {"pote": ["pot͡ʃi"]}}),
+    ("WikiPron both heights", {"wikipron": {"pote": ["pɔt͡ʃi", "pot͡ʃi"]}}),
+    ("WikiPron whole reading", {"wikipron": {"pote": ["pɔtɐs", "pɔta"]}}),
 ])
-def test_a_brazilian_source_that_reads_the_vowel_close_removes_the_row_and_lists_the_word(name, kwargs):
-    found, conflict, counts = generate({"pote": ["ˈpɔtɨ"]}, **kwargs)
-    assert found == [] and [(c[0], c[1]) for c in conflict] == [("pote", name)]
-    assert counts[pia.STEPS[4]] == 0
+def test_a_brazilian_source_that_contradicts_the_row_removes_it_and_lists_the_word(name, kwargs):
+    found, conflict, counts = words({"pote": ["ˈpɔtɨ"]}, **kwargs)
+    assert [(c["word"], c["agrees"], c["drop"]) for c in found] == (
+        [("pote", False, True)] if name.startswith("WikiPron") else [])
+    assert [(c[0], c[1]) for c in conflict] == [("pote", name)]
 
 
-def test_wikipron_agrees_when_every_reading_is_open():
-    found, conflict, counts = generate({"pote": ["ˈpɔtɨ"]}, wikipron={"pote": ["pɔte", "pɔt͡ʃi"]})
-    assert [r[0] for r in found] == ["pote"] and conflict == [] and counts["wikipron agrees"] == 1
+def test_wikipron_agrees_when_a_reading_has_the_same_consonants_vowels_and_open_stressed_vowel():
+    found, conflict, _ = words({"pote": ["ˈpɔtɨ"]}, wikipron={"pote": ["pɔte", "pɔt͡ʃi"]})
+    assert [(c["word"], c["covered"], c["agrees"], c["drop"]) for c in found] == [("pote", True, True, False)]
+    assert conflict == []
 
 
 @pytest.mark.parametrize("name, kwargs, infopedia", [
@@ -169,11 +249,47 @@ def test_wikipron_agrees_when_every_reading_is_open():
     ("two VOLP entries", {"volp": {"pote": 2}}, {"pote": ["ˈpɔtɨ"]}),
     ("a file that holds the word", {"held": frozenset({"pote"})}, {"pote": ["ˈpɔtɨ"]}),
     ("the rules read it open", {}, {"fé": ["ˈfɛ"]}),
+    ("a loan spelling", {}, {"job": ["ˈʒɔb"]}),
 ])
-def test_a_word_that_fails_a_test_has_no_row(name, kwargs, infopedia):
-    assert generate(infopedia, **kwargs)[0] == [], name
+def test_a_word_that_fails_a_test_has_no_candidate(name, kwargs, infopedia):
+    assert words(infopedia, **kwargs)[0] == [], name
 
 
-def test_the_docs_name_the_class_and_quote_the_sentence():
+def candidates(classes):
+    """Candidates for ``decide``: ``{class: (agree, conflict, uncovered)}``."""
+    out = []
+    for name, (agree, conflict, uncovered) in classes.items():
+        out += [{"word": f"{name}{i}", "ipa": "", "class": name, "covered": True, "agrees": True, "drop": False}
+                for i in range(agree)]
+        out += [{"word": f"{name}c{i}", "ipa": "", "class": name, "covered": True, "agrees": False, "drop": True}
+                for i in range(conflict)]
+        out += [{"word": f"{name}u{i}", "ipa": "", "class": name, "covered": False, "agrees": False, "drop": False}
+                for i in range(uncovered)]
+    return out
+
+
+def test_the_rest_ships_when_the_covered_words_of_the_classes_that_stay_reach_95_percent():
+    found, table, summary = pia.decide(candidates({"aa": (40, 0, 3), "bb": (39, 1, 2), "cc": (10, 10, 7)}))
+    assert [(r[0], r[5]) for r in table] == [("aa", "yes"), ("bb", "yes"), ("cc", "no")]
+    assert {c["pool"] for c in found} == {"aa", "bb"} and summary["classes cut for a conflict share above 20 percent"] == 1
+
+
+def test_only_the_classes_that_reach_95_percent_ship_when_the_pool_does_not():
+    found, table, summary = pia.decide(candidates({"aa": (20, 0, 1), "bb": (22, 3, 4), "cc": (18, 2, 5), "dd": (1, 1, 9)}))
+    assert [(r[0], r[1], r[2], r[5]) for r in table] == [
+        ("aa", 20, 0, "yes"), ("bb", 22, 3, "no"), ("cc", 18, 2, "no"), ("other", 1, 1, "no")]
+    assert {c["pool"] for c in found} == {"aa"}
+
+
+def test_a_class_with_fewer_than_20_covered_words_joins_the_pool_other():
+    found, table, _ = pia.decide(candidates({"aa": (19, 0, 2), "bb": (10, 0, 3), "cc": (25, 0, 1)}))
+    assert [(r[0], r[5]) for r in table] == [("cc", "yes"), ("other", "yes")]
+    assert {c["class"] for c in found} == {"aa", "bb", "cc"}
+
+
+def test_the_docs_name_the_class_quote_the_sentence_and_hold_the_class_table():
     text = (ROOT / "docs" / "languages" / "pt-BR.md").read_text(encoding="utf-8")
     assert USER_SENTENCE in text and "assumption" in text and "infopedia_assumed.tsv" in text
+    for name, agree, conflict, share, uncovered, shipped in tsv(CLASSES):
+        assert re.search(rf"^\| `?{re.escape(name)}`? \| {agree} \| {conflict} \| {share} \| {uncovered} \| {shipped} \|$",
+                         text, re.M), name
