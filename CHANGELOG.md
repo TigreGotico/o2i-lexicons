@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.10.2a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.10.1a1...0.10.2a1)
+
+**Merged pull requests:**
+
+- fix: pt-BR open vowel in morna, mornos, enquete and Diego [\#145](https://github.com/TigreGotico/o2i-lexicons/pull/145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.10.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.10.0a1...0.10.1a1)
