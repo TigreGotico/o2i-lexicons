@@ -284,7 +284,7 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     (tmp_path / "patch").mkdir()
     for name in ("nilc.tsv", "nilc.meta.json"):
         (tmp_path / "patch" / name).write_bytes((PATCHES / name).read_bytes())
-    bl.rewrite_verb_forms(tmp_path, tmp_path / "patch", tmp_path / "verb_forms.tsv")
+    bl.rewrite_pt_br_rows(tmp_path, tmp_path / "patch", {"verb_forms": tmp_path / "verb_forms.tsv"})
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
     assert "dorme" not in entries and "dorme" not in meta["citations"] and "dorme" not in meta["reasons"]
