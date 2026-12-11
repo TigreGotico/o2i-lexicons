@@ -66,18 +66,20 @@ A headword that the NILC file and pt.wiktionary lack, such as correto, direto, d
 2. Every Brazil reading of its en.wiktionary entry prints the open vowel. The row names the revision of the page.
 3. Tests 3, 4 and 5 of the first list hold.
 
-A headword with no NILC line and no pt.wiktionary line, for example senhora, meteoro, delta, estresse and pote, gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. NILC prints both heights for senhora and embora. The rows follow the ruling of the maintainer, who accepts the Michaelis reading and the en.wiktionary Brazil lines against that NILC line. The row of senhora also names Aulete Digital (Rio), which prints «(se.nho.ra)[ó]». A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets no row (ceratose), unless a Brazilian dictionary and no source of another height agree. These rows follow that rule:
+A headword with no NILC line and no pt.wiktionary line, for example senhora, meteoro, delta, estresse and pote, gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. NILC prints both heights for senhora and embora. The rows follow the ruling of the maintainer, who accepts the Michaelis reading and the en.wiktionary Brazil lines against that NILC line. The row of senhora also names Aulete Digital (Rio), which prints «(se.nho.ra)[ó]». A headword with no NILC line and no pt.wiktionary line, and with a Brazil line in en.wiktionary that prints the open vowel, gets a row when a second source prints it too. Morna and diego are such headwords. Neither has a Michaelis line. The en.wiktionary revision of morna is 93358383, and its Brazil lines print [ˈmɔʁ.nɐ]. The revision of Diego is 94588628, and its Brazil line prints «/d͡ʒiˈɛ.ɡu/», an explicit open é of the editor. The second source of morna is Aulete Digital (the entry morno prints «[Fem.: ó.Pl.: ó.]»), and WikiPron pt-BR prints `morna m ɔ ɾ n ɐ`. The second source of diego is WikiPron pt-BR, which prints `Diego d͡ʒ i ɛ ɡ u` and is scraped from en.wiktionary, so it is no independent source. Priberam, a European dictionary, prints «Feminino: morna |mó|. Plural: mornos |mó|.», and it is support only.
+
+A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets a row when a Brazilian dictionary (Aulete Digital, Michaelis) prints the open vowel and no saved source prints another height. Enquete and mornos are such headwords, and ceratose has no such source and no row.
 
 | Word | Reading | Source |
 | :--- | :--- | :--- |
-| morna | [ˈmɔɾnɐ] | WikiPron pt-BR prints `morna m ɔ ɾ n ɐ`. Aulete Digital prints «morno (mor.no)[ô]» and «[Fem.: ó.Pl.: ó.]». Priberam, a European dictionary, prints «Feminino: morna \|mó\|. Plural: mornos \|mó\|.» as support. |
-| mornos | [ˈmɔɾnus] | Aulete Digital, entry morno: «[Pl.: ó.]». |
+| morna | [ˈmɔɾnɐ] | en.wiktionary, WikiPron pt-BR and Aulete Digital, as above. The masculine morno keeps the close [o] and has no row. |
+| mornos | [ˈmɔɾnus] | Aulete Digital, entry morno: «(mor.no)[ô]» and «[Pl.: ó.]». |
 | mornas | [ˈmɔɾnɐs] | The regular plural of morna. |
-| enquete | [ĩˈkɛt͡ʃi] | Aulete Digital: «enquete (en.que.te)[é] sf.1. Pesquisa de opinião». |
+| enquete | [ĩˈkɛt͡ʃi] | Aulete Digital: «enquete (en.que.te)[é] sf.1. Pesquisa de opinião». Michaelis prints [ẽˈkɛti]. |
 | enquetes | [ĩˈkɛt͡ʃis] | The regular plural of enquete. |
-| diego | [d͡ʒiˈɛɡu] | WikiPron pt-BR prints `Diego d͡ʒ i ɛ ɡ u`. |
+| diego | [d͡ʒiˈɛɡu] | en.wiktionary and WikiPron pt-BR, as above. |
 
-The masculine morno keeps the close [o] and has no row. The noun morna, the music of Cape Verde, has one reading on record: en.wiktionary prints [ˈmɔʁ.nɐ] for the noun and for the adjective. The key of a proper name is its lower-case spelling, and the engine looks a word up in lower case, so the row of diego reads for Diego. A proper noun has no plural row. A noun that is also a verb form has a row when the verb form has the same height and a source: peça is also the present subjunctive of pedir, which has the open [ɛ] in peço and peça (WikiPron pt-BR; Cunha & Cintra p. 404 for the stem of the subjunctive and p. 434 for pedir).
+The noun morna, the music of Cape Verde, has one reading on record, the open one. The key of a proper name is its lower-case spelling, and the engine looks a word up in lower case, so the row of diego reads for Diego. A proper noun has no plural row, and a plural has no plural row: `sources/pt-BR/form_base_overrides.tsv` marks diego and mornos with `-`. A noun that is also a verb form has a row when the verb form has the same height and a source: peça is also the present subjunctive of pedir, which has the open [ɛ] in peço and peça (WikiPron pt-BR; Cunha & Cintra p. 404 for the stem of the subjunctive and p. 434 for pedir).
 
 The rows of a metaphony form cite Cunha & Cintra. Pages 197-198 list the nouns whose plural has the open vowel (esforço), and p. 267 lists the adjectives whose feminine has it (disposto, disposta). The source of a word that the pages do not print names the word that it follows and ends with `partial`: compostos follows posto and imposto, and exposta follows disposta.
 

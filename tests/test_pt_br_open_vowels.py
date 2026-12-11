@@ -328,7 +328,12 @@ def test_excetos_has_its_row_because_aulete_gives_exceto_as_an_adjective_and_a_n
     rows = bl.read_open_vowels(INPUT)
     assert rows["excetos"] == ("eˈsɛtus", "regular plural of exceto")
     override = pof.orows.read_rows(pof.OVERRIDES)
-    assert ["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"] in override
+    assert override == [
+        ["diego", "-", "en.wiktionary revision 94588628, entry Diego: «Proper noun»; a proper name has no plural row"],
+        ["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"],
+        ["morna", "adj,noun", "Aulete Digital, entry morno: «[Fem.: ó.Pl.: ó.]»; en.wiktionary, entry morna: noun (music) and adjective feminine of morno"],
+        ["mornos", "-", "Aulete Digital, entry morno: «[Pl.: ó.]»; mornos is the plural of morno, so it has no plural row"],
+    ]
     assert "excetos" in bl.OPEN_VOWEL_SOURCES["Aulete Digital"]
 
 
@@ -386,7 +391,7 @@ def test_the_sidecar_counts_each_source_by_its_name():
     agreed = meta["open_vowel_rows"]["rows_agreed_by"]
     assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
     assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
-    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 2  # + senhora (Aulete Digital too) and peça (WikiPron pt-BR too)
+    assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 4  # + senhora (Aulete Digital too), peça (WikiPron pt-BR too), morna and diego
     assert agreed["WikiPron pt-BR"] == 3  # peça, morna, diego
     assert agreed["Aulete Digital"] == 4  # senhora, morna, mornos, enquete
     assert agreed["Cunha & Cintra metaphony"] == 3
