@@ -93,9 +93,8 @@ RHIZOTONIC = {
     "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
-# meta, logo, jogo and percebe are not rows; pertos and excetos have no row (perto is an adverb; the unified lexicon
-# tags exceto only as a preposition, and Aulete also lists a rare adjective and a noun of law).
-CLOSE_CONTROLS = ("bolo", "medo", "pertos", "excetos", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
+# meta, logo, jogo and percebe are not rows; pertos has no row (perto is an adverb, with no source for a noun or an adjective).
+CLOSE_CONTROLS = ("bolo", "medo", "pertos", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
                   "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
 # The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
 GROUP_ONE = {
@@ -318,6 +317,41 @@ def test_peca_has_the_wikipron_reading_of_the_noun_and_the_subjunctive_of_pedir(
     book = GRAMMAR.read_text(encoding="utf-8")
     assert "peça, peças, peça, peçam, etc." in book and "peço , pedes, pede, pedem," in book
     assert "Presente do subjuntivo. Forma-se do radical da l. a pessoa do presente" in book
+
+
+AULETE = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "Orthography and Dictionaries" / "aulete_exceto.html"
+
+
+def test_excetos_has_its_row_because_aulete_gives_exceto_as_an_adjective_and_a_noun():
+    assert patched().get("excetos") == "eˈsɛtus"
+    assert o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={})).transcribe("excetos") == "eˈsetus"
+    rows = bl.read_open_vowels(INPUT)
+    assert rows["excetos"] == ("eˈsɛtus", "regular plural of exceto")
+    override = pof.orows.read_rows(pof.OVERRIDES)
+    assert override == [["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"]]
+    assert "excetos" in bl.OPEN_VOWEL_SOURCES["Aulete Digital"]
+
+
+def test_without_the_override_exceto_is_no_base_and_has_no_plural(tmp_path, monkeypatch):
+    path = tmp_path / "overrides.tsv"
+    path.write_text("word\tparts\tsource\n", encoding="utf-8")
+    monkeypatch.setattr(pof, "OVERRIDES", path)
+    lexicon = next(Path.home().glob(".cache/huggingface/hub/datasets--TigreGotico--portuguese-unified-pronunciation-lexicon/snapshots/*/portuguese_pronunciation_lexicon.jsonl"), None)
+    nilc = Path.home() / "tmp" / "ptbr-nouns-data" / "unitex.txt"
+    if lexicon is None or not nilc.exists():
+        pytest.skip("the unified lexicon or the NILC file is not on this machine")
+    infinitives = frozenset(pof.orows.read_list(pof.SOURCES / "verb_infinitives.txt"))
+    assert pof.parts_of_speech(lexicon, nilc, infinitives, {"exceto", "perto"})["exceto"][0] == "-"
+
+
+def test_the_saved_aulete_page_holds_the_three_strings_of_the_exceto_entry():
+    if not AULETE.exists():
+        pytest.skip("the saved Aulete page is not on this machine")
+    import html
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", AULETE.read_bytes().decode("utf-8", errors="replace"))).split())
+    assert "exceto (ex.ce.to)[é]" in text
+    assert "|| -, adj. excetuado." in text
+    assert "|| -, s. m. (jur.) aquele contra quem se opôs uma exceção jurídica." in text
 
 
 def test_a_form_of_a_close_masculine_has_no_row():

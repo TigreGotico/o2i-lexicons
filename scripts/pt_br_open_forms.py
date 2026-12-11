@@ -27,6 +27,7 @@ import open_rows as orows  # noqa: E402
 SOURCES = orows.SOURCES / "pt-BR"
 OPEN_VOWELS = SOURCES / "open_vowels.tsv"
 BASES = SOURCES / "form_bases.tsv"
+OVERRIDES = SOURCES / "form_base_overrides.tsv"
 HOMOGRAPHS = SOURCES / "form_homographs.tsv"
 PLURAL = "regular plural of "
 FEMININE = "feminine of "
@@ -149,9 +150,11 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
     adverb or a numeral with no noun or adjective reading, or a verb form that Michaelis does not list as a
     headword (such a word has no plural).
     When a pt-BR row of the unified lexicon gives a part of speech and none is a noun, an adjective or a
-    pronoun, the word is no base, whatever NILC tags (perto is an adverb; exceto is tagged only as a preposition,
-    so its rare adjective and noun of law in Aulete give no plural row). A word that
+    pronoun, the word is no base, whatever NILC tags (perto is an adverb). A word that
     no pt-BR row tags keeps the NILC parts and the Michaelis headword test.
+    A row of ``form_base_overrides.tsv`` (word, parts, source) comes first: its word is a base with those parts,
+    because a dictionary names a word class that the unified lexicon lacks (Aulete lists exceto as an
+    adjective and a noun of law, and the unified lexicon tags it as a preposition only).
     A NILC line of the plural or the feminine counts as a reading of its lemma. A word with no tag is a
     base unless it is a rhizotonic form of a verb. The feminine is the form that NILC tags as the
     feminine of the adjective in -o, or the form in -a of an adjective in -o that a pt-BR row of the
@@ -191,7 +194,11 @@ def parts_of_speech(lexicon: Path, nilc: Path, infinitives: frozenset[str], word
     for word in capital - lower:
         kinds.setdefault(word, set()).add("propn")
     out = {}
+    overrides = {w: parts for w, parts, _ in orows.read_rows(OVERRIDES)}
     for word in sorted(words):
+        if word in overrides:
+            out[word] = (overrides[word], "")
+            continue
         found = kinds.get(word, set()) - {""}
         listed = word in headword_set
         nominal = found & {"noun", "adj", "pron"} or listed
