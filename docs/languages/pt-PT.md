@@ -65,7 +65,7 @@ A word that the rules get wrong and that no lead holds must pass the tests of `s
 
 1. The reading is of the same headword. An Infopédia row can transcribe a neighbouring headword or a cut reading.
 2. The word is not a one-letter headword, an interjection, a closed-class word, or a homograph with two readings by sense. A word in the [bifonia](https://github.com/TigreGotico/bifonia) list of heterophonic homographs is out for the same reason.
-3. The only difference from the rules is not an open o2i defect (`lexicon_build.OPEN_RULE_BUGS`), and a hand check did not find the reading wrong (`lexicon_build.KNOWN_SOURCE_DEFECTS`).
+3. The only difference from the rules is not an open o2i defect (`lexicon_build.OPEN_RULE_BUGS`), a hand check did not find the reading wrong, and no second dictionary fails to support the reading while the rules read the word as that dictionary implies (`lexicon_build.KNOWN_SOURCE_DEFECTS`).
 4. A second source gives the same reading: a hand-typed pt.wiktionary reading for European Portuguese or with no region, or WikiPron pt-PT where it gives the word one reading.
 
 A residual word is out when no second source agrees with it and pt.wiktionary or WikiPron pt-PT gives the rules' reading. Here too, WikiPron counts only for a word that it gives one reading. A row that Infopédia and pt.wiktionary share repeats the Infopédia reading, so it keeps no entry on its own. Neither does the Lisbon reading of the [Portal da Língua Portuguesa](https://www.portaldalinguaportuguesa.org/), which is generator output. The sidecar field `lexical_classes` names the class of each residual entry and the second sources that agree with it.
@@ -125,6 +125,20 @@ The plurals of -o words with a stressed [o] are not in the class, because their 
 8 rows. Cunha & Cintra list 36 nouns that keep the close [o] in the plural: the list is printed on p. 198 of the 7th edition of the *Nova Gramática do Português Contemporâneo*. The citations session read it on the page image. The Ciberdúvidas answer 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697) quotes the same list from p. 184 of the 1995 Lisbon edition, and the URL of the rows is that open copy. The sentence of the page is: «Note-se, porém, que muitos substantivos conservam no plural o o fechado do singular.» The source is `close stressed o: Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 198`. The class holds the plurals that the rules read open (colmos, gostos, morros) and the nouns and plurals that the rules read open in both numbers (repolho, restolho, rosto, subornos). It is a list and stays when the rules change. Guard: the word is a listed noun or its plural, and the row equals the rules output except the stressed vowel, which is [o].
 
 lobo and molho have a second sense with the open vowel (the lobe, the bundle), and the page notes that the two senses of molho keep their vowels in the plural. So lobo, molho and their plurals have no row. suborno is also a verb form with the open vowel, so only its plural has a row. bifonia marks both senses in context (`lôbo` and `lóbo`, `môlho` and `mólho`).
+
+### Removed rows
+
+The file `sources/pt-PT/removed_rows.tsv` lists the words that the packaged exception file must not hold. Each row has the word and the reason. The option `--pt-pt-removed` with `--merge-only` removes the words from the packaged exception file and its sidecar, and records them under `removed_rows` in the sidecar. A word that the file does not hold is skipped, so a second run changes nothing. A word of `infopedia_rows.tsv` cannot be in the list. The test `tests/test_pt_pt_removed_rows.py` checks the list, the files and the readings.
+
+| Word | Reading of the rules | Reason |
+| :--- | :--- | :--- |
+| enquete | [ẽˈkɛtɨ] | The saved Priberam page `priberam_dlpo_enquete.html` prints «enquete ( en·que·te )» and «Origem: francês enquête», with no mark of a pronounced u. The dataset row [ẽˈkwɛtɨ] comes from Infopédia alone. The plural enquetes has no row and reads [ẽˈkɛtɨʃ]. `KNOWN_SOURCE_DEFECTS` holds the word. |
+| fragueiro | [fɾɐˈɡejɾu] | The page `priberam_dlpo_fragueiro.html` has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u, and «fragueiro 2 \|güei\|» (frágua + -eiro). Two entries with two values make a homograph by sense. `HOMOGRAPHS` holds the word. |
+
+
+The word morno has no row and is not in the list: the adjective has the close vowel (Priberam prints «morno \|mô\|» and «Feminino: morna \|mó\|. Plural: mornos \|mó\|.», page `Papers/Languages/Portuguese/Brazil/lexicon-height-sources/priberam_morno.html`), but the word is also the first person singular of the verb mornar, with the open vowel, so it is a homograph. The rule issue is TigreGotico/orthography2ipa#3268.
+
+The rows of fangueiro, fangueirada, augueiro, algueta, guianense, guianês, guelfo, augueira and bangué stay.
 
 ## Known limits
 

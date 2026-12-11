@@ -1673,6 +1673,8 @@ HOMOGRAPHS = {
     "pt-PT": {
         "pola": "the archaic contraction of por + a [pulɐ] and the noun [ˈpɔlɐ] "
                 "(pt.wiktionary: Contração (ô), Substantivo 2 (ó))",
+        "fragueiro": "Priberam has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u, "
+                     "and «fragueiro 2 |güei|» (frágua + -eiro) (priberam_dlpo_fragueiro.html)",
     },
     "en-GB": {
         "axes": "the plural of axe [ˈæksɪz] and of axis [ˈæksiːz] "
@@ -1688,8 +1690,9 @@ HOMOGRAPHS = {
     },
 }
 
-#: Source readings that a hand check found wrong, per language: headword ->
-#: the defect. Each is a candidate for the orthography2ipa corrections overlay.
+#: Source readings that a hand check found wrong, or that a second dictionary
+#: does not support while the rules read the word as that dictionary implies,
+#: per language: headword -> the defect. Each is a candidate for the orthography2ipa corrections overlay.
 KNOWN_SOURCE_DEFECTS = {
     "pt-PT": {
         "armazém": "intervocalic ⟨z⟩ is [z], not [ʒ]",
@@ -1697,6 +1700,8 @@ KNOWN_SOURCE_DEFECTS = {
         "deve": "the final [ɨ] is dropped",
         "bajulação": "⟨j⟩ is [ʒ], not the glide [j]",
         "bombardeiro": "⟨om⟩ before a consonant is the nasal [õ]",
+        "enquete": "Priberam prints «enquete ( en·que·te )» and «Origem: francês enquête» with no mark of "
+                   "a pronounced u (priberam_dlpo_enquete.html); the rules read [ẽˈkɛtɨ], not [ẽˈkwɛtɨ]",
     },
 }
 

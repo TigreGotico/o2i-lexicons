@@ -63,8 +63,9 @@ An Infopédia entry must pass four tests, in this order:
    The build writes the Lisbon [ɐj] as [ej] before it compares the rules
    (``lexicon_build.lisbon_to_pt_pt``). Its only difference from the rules is
    not an open orthography2ipa rule defect (``lexicon_build.OPEN_RULE_BUGS``),
-   and a hand check did not find the reading wrong
-   (``lexicon_build.KNOWN_SOURCE_DEFECTS``).
+   and a hand check did not find the reading wrong, and no second dictionary
+   fails to support it while the rules read the word as that dictionary
+   implies (``lexicon_build.KNOWN_SOURCE_DEFECTS``).
 4. A second source gives the same reading: a hand-typed pt.wiktionary
    reading, or WikiPron pt-PT where it gives the word one reading. The Portal
    da Língua Portuguesa Lisbon reading and a row merged from Infopédia and
@@ -1198,6 +1199,47 @@ def without_pt_pt_rows(entries: dict[str, str], meta: dict) -> None:
     del meta["infopedia_rows"]
 
 
+def read_pt_pt_removed(path: Path) -> dict[str, str]:
+    """The pt-PT removal list as ``{word: reason}``: a header line, then ``word<TAB>reason`` rows."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    bad = [r[0] for r in rows if len(r) != 2 or not r[1].strip()]
+    if bad:
+        raise SystemExit(f"{path}: a row does not have a word and a reason: {bad[:10]}")
+    words = [r[0] for r in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice")
+    return dict(rows)
+
+
+def remove_pt_pt_rows(entries: dict[str, str], meta: dict, path: Path) -> None:
+    """Remove the words of the removal list from the exception part and its sidecar, in place.
+
+    A word that the part does not hold is skipped, so a second run changes nothing.
+    No removed word may be a row of the pt-PT input file.
+    """
+    removed = read_pt_pt_removed(path)
+    clash = sorted(set(removed) & set(meta.get("infopedia_rows", {}).get("rows", ())))
+    if clash:
+        raise SystemExit(f"{path} removes rows of the pt-PT input file: {clash}")
+    for word in removed:
+        if entries.pop(word, None) is not None:
+            for field in ("citations", "reasons", "lexical_classes"):
+                del meta[field][word]
+    meta["removed_rows"] = removed
+    flag = f"--pt-pt-removed {path.name}"
+    if flag not in meta["build_command"]:
+        meta["build_command"] += f" {flag}"
+
+
+def rewrite_pt_pt_removed(out_dir: Path, path: Path) -> None:
+    """Apply the pt-PT removal list to the packaged exception file."""
+    tsv = out_dir / "infopedia.tsv"
+    entries = dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
+    meta = json.loads((out_dir / "infopedia.meta.json").read_text(encoding="utf-8"))
+    remove_pt_pt_rows(entries, meta, path)
+    lb.write_lexicon(out_dir, "infopedia", entries, meta)
+
+
 def rewrite_pt_pt_rows(out_dir: Path, patch_dir: Path, path: Path) -> None:
     """Rebuild the packaged pt-PT exception file from its own base rows and the input."""
     tsv = out_dir / "infopedia.tsv"
@@ -1650,6 +1692,8 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "pt_pt_rows" in inputs:
             merge_pt_pt_rows(part, part_meta, inputs["pt_pt_rows"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "pt_pt_removed" in inputs:
+            remove_pt_pt_rows(part, part_meta, inputs["pt_pt_removed"])
         if kind == "patch" and "loanwords" in inputs:
             merge_loanwords(part, part_meta, inputs["loanwords"],
                             frozenset(w for w in entries if kinds[w][0] == "exception"),
@@ -1733,27 +1777,31 @@ def main(argv=None) -> None:
                     help="the sources/pt-BR/infopedia_assumed.tsv of the pt-BR rows that assume the Infopédia height")
     ap.add_argument("--pt-pt-rows", type=Path, dest="pt_pt_rows",
                     help="the sources/pt-PT/infopedia_rows.tsv of the pt-PT exception rows")
+    ap.add_argument("--pt-pt-removed", type=Path, dest="pt_pt_removed",
+                    help="the sources/pt-PT/removed_rows.tsv of the pt-PT words that get no exception row")
     ap.add_argument("--restore-loanword", action="append", default=[], metavar="WORD",
                     dest="restore_loanwords",
                     help="a loanword that the prune check removed: add its row again")
     ap.add_argument("--merge-only", action="store_true",
                     help="with --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords "
-                         "or --pt-pt-rows: redo only that merge in the packaged files")
+                         "--pt-pt-rows or --pt-pt-removed: redo only that merge in the packaged files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
     names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "strong_preterite",
-             "infopedia_assumed", "loanwords", "pt_pt_rows", "britfone")
+             "infopedia_assumed", "loanwords", "pt_pt_rows", "pt_pt_removed", "britfone")
     if args.merge_only:
         classes = {name: getattr(args, name) for name in ROW_CLASSES if getattr(args, name)}
-        if not (classes or args.loanwords or args.pt_pt_rows):
+        if not (classes or args.loanwords or args.pt_pt_rows or args.pt_pt_removed):
             ap.error("--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, "
-                     "--loanwords or --pt-pt-rows")
+                     "--loanwords, --pt-pt-rows or --pt-pt-removed")
         if classes:
             rewrite_pt_br_rows(args.out / args.code, args.out / PATCH_DIR / args.code, classes)
         if args.pt_pt_rows:
             rewrite_pt_pt_rows(args.out / args.code, args.out / PATCH_DIR / args.code,
                                args.pt_pt_rows)
+        if args.pt_pt_removed:
+            rewrite_pt_pt_removed(args.out / args.code, args.pt_pt_removed)
         if args.loanwords:
             rewrite_loanwords(args.out / PATCH_DIR / args.code, args.out / args.code,
                               args.loanwords, args.restore_loanwords)
