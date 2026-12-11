@@ -290,3 +290,63 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     assert "dorme" not in entries and "dorme" not in meta["citations"] and "dorme" not in meta["reasons"]
     assert meta["verb_form_rows"]["count"] == len(lines) - 2 and "dorme" not in meta["verb_form_rows"]["rows"]
     assert "dormem" in entries
+
+
+GRAMMAR = (Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "number-words"
+           / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt")
+
+#: The forms of medir, pedir, despedir and impedir that Cunha & Cintra p. 434, exception a), give with [ɛ]:
+#: the rules reading with only the stressed vowel open, and whether the form had a row before the exception.
+P434_FORMS = {
+    "meço": ("ˈmɛsu", False), "medes": ("ˈmɛd͡ʒis", True), "mede": ("ˈmɛd͡ʒi", True), "medem": ("ˈmɛdẽj̃", True),
+    "meça": ("ˈmɛsɐ", False), "meças": ("ˈmɛsɐs", False), "meçam": ("ˈmɛsɐ̃w̃", False),
+    "peço": ("ˈpɛsu", False), "pedes": ("ˈpɛd͡ʒis", True), "pede": ("ˈpɛd͡ʒi", True), "pedem": ("ˈpɛdẽj̃", True),
+    "peça": ("ˈpɛsɐ", True), "peças": ("ˈpɛsɐs", True), "peçam": ("ˈpɛsɐ̃w̃", False),
+    "despeço": ("desˈpɛsu", False), "despedes": ("desˈpɛd͡ʒis", True), "despede": ("desˈpɛd͡ʒi", True),
+    "despedem": ("desˈpɛdẽj̃", True), "despeça": ("desˈpɛsɐ", False), "despeças": ("desˈpɛsɐs", False),
+    "despeçam": ("desˈpɛsɐ̃w̃", False),
+    "impeço": ("ĩˈpɛsu", False), "impedes": ("ĩˈpɛd͡ʒis", True), "impede": ("ĩˈpɛd͡ʒi", True),
+    "impedem": ("ĩˈpɛdẽj̃", True), "impeça": ("ĩˈpɛsɐ", False), "impeças": ("ĩˈpɛsɐs", False),
+    "impeçam": ("ĩˈpɛsɐ̃w̃", False),
+}
+#: peça and peças have a row of open_vowels.tsv, the noun with the same vowel.
+P434_HELD = {"peça", "peças"}
+
+
+def test_the_28_forms_of_p434_read_open_with_the_packaged_lexicon():
+    assert len(P434_FORMS) == 28
+    assert {w: read(w) for w in P434_FORMS} == {w: ipa for w, (ipa, _) in P434_FORMS.items()}
+
+
+@pytest.mark.parametrize("word", P434_FORMS)
+def test_the_rules_alone_read_a_form_of_p434_close(word):
+    assert RULES.transcribe(word) == P434_FORMS[word][0].replace("ɛ", "e")
+
+
+def test_the_14_new_rows_of_p434_are_in_the_input_and_the_old_ones_are_not_new():
+    new = {w for w, (_, had) in P434_FORMS.items() if not had}
+    assert len(new) == 14
+    assert {w for w in P434_FORMS if FORMS_OF(w)} == set(P434_FORMS) - P434_HELD
+    assert all("pp. 433-434" in FORMS_OF(w)[0] for w in new)
+
+
+@pytest.mark.parametrize("word", ["sirvo", "sirva", "devo", "deva", "expeço", "expeça", "repeço"])
+def test_the_exception_of_p434_names_four_verbs_only(word):
+    assert FORMS_OF(word) == []
+    assert read(word) == RULES.transcribe(word)
+
+
+def test_verb_form_height_gives_open_in_every_present_form_of_the_four_verbs_only():
+    for verb, stem in (("medir", "me"), ("pedir", "pe"), ("despedir", "despe"), ("impedir", "impe")):
+        for ending in ("ço", "des", "de", "dem", "ça", "ças", "çam"):
+            assert lb.verb_form_height(stem + ending, verb) == "open", stem + ending
+    assert lb.verb_form_height("sirvo", "servir") is None
+    assert lb.verb_form_height("sirva", "servir") is None
+
+
+@pytest.mark.skipif(not GRAMMAR.exists(), reason="the saved text of the grammar is not on this machine")
+def test_the_text_of_p434_gives_the_four_verbs_and_their_forms():
+    text = " ".join(GRAMMAR.read_text(encoding="utf-8").split())
+    assert "os verbos medir y pedir, despedir e impedir" in text
+    assert "meço , medes, mede , medem ; meça, meças , meça, meçam" in text
+    assert "peço , pedes, pede, pedem, peça, peças, peça, peçam" in text

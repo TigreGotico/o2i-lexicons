@@ -65,8 +65,13 @@ def spelled_forms(verb: str) -> set[str]:
     if verb.endswith("ear"):
         stem += "i"    # passear: passeio, passeie
     forms = set()
-    for ending in dict(lb.RHIZOTONIC_ENDINGS)[kind]:
+    endings = dict(lb.RHIZOTONIC_ENDINGS)[kind]
+    if verb in lb.D_STEM_VERBS:
+        endings += lb.D_STEM_ENDINGS
+    for ending in endings:
         base = stem
+        if verb in lb.D_STEM_VERBS and ending in lb.D_STEM_ENDINGS:
+            base = stem[:-1] + "ç"    # peço
         if kind == "ar" and ending in ("e", "es", "em"):
             base = stem[:-1] + {"c": "qu", "g": "gu", "ç": "c"}.get(stem[-1:], stem[-1:])
         elif kind == "er" and ending in ("o", "a", "as", "am"):
