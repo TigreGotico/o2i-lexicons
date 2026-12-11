@@ -94,7 +94,7 @@ RHIZOTONIC = {
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
 # meta, logo, jogo and percebe are not rows; pertos has no row (perto is an adverb, with no source for a noun or an adjective).
-CLOSE_CONTROLS = ("bolo", "medo", "pertos", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
+CLOSE_CONTROLS = ("bolo", "medo", "pertos", "meta", "logo", "jogo", "percebe", "ceratose",
                   "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
 # The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
 GROUP_ONE = {
@@ -328,7 +328,7 @@ def test_excetos_has_its_row_because_aulete_gives_exceto_as_an_adjective_and_a_n
     rows = bl.read_open_vowels(INPUT)
     assert rows["excetos"] == ("eˈsɛtus", "regular plural of exceto")
     override = pof.orows.read_rows(pof.OVERRIDES)
-    assert override == [["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"]]
+    assert ["exceto", "adj,noun", "Aulete Digital, entry exceto: «adj. excetuado», «s. m. (jur.)»"] in override
     assert "excetos" in bl.OPEN_VOWEL_SOURCES["Aulete Digital"]
 
 
@@ -356,10 +356,10 @@ def test_the_saved_aulete_page_holds_the_three_strings_of_the_exceto_entry():
 
 def test_a_form_of_a_close_masculine_has_no_row():
     """Never the reverse: the close feminine espessa of espesso, the plural of the close bolo, and the close morno
-    that has an open feminine (morna has its row from the Infopédia path, and its plural has none)."""
+    that has an open feminine."""
     lexicon = patched()
-    assert {w: lexicon.get(w) for w in ("espessa", "espessas", "bolos", "morno", "mornas")} == {
-        "espessa": None, "espessas": None, "bolos": None, "morno": None, "mornas": None}
+    assert {w: lexicon.get(w) for w in ("espessa", "espessas", "bolos", "morno")} == {
+        "espessa": None, "espessas": None, "bolos": None, "morno": None}
 
 
 @pytest.mark.parametrize("row, message", [
@@ -387,8 +387,8 @@ def test_the_sidecar_counts_each_source_by_its_name():
     assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
     assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
     assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 2  # + senhora (Aulete Digital too) and peça (WikiPron pt-BR too)
-    assert agreed["WikiPron pt-BR"] == 1
-    assert agreed["Aulete Digital"] == 1
+    assert agreed["WikiPron pt-BR"] == 3  # peça, morna, diego
+    assert agreed["Aulete Digital"] == 4  # senhora, morna, mornos, enquete
     assert agreed["Cunha & Cintra metaphony"] == 3
     assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
     assert agreed["rhizotonic form"] == N_RHIZOTONIC
@@ -475,3 +475,29 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
 def test_merge_refuses_a_word_that_the_patch_file_holds():
     with pytest.raises(SystemExit, match="already emits 1"):
         bl.merge_open_vowels(build_rows(), {"citations": {}, "reasons": {}}, INPUT, frozenset({"hora"}))
+
+
+#: The stressed vowel of these words is open in Aulete Digital or WikiPron pt-BR. The rules read each one close.
+BRIEF_WORDS = {
+    "morna": ("ˈmoɾnɐ", "ˈmɔɾnɐ"),
+    "mornos": ("ˈmoɾnus", "ˈmɔɾnus"),
+    "mornas": ("ˈmoɾnɐs", "ˈmɔɾnɐs"),
+    "enquete": ("ĩˈket͡ʃi", "ĩˈkɛt͡ʃi"),
+    "enquetes": ("ĩˈket͡ʃis", "ĩˈkɛt͡ʃis"),
+    "Diego": ("d͡ʒiˈeɡu", "d͡ʒiˈɛɡu"),
+}
+
+
+@pytest.mark.parametrize("word", BRIEF_WORDS)
+def test_morna_mornos_mornas_enquete_enquetes_and_diego_read_open(word):
+    rules, packaged = BRIEF_WORDS[word]
+    rules_only = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
+    engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
+    assert rules_only.transcribe(word) == rules
+    assert engine.transcribe(word) == packaged
+
+
+def test_morno_stays_close():
+    engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
+    assert engine.transcribe("morno") == "ˈmoɾnu"
+    assert "morno" not in patched()
