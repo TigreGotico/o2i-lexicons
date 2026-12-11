@@ -76,6 +76,9 @@ def test_the_metaphony_nouns_are_the_nouns_of_cunha_and_cintra_pp_197_to_198():
     ("job", False), ("top", False), ("shorts", False), ("stop", False), ("oh", False), ("blog", False),
     ("sweater", False), ("workshop", False), ("allegro", False), ("stereo", False),
     ("djolas", False), ("kerma", False), ("rock", False), ("chef", False), ("set", False), ("body", False),
+    ("dsungaripteroide", False), ("psicose", False), ("gnomo", False), ("tlaloc", False), ("mnemonica", False),
+    ("blastoide", True), ("cretino", True), ("drusenoide", True), ("flora", True), ("vrola", True), ("chacarola", True),
+    ("lhama", True), ("nhoque", True), ("quilombola", True), ("xifoide", True), ("hipnoide", True),
 ])
 def test_a_native_spelling_has_no_loan_letters_and_no_final_consonant_but_lmnrsz(word, native):
     assert pia.native_spelling(word) is native
@@ -143,11 +146,41 @@ def test_the_rows_that_the_review_asked_to_remove_have_no_row():
     assert len(REVIEWED_OUT) == len(set(REVIEWED_OUT)) == 102
 
 
+def test_a_row_of_the_source_file_is_in_the_packaged_file():
+    lexicon = o2i.packaged_lexicon("pt-BR")
+    missing = {w: ipa for w, ipa in rows().items() if lexicon.get(w) != ipa}
+    assert missing == {}
+    assert len(rows()) == json.loads((PACKAGED / "nilc.meta.json").read_text(encoding="utf-8"))["infopedia_assumed_rows"]["count"]
+
+
+REFUSED = {"baitolo": "sister", "gola": "sister", "aeroide": "regional row", "filoide": "regional row",
+           "meniscoide": "regional row", "aiatola": "Brazilian spelling differs", "acola": "Brazilian spelling differs"}
+
+
+def test_a_word_that_the_beyond_the_word_checks_refuse_has_no_row_and_its_type_in_the_conflict_file():
+    found = rows()
+    listed = {(row[0], row[1]) for row in tsv(CONFLICTS)}
+    assert [w for w in REFUSED if w in found] == [] and "dsungaripteroide" not in found
+    assert {(w, t) for w, t in REFUSED.items()} <= listed
+    assert ("baitola", "WikiPron") in listed or any(w == "baitola" for w, _ in listed)
+
+
+def test_the_wilson_interval_of_2_conflicts_in_87_covered_words_is_0_6_to_8_0_percent():
+    low, high = pia.wilson(2, 87)
+    assert (round(low * 100, 1), round(high * 100, 1)) == (0.6, 8.0)
+    counts = {line[0]: int(line[1]) for line in tsv(SOURCES / "infopedia_assumed_counts.tsv")}
+    covered = counts["covered words that agree, in the shipped classes"] + counts["covered words that conflict, in the shipped classes"]
+    low, high = pia.wilson(counts["covered words that conflict, in the shipped classes"], covered)
+    bounds = [v for k, v in counts.items() if k.startswith("Wilson 95 percent")]
+    assert bounds == [round(low * 1e4), round(high * 1e4)]
+
+
 def test_a_word_that_a_brazilian_source_reads_close_is_in_the_conflict_file_and_has_no_row():
     found = rows()
     listed = tsv(CONFLICTS)
     assert {row[1] for row in listed} == {"Michaelis", "NILC", "pt.wiktionary", "WikiPron", "WikiPron both heights",
-                                          "WikiPron whole reading"}
+                                          "WikiPron whole reading", "sister", "regional row",
+                                          "Brazilian spelling differs"}
     assert [row[0] for row in listed if row[0] in found] == []
     assert {("seca", "NILC"), ("logo", "WikiPron both heights"), ("anguiforme", "WikiPron whole reading")} <= {
         (row[0], row[1]) for row in listed}
@@ -207,10 +240,41 @@ def test_the_reader_refuses_a_row_that_is_not_the_open_rules_reading(tmp_path, r
         bl.read_assumed(path)
 
 
-def words(infopedia, nilc=(), wikipron=(), michaelis=(), wiktionary=(), volp=None, held=frozenset(), bifonia=frozenset()):
+def words(infopedia, nilc=(), wikipron=(), michaelis=(), wiktionary=(), volp=None, held=frozenset(), bifonia=frozenset(),
+          regional=()):
     as_dict = lambda found: {w: list(r) for w, r in dict(found).items()}
     return pia.candidate_words(infopedia, frozenset(), bifonia, frozenset(), held, Counter(volp or {}),
-                               as_dict(wikipron), as_dict(nilc), as_dict(michaelis), as_dict(wiktionary))
+                               as_dict(wikipron), as_dict(nilc), as_dict(michaelis), as_dict(wiktionary),
+                               as_dict(regional))
+
+
+def test_a_sister_word_that_is_a_conflict_or_reads_close_removes_the_row():
+    found, conflict, counts = words({"baitolo": ["bajˈtɔlu"], "baitola": ["bajˈtɔlɐ"]}, wikipron={"baitola": ["bajtola"]})
+    assert [c["word"] for c in found if not c["drop"]] == []
+    assert ("baitolo", "sister", "baitola: conflict") in conflict and ("baitola", "WikiPron", "bajtola") in conflict
+    # the sister is no Infopédia headword: a Brazilian reading with the close vowel is enough
+    found, conflict, _ = words({"gola": ["ˈɡɔlɐ"]}, wikipron={"golo": ["ɡolu"]})
+    assert found == [] and [(c[0], c[1]) for c in conflict] == [("gola", "sister")]
+    found, conflict, _ = words({"gola": ["ˈɡɔlɐ"]}, wikipron={"golo": ["ɡɔlu"]})
+    assert [c["word"] for c in found] == ["gola"] and conflict == []
+
+
+def test_a_regional_row_with_another_height_or_another_stress_removes_the_row():
+    open_row = {"aeroide": ["aeɾɔˈidʒi"]}
+    found, conflict, _ = words({"aeroide": ["ɐɛˈrɔjdə"]}, regional=open_row)
+    assert found == [] and conflict == [("aeroide", "regional row", "aeɾɔˈidʒi")]
+    found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, regional={"cachola": ["kaˈʃolɐ"]})
+    assert found == [] and conflict[0][:2] == ("cachola", "regional row")
+    found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, regional={"cachola": ["kaˈʃɔla"]})
+    assert [c["word"] for c in found] == ["cachola"] and conflict == []
+
+
+def test_a_word_that_only_its_accented_spelling_has_in_a_brazilian_source_has_no_row():
+    found, conflict, _ = words({"aiatola": ["ajɐˈtɔlɐ"]}, wikipron={"aiatolá": ["ajatola"]})
+    assert found == [] and conflict == [("aiatola", "Brazilian spelling differs", "aiatolá")]
+    # a word with its own Brazilian entry is a word of its own: ola is the wave, olá is the greeting
+    found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, wikipron={"cachola": ["kaʃɔla"], "cacholá": ["kaʃola"]})
+    assert [c["word"] for c in found] == ["cachola"] and conflict == []
 
 
 def test_the_generator_makes_a_candidate_from_an_open_infopedia_reading():

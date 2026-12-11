@@ -77,8 +77,14 @@ NON_NATIVE = re.compile(
     r"[^aeiouáàâãéêíóôõúülmnrz]s$")
 
 
+#: The initial consonants of a native word: one consonant, the digraphs ch, lh, nh, and a stop or f, v with r or l
+#: (pr br tr dr cr gr fr vr pl bl cl gl fl). No row of the shipped classes starts with a learned cluster (ps, pn, gn,
+#: tl, tm, mn, ct, pt), so none is on the list.
+NATIVE_ONSET = re.compile(rf"(?:ch|lh|nh|[pbcgf][lr]|[tdv]r|[b-df-hj-np-tv-xzç]?)[{VOWEL_LETTERS}]")
+
+
 def native_spelling(word: str) -> bool:
-    return NON_NATIVE.search(word) is None
+    return NON_NATIVE.search(word) is None and NATIVE_ONSET.match(word) is not None
 
 
 def rime_class(word: str) -> str:
@@ -275,17 +281,39 @@ def read_nilc(path: Path) -> dict[str, list[str]]:
     return found
 
 
-def brazilian_readings(lexicon: Path, words: set[str]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-    """The Michaelis readings and the pt.wiktionary Brazil readings of *words*."""
+def brazilian_readings(lexicon: Path, words: set[str]) -> tuple[dict[str, list[str]], dict[str, list[str]], dict[str, list[str]]]:
+    """The Michaelis readings, the pt.wiktionary Brazil readings and the readings of every other ``pt-BR*`` row
+    (the regional Portal rows of São Paulo and Rio, which are noisy) of *words*."""
     michaelis: dict[str, list[str]] = {}
     wiktionary: dict[str, list[str]] = {}
+    regional: dict[str, list[str]] = {}
     for row in orows.lexicon_rows(lexicon):
         word = row["word"].lower()
-        if word in words and row["region"] == "pt-BR":
-            target = michaelis if row["michaelis_url"] else wiktionary if row["wiktionary_url"] else None
-            if target is not None:
-                target.setdefault(word, []).extend(r.strip() for r in row["ipa_narrow"].split(",") if r.strip())
-    return michaelis, wiktionary
+        if word not in words or not row["region"].startswith("pt-BR"):
+            continue
+        if row["region"] == "pt-BR":
+            target = michaelis if row["michaelis_url"] else wiktionary if row["wiktionary_url"] else regional
+        else:
+            target = regional
+        target.setdefault(word, []).extend(r.strip() for r in row["ipa_narrow"].split(",") if r.strip())
+    return michaelis, wiktionary, regional
+
+
+def sisters(word: str) -> list[str]:
+    """The words that differ from *word* only in the final -a, -o, -as or -os: its feminine, masculine and plurals."""
+    stem = word[:-2] if word.endswith(("as", "os")) else word[:-1] if word.endswith(("a", "o")) else None
+    return [] if stem is None else [stem + end for end in ("a", "o", "as", "os") if stem + end != word]
+
+
+ACCENTED_END = {"a": "á", "e": "é", "o": "ó"}
+
+
+def wilson(conflicts: int, covered: int, z: float = 1.96) -> tuple[float, float]:
+    """The Wilson interval of a share of *conflicts* in *covered* words, as fractions."""
+    p = conflicts / covered
+    centre = (p + z * z / (2 * covered)) / (1 + z * z / covered)
+    half = z * ((p * (1 - p) / covered + z * z / (4 * covered * covered)) ** 0.5) / (1 + z * z / covered)
+    return centre - half, centre + half
 
 
 def decide(candidates: list[dict]) -> tuple[list[dict], list[list], dict[str, int]]:
@@ -334,7 +362,8 @@ def decide(candidates: list[dict]) -> tuple[list[dict], list[list], dict[str, in
 
 def candidate_words(infopedia: dict[str, list[str]], two_heights: frozenset[str], bifonia: frozenset[str],
              infinitives: frozenset[str], held: frozenset[str], volp: Counter, wikipron: dict[str, list[str]],
-             nilc: dict[str, list[str]], michaelis: dict[str, list[str]], wiktionary: dict[str, list[str]]):
+             nilc: dict[str, list[str]], michaelis: dict[str, list[str]], wiktionary: dict[str, list[str]],
+             regional: dict[str, list[str]] | None = None):
     """The words that pass tests a to g as dicts, the conflict rows ``(word, source, reading)`` and the count per step.
     A word that WikiPron covers and reads against the row stays as a candidate with ``drop`` set, so that its class
     counts the conflict."""
@@ -386,7 +415,72 @@ def candidate_words(infopedia: dict[str, list[str]], two_heights: frozenset[str]
         counts[STEPS[6]] += 1
         candidates.append({"word": word, "ipa": ipa, "class": rime_class(word), "covered": bool(kinds),
                            "agrees": bool(kinds), "drop": False})
-    return candidates, conflicts, counts
+    return refuse_on_doubt(candidates, conflicts, counts, rules, wikipron, nilc, michaelis, wiktionary, regional or {})
+
+
+def stressed_close(word: str, wikipron, nilc, michaelis, wiktionary) -> str | None:
+    """A Brazilian reading of *word* that reads its stressed vowel close, as ``source: reading``."""
+    ipa = assumed_reading(word)
+    if ipa is None:
+        return None
+    reading = orows.rules_engine(CODE).transcribe(word)
+    for name, found in (("NILC", nilc), ("Michaelis", michaelis), ("pt.wiktionary", wiktionary)):
+        for r in found.get(word, []):
+            if "close" in stressed_heights(reading, [r]):
+                return f"{name}: {r}"
+    for r in wikipron.get(word, []):
+        if compare(ipa, r) == "close":
+            return f"WikiPron: {r}"
+    return None
+
+
+def regional_problem(rules: str, readings: list[str]) -> str | None:
+    """A regional reading whose stressed vowel is not the open vowel of the row: another height, or the stress on
+    another vowel. These rows are noisy, so the rule only drops a row on doubt and takes no reading from them."""
+    for r in readings:
+        if "ˈ" in r:
+            if not same_syllable(rules, r) or stressed_heights(rules, [r]) != {"open"}:
+                return r
+        elif "close" in unstressed_heights(rules, [r]):
+            return r
+    return None
+
+
+def refuse_on_doubt(candidates, conflicts, counts, rules, wikipron, nilc, michaelis, wiktionary, regional):
+    """Drop each candidate that something contradicts beyond its own readings: a sister word that a Brazilian
+    source reads close or that conflicts, a regional ``pt-BR*`` row of another stressed vowel or height, or a
+    spelling with a final accented vowel in a Brazilian source when no Brazilian source has the word (aiatolá). The refused words go to the conflicts."""
+    conflicting = {c[0] for c in conflicts}
+    refused: Counter = Counter()
+    kept = []
+    for c in candidates:
+        word = c["word"]
+        if c["drop"]:
+            kept.append(c)
+            continue
+        found = None
+        for sister in sisters(word):
+            detail = sister + ": conflict" if sister in conflicting else None
+            detail = detail or ((sister + " " + d) if (d := stressed_close(sister, wikipron, nilc, michaelis, wiktionary)) else None)
+            if detail:
+                found = ("sister", detail)
+                break
+        if found is None and word[-1] in ACCENTED_END:
+            accented = word[:-1] + ACCENTED_END[word[-1]]
+            sources = (wikipron, nilc, michaelis, wiktionary)
+            if any(accented in source for source in sources) and not any(word in source for source in sources):
+                found = ("Brazilian spelling differs", accented)
+        if found is None and (r := regional_problem(rules.transcribe(word), regional.get(word, []))):
+            found = ("regional row", r)
+        if found:
+            refused[found[0]] += 1
+            conflicts.append((word, found[0], found[1]))
+        else:
+            kept.append(c)
+    counts.update({"refused: a sister word is a conflict or reads close": refused["sister"],
+                   "refused: a regional pt-BR row reads another stressed vowel or height": refused["regional row"],
+                   "refused: the Brazilian spelling has a final accent": refused["Brazilian spelling differs"]})
+    return kept, conflicts, counts
 
 
 def generate(*args):
@@ -397,7 +491,12 @@ def generate(*args):
     shipped = [c for c in shipped if not c["drop"]]
     counts.update(summary)
     counts[STEPS[7]] = len(shipped)
-    counts["wikipron agrees"] = sum(c["covered"] for c in shipped)
+    agree = sum(c["covered"] for c in shipped)
+    conflict = counts["covered words that conflict, in the shipped classes"]
+    low, high = wilson(conflict, conflict + agree)
+    counts["Wilson 95 percent interval of the conflicts in the covered words of the shipped classes, lower bound in hundredths of a percent"] = round(low * 1e4)
+    counts["Wilson 95 percent interval of the conflicts in the covered words of the shipped classes, upper bound in hundredths of a percent"] = round(high * 1e4)
+    counts["wikipron agrees"] = agree
     counts["no wikipron entry"] = sum(not c["covered"] for c in shipped)
     return [(c["word"], c["ipa"], SOURCE) for c in shipped], conflicts, counts, table, shipped
 
@@ -410,7 +509,11 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     infopedia = infopedia_readings(args.lexicon)
     words = set(infopedia)
-    michaelis, wiktionary = brazilian_readings(args.lexicon, words)
+    for word in list(words):
+        words |= set(sisters(word))
+        if word[-1] in ACCENTED_END:
+            words.add(word[:-1] + ACCENTED_END[word[-1]])
+    michaelis, wiktionary, regional = brazilian_readings(args.lexicon, words)
     meta = json.loads((orows.DATA / CODE / "nilc.meta.json").read_text(encoding="utf-8"))
     own = set(meta.get("infopedia_assumed_rows", {}).get("rows", ()))  # the rows of the last build are not held words
     held = set()
@@ -422,7 +525,7 @@ def main(argv=None) -> int:
     bifonia = frozenset(orows.read_list(orows.SOURCES / "bifonia_homographs.txt"))
     rows, conflicts, counts, table, shipped = generate(
         infopedia, two_heights, bifonia, infinitives, frozenset(held - own), volp_entries(args.volp),
-        read_wikipron(args.wikipron), read_nilc(args.nilc), michaelis, wiktionary)
+        read_wikipron(args.wikipron), read_nilc(args.nilc), michaelis, wiktionary, regional)
     orows.write_tsv(ROWS, ["word", "ipa", "source"], [list(r) for r in rows])
     orows.write_tsv(CONFLICTS, ["word", "source", "reading"], [list(c) for c in sorted(set(conflicts))])
     orows.write_tsv(COUNTS, ["step", "words"], [[k, str(v)] for k, v in counts.items()])
