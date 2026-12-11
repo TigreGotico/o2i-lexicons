@@ -327,17 +327,62 @@ def test_the_14_new_rows_of_p434_are_in_the_input_and_the_old_ones_are_not_new()
     new = {w for w, (_, had) in P434_FORMS.items() if not had}
     assert len(new) == 14
     assert {w for w in P434_FORMS if FORMS_OF(w)} == set(P434_FORMS) - P434_HELD
-    assert all("pp. 433-434" in FORMS_OF(w)[0] for w in new)
+    assert all("Cunha & Cintra p. 434;" in FORMS_OF(w)[0] for w in new)
 
 
-@pytest.mark.parametrize("word", ["sirvo", "sirva", "devo", "deva", "expeço", "expeça", "repeço"])
-def test_the_exception_of_p434_names_four_verbs_only(word):
+#: The forms of the four verbs that p. 452 conjugates by medir and pedir: the rules reading with only
+#: the stressed vowel open. desmedir has all seven forms new; the others have the forms in -ço and -ça new.
+P452_FORMS = {
+    "desmeço": "dezˈmɛsu", "desmedes": "dezˈmɛd͡ʒis", "desmede": "dezˈmɛd͡ʒi", "desmedem": "dezˈmɛdẽj̃",
+    "desmeça": "dezˈmɛsɐ", "desmeças": "dezˈmɛsɐs", "desmeçam": "dezˈmɛsɐ̃w̃",
+    "expeço": "esˈpɛsu", "expedes": "esˈpɛd͡ʒis", "expede": "esˈpɛd͡ʒi", "expedem": "esˈpɛdẽj̃",
+    "expeça": "esˈpɛsɐ", "expeças": "esˈpɛsɐs", "expeçam": "esˈpɛsɐ̃w̃",
+    "desimpeço": "dezĩˈpɛsu", "desimpedes": "dezĩˈpɛd͡ʒis", "desimpede": "dezĩˈpɛd͡ʒi",
+    "desimpedem": "dezĩˈpɛdẽj̃", "desimpeça": "dezĩˈpɛsɐ", "desimpeças": "dezĩˈpɛsɐs",
+    "desimpeçam": "dezĩˈpɛsɐ̃w̃",
+    "reexpeço": "ʁeesˈpɛsu", "reexpedes": "ʁeesˈpɛd͡ʒis", "reexpede": "ʁeesˈpɛd͡ʒi",
+    "reexpedem": "ʁeesˈpɛdẽj̃", "reexpeça": "ʁeesˈpɛsɐ", "reexpeças": "ʁeesˈpɛsɐs",
+    "reexpeçam": "ʁeesˈpɛsɐ̃w̃",
+}
+
+
+def test_the_28_forms_of_the_verbs_of_p452_read_open_with_the_packaged_lexicon():
+    assert len(P452_FORMS) == 28
+    assert {w: read(w) for w in P452_FORMS} == P452_FORMS
+
+
+@pytest.mark.parametrize("word", P452_FORMS)
+def test_the_rules_alone_read_a_form_of_p452_close(word):
+    assert RULES.transcribe(word) == P452_FORMS[word].replace("ɛ", "e")
+
+
+def test_the_22_new_rows_of_p452_cite_pp_434_and_452():
+    new = [w for w in P452_FORMS if w not in ("expedes", "expede", "expedem", "desimpedes", "desimpede", "desimpedem")]
+    assert len(new) == 22
+    assert all(len(FORMS_OF(w)) == 1 and "Cunha & Cintra pp. 434 and 452;" in FORMS_OF(w)[0] for w in P452_FORMS)
+
+
+@pytest.mark.parametrize("word", ["sirvo", "sirva", "devo", "deva", "repeço"])
+def test_a_form_of_a_verb_that_the_pages_do_not_name_has_no_row(word):
     assert FORMS_OF(word) == []
     assert read(word) == RULES.transcribe(word)
 
 
-def test_verb_form_height_gives_open_in_every_present_form_of_the_four_verbs_only():
+def test_the_exception_has_the_eight_verbs_of_the_pages_and_no_other_verb():
+    assert lb.D_STEM_VERBS == {"medir", "pedir", "despedir", "impedir", "desmedir", "expedir", "desimpedir", "reexpedir"}
+    heads = frozenset({"reimpedir", "desexpedir", "repedir", "pedir"})
+    assert lb.rhizotonic_verb_forms("reimpeço", heads) == []
+    assert lb.rhizotonic_verb_forms("repeço", heads) == []
+    assert lb.rhizotonic_verb_forms("peço", heads) == ["pedir"]
+    assert lb.verb_form_height("reimpeço", "reimpedir") is None
+    assert lb.verb_form_height("desexpeço", "desexpedir") is None
+
+
+def test_verb_form_height_gives_open_in_every_present_form_of_the_eight_verbs():
     for verb, stem in (("medir", "me"), ("pedir", "pe"), ("despedir", "despe"), ("impedir", "impe")):
+        for ending in ("ço", "des", "de", "dem", "ça", "ças", "çam"):
+            assert lb.verb_form_height(stem + ending, verb) == "open", stem + ending
+    for verb, stem in (("desmedir", "desme"), ("expedir", "expe"), ("desimpedir", "desimpe"), ("reexpedir", "reexpe")):
         for ending in ("ço", "des", "de", "dem", "ça", "ças", "çam"):
             assert lb.verb_form_height(stem + ending, verb) == "open", stem + ending
     assert lb.verb_form_height("sirvo", "servir") is None
@@ -350,3 +395,11 @@ def test_the_text_of_p434_gives_the_four_verbs_and_their_forms():
     assert "os verbos medir y pedir, despedir e impedir" in text
     assert "meço , medes, mede , medem ; meça, meças , meça, meçam" in text
     assert "peço , pedes, pede, pedem, peça, peças, peça, peçam" in text
+
+
+@pytest.mark.skipif(not GRAMMAR.exists(), reason="the saved text of the grammar is not on this machine")
+def test_the_text_of_p452_conjugates_desmedir_expedir_desimpedir_and_reexpedir_by_the_models():
+    text = " ".join(GRAMMAR.read_text(encoding="utf-8").split())
+    assert "Por medir conjuga-se desmedir." in text
+    assert "Conjugam-se por pedir , embora dele não sejam derivados, os verbos despedi r, expedir e impedir" in text
+    assert "desimpedir , reexpedir , etc." in text

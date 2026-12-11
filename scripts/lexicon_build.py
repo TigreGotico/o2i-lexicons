@@ -1087,9 +1087,12 @@ RHIZOTONIC_ENDINGS = (
 D_STEM_ENDINGS = ("o", "a", "as", "am")
 
 #: Third-conjugation verbs whose stem vowel is [ɛ] in every rhizotonic present form, the
-#: first person singular and the subjunctive too (peço, peça); Cunha & Cintra p. 434,
-#: exception a).
-D_STEM_VERBS = frozenset({"medir", "pedir", "despedir", "impedir"})
+#: first person singular and the subjunctive too (peço, peça). Cunha & Cintra p. 434,
+#: exception a), names medir, pedir, despedir and impedir. P. 452, Observações, conjugates
+#: desmedir like medir, and expedir, desimpedir and reexpedir like pedir. The height of
+#: the model verb carries over to them.
+D_STEM_MODEL_VERBS = frozenset({"medir", "pedir", "despedir", "impedir"})
+D_STEM_VERBS = D_STEM_MODEL_VERBS | {"desmedir", "expedir", "desimpedir", "reexpedir"}
 
 #: A stem before the ending and the infinitive stem it is spelled from, per
 #: infinitive ending: rogue, toque, comece (rogar, tocar, começar); conheço,
