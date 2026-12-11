@@ -70,15 +70,15 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 | ⟨-osto⟩ | [o] | 33 of 33 | 16 |
 | ⟨-ostro⟩ | [o] | 28 of 28 | 23 |
 | ⟨-olho⟩ | [o] | 42 of 46 | 21 |
-| ⟨-oma⟩ | [o] | 134 of 135 | 56 |
-| ⟨-ona⟩ | [o] | 125 of 130 | 88 |
-| ⟨-ena⟩ | [e] | 88 of 90 | 56 |
-| ⟨-eno⟩ | [e] | 154 of 160 | 97 |
+| ⟨-oma⟩ | [o] | 134 of 135 | 1 |
+| ⟨-eno⟩ | [e] | 154 of 160 | 2 |
 | ⟨-edo⟩ | [e] | 64 of 68 | 54 |
 | ⟨-queta⟩ | [e] | 27 of 29 | 24 |
 | ⟨-eso⟩ | [e] | 26 of 28 | 11 |
 | ⟨-eca⟩ | [ɛ] | 110 of 110 | 1 |
 | ⟨-ose⟩ | [ɔ] | 286 of 297 | 1 |
+
+The rules read the stressed vowel of ⟨-ona⟩ and ⟨-ena⟩ (Infopédia gives [o] in 125 of 130 words and [e] in 88 of 90), and most of ⟨-oma⟩ and ⟨-eno⟩, so the files hold no entry with a gap that names ⟨-ona⟩ or ⟨-ena⟩. The entries that remain in ⟨-oma⟩ and ⟨-eno⟩ are words in a learned initial ⟨e⟩ (the section word-initial e).
 
 ### Other gaps
 
@@ -93,7 +93,7 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 | a doubled consonant letter | 2 | lobby and zapping. Each Infopédia word with ⟨bb dd ff gg kk ll mm nn pp tt zz⟩ has one consonant there |
 | an English loan spelling | 10 | antidumping, freelance, jogging, ketchup, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
 
-Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (13 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.
+Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (10 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.
 
 ## pt-PT leads that no entry carries
 
