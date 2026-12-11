@@ -1,4 +1,4 @@
-# The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, in TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba.
+# The pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, and the verbs of D_STEM_VERBS that a row tags VERB, in TigreGotico/portuguese-unified-pronunciation-lexicon at 23898e1437dc77e84681bb7ce5580a9b3e2d04ba.
 abafar
 abaixar
 abalar
@@ -1198,6 +1198,7 @@ desmarcar
 desmascarar
 desmatar
 desmaterializar
+desmedir
 desmembrar
 desmentir
 desmerecer
@@ -3049,6 +3050,7 @@ reescrever
 reestruturar
 reestudar
 reexaminar
+reexpedir
 refazer
 referir
 refinanciar

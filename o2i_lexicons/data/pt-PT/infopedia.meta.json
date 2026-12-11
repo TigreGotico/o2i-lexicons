@@ -1989,6 +1989,7 @@
   "exima": "value of x: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/exima)",
   "exoma": "AO90 Base III; Ciberdúvidas 4068",
   "exsolveres": "regular plural of exsolver: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/exsolver)",
+  "exumador": "initial ex: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/exumador)",
   "exumadores": "regular plural of exumador: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/exumador)",
   "exão": "value of x: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/exão)",
   "exómico": "AO90 Base III; Ciberdúvidas 4068",
@@ -3586,11 +3587,12 @@
  "infopedia_rows": {
   "classes": {
    "close stressed o": 8,
+   "initial ex": 1,
    "regular plural": 1602,
    "stressed mid vowel": 96,
    "value of x": 66
   },
-  "count": 1772,
+  "count": 1773,
   "rows": {
    "abafaretes": "regular plural of abafarete: Infopédia; rule pending in orthography2ipa",
    "abantesmas": "regular plural of abantesma: Infopédia; rule pending in orthography2ipa",
@@ -4571,6 +4573,7 @@
    "excresceres": "regular plural of excrescer: Infopédia; rule pending in orthography2ipa",
    "exima": "value of x: Infopédia; rule pending in orthography2ipa",
    "exsolveres": "regular plural of exsolver: Infopédia; rule pending in orthography2ipa",
+   "exumador": "initial ex: Infopédia; rule pending in orthography2ipa",
    "exumadores": "regular plural of exumador: Infopédia; rule pending in orthography2ipa",
    "exão": "value of x: Infopédia; rule pending in orthography2ipa",
    "fabriquetas": "regular plural of fabriqueta: Infopédia; rule pending in orthography2ipa",
@@ -14566,6 +14569,7 @@
   "exima": "irregular",
   "exoma": "irregular",
   "exsolveres": "irregular",
+  "exumador": "irregular",
   "exumadores": "irregular",
   "exão": "irregular",
   "exómico": "irregular",

@@ -1082,6 +1082,18 @@ RHIZOTONIC_ENDINGS = (
     ("ir", ("es", "em", "e")),                           # serves, serve, servem
 )
 
+#: The endings of the present forms that a verb of ``D_STEM_VERBS`` has on the stem
+#: besides those of its conjugation: meço, meça (the d of the stem is spelled ⟨ç⟩).
+D_STEM_ENDINGS = ("o", "a", "as", "am")
+
+#: Third-conjugation verbs whose stem vowel is [ɛ] in every rhizotonic present form, the
+#: first person singular and the subjunctive too (peço, peça). Cunha & Cintra p. 434,
+#: exception a), names medir, pedir, despedir and impedir. P. 452, Observações, conjugates
+#: desmedir like medir, and expedir, desimpedir and reexpedir like pedir. The height of
+#: the model verb carries over to them.
+D_STEM_MODEL_VERBS = frozenset({"medir", "pedir", "despedir", "impedir"})
+D_STEM_VERBS = D_STEM_MODEL_VERBS | {"desmedir", "expedir", "desimpedir", "reexpedir"}
+
 #: A stem before the ending and the infinitive stem it is spelled from, per
 #: infinitive ending: rogue, toque, comece (rogar, tocar, começar); conheço,
 #: proteja (conhecer, proteger). The forms of a verb in -ir keep the stem.
@@ -1130,6 +1142,11 @@ def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
                 if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
                         and base + infinitive not in found and base + infinitive not in U_FORM_VERBS):
                     found.append(base + infinitive)
+    for ending in D_STEM_ENDINGS:
+        if word.endswith(ending) and word[:-len(ending)].endswith("ç"):
+            infinitive = word[:-len(ending) - 1] + "dir"
+            if infinitive in D_STEM_VERBS and infinitive in headwords and infinitive not in found:
+                found.append(infinitive)
     for ending in ("es", "em", "e"):
         stem = word[:-len(ending)]
         at = stem.rfind("o")
@@ -1174,7 +1191,7 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
     Observações 1 to 3); invejar, embrechar, frechar and vexar are open. In a
     second-conjugation verb it is close in the forms in -o, -a, -as, -am and open in -e,
     -es, -em. In a third-conjugation verb (servir, dormir; p. 433) the forms in -es, -e and
-    -em are open. Before a nasal consonant letter the height is not decided in any
+    -em are open, and in all forms of the four verbs of ``D_STEM_VERBS``. Before a nasal consonant letter the height is not decided in any
     conjugation, and before ⟨x⟩ in the first: for Portugal p. 431 gives tomo and remo as
     close, p. 85 obs. 1 gives both heights, and Infopédia reads toma open. The six verbs of
     ``I_FORM_VERBS`` write the forms with ⟨i⟩.
@@ -1197,6 +1214,8 @@ def verb_form_height(word: str, infinitive: str) -> Optional[str]:
         return "close" if infinitive.endswith("chegar") else "open"
     if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
         return "close" if re.search(r"(o|a|as|am)$", word) else "open"
+    if infinitive in D_STEM_VERBS:
+        return "open"
     if (infinitive.endswith("ir") and infinitive not in I_FORM_VERBS and consonants[:1] not in ("m", "n")
             and re.search(r"(es|em|e)$", word)):
         return "open"

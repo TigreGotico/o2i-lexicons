@@ -25,8 +25,8 @@ N_PLURAL = 1602
 N_X = 66
 N_X_WITH_VOWEL = 53
 N_X_PHONES_ONLY = 13
-# The rules read an initial ex before a vowel, so the file holds no row of that class.
-N_INITIAL_EX = 0
+# The rules read an initial ex before a vowel in most words, so the file holds only exumador.
+N_INITIAL_EX = 1
 N_CLOSE_O = 8
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
@@ -270,14 +270,25 @@ def test_the_rules_read_the_words_of_the_x_and_initial_ex_classes_that_left_the_
     exceptions = packaged_lexicon("pt-PT")
     assert {w: rules_of(w) for w in RULES_READ} == RULES_READ
     assert [w for w in RULES_READ if w in exceptions] == []
-    assert rows_of(lambda s: s == EX_SOURCE) == {}
+
+
+def test_the_initial_ex_row_is_the_rules_reading_of_exumador_with_the_initial_e_open_to_e():
+    rows = rows_of(lambda s: s == EX_SOURCE)
+    assert rows == {"exumador": "ezumɐˈdoɾ"}
+    assert rules_of("exumador") == "izumɐˈdoɾ"
+    assert changes(rules_of("exumador"), rows["exumador"]) == [(0, "i", "e", "z")]
+    assert packaged_lexicon("pt-PT")["exumador"] == "ezumɐˈdoɾ"
 
 
 def test_the_rules_misread_three_singulars_whose_plural_rows_keep_the_x_of_the_singular():
-    assert {w: changes(rules_of(w), SINGULARS[w]) for w in X_SINGULARS_THE_RULES_MISREAD} == \
+    own = {w: ipa for w, (ipa, _, _) in read_rows().items()}
+    assert {w: changes(rules_of(w), final_reading(w, own)) for w in X_SINGULARS_THE_RULES_MISREAD} == \
         X_SINGULARS_THE_RULES_MISREAD
     rows = read_rows()
     assert {bl.regular_plural(w) for w in X_SINGULARS_THE_RULES_MISREAD} <= rows.keys()
+    packaged = packaged_lexicon("pt-PT")
+    assert {w: packaged[w] for w in X_SINGULARS_THE_RULES_MISREAD} == {
+        "exumador": "ezumɐˈdoɾ", "pexe": "ˈpeʃɨ", "rexelo": "ʁɨˈʃelu"}
 
 
 @pytest.mark.parametrize("word, wrong", [
@@ -323,7 +334,8 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     rows = meta["infopedia_rows"]
     assert rows["count"] == N_ROWS
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
-                               "value of x": N_X, "close stressed o": N_CLOSE_O}
+                               "value of x": N_X, "initial ex": N_INITIAL_EX,
+                                   "close stressed o": N_CLOSE_O}
     assert rows["rows"]["abioto"] == HEIGHT_SOURCE
     assert rows["rows"]["abafaretes"] == "regular plural of abafarete: Infopédia; rule pending in orthography2ipa"
     assert meta["reasons"]["abioto"] == "irregular"
@@ -420,7 +432,7 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
 def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_reading_but_for_the_height():
     rows = read_rows()
     cited = {m.group(1) for _, source, _ in rows.values() if (m := bl.lb.PT_PT_PLURAL.fullmatch(source))}
-    assert len(SINGULARS) == 1548
+    assert len(SINGULARS) == 1547
     assert SINGULARS.keys() & rows.keys() == set()
     assert SINGULARS.keys() <= cited
     assert {w: p for w, ipa in SINGULARS.items()

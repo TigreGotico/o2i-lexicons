@@ -60,7 +60,7 @@ def pt_pt_rows():
 
 def test_the_pt_pt_input_has_no_word_with_a_homograph():
     rows = pt_pt_rows()
-    assert len(rows) == 1772
+    assert len(rows) == 1773
     assert {w: p for w, ipa, source in rows if (p := input_problem(w, ipa, source))} == {}
 
 
