@@ -35,7 +35,7 @@ CODE = "pt-BR"
 #: The keys of the sidecar that name the words of a merged input file.
 #: A word whose plural is not the regular one (qualquer, quaisquer).
 IRREGULAR_PLURAL = frozenset({"qualquer", "quaisquer"})
-ROW_KEYS = ("open_vowel_rows", "verb_form_rows", "strong_preterite_rows")
+ROW_KEYS = ("open_vowel_rows", "verb_form_rows", "strong_preterite_rows", "infopedia_assumed_rows")
 
 
 def merged_words(meta: dict) -> dict[str, set[str]]:

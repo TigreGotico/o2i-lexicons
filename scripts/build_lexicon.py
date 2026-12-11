@@ -138,6 +138,7 @@ from silabificador import morphology as silabificador_morphology
 import entry_kinds as ek
 import lexicon_build as lb
 import o2i_harness
+import pt_br_infopedia_assumed as pia
 import pt_br_open_forms as pof
 import pt_br_verb_forms as pvf
 import strong_preterite_rows as spr
@@ -1017,14 +1018,69 @@ def without_strong_preterite(entries: dict[str, str], meta: dict) -> None:
     del meta[STRONG_PRETERITE_KEY]
 
 
+#: The pt-BR exception rows of ``sources/pt-BR/infopedia_assumed.tsv``: a stressed ⟨e⟩ or ⟨o⟩ that Infopédia reads open
+#: for pt-PT, and that no Brazilian source contradicts. The reading is an assumption, not a Brazilian citation.
+#: The user wrote to the portuguese-nlp session: «if only find a citation to a pt lect, it may still be reasonable to assume it for
+#: the others unless something contradicts it». The class has its own file, so that a count, a prune or a withdrawal
+#: names all its rows.
+ASSUMED_KEY = "infopedia_assumed_rows"
+ASSUMED_CITATION = "Cunha & Cintra p. 40; " + pia.SOURCE
+ASSUMED_RULE = ('a row is an unaccented stressed e or o that every Infopédia pt-PT reading reads open and that the pt-BR '
+                'rules read close; the reading is the rules output with only that vowel open; WikiPron pt-BR, NILC, '
+                'Michaelis and pt.wiktionary (Brazil) never read it close, and the homograph guard passes; the reading '
+                'is an assumption for pt-BR, not a Brazilian citation; a row never replaces a row of another class, '
+                'and it leaves the file when a Brazilian source reads the word close (the build skips such a word)')
+
+
+def read_assumed(path: Path) -> dict[str, str]:
+    """The rows of the assumed input as ``{word: reading}``."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
+    bad = [r[0] for r in rows if len(r) != 3]
+    if bad:
+        raise SystemExit(f"{path}: a row does not have three fields: {bad[:10]}")
+    words = [r[0] for r in rows]
+    if len(set(words)) != len(words):
+        raise SystemExit(f"{path} lists a word twice: {sorted(w for w, n in Counter(words).items() if n > 1)}")
+    for word, ipa, source in rows:
+        if source != pia.SOURCE or ipa != pia.assumed_reading(word):
+            raise SystemExit(f"{path}: the row of {word} is not the rules reading with the open vowel, "
+                             f"with the source {pia.SOURCE!r}")
+    return {word: ipa for word, ipa, _ in rows}
+
+
+def merge_assumed(entries: dict[str, str], meta: dict, path: Path, other: frozenset[str] = frozenset()) -> None:
+    """Add the assumed rows to a pt-BR exception part and its sidecar, in place.
+
+    A word that another row or the patch file holds keeps that row: a Brazilian source wins over the assumption."""
+    rows = read_assumed(path)
+    kept = {word: ipa for word, ipa in rows.items() if word not in entries and word not in other}
+    for word, ipa in kept.items():
+        entries[word] = ipa
+        meta["reasons"][word] = "irregular"
+        meta["citations"][word] = ASSUMED_CITATION
+    meta[ASSUMED_KEY] = {"count": len(kept), "superseded": len(rows) - len(kept), "rule": ASSUMED_RULE,
+                         "source": pia.SOURCE, "rows": {word: pia.SOURCE for word in kept}}
+
+
+def without_assumed(entries: dict[str, str], meta: dict) -> None:
+    """Remove every assumed row from a pt-BR exception part and its sidecar, in place."""
+    for word in meta[ASSUMED_KEY]["rows"]:
+        del entries[word]
+        del meta["citations"][word]
+        del meta["reasons"][word]
+    del meta[ASSUMED_KEY]
+
+
 #: The classes of pt-BR input rows, in the order that the build merges them: the file of the class, the sidecar key of
 #: its rows, its merge, its removal and its option. A cited row of an earlier class beats a row of a later one.
 ROW_CLASSES = {
     "open_vowels": ("open_vowel_rows", merge_open_vowels, without_open_vowels, "--open-vowels"),
     "verb_forms": ("verb_form_rows", merge_verb_forms, without_verb_forms, "--verb-forms"),
     "strong_preterite": (STRONG_PRETERITE_KEY, merge_strong_preterite, without_strong_preterite, "--strong-preterite"),
+    "infopedia_assumed": (ASSUMED_KEY, merge_assumed, without_assumed, "--infopedia-assumed"),
 }
-ROW_FILES = {"open_vowels": "open_vowels.tsv", "verb_forms": "verb_forms.tsv", "strong_preterite": "strong_preterite.tsv"}
+ROW_FILES = {"open_vowels": "open_vowels.tsv", "verb_forms": "verb_forms.tsv", "strong_preterite": "strong_preterite.tsv",
+             "infopedia_assumed": "infopedia_assumed.tsv"}
 
 
 def rewrite_pt_br_rows(out_dir: Path, patch_dir: Path, paths: dict[str, Path]) -> None:
@@ -1588,6 +1644,9 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "strong_preterite" in inputs:
             merge_strong_preterite(part, part_meta, inputs["strong_preterite"],
                                    frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "infopedia_assumed" in inputs:
+            merge_assumed(part, part_meta, inputs["infopedia_assumed"],
+                          frozenset(w for w in entries if kinds[w][0] == "patch"))
         if kind == "exception" and "pt_pt_rows" in inputs:
             merge_pt_pt_rows(part, part_meta, inputs["pt_pt_rows"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
@@ -1670,23 +1729,25 @@ def main(argv=None) -> None:
                     help="the sources/pt-BR/verb_forms.tsv of the pt-BR stem-stressed verb forms")
     ap.add_argument("--strong-preterite", type=Path, dest="strong_preterite",
                     help="the sources/pt-BR/strong_preterite.tsv of the pt-BR strong-preterite forms")
+    ap.add_argument("--infopedia-assumed", type=Path, dest="infopedia_assumed",
+                    help="the sources/pt-BR/infopedia_assumed.tsv of the pt-BR rows that assume the Infopédia height")
     ap.add_argument("--pt-pt-rows", type=Path, dest="pt_pt_rows",
                     help="the sources/pt-PT/infopedia_rows.tsv of the pt-PT exception rows")
     ap.add_argument("--restore-loanword", action="append", default=[], metavar="WORD",
                     dest="restore_loanwords",
                     help="a loanword that the prune check removed: add its row again")
     ap.add_argument("--merge-only", action="store_true",
-                    help="with --open-vowels, --verb-forms, --strong-preterite, --loanwords "
+                    help="with --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords "
                          "or --pt-pt-rows: redo only that merge in the packaged files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
     names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "strong_preterite",
-             "loanwords", "pt_pt_rows", "britfone")
+             "infopedia_assumed", "loanwords", "pt_pt_rows", "britfone")
     if args.merge_only:
         classes = {name: getattr(args, name) for name in ROW_CLASSES if getattr(args, name)}
         if not (classes or args.loanwords or args.pt_pt_rows):
-            ap.error("--merge-only needs --open-vowels, --verb-forms, --strong-preterite, "
+            ap.error("--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, "
                      "--loanwords or --pt-pt-rows")
         if classes:
             rewrite_pt_br_rows(args.out / args.code, args.out / PATCH_DIR / args.code, classes)

@@ -1,0 +1,26 @@
+step	words
+a Infopédia reads the stressed e or o open	9858
+b no accent and no nasal consonant after the vowel	4789
+c the rules read it close and no file holds it	3239
+d the homograph guard passes	3214
+e the spelling is native	3106
+f no Brazilian source contradicts the reading	2995
+g not a metaphony plural or a form in -emos	2995
+h the class of the word ships	344
+a, but Infopédia and the rules stress another vowel	1712
+refused: a sister word is a conflict or reads close	42
+refused: a regional pt-BR row reads another stressed vowel or height	45
+refused: the Brazilian spelling has a final accent	4
+covered words that agree, before the class step	755
+covered words that conflict, before the class step	101
+classes cut for a conflict share above 20 percent	2
+candidates in the cut classes	127
+covered words that agree, after the cut	713
+covered words that conflict, after the cut	85
+classes shipped	2
+covered words that agree, in the shipped classes	84
+covered words that conflict, in the shipped classes	2
+Wilson 95 percent interval of the conflicts in the covered words of the shipped classes, lower bound in hundredths of a percent	64
+Wilson 95 percent interval of the conflicts in the covered words of the shipped classes, upper bound in hundredths of a percent	809
+wikipron agrees	84
+no wikipron entry	260

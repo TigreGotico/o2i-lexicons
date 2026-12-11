@@ -392,7 +392,7 @@ def test_the_sidecar_counts_each_source_by_its_name():
     assert agreed["regular plural"] == len(generated(bl.OPEN_VOWEL_PLURAL))
     assert agreed["feminine"] == len(generated(bl.OPEN_VOWEL_FEMININE))
     assert agreed["en.wiktionary"] == N_FORMS + N_HEADWORDS + 4  # + senhora (Aulete Digital too), peça (WikiPron pt-BR too), morna and diego
-    assert agreed["WikiPron pt-BR"] == 3  # peça, morna, diego
+    assert agreed["WikiPron pt-BR"] == 2  # peça, morna (diego stands on en.wiktionary alone)
     assert agreed["Aulete Digital"] == 4  # senhora, morna, mornos, enquete
     assert agreed["Cunha & Cintra metaphony"] == 3
     assert agreed.get(X_SOURCE, 0) == N_X and agreed.get(CT_PT_SOURCE, 0) == N_CT_PT
@@ -472,7 +472,7 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
     assert len(entries) == 51 + len(kept) - 1 + sum(
-        meta[key]["count"] for key in ("verb_form_rows", "strong_preterite_rows"))
+        meta[key]["count"] for key in ("verb_form_rows", "strong_preterite_rows", "infopedia_assumed_rows"))
     assert "pode" not in entries and "pode" not in meta["citations"] and "pode" not in meta["reasons"]
     assert meta["open_vowel_rows"]["count"] == len(kept) - 1 and "pode" not in meta["open_vowel_rows"]["rows"]
 

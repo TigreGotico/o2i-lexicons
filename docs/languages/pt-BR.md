@@ -2,9 +2,9 @@
 
 <!-- agent-hint
 covers: how the pt-BR lexicon is built from the NILC data and mapped to the pt-BR norm
-source: `scripts/lexicon_build.py`, `scripts/pt_br_open_forms.py`, `scripts/strong_preterite_rows.py`, `o2i_lexicons/data/pt-BR/nilc.meta.json`
+source: `scripts/lexicon_build.py`, `scripts/pt_br_open_forms.py`, `scripts/strong_preterite_rows.py`, `scripts/pt_br_infopedia_assumed.py`, `o2i_lexicons/data/pt-BR/nilc.meta.json`
 generated: no
-verify: python -m pytest -q tests/test_lexicon_build.py tests/test_packaged.py tests/test_pt_br_open_vowels.py tests/test_strong_preterite.py
+verify: python -m pytest -q tests/test_lexicon_build.py tests/test_packaged.py tests/test_pt_br_open_vowels.py tests/test_strong_preterite.py tests/test_pt_br_infopedia_assumed.py
 see: `docs/building.md`, `docs/leads.md`
 -->
 
@@ -157,6 +157,63 @@ These forms have no row:
 
 The pt-PT rules read every form of this class open already, so pt-PT has no strong-preterite row. A test pins that for a few forms. The script leaves out the forms in -er for pt-PT, and the guard refuses desse, desses, deste and destes there.
 
+## Infopédia assumed rows
+
+The user wrote to the `portuguese-nlp` session: «if only find a citation to a pt lect, it may still be reasonable to assume it for the others unless something contradicts it». The exception file holds a row for a word whose stressed ⟨e⟩ or ⟨o⟩ Infopédia reads open for pt-PT, when no Brazilian source contradicts the reading and the class of the word reaches the agreement below. The reading is an assumption, not a Brazilian citation. The rows live in `sources/pt-BR/infopedia_assumed.tsv`, one row per word with the word, the reading and the source `Infopédia pt-PT reading, assumed for pt-BR`. The class has its own file, so that a count, a prune or a withdrawal reaches all its rows. The build merges the file after the cited rows (`--infopedia-assumed`). A cited row of another class always wins: the build skips an assumed word that another row holds, and the sidecar counts it as superseded. A Brazilian source that contradicts a word removes it from the file when `scripts/pt_br_infopedia_assumed.py` runs again.
+
+A word gets a row when all these tests hold. The script prints the number of words after each test, and `sources/pt-BR/infopedia_assumed_counts.tsv` keeps the numbers.
+
+1. Every Infopédia pt-PT reading of the word reads its stressed vowel open, and the Infopédia stress falls on the vowel that the pt-BR rules stress. The script reads the headwords of the unified pronunciation lexicon at the revision that `OPEN_VOWEL_SOURCES` names, and it does not fetch Infopédia. A word of `sources/pt-PT/infopedia_two_heights.txt` is out.
+2. The vowel has no written accent, and no nasal consonant (m, n, nh) follows it.
+3. The pt-BR rules read the vowel close, and no packaged pt-BR file holds the word.
+4. The homograph guard passes: the word is not in the bifonia list, no two VOLP entries have its spelling, and it is not a verb form with another height. The VOLP queries are the saved files of the papers library, so they cover only part of the words.
+5. The spelling is native. The reading of the row is the rules reading with the stressed vowel open. The rules misread the consonants, the stress or the final vowel of a loan, so the row would claim a wrong whole reading (shorts, job, top, stop). A word has no row when its spelling has k, w or y, one of sh, th, ck or ph, a double consonant other than rr and ss, an initial s before a consonant, an initial dj, an initial consonant cluster that is not native, or a final letter other than a vowel, l, m, n, r, s or z. The final x and h are out, as is a final consonant before s (shorts, tops). An interjection (oh) ends in h, so it is out. The native initial consonants are one consonant, the digraphs ch, lh and nh, and a stop or f or v followed by r or l (pr, br, tr, dr, cr, gr, fr, vr, pl, bl, cl, gl, fl). No other onset is on the list, so dsungaripteroide is out. No row of the shipped classes begins with a learned cluster (ps, pn, gn, tl, tm, mn, ct, pt), so none is on the list.
+6. No Brazilian source contradicts the reading. NILC, Michaelis and pt.wiktionary (Brazil) never read the stressed vowel close. When WikiPron pt-BR has the word, one of its readings must agree with the whole reading of the row (`compare`). The check folds only notation: it drops the stress marks, dots, ties and nasal marks, writes every rhotic as one, writes t͡ʃ and d͡ʒ as one symbol, reads a sibilant in the coda alike (s or ʃ), reads the coda l as w, treats ɪ, ʊ, ɐ and ə as i, u and a, treats i and u before a vowel as glides, and drops an i between two consonants (the epenthetic [i] that WikiPron does not write). The readings then need the same consonants and glides and the same number of vowels, and the vowel in the place of the stressed vowel must be open. A reading with a close vowel there is a conflict (`WikiPron`, or `WikiPron both heights` when another reading is open). A word that WikiPron has, and for which no reading has the same consonants and vowels, is a conflict with the reason `WikiPron whole reading`. A conflicting word goes to `sources/pt-BR/infopedia_assumed_conflicts.tsv` with the source and the reading. pt.wiktionary is a source that the script adds to the three of the ruling, because it is a Brazilian source.
+
+   The script looks for a contradiction beyond the word itself, and a word with such a contradiction has no row. The refused word goes to the conflicts file with its type. The type `sister` is a word that differs only in the final -a, -o, -as or -os (the feminine, the masculine or a plural) and that is a conflict or has a Brazilian reading with the close vowel in NILC, Michaelis, pt.wiktionary or WikiPron (baitolo, because baitola reads close). The type `regional row` is a word that has a `pt-BR*` row of the unified lexicon (the regional rows of São Paulo and Rio) whose stressed vowel is not the open vowel of the row: another height, or the stress on another vowel (aeroide, filoide and meniscoide, with the stress on the i). These regional rows are noisy, so the rule drops a row on doubt and takes no reading from them. The type `Brazilian spelling differs` is a word that no Brazilian source has, while a Brazilian source has the same word with a final accented vowel (aiatola, with WikiPron aiatolá).
+7. The word is not a plural in -os of a noun of Cunha & Cintra pp. 197-198 (almoço, bolso and sogro, which obs. 3 names, included), and it has no -emos.
+8. The class of the word ships. The class is the stressed rime of the spelling: the stressed vowel letter and the letters to the end of the word, without a plural s, with a final a or o written as `[ao]`. The stressed vowel is the last vowel group of a word that does not end in a, e, o, am, em or en, and the second last group of another word (the words have no written accent). `qu` and `gu` before e or i count as one consonant. Examples: caverna `ern[ao]`, pote `ote`, amor `or`.
+
+### Agreement of a class
+
+The rows of a class rest on the covered words, and no Brazilian source reads the other words. The orthography2ipa session owns the repository and set the 95 percent test. The portuguese-nlp session wrote this change and set the 20 percent cut and the minimum of 20 covered words. None of the three is a rule of the maintainer. The reason is that a class ships with no Brazilian source for each word.
+
+- A class ships when at least 95 percent of its covered words agree (whole reading). A covered word is a word that WikiPron has.
+- A class with a conflict share above 20 percent is cut first.
+- A class with fewer than 20 covered words cannot show 95 percent: one conflict in 19 words is 94.7 percent. The portuguese-nlp session set this minimum. Such classes form one pool, `other`, and the pool ships only if it reaches 95 percent.
+- When all the classes that stay reach 95 percent as one pool, they all ship. Otherwise only the classes that reach 95 percent ship.
+
+Numbers of the last run of `scripts/pt_br_infopedia_assumed.py`:
+
+- The covered words that pass tests 1 to 7: 755 agree and 101 conflict, 88.2 percent agreement.
+- After the cut of 2 classes (127 candidates): 713 agree and 85 conflict, 89.3 percent. This is below 95 percent, so only the classes that reach 95 percent ship.
+- Shipped: 2 classes, 344 rows. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
+- The checks beyond the word itself refuse 42 candidates as a sister word, 45 for a regional row and 4 for the Brazilian spelling.
+
+What the numbers say about the error of the rows:
+
+- The two classes passed on the covered words, and 2 of the 12 cells of the class table kept. So the agreement on those same words (84 of 86) is biased upward.
+- The Wilson 95 percent interval of 2 conflicts in 86 covered words is 0.6 to 8.1 percent. The script prints it, and `infopedia_assumed_counts.tsv` keeps the bounds.
+- The 260 rows with no WikiPron entry are rarer words than the covered ones (learned terms in -oide, pejorative and diminutive forms in -ola). The covered words are not a fair sample of them, and their error can be higher than the interval says.
+- None of the assumed words occurs in the 1,150 pt-BR training sentences of the customer. The labels of that file do not change.
+
+`sources/pt-BR/infopedia_assumed_classes.tsv` holds the table, and the script writes it. A class with at least 20 covered words has its own row, and the other classes are in `other`.
+
+| Class | Agree | Conflict | Agreement | Uncovered | Shipped |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| `er[ao]` | 26 | 4 | 0.867 | 52 | no |
+| `et[ao]` | 16 | 7 | 0.696 | 43 | no |
+| `ete` | 26 | 9 | 0.743 | 26 | no |
+| `oc[ao]` | 25 | 2 | 0.926 | 61 | no |
+| `oide` | 43 | 0 | 1.000 | 135 | yes |
+| `ol[ao]` | 41 | 2 | 0.953 | 125 | yes |
+| `or[ao]` | 19 | 4 | 0.826 | 55 | no |
+| `orme` | 19 | 2 | 0.905 | 230 | no |
+| `ose` | 51 | 5 | 0.911 | 168 | no |
+| `ot[ao]` | 32 | 2 | 0.941 | 66 | no |
+| `ote` | 36 | 3 | 0.923 | 108 | no |
+| `other` | 421 | 61 | 0.873 | 1080 | no |
+
 ## Loanword rows
 
 The patch file also holds rows for English loanwords that the rules misread, such as site, software, feedback and shopping. The rows live in `sources/pt-BR/loanwords.tsv`, one row per word with the word, the reading, the source, its URL and the string that the source prints. The build merges that file into the patch file after its own rows (`--loanwords`).
@@ -189,6 +246,8 @@ WikiPron mines the same Wiktionary pages, so a WikiPron pt-BR score is not indep
 The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
 
 ## Known limits
+
+An assumed row asserts the stressed vowel only. The other segments of the row are the reading of the rules: autoescola, corticoesteroide and neuroesteroide have the pretonic e of the rules, which this class does not assert.
 
 The sidecars do not record which second source agreed with each entry.
 

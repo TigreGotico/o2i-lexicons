@@ -861,7 +861,7 @@ def test_the_pt_br_names_and_loan():
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
     sources = Path(__file__).resolve().parent.parent / "sources" / "pt-BR"
     rows = {name: len((sources / f"{name}.tsv").read_text(encoding="utf-8").splitlines()) - 1
-            for name in ("open_vowels", "verb_forms", "strong_preterite")}
+            for name in ("open_vowels", "verb_forms", "strong_preterite", "infopedia_assumed")}
     # 49: the rows that the build makes by itself; the others: one file of sources/pt-BR each
     assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + sum(rows.values())
     for word in words_of_class("pt-BR", "exception", "irregular"):

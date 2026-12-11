@@ -48,6 +48,7 @@ The builds need input files that the harness does not fetch:
 | `--open-vowels` | `open_vowels.tsv` | `sources/pt-BR/open_vowels.tsv` of this repository: the committed open-vowel rows of pt-BR, one per word, with the word, the reading and the agreeing sources |
 | `--verb-forms` | `verb_forms.tsv` | `sources/pt-BR/verb_forms.tsv` of this repository: the committed pt-BR rows of the stem-stressed verb forms, one per word, with the word, the reading, the source and the verbs |
 | `--strong-preterite` | `strong_preterite.tsv` | `sources/pt-BR/strong_preterite.tsv` of this repository: the committed pt-BR rows of the strong-preterite forms, one per word, with the word, the reading, the source and the verbs |
+| `--infopedia-assumed` | `infopedia_assumed.tsv` | `sources/pt-BR/infopedia_assumed.tsv` of this repository: the committed pt-BR rows that assume the Infopédia pt-PT height, one per word, with the word, the reading and the source |
 | `--pt-pt-rows` | `infopedia_rows.tsv` | `sources/pt-PT/infopedia_rows.tsv` of this repository: the committed pt-PT exception rows, one per word, with the word, the reading, the source and the URL |
 | `--loanwords` | `loanwords.tsv` | `sources/pt-BR/loanwords.tsv` of this repository: the committed loanword rows of pt-BR, one per word, with the word, the reading, the source, its URL and the printed string |
 | `--michaelis` | `michaelis-snapshot.jsonl` | `raw/entries.jsonl` of the dataset [TigreGotico/michaelis-brazilian-portuguese-transcriptions](https://huggingface.co/datasets/TigreGotico/michaelis-brazilian-portuguese-transcriptions), at revision `d8e5e0e4`; the Michaelis readings are all rights reserved |
@@ -74,8 +75,9 @@ Each class of pt-BR input rows has a generator in `scripts/`. A generator that n
 | :--- | :--- | :--- |
 | `pt_br_open_forms.py` | the regular plurals and the feminines of the open rows, written into `open_vowels.tsv` | `form_bases.tsv`, `form_homographs.tsv`, and the hand file `form_base_overrides.tsv` (word, parts, source: a word class from a dictionary) |
 | `strong_preterite_rows.py` | `strong_preterite.tsv` | `strong_preterite_homographs.tsv` |
+| `pt_br_infopedia_assumed.py` | `infopedia_assumed.tsv` | `infopedia_assumed_conflicts.tsv`, `infopedia_assumed_counts.tsv` |
 
-The generators read the packaged files to find the words that another class holds. The rows of one class change what the others see, so run the generators and the merge in turn until no file changes: the generators first, then `build_lexicon.py pt-BR nilc --open-vowels open_vowels.tsv --strong-preterite strong_preterite.tsv --merge-only`, then the generators again. `--merge-only` with any of the pt-BR row options removes the later classes, merges the named classes and merges the later classes again from their committed files. [pt-BR](languages/pt-BR.md) states the rules of each class.
+The generators read the packaged files to find the words that another class holds. The rows of one class change what the others see, so run the generators and the merge in turn until no file changes: the generators first, then `build_lexicon.py pt-BR nilc --open-vowels open_vowels.tsv --strong-preterite strong_preterite.tsv --infopedia-assumed infopedia_assumed.tsv --merge-only`, then the generators again. `--merge-only` with any of the pt-BR row options removes the later classes, merges the named classes and merges the later classes again from their committed files. [pt-BR](languages/pt-BR.md) states the rules of each class.
 
 The option `--loanwords` with `--merge-only` does the same for the loanword rows in the packaged pt-BR patch file:
 
