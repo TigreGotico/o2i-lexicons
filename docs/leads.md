@@ -91,7 +91,6 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 | Mateus & d'Andrade 1998 p. 26 (b): [i] with no coda | 2 | ebrié and ebriés, where Infopédia gives the [i] of the page |
 | the ⟨m⟩ of ⟨mn⟩ | 3 | AO90 Base IV 2.º: "Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar". The entries indemnidade, indemnizar and indemnização pronounce the [m], and the rules drop it |
 | a doubled consonant letter | 2 | lobby and zapping. Each Infopédia word with ⟨bb dd ff gg kk ll mm nn pp tt zz⟩ has one consonant there |
-| an initial ⟨s⟩ before a consonant | 2 | snobismo and swing. The initial ⟨s⟩ is [s] in 65 of the 67 Infopédia words. The two others are schnitzel and schumpeteriano |
 | an English loan spelling | 10 | antidumping, freelance, jogging, ketchup, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
 
 Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (13 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.

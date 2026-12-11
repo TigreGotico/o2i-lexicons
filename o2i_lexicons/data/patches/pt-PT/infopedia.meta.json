@@ -736,7 +736,6 @@
   "sinceno": "lead: ⟨-eno⟩ takes [e] in at least 90% of the Infopédia words",
   "site": "no lead: the rules miss the word outside every class and lead; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈsajt(ə)",
   "skinhead": "lead: pt-PT English loan spelling; Infopédia gives the reading",
-  "snobismo": "lead: an initial ⟨s⟩ before a consonant is [s] in at least 90% of the Infopédia words",
   "sobpor": "lead: the source has a close mid vowel before a coda stop, where orthography2ipa#2218 gives an open one",
   "sociedade": "no lead: the rules miss the word outside every class and lead",
   "software": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr",
@@ -745,7 +744,6 @@
   "solmização": "docs/leads.md § coda l",
   "stress": "lead: pt-PT English loan spelling; Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈstrɛs",
   "suspense": "no lead: the rules miss the word outside every class and lead",
-  "swing": "lead: an initial ⟨s⟩ before a consonant is [s] in at least 90% of the Infopédia words",
   "tactismo": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "tactura": "lead: an unstressed ⟨a⟩ before a coda stop keeps [a]; orthography2ipa#2218 leaves ⟨a⟩ out",
   "taoismo": "no lead: the rules miss the word outside every class and lead",
@@ -3763,7 +3761,7 @@
   }
  },
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "7.136.3a2",
+ "o2i_version": "9.1.11a2",
  "reason_basis": {
   "loanword": "The spelling of the word is outside the native system (entry_kinds.LOAN_SPELLING): it has ⟨k⟩, ⟨w⟩ or ⟨y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩, or a final ⟨b c d f g k p t⟩.",
   "proper_noun": "The Infopédia headword starts with a capital letter and is not written in capitals only. The class rests on the capital."
@@ -4503,7 +4501,6 @@
   "sinceno": "unclassified",
   "site": "unclassified",
   "skinhead": "loanword",
-  "snobismo": "loanword",
   "sobpor": "unclassified",
   "sociedade": "unclassified",
   "software": "loanword",
@@ -4512,7 +4509,6 @@
   "solmização": "unclassified",
   "stress": "loanword",
   "suspense": "unclassified",
-  "swing": "loanword",
   "tactismo": "unclassified",
   "tactura": "unclassified",
   "taoismo": "unclassified",
