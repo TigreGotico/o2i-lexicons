@@ -133,8 +133,10 @@ The file `sources/pt-PT/removed_rows.tsv` lists the words that the packaged exce
 | Word | Reading of the rules | Reason |
 | :--- | :--- | :--- |
 | enquete | [ẽˈkɛtɨ] | The saved Priberam page `priberam_dlpo_enquete.html` prints «enquete ( en·que·te )» and «Origem: francês enquête», with no mark of a pronounced u. The dataset row [ẽˈkwɛtɨ] comes from Infopédia alone. The plural enquetes has no row and reads [ẽˈkɛtɨʃ]. `KNOWN_SOURCE_DEFECTS` holds the word. |
-| fragueiro | [fɾɐˈɡejɾu] | The page `priberam_dlpo_fragueiro.html` has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u, and «fragueiro 2 |güei|» (frágua + -eiro). Two entries with two values make a homograph by sense. `HOMOGRAPHS` holds the word. |
-| morno | [ˈmɔɾnu] | The adjective has the close vowel: Priberam prints «morno |mô|» and «Feminino: morna |mó|. Plural: mornos |mó|.» (page `priberam_morno.html`). The word is also the first person singular of the verb mornar, with the open vowel, so it is a homograph and has no row. The rule issue is TigreGotico/orthography2ipa#3268. |
+| fragueiro | [fɾɐˈɡejɾu] | The page `priberam_dlpo_fragueiro.html` has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u, and «fragueiro 2 \|güei\|» (frágua + -eiro). Two entries with two values make a homograph by sense. `HOMOGRAPHS` holds the word. |
+
+
+The word morno has no row and is not in the list: the adjective has the close vowel (Priberam prints «morno \|mô\|» and «Feminino: morna \|mó\|. Plural: mornos \|mó\|.», page `Papers/Languages/Portuguese/Brazil/lexicon-height-sources/priberam_morno.html`), but the word is also the first person singular of the verb mornar, with the open vowel, so it is a homograph. The rule issue is TigreGotico/orthography2ipa#3268.
 
 The rows of fangueiro, fangueirada, augueiro, algueta, guianense, guianês, guelfo, augueira and bangué stay.
 
