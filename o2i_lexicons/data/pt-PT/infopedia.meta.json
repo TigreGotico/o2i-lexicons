@@ -1,5 +1,5 @@
 {
- "build_command": "python scripts/build_lexicon.py pt-PT infopedia --min-lead 10 --homographs heterophonic_homographs.csv --preao preao_words.txt --pt-pt-rows infopedia_rows.tsv",
+ "build_command": "python scripts/build_lexicon.py pt-PT infopedia --min-lead 10 --homographs heterophonic_homographs.csv --preao preao_words.txt --pt-pt-rows infopedia_rows.tsv --pt-pt-removed removed_rows.tsv",
  "citations": {
   "abafarete": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "abafaretes": "regular plural of abafarete: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/abafarete)",
@@ -1668,7 +1668,6 @@
   "enora": "Infopédia gives the reading. Cunha & Cintra p. 53 keep the unstressed vowels of cultismos unreduced, and give the initial [e] of enorme, erguer as 'geralmente [i]'; Mateus & d'Andrade 1998 p. 26 (b) give [i] with no coda. No page read gives the value of this word",
   "enotera": "Infopédia gives the reading. Cunha & Cintra p. 53 keep the unstressed vowels of cultismos unreduced, and give the initial [e] of enorme, erguer as 'geralmente [i]'; Mateus & d'Andrade 1998 p. 26 (b) give [i] with no coda. No page read gives the value of this word",
   "enouteceres": "regular plural of enoutecer: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/enoutecer)",
-  "enquete": "AO90 Base XIV 1.º; Cunha & Cintra p. 79",
   "enraiveceres": "regular plural of enraivecer: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/enraivecer)",
   "enrareceres": "regular plural of enrarecer: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/enrarecer)",
   "enredos": "regular plural of enredo: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/enredo)",
@@ -2105,7 +2104,6 @@
   "fradete": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "fradetes": "regular plural of fradete: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/fradete)",
   "fraguedos": "regular plural of fraguedo: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/fraguedo)",
-  "fragueiro": "AO90 Base XIV 1.º; Cunha & Cintra p. 79",
   "frangeres": "regular plural of franger: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/franger)",
   "frantoio": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "fraquete": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
@@ -8704,10 +8702,6 @@
    "class": "unstressed initial ⟨e⟩",
    "second_source": "no second source"
   },
-  "enquete": {
-   "class": "⟨qu gu⟩ with [w]",
-   "second_source": "no second source"
-  },
   "ensanguinhar": {
    "class": "⟨qu gu⟩ with [w]",
    "second_source": "no second source"
@@ -9618,10 +9612,6 @@
   },
   "fradete": {
    "class": "stressed mid vowel",
-   "second_source": "no second source"
-  },
-  "fragueiro": {
-   "class": "⟨qu gu⟩ with [w]",
    "second_source": "no second source"
   },
   "frantoio": {
@@ -14248,7 +14238,6 @@
   "enora": "irregular",
   "enotera": "irregular",
   "enouteceres": "irregular",
-  "enquete": "irregular",
   "enraiveceres": "irregular",
   "enrareceres": "irregular",
   "enredos": "irregular",
@@ -14685,7 +14674,6 @@
   "fradete": "irregular",
   "fradetes": "irregular",
   "fraguedos": "irregular",
-  "fragueiro": "irregular",
   "frangeres": "irregular",
   "frantoio": "irregular",
   "fraquete": "irregular",
@@ -16162,6 +16150,10 @@
   "zovo": "irregular",
   "ádax": "irregular",
   "ânguis": "irregular"
+ },
+ "removed_rows": {
+  "enquete": "Priberam (priberam_dlpo_enquete.html) prints «enquete ( en·que·te )» and «Origem: francês enquête» with no mark of a pronounced u; the rules read ẽˈkɛtɨ",
+  "fragueiro": "Priberam (priberam_dlpo_fragueiro.html) has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u and «fragueiro 2 |güei|» (frágua + -eiro); a homograph by sense"
  },
  "source": "infopedia",
  "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon/resolve/main/portuguese_pronunciation_lexicon.jsonl",

@@ -91,6 +91,12 @@ The option `--pt-pt-rows` with `--merge-only` redoes only the merge of the pt-PT
 python scripts/build_lexicon.py pt-PT infopedia --pt-pt-rows sources/pt-PT/infopedia_rows.tsv --merge-only
 ```
 
+The option `--pt-pt-removed` with `--merge-only` removes the words of the pt-PT removal list from the packaged pt-PT exception file and its sidecar:
+
+```bash
+python scripts/build_lexicon.py pt-PT infopedia --pt-pt-removed sources/pt-PT/removed_rows.tsv --merge-only
+```
+
 The prune check records each loanword row that it removes under `loanword_rows.pruned` in the patch sidecar. The merge and the full build skip those words and print their names. To add a pruned word again, add `--restore-loanword WORD` to the build command. The full build reads the list from the packaged patch sidecar under `--out`, so a full build into an empty directory skips none.
 
 The build writes the exception file and the patch file of the code under `--out`, which defaults to `o2i_lexicons/data`. These options write reports:
@@ -141,6 +147,14 @@ Run the test suite with `python -m pytest -q tests`. It validates every packaged
 | Prune Stale Entries | once a week, and on request | runs `prune_check.py --write` and the test suite on the pruned files, opens a draft pull request, and starts Build Tests on its branch |
 | License Check | each pull request to `dev` | checks the licenses of the installed dependencies |
 | Release Alpha and Propose Stable | each merge to `dev` | publishes an alpha release to PyPI |
+
+## Inputs of the pt-PT build
+
+The `--preao` list is the output of `aspell -d pt_PT-preao dump master`, with the package aspell-pt 20251001-2. It has 995,646 lines. Its sha256 is `f9cb3583dbce40aa9b4ef6a17e0ae8fd743355b7e0313943437d688da98e7906`.
+
+The `--homographs` file is `bifonia/data/heterophonic_homographs.csv` at TigreGotico/bifonia commit `46a5b190d24622970bc916d3920c0cdb312c355d`. It has 146 words, the words of `sources/bifonia_homographs.txt`. Its sha256 is `9b6bc23feba99f9d13620f60a99bba195bede8eda2165c54fd2ad5a20424ddbf`.
+
+A full pt-PT build with these inputs does not reproduce the packaged files (TigreGotico/o2i-lexicons#148). Change a packaged pt-PT row with `--merge-only`.
 
 ## Known limits
 
