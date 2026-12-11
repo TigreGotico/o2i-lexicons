@@ -477,8 +477,8 @@ def test_merge_refuses_a_word_that_the_patch_file_holds():
         bl.merge_open_vowels(build_rows(), {"citations": {}, "reasons": {}}, INPUT, frozenset({"hora"}))
 
 
-#: The stressed vowel of these words is open in Aulete Digital or WikiPron pt-BR. The rules read each one close.
-BRIEF_WORDS = {
+#: word: (rules reading, packaged reading). Aulete Digital or WikiPron pt-BR gives the open stressed vowel.
+OPEN_BY_BRAZILIAN_DICTIONARY = {
     "morna": ("ˈmoɾnɐ", "ˈmɔɾnɐ"),
     "mornos": ("ˈmoɾnus", "ˈmɔɾnus"),
     "mornas": ("ˈmoɾnɐs", "ˈmɔɾnɐs"),
@@ -488,9 +488,9 @@ BRIEF_WORDS = {
 }
 
 
-@pytest.mark.parametrize("word", BRIEF_WORDS)
+@pytest.mark.parametrize("word", OPEN_BY_BRAZILIAN_DICTIONARY)
 def test_morna_mornos_mornas_enquete_enquetes_and_diego_read_open(word):
-    rules, packaged = BRIEF_WORDS[word]
+    rules, packaged = OPEN_BY_BRAZILIAN_DICTIONARY[word]
     rules_only = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
     assert rules_only.transcribe(word) == rules
