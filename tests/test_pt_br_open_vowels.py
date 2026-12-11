@@ -93,8 +93,8 @@ RHIZOTONIC = {
     "coleta": "koˈlɛtɐ",
 }
 # bolo and medo read close in the rules; medo has two VOLP entries with two heights.
-# meta, logo, jogo and percebe are not rows; pertos and excetos are no plurals of nouns (perto is an adverb, exceto
-# a preposition in the unified lexicon).
+# meta, logo, jogo and percebe are not rows; pertos and excetos have no row (perto is an adverb; the unified lexicon
+# tags exceto only as a preposition, and Aulete also lists a rare adjective and a noun of law).
 CLOSE_CONTROLS = ("bolo", "medo", "pertos", "excetos", "meta", "logo", "jogo", "percebe", "enquete", "ceratose", "morna",
                   "morno", "senhor", "fosse", "fora", "for", "foram", "espessa", "espessas")
 # The headwords with no row before, each with Michaelis and en.wiktionary (senhora: Aulete Digital too).
