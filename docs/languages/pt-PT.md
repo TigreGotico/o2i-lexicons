@@ -83,7 +83,7 @@ An ending is in `DOMINANT_ENDINGS` when its stressed vowel takes one value in at
 
 ## Rows from the input file
 
-The file `sources/pt-PT/infopedia_rows.tsv` holds 1,772 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
+The file `sources/pt-PT/infopedia_rows.tsv` holds 1,773 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
 
 An Infopédia row that a test of the packaged files refuses is not in the file (eh, oh, cupé, abordo, choro, achego, corro, desvelo, the words of the second-source conflict list and the plurals of these words). Three plurals with the nasal glide [j̃] or [w̃] are out, because the pt-PT inventory does not hold these symbols. exitoso is out, because Infopédia prints [ɨ] where the class holds [i].
 
@@ -98,7 +98,7 @@ orthography2ipa looks up a word in the lexicon by its spelling before the mark s
 
 The test knows the verbs in -ar and -er only. A stem-stressed form of a verb in -ir is not tested.
 
-The test `tests/test_homograph_rows.py` refuses a row of the input file that meets one of these. It also reads the rows that the packaged files hold; the words that meet the rule today are in `sources/homograph_rows_shipped.txt`. That list only shrinks. The file `sources/pt-PT/infopedia_singulars.tsv` holds the Infopédia reading of each singular that has a plural row and no row of its own (1,548 singulars). The guard of the plural rows reads the height of the singular from the row of the singular or from that file, and from no other place.
+The test `tests/test_homograph_rows.py` refuses a row of the input file that meets one of these. It also reads the rows that the packaged files hold; the words that meet the rule today are in `sources/homograph_rows_shipped.txt`. That list only shrinks. The file `sources/pt-PT/infopedia_singulars.tsv` holds the Infopédia reading of each singular that has a plural row and no row of its own (1,547 singulars). The guard of the plural rows reads the height of the singular from the row of the singular or from that file, and from no other place.
 
 ### Stressed height
 
@@ -108,7 +108,7 @@ The test `tests/test_homograph_rows.py` refuses a row of the input file that mee
 
 1,602 rows. By the end of the plural: -eres 527 (inflected infinitives), -os 440 (a stressed e), -as 413, -es 221, -ores 1. The rules read the height of the plural of many words (sabores [sɐˈboɾɨʃ], mesas, pessoas, meses), so the file keeps only the plurals that the rules still open. The plural of an Infopédia headword with a close stressed vowel takes that vowel, where the rules open it (abafarete [ɐbɐfɐˈɾetɨ], abafaretes [ɐbɐfɐˈɾetɨʃ]). A plural has a row only when the rules output of its singular equals an Infopédia reading of the singular, or differs from it only in the height of the stressed ⟨e⟩ or ⟨o⟩. When the singular differs from Infopédia in another sound or in the place of the stress (indexador, variador, blazer), the plural has no row: the reading of the row would contradict its source outside the stressed vowel, and the word waits for the rule. The source is `regular plural of <singular>: Infopédia; rule pending in orthography2ipa`, with the URL of the singular. No grammar page is cited for this class. A row leaves the file when the rules read the word right (TigreGotico/orthography2ipa#3224). The Ciberdúvidas answer 35539 states for the e-words: «A regra não se aplica aos nomes e adjetivos que tenham e fechado no radical, o que significa que a vogal se mantém fechada mesmo no plural: … mês/meses, vez/vezes … modelo/modelos, selo/selos, termo/termos» (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-dos-plurais-de-mes-e-vez/35539).
 
-The rules read the written ⟨x⟩ of three singulars in another value than Infopédia does (exumador [ezumɐˈdoɾ], pexe [ˈpeʃɨ], rexelo [ʁɨˈʃelu]), and their plural rows carry the same difference in the ⟨x⟩. The guard allows exactly those changes, and the test lists them.
+The rules read three singulars in another way than Infopédia does (exumador [ezumɐˈdoɾ], pexe [ˈpeʃɨ], rexelo [ʁɨˈʃelu]), and their plural rows carry the same difference. The packaged lexicon gives pexe and rexelo from the stressed-height build, and exumador from its initial-ex row. The guard allows exactly those changes, and the test lists them.
 
 The plurals of -o words with a stressed [o] are not in the class, because their plural can open (ovos, portos). Guard: the word is the singular with s, with es after r or z, or with eses for -ês; the singular is not an -o word with a stressed [o]; the row equals the rules output of the plural except the stressed vowel, which has the height of the stressed vowel of the singular reading (a row, a singulars-file entry, a build entry or the rules).
 
@@ -118,7 +118,7 @@ The plurals of -o words with a stressed [o] are not in the class, because their 
 
 ### Initial ex
 
-The file holds no row of this class. The rules read the initial ⟨e⟩ of an exame-type word as [i] (exame [iˈzɐmɨ], exigir). The reader accepts the source `initial ex: Infopédia; rule pending in orthography2ipa`, and a row of that source leaves the file when the rules read the word right.
+1 row. The rules read the initial ⟨e⟩ of an exame-type word as [i] (exame [iˈzɐmɨ], exigir), and the file keeps only the word where Infopédia prints [e]: exumador [ezumɐˈdoɾ], where the rules give [izumɐˈdoɾ]. The source is `initial ex: Infopédia; rule pending in orthography2ipa`, with the URL of the word. The row leaves the file when the rules read the word right. The plural exumadores has its own row. Guard: the row equals the rules output except the initial [i], which is [e].
 
 ### Close stressed o
 
