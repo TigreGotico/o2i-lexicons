@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import o2i_lexicons
+from orthography2ipa import G2P, Pipeline
 from o2i_lexicons.schema import validate_meta, validate_tsv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -300,21 +301,21 @@ def pt_pt_entries():
 
 def test_the_pt_pt_lexicon_holds_the_lexical_classes():
     # The Infopédia rows, in the spec's symbols: acetona ɐsəˈtonɐ,
-    # inexorável inəzuˈɾavɛl, afixo ɐˈfiksu, altiloquente altiluˈkwẽtə.
+    # anaptixe ɐnɐpˈtiksə, axe ˈaksə, altiloquente altiluˈkwẽtə.
     entries = pt_pt_entries()
     assert entries["acetona"] == "ɐsɨˈtonɐ"
-    assert entries["inexorável"] == "inɨzuˈɾavɛɫ"
-    assert entries["afixo"] == "ɐˈfiksu"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
+    assert entries["axe"] == "ˈaksɨ"
     assert entries["altiloquente"] == "aɫtiluˈkwẽtɨ"
 
 
 def test_a_pt_pt_class_word_needs_no_second_source():
-    # No WikiPron or pt.wiktionary reading agrees with Infopédia afixável
-    # ɐfiˈksavɛl or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
+    # No WikiPron or pt.wiktionary reading agrees with Infopédia axe
+    # ˈaksə or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
     # the class and the result of the second-source test of each such entry.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
-    assert classes["afixável"] == {"class": "⟨x⟩ as [ks]", "second_source": "no second source"}
+    assert classes["axe"] == {"class": "⟨x⟩ as [ks]", "second_source": "no second source"}
     assert classes["abelota"] == {"class": "stressed mid vowel",
                                   "second_source": "no second source"}
     assert entries["abelota"] == "ɐbɨˈlotɐ"
@@ -412,7 +413,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     # The onset is one consonant or an obstruent + liquid cluster of Cunha &
     # Cintra (p. 64); a consonant before it has an empty nucleus of its own
     # (Mateus & d'Andrade 1998, pp. 17-18). Infopédia writes agnelo ɐˈɡnelu,
-    # afixável ɐfiˈksavɛl, axioma ɐˈksjomɐ and epiblasto ɛpiˈblaʃtu.
+    # anaptixe ɐnɐpˈtiksɨ, axioma ɐˈksjomɐ and epiblasto ɛpiˈblaʃtu.
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -421,7 +422,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     entries = pt_pt_entries()
     assert entries["agnelo"] == "ɐɡˈnelu"
     assert entries["agalactia"] == "ɐɡɐlakˈtiɐ"
-    assert entries["afixável"] == "ɐfikˈsavɛɫ"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
     assert entries["axioma"] == "ɐkˈsjomɐ"
     assert entries["epiblasto"] == "ɛpiˈblaʃtu"
     assert entries["anguífero"] == "ɐ̃ˈɡwifɨɾu"
@@ -605,7 +606,7 @@ def test_the_pt_pt_kinds_follow_their_class():
     # d'Andrade 1998 p. 27), or the vowel before a mute ⟨c p⟩ (AO90 Nota
     # Explicativa 4.2 b)). A word-initial ⟨e⟩ and the coda ⟨l⟩ are rule leads.
     exceptions, patches = notes("pt-PT", "exception"), notes("pt-PT", "patch")
-    assert exceptions["afixo"] == "AO90 Base III; Ciberdúvidas 4068"
+    assert exceptions["axe"] == "AO90 Base III; Ciberdúvidas 4068"
     assert exceptions["altiloquente"] == "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
     assert exceptions["orelhado"].startswith("Infopédia gives the reading. Mateus & d'Andrade 1998 p. 27")
     assert patches["eritroide"] == "docs/leads.md § word-initial e"
@@ -694,13 +695,13 @@ def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
         f"lead: {code} English loan spelling{mark}; {source} gives the reading")
 
 
-@pytest.mark.parametrize("word, lead", [
-    ("snobismo", "initial ⟨s⟩ before a consonant is [s]"),
-    ("swing", "initial ⟨s⟩ before a consonant is [s]")])
-def test_a_loan_a_rule_could_read_is_a_patch(word, lead):
+@pytest.mark.parametrize("word, reading", [
+    ("snobismo", "snuˈbiʒmu"), ("swing", "ˈswĩɡ")])
+def test_a_loan_that_a_rule_reads_has_no_entry(word, reading):
+    # The rule for an initial ⟨s⟩ before a consonant reads these loans.
     assert word not in notes("pt-PT", "exception")
-    gap = notes("pt-PT", "patch")[word]
-    assert gap.startswith("lead: ") and lead in gap
+    assert word not in notes("pt-PT", "patch")
+    assert G2P("pt-PT", pipeline=Pipeline(lexicon={})).transcribe_word(word) == reading
 
 
 # Infopédia gives [e] in 93% of the 29 words in ⟨-queta⟩ and 93% of the 28 in
@@ -791,8 +792,8 @@ def test_an_open_syllable_entry_with_the_page_value_is_a_patch(word):
 
 # AO90 Base III and Ciberdúvidas 4068: the spelling does not show the value of
 # ⟨x⟩. In these words it differs from the rules, with other differences beside it.
-@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axioma", "exatamente",
-                                  "toxoide"])
+@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axioma", "exfluxo",
+                                  "exoma"])
 def test_an_x_word_with_other_differences_is_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "AO90 Base III; Ciberdúvidas 4068"
@@ -830,8 +831,8 @@ PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
     "patch": {"antidumping", "cowboy", "croissant", "feedback", "freelance", "hacker",
               "hardware", "internet", "jogging", "ketchup", "laptop", "marketing",
-              "password", "puzzle", "rap", "shorts", "skinhead", "snobismo", "software",
-              "stress", "swing", "timing", "windsurf", "workshop"},
+              "password", "puzzle", "rap", "shorts", "skinhead", "software",
+              "stress", "timing", "windsurf", "workshop"},
 }
 
 
@@ -843,7 +844,7 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 2006 + 5069  # 5069: sources/pt-PT/infopedia_rows.tsv
+    assert len(other) == 1888 + 4735  # 4735: sources/pt-PT/infopedia_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 
