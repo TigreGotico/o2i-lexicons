@@ -1261,6 +1261,73 @@ LOANWORD_PLURAL = "regular plural of "
 LOANWORD_URL = "https://en.wiktionary.org/w/index.php?title={word}&oldid={revision}"
 
 
+#: The country-name rows of ``sources/shared/country_names.tsv``: the word, the
+#: pt-PT reading, the pt-BR reading, the source and a reference. An empty reading
+#: leaves that lect to the rules. The source is ``maintainer decision`` (the
+#: reference names the role of the decider) or a cited source in COUNTRY_SOURCES.
+COUNTRY_SOURCES = ("maintainer decision", "Código de Redação", "EU Interinstitutional Style Guide")
+COUNTRY_DATASET = {"pt-PT": "infopedia", "pt-BR": "nilc"}
+COUNTRY_COLUMN = {"pt-PT": 1, "pt-BR": 2}
+
+
+def read_country_names(path: Path, code: str) -> dict[str, tuple[str, str, str]]:
+    """The rows of the country list that hold a reading for *code*, as ``{word: (reading, source, reference)}``."""
+    rows = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        fields = line.split("\t")
+        if len(fields) != 5 or fields[3] not in COUNTRY_SOURCES or not fields[4].strip():
+            raise SystemExit(f"{path}: the row {line!r} needs five fields, a source of {COUNTRY_SOURCES} "
+                             "and a reference")
+        if not fields[0] or not (fields[1] or fields[2]):
+            raise SystemExit(f"{path}: the row {line!r} needs a word and a reading")
+        bad = [r for r in fields[1:3] if r and not is_ipa_string(r)]
+        if bad:
+            raise SystemExit(f"{path}: the row of {fields[0]} has a reading that is not an IPA string: {bad}")
+        if fields[0] in rows:
+            raise SystemExit(f"{path} lists a word twice: {fields[0]}")
+        rows[fields[0]] = fields
+    return {w: (f[COUNTRY_COLUMN[code]], f[3], f[4]) for w, f in rows.items() if f[COUNTRY_COLUMN[code]]}
+
+
+def without_country_names(entries: dict[str, str], meta: dict) -> None:
+    """Remove the country rows from an exception part and its sidecar, in place."""
+    for word in meta.pop("country_rows", {"rows": {}})["rows"]:
+        del entries[word]
+        del meta["citations"][word]
+        del meta["reasons"][word]
+
+
+def merge_country_names(entries: dict[str, str], meta: dict, path: Path, code: str,
+                        other: frozenset[str] = frozenset()) -> None:
+    """Add the country rows of *code* to its exception part and its sidecar, in place."""
+    rows = read_country_names(path, code)
+    if not rows:
+        return
+    clash = sorted(w for w in rows if w in entries or w in other)
+    if clash:
+        raise SystemExit(f"the build already emits {len(clash)} words of {path.name}: {clash[:20]}")
+    for word, (ipa, source, reference) in rows.items():
+        entries[word] = ipa
+        meta["reasons"][word] = "irregular"
+        meta["citations"][word] = f"{source} ({reference})"
+    meta["country_rows"] = {"count": len(rows), "rows": {w: f"{s}: {r}" for w, (_, s, r) in rows.items()}}
+    flag = f"--country-names {path.name}"
+    if flag not in meta["build_command"]:
+        meta["build_command"] += f" {flag}"
+
+
+def rewrite_country_names(out_root: Path, path: Path) -> None:
+    """Redo the country rows in the packaged exception files of both lects."""
+    for code, dataset in COUNTRY_DATASET.items():
+        out_dir, patch_dir = out_root / code, out_root / PATCH_DIR / code
+        read = lambda d: [l.split("\t") for l in (d / f"{dataset}.tsv").read_text(encoding="utf-8").splitlines()]
+        entries = {w: i for w, i in read(out_dir)}
+        meta = json.loads((out_dir / f"{dataset}.meta.json").read_text(encoding="utf-8"))
+        without_country_names(entries, meta)
+        merge_country_names(entries, meta, path, code, frozenset(w for w, _ in read(patch_dir)))
+        lb.write_lexicon(out_dir, dataset, entries, meta)
+
+
 def read_loanwords(path: Path) -> dict[str, tuple[str, str, str, str]]:
     """The rows of the loanword input as ``{word: (reading, source, url, printed)}``.
 
@@ -1692,6 +1759,9 @@ def build(code: str, dataset: str, cache: Path, min_lead: int, out_root: Path,
         if kind == "exception" and "pt_pt_rows" in inputs:
             merge_pt_pt_rows(part, part_meta, inputs["pt_pt_rows"],
                              frozenset(w for w in entries if kinds[w][0] == "patch"))
+        if kind == "exception" and "country_names" in inputs:
+            merge_country_names(part, part_meta, inputs["country_names"], code,
+                                frozenset(w for w in entries if kinds[w][0] == "patch"))
         if kind == "exception" and "pt_pt_removed" in inputs:
             remove_pt_pt_rows(part, part_meta, inputs["pt_pt_removed"])
         if kind == "patch" and "loanwords" in inputs:
@@ -1777,6 +1847,8 @@ def main(argv=None) -> None:
                     help="the sources/pt-BR/infopedia_assumed.tsv of the pt-BR rows that assume the Infopédia height")
     ap.add_argument("--pt-pt-rows", type=Path, dest="pt_pt_rows",
                     help="the sources/pt-PT/infopedia_rows.tsv of the pt-PT exception rows")
+    ap.add_argument("--country-names", type=Path, dest="country_names",
+                    help="the sources/shared/country_names.tsv of the country-name rows of both lects")
     ap.add_argument("--pt-pt-removed", type=Path, dest="pt_pt_removed",
                     help="the sources/pt-PT/removed_rows.tsv of the pt-PT words that get no exception row")
     ap.add_argument("--restore-loanword", action="append", default=[], metavar="WORD",
@@ -1784,22 +1856,25 @@ def main(argv=None) -> None:
                     help="a loanword that the prune check removed: add its row again")
     ap.add_argument("--merge-only", action="store_true",
                     help="with --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords "
-                         "--pt-pt-rows or --pt-pt-removed: redo only that merge in the packaged files")
+                         "--pt-pt-rows, --country-names or --pt-pt-removed: redo only that merge in the packaged files")
     ap.add_argument("--britfone", type=Path,
                     help="the britfone.main.3.0.1.csv of Britfone, the en-GB second source")
     args = ap.parse_args(argv)
     names = ("nilc", "michaelis", "homographs", "preao", "open_vowels", "verb_forms", "strong_preterite",
-             "infopedia_assumed", "loanwords", "pt_pt_rows", "pt_pt_removed", "britfone")
+             "infopedia_assumed", "loanwords", "pt_pt_rows", "country_names", "pt_pt_removed", "britfone")
     if args.merge_only:
         classes = {name: getattr(args, name) for name in ROW_CLASSES if getattr(args, name)}
-        if not (classes or args.loanwords or args.pt_pt_rows or args.pt_pt_removed):
+        if not (classes or args.loanwords or args.pt_pt_rows
+                            or args.country_names or args.pt_pt_removed):
             ap.error("--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, "
-                     "--loanwords, --pt-pt-rows or --pt-pt-removed")
+                     "--loanwords, --pt-pt-rows, --country-names or --pt-pt-removed")
         if classes:
             rewrite_pt_br_rows(args.out / args.code, args.out / PATCH_DIR / args.code, classes)
         if args.pt_pt_rows:
             rewrite_pt_pt_rows(args.out / args.code, args.out / PATCH_DIR / args.code,
                                args.pt_pt_rows)
+        if args.country_names:
+            rewrite_country_names(args.out, args.country_names)
         if args.pt_pt_removed:
             rewrite_pt_pt_removed(args.out / args.code, args.pt_pt_removed)
         if args.loanwords:

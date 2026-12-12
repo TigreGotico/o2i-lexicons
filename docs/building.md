@@ -91,6 +91,12 @@ The option `--pt-pt-rows` with `--merge-only` redoes only the merge of the pt-PT
 python scripts/build_lexicon.py pt-PT infopedia --pt-pt-rows sources/pt-PT/infopedia_rows.tsv --merge-only
 ```
 
+The option `--country-names` with `--merge-only` redoes only the merge of the country-name rows in the packaged exception files of pt-PT and pt-BR. It reads one list for both lects:
+
+```bash
+python scripts/build_lexicon.py pt-PT infopedia --country-names sources/shared/country_names.tsv --merge-only
+```
+
 The option `--pt-pt-removed` with `--merge-only` removes the words of the pt-PT removal list from the packaged pt-PT exception file and its sidecar:
 
 ```bash

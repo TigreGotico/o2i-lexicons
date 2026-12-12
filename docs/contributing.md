@@ -25,6 +25,16 @@ Never take a reading from the output of a language model, or from a system that 
 
 A build input that lives in this repository is `sources/pt-BR/open_vowels.tsv`. To add or remove an open-vowel row of pt-BR, change that file, then run the merge command in [Building and pruning](building.md). Never edit the packaged exception file.
 
+A country name that the rules misread goes into `sources/shared/country_names.tsv`. The file has one row per name, with five columns: the word, the pt-PT reading, the pt-BR reading, the source and a reference. An empty reading leaves that lect to the rules. The source is one of these classes:
+
+| Source | Reference |
+| :--- | :--- |
+| `maintainer decision` | the role of the decider and where the decision stands, with no personal name |
+| `Código de Redação` | the page or the section |
+| `EU Interinstitutional Style Guide` | the page or the section |
+
+The build refuses any other source, a reading that is not an IPA string, and a row with no word or no reading. The build also stops when a word that has a reading for a lect is already in the exception file or the patch file of that lect; a word with a reading for the other lect only is not a clash. To add or remove a row, change the file, then run the merge command for `--country-names` in [Building and pruning](building.md). Never edit the packaged files.
+
 ## Exception or patch
 
 An entry is a patch unless a source shows that no spelling rule can reach it. That is the default, because a rule is better than a list: a rule also reads the words that no list holds.
