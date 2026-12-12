@@ -49,8 +49,9 @@ REASON_BASIS_BY_CODE = {
         "irregular": "The entry is an exception: its citation names the page or section "
                      "of a source that states its class (docs/kinds.md). The spelling "
                      "does not show the reading in that class: the height of a stressed "
-                     "mid vowel, the value of ⟨x⟩, ⟨qu gu⟩ with [w], or an unstressed "
-                     "initial ⟨e⟩ or ⟨o⟩.",
+                     "mid vowel, the value of ⟨x⟩, ⟨qu gu⟩ with [w], an unstressed "
+                     "initial ⟨e⟩ or ⟨o⟩, or an unstressed vowel where AO90 dropped a "
+                     "mute ⟨c p⟩.",
     },
     "pt-BR": {
         "loanword": _LOANWORD_BASIS,
@@ -425,6 +426,35 @@ def held_out_words(leads: list[Lead]) -> set[str]:
     return {w for lead in leads for w in lead.words}
 
 
+#: The end of the source of a row that waits for a rule of orthography2ipa.
+PT_PT_PENDING = "; rule pending in orthography2ipa"
+PT_PT_HEIGHT_SOURCE = "stressed mid vowel: Infopédia"
+#: Cunha & Cintra p. 198 (7th edition) list these nouns as keeping the close [o] in the plural;
+#: Ciberdúvidas 12697 quotes the list from p. 184 of the 1995 edition. The class holds each noun
+#: and its plural whose stressed vowel the rules read open.
+PT_PT_CLOSE_O_SOURCE = "close stressed o: Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 198"
+PT_PT_CLOSE_O_URL = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697"
+PT_PT_CLOSE_O_NOUNS = frozenset(
+    "acordo adorno bojo bolo cachorro coco colmo consolo dorso encosto engodo estojo ferrolho globo "
+    "golfo gosto lobo logro moço molho morro mosto namoro piloto piolho poldro polvo potro reboco repolho "
+    "restolho rolo rosto sopro suborno topo".split())
+PT_PT_PLURAL = re.compile(r"regular plural of (\S+): Infopédia" + re.escape(PT_PT_PENDING))
+
+
+def pt_pt_row_class(source: str) -> str:
+    """The class of a row of the pt-PT input, from its source."""
+    if source == PT_PT_HEIGHT_SOURCE:
+        return "stressed mid vowel"
+    if PT_PT_PLURAL.fullmatch(source):
+        return "regular plural"
+    if source == PT_PT_CLOSE_O_SOURCE:
+        return "close stressed o"
+    for cls in ("value of x", "initial ex"):
+        if source == f"{cls}: Infopédia{PT_PT_PENDING}":
+            return cls
+    raise ValueError(source)
+
+
 def write_lexicon(out_dir: Path, source: str, entries: dict[str, str],
                   meta: dict) -> tuple[Path, Path]:
     """Write ``<source>.tsv`` (sorted) and ``<source>.meta.json`` into *out_dir*."""
@@ -643,7 +673,7 @@ def nilc_to_pt_br(word: str, reading: str, rules: str, align: Callable) -> str:
     - A word-final sibilant is [s], where the file has [z] for ⟨z⟩: a citation
       form stands before a pause.
     - A word-final rhotic is [ɾ] where the rules keep it, and goes where the
-      rules drop a final ⟨r⟩, as they do in an infinitive.
+      rules have no final rhotic.
     - The word-internal coda rhotic and the unstressed vowels follow
       ``_fold_to_rules``.
 
@@ -756,7 +786,7 @@ def same_stress(left: str, right: str) -> bool:
 
     The sources differ in notation after the stress: a glide against a hiatus
     (vácuo [ˈvakwu], [ˈvakuu]), an epenthetic [i] (pacto [ˈpaktu], [ˈpakitu]), a
-    dropped infinitive ⟨r⟩. A count of nuclei reads each of those as a stress
+    missing final rhotic. A count of nuclei reads each of those as a stress
     difference. So the readings are aligned sound by sound, and the stress
     agrees when a cheapest alignment pairs the two stressed vowels.
     """
@@ -858,18 +888,20 @@ def _consonant_letter(ch: str) -> bool:
     return ch.isalpha() and ch not in VOWEL_LETTERS
 
 
-def ao90_dropped_consonant(word: str, end: int, pre_ao90: frozenset[str],
-                           headwords: frozenset[str]) -> bool:
+def ao90_dropped_consonant(word: str, end: int, pre_ao90: frozenset[str]) -> bool:
     """Whether AO90 dropped a silent ⟨c p⟩ at *end* of *word*.
 
-    The pre-AO90 spelling with the letter put back must be in *pre_ao90*, and
-    it must not be a headword of the source: a headword spells a spoken
-    consonant (pacto beside pato, facto beside fato). *word* itself must not
-    be in *pre_ao90*, where it is a word of its own and not a new spelling.
+    The pre-AO90 spelling with the letter put back must be in *pre_ao90*.
+    *word* itself must not be in *pre_ao90*, where it is a word of its own and
+    not a new spelling (pato beside pacto, fato beside facto). A headword of
+    the source can still spell the letter: Infopédia keeps the pre-AO90
+    spelling of a word as a headword of its own (afectar beside afetar), and
+    AO90 Base IV 1.º b) names afetivo among the words whose ⟨c⟩ is mute, and
+    1.º c) names receção among the words whose ⟨p⟩ is optional.
     """
     if word in pre_ao90 or not _AO90_NEXT_RE.match(word, end):
         return False
-    return any(form in pre_ao90 and form not in headwords
+    return any(form in pre_ao90
                for form in (word[:end] + letter + word[end:] for letter in AO90_SILENT_LETTERS))
 
 
@@ -1047,19 +1079,34 @@ def cited_rule_reason(word: str, entry: str, listed: frozenset[str],
 RHIZOTONIC_ENDINGS = (
     ("ar", ("as", "am", "es", "em", "o", "a", "e")),    # levo, leve
     ("er", ("as", "am", "es", "em", "o", "a", "e")),    # devo, deves, deva
+    ("ir", ("es", "em", "e")),                           # serves, serve, servem
 )
+
+#: The endings of the present forms that a verb of ``D_STEM_VERBS`` has on the stem
+#: besides those of its conjugation: meço, meça (the d of the stem is spelled ⟨ç⟩).
+D_STEM_ENDINGS = ("o", "a", "as", "am")
+
+#: Third-conjugation verbs whose stem vowel is [ɛ] in every rhizotonic present form, the
+#: first person singular and the subjunctive too (peço, peça). Cunha & Cintra p. 434,
+#: exception a), names medir, pedir, despedir and impedir. P. 452, Observações, conjugates
+#: desmedir like medir, and expedir, desimpedir and reexpedir like pedir. The height of
+#: the model verb carries over to them.
+D_STEM_MODEL_VERBS = frozenset({"medir", "pedir", "despedir", "impedir"})
+D_STEM_VERBS = D_STEM_MODEL_VERBS | {"desmedir", "expedir", "desimpedir", "reexpedir"}
 
 #: A stem before the ending and the infinitive stem it is spelled from, per
 #: infinitive ending: rogue, toque, comece (rogar, tocar, começar); conheço,
-#: proteja (conhecer, proteger).
+#: proteja (conhecer, proteger). The forms of a verb in -ir keep the stem.
 STEM_SPELLINGS = {
     "ar": (("qu", "c"), ("gu", "g"), ("c", "ç")),
     "er": (("ç", "c"), ("j", "g")),
+    "ir": (),
 }
 
-#: The last vowel letters of a stem, and the consonants after them. A stem
-#: can end in its vowel: voo, of voar.
-_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ]+)[^aeiouáéíóúâêôãõ]*$")
+#: The last vowel letter of a stem, and the consonants after it. A stem can
+#: end in its vowel: voo, of voar. The letter before it can be the u of qu or
+#: gu, or a vowel in hiatus: etiqueta, arieta, priora.
+_STEM_VOWEL_RE = re.compile(r"([aeiouáéíóúâêôãõ])[^aeiouáéíóúâêôãõ]*$")
 
 
 def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
@@ -1075,6 +1122,13 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
     (rogo, gosto), so a lexicon entry cannot stand for every use of the word.
     *headwords* holds the headwords of the source, the infinitives among them.
     """
+    return next(iter(rhizotonic_verb_forms(word, headwords)), None)
+
+
+def rhizotonic_verb_forms(word: str, headwords: frozenset[str]) -> list[str]:
+    """Every infinitive of which *word* is a rhizotonic present form
+    (``rhizotonic_verb_form``): coma is a form of comar and of comer."""
+    found = []
     for infinitive, endings in RHIZOTONIC_ENDINGS:
         for ending in endings:
             stem = word[:-len(ending)]
@@ -1085,8 +1139,116 @@ def rhizotonic_verb_form(word: str, headwords: frozenset[str]) -> Optional[str]:
                               if stem.endswith(spelled)]
             for base in stems:
                 vowel = _STEM_VOWEL_RE.search(base)
-                if vowel and vowel[1] in ("e", "o") and base + infinitive in headwords:
-                    return base + infinitive
+                if (vowel and vowel[1] in ("e", "o") and base + infinitive in headwords
+                        and base + infinitive not in found and base + infinitive not in U_FORM_VERBS):
+                    found.append(base + infinitive)
+    for ending in D_STEM_ENDINGS:
+        if word.endswith(ending) and word[:-len(ending)].endswith("ç"):
+            infinitive = word[:-len(ending) - 1] + "dir"
+            if infinitive in D_STEM_VERBS and infinitive in headwords and infinitive not in found:
+                found.append(infinitive)
+    for ending in ("es", "em", "e"):
+        stem = word[:-len(ending)]
+        at = stem.rfind("o")
+        if word.endswith(ending) and at >= 0 and not _STEM_VOWEL_RE.search(stem[at + 1:]):
+            infinitive = stem[:at] + "u" + stem[at + 1:] + "ir"
+            if infinitive in U_STEM_VERBS and infinitive in headwords and infinitive not in found:
+                found.append(infinitive)
+    return found
+
+
+#: The stressed stem vowel of a rhizotonic form, the consonants after it, and the
+#: ending. ⟨qu⟩ and ⟨gu⟩ before the ending spell a stem in c or g (toque, entregue).
+_VERB_ENDING_RE = re.compile(r"([eo])((?:qu|gu|[^aeiouáéíóúâêôãõ])*?)(?:u(?=e))?(?:as|am|es|em|o|a|e)$")
+
+
+#: Third-conjugation verbs with ⟨u⟩ in the infinitive whose forms in -es, -e and -em have
+#: ⟨o⟩ (acodes, foge, sobem) and follow dormir; Cunha & Cintra pp. 435-436, model acudir.
+U_STEM_VERBS = frozenset({"acudir", "bulir", "consumir", "cuspir", "desentupir", "entupir",
+                          "escapulir", "fugir", "sacudir", "subir", "sumir"})
+
+
+#: Third-conjugation verbs with ⟨e⟩ in the infinitive whose present forms have [i]
+#: (agrido, agride); Cunha & Cintra p. 434.
+I_FORM_VERBS = frozenset({"agredir", "denegrir", "prevenir", "progredir", "regredir", "transgredir"})
+
+
+#: Third-conjugation verbs with ⟨o⟩ in the infinitive whose rhizotonic forms have [u]
+#: (pulo, pules; surto, surtes); Cunha & Cintra p. 434. A form with ⟨o⟩ is not theirs.
+U_FORM_VERBS = frozenset({"polir", "sortir"})
+
+
+#: First-conjugation verbs with ⟨e⟩ before a palatal consonant whose forms are open; p. 431.
+PALATAL_OPEN_VERBS = frozenset({"invejar", "embrechar", "frechar", "vexar"})
+
+
+def verb_form_height(word: str, infinitive: str) -> Optional[str]:
+    """``close`` or ``open``: the stressed stem vowel of the rhizotonic form *word* of
+    *infinitive*, as Cunha & Cintra pp. 430-434 give it, or ``None`` when the pages do not decide.
+
+    In a first-conjugation verb the vowel is open, but close for ⟨e⟩ before a palatal
+    (ch, lh, j), close in chegar and its compounds, and close in a verb in -oar (p. 431,
+    Observações 1 to 3); invejar, embrechar, frechar and vexar are open. In a
+    second-conjugation verb it is close in the forms in -o, -a, -as, -am and open in -e,
+    -es, -em. In a third-conjugation verb (servir, dormir; p. 433) the forms in -es, -e and
+    -em are open, and in all forms of the four verbs of ``D_STEM_VERBS``. Before a nasal consonant letter the height is not decided in any
+    conjugation, and before ⟨x⟩ in the first: for Portugal p. 431 gives tomo and remo as
+    close, p. 85 obs. 1 gives both heights, and Infopédia reads toma open. The six verbs of
+    ``I_FORM_VERBS`` write the forms with ⟨i⟩.
+    """
+    match = _VERB_ENDING_RE.search(word)
+    if not match:
+        return None
+    vowel, consonants = match.groups()
+    if infinitive in PALATAL_OPEN_VERBS:
+        return "open"
+    if infinitive.endswith("ar"):
+        if infinitive.endswith("oar"):
+            return "close"
+        if consonants[:1] in ("m", "n"):
+            return None
+        if vowel == "e" and (consonants in ("ch", "lh") or consonants.startswith("j")):
+            return "close"
+        if consonants == "x":    # [ʃ] or [ks]: the page names no ⟨x⟩ verb
+            return None
+        return "close" if infinitive.endswith("chegar") else "open"
+    if infinitive.endswith("er") and consonants[:1] not in ("m", "n"):
+        return "close" if re.search(r"(o|a|as|am)$", word) else "open"
+    if infinitive in D_STEM_VERBS:
+        return "open"
+    if (infinitive.endswith("ir") and infinitive not in I_FORM_VERBS and consonants[:1] not in ("m", "n")
+            and re.search(r"(es|em|e)$", word)):
+        return "open"
+    return None
+
+
+HOMOGRAPH_REASONS = ("in the bifonia list", "verb form with another height",
+                     "verb form that the pages do not decide",
+                     "first person plural of a first-conjugation verb")
+
+
+def homograph_reason(word: str, ipa: str, bifonia: frozenset[str],
+                     infinitives: frozenset[str]) -> Optional[tuple[str, Optional[str]]]:
+    """``(reason, infinitive)`` when *word* has a homograph, or ``None``.
+
+    A word has a homograph when it is in the bifonia list, or it is the present
+    subjunctive in -emos of a first-conjugation verb, or it is a rhizotonic
+    present form of a verb and the row's stressed mid vowel has another height than
+    the form of the verb (``verb_form_height``) or the pages do not decide it.
+    """
+    if word in bifonia:
+        return HOMOGRAPH_REASONS[0], None
+    if word.endswith("emos") and word[:-4] + "ar" in infinitives:
+        return HOMOGRAPH_REASONS[3], word[:-4] + "ar"
+    vowel = stressed_vowel(ipa)
+    if vowel not in ("e", "ɛ", "o", "ɔ"):
+        return None
+    for infinitive in rhizotonic_verb_forms(word, infinitives):
+        height = verb_form_height(word, infinitive)
+        if height is None:
+            return HOMOGRAPH_REASONS[2], infinitive
+        if height != ("close" if vowel in ("e", "o") else "open"):
+            return HOMOGRAPH_REASONS[1], infinitive
     return None
 
 
@@ -1511,6 +1673,8 @@ HOMOGRAPHS = {
     "pt-PT": {
         "pola": "the archaic contraction of por + a [pulɐ] and the noun [ˈpɔlɐ] "
                 "(pt.wiktionary: Contração (ô), Substantivo 2 (ó))",
+        "fragueiro": "Priberam has two entries: «fragueiro 1» (fraga + -eiro) with no mark on the u, "
+                     "and «fragueiro 2 |güei|» (frágua + -eiro) (priberam_dlpo_fragueiro.html)",
     },
     "en-GB": {
         "axes": "the plural of axe [ˈæksɪz] and of axis [ˈæksiːz] "
@@ -1526,8 +1690,9 @@ HOMOGRAPHS = {
     },
 }
 
-#: Source readings that a hand check found wrong, per language: headword ->
-#: the defect. Each is a candidate for the orthography2ipa corrections overlay.
+#: Source readings that a hand check found wrong, or that a second dictionary
+#: does not support while the rules read the word as that dictionary implies,
+#: per language: headword -> the defect. Each is a candidate for the orthography2ipa corrections overlay.
 KNOWN_SOURCE_DEFECTS = {
     "pt-PT": {
         "armazém": "intervocalic ⟨z⟩ is [z], not [ʒ]",
@@ -1535,6 +1700,8 @@ KNOWN_SOURCE_DEFECTS = {
         "deve": "the final [ɨ] is dropped",
         "bajulação": "⟨j⟩ is [ʒ], not the glide [j]",
         "bombardeiro": "⟨om⟩ before a consonant is the nasal [õ]",
+        "enquete": "Priberam prints «enquete ( en·que·te )» and «Origem: francês enquête» with no mark of "
+                   "a pronounced u (priberam_dlpo_enquete.html); the rules read [ẽˈkɛtɨ], not [ẽˈkwɛtɨ]",
     },
 }
 

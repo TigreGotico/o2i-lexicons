@@ -1,6 +1,14 @@
 # Building and pruning
 
-The scripts in `scripts/` build a lexicon from a source dataset, measure it on another dataset, and find the entries that the rules now read right. Each script states its exact behaviour in its module docstring, and `--help` lists its options.
+<!-- agent-hint
+covers: how to build, measure and prune a lexicon, and what CI runs
+source: `scripts/build_lexicon.py`, `scripts/measure.py`, `scripts/prune_check.py`, `.github/workflows/`
+generated: no
+verify: python scripts/build_lexicon.py --help >/dev/null && python scripts/prune_check.py --help >/dev/null && python scripts/measure.py --help >/dev/null
+see: `docs/contributing.md`, `docs/kinds.md`
+-->
+
+The scripts in `scripts/` build a lexicon from a source dataset, measure it on another dataset, and find the entries that the rules read right. Each script states its exact behaviour in its module docstring, and `--help` lists its options.
 
 ## Set up
 
@@ -11,7 +19,7 @@ uv venv --python 3.11 .venv
 uv pip install --python .venv --prerelease=allow -e '.[test]'
 ```
 
-The `test` extra installs pytest and silabificador. The build reads the prefix seams of `silabificador.morphology`.
+The `test` extra installs pytest, silabificador and setuptools. The sdist test builds the package with setuptools. The build reads the prefix seams of `silabificador.morphology`.
 
 The scripts run the installed o2i. They score with the benchmark harness of o2i at the git tag of that version. `scripts/o2i_harness.py` fetches the harness once into `.cache/o2i-harness/<version>/`, with a sparse, shallow clone that holds no engine code. The harness downloads each gold file into `.cache/gold/` on first use. `--cache` sets another cache directory.
 
@@ -37,9 +45,65 @@ The builds need input files that the harness does not fetch:
 | `--homographs` | `heterophonic_homographs.csv` | `bifonia/data/heterophonic_homographs.csv` of [bifonia](https://github.com/TigreGotico/bifonia) |
 | `--preao` | `preao_words.txt` | a word list of the aspell `pt_PT-preao` dictionary, the European Portuguese spelling before AO90, one word per line |
 | `--nilc` | `unitex_sample_transcribed.txt` | `etc/unitex_sample_transcribed.txt` of [aeiouado_g2p](https://github.com/dash219/aeiouado_g2p), at the commit that the pt-BR `source_url` names |
-| `--michaelis` | `michaelis-snapshot.jsonl` | `raw/entries.jsonl` of the private dataset [TigreGotico/michaelis-brazilian-portuguese-transcriptions](https://huggingface.co/datasets/TigreGotico/michaelis-brazilian-portuguese-transcriptions), at revision `d8e5e0e4`; the Michaelis readings are all rights reserved |
+| `--open-vowels` | `open_vowels.tsv` | `sources/pt-BR/open_vowels.tsv` of this repository: the committed open-vowel rows of pt-BR, one per word, with the word, the reading and the agreeing sources |
+| `--verb-forms` | `verb_forms.tsv` | `sources/pt-BR/verb_forms.tsv` of this repository: the committed pt-BR rows of the stem-stressed verb forms, one per word, with the word, the reading, the source and the verbs |
+| `--strong-preterite` | `strong_preterite.tsv` | `sources/pt-BR/strong_preterite.tsv` of this repository: the committed pt-BR rows of the strong-preterite forms, one per word, with the word, the reading, the source and the verbs |
+| `--infopedia-assumed` | `infopedia_assumed.tsv` | `sources/pt-BR/infopedia_assumed.tsv` of this repository: the committed pt-BR rows that assume the Infopédia pt-PT height, one per word, with the word, the reading and the source |
+| `--pt-pt-rows` | `infopedia_rows.tsv` | `sources/pt-PT/infopedia_rows.tsv` of this repository: the committed pt-PT exception rows, one per word, with the word, the reading, the source and the URL |
+| `--loanwords` | `loanwords.tsv` | `sources/pt-BR/loanwords.tsv` of this repository: the committed loanword rows of pt-BR, one per word, with the word, the reading, the source, its URL and the printed string |
+| `--michaelis` | `michaelis-snapshot.jsonl` | `raw/entries.jsonl` of the dataset [TigreGotico/michaelis-brazilian-portuguese-transcriptions](https://huggingface.co/datasets/TigreGotico/michaelis-brazilian-portuguese-transcriptions), at revision `d8e5e0e4`; the Michaelis readings are all rights reserved |
 
 The build keeps a word only when the rules read it wrong under the board's scoring. The comparison ignores stress, because some source stress marks contradict the spelling (Infopédia câmera [kɐˈmɨɾɐ]) and WikiPron writes no stress to check them. Words that share a spelling pattern and the same error at that pattern form a lead. A lead is a question for the linguistic literature, not a rule. Its words stay out of the lexicon until a cited source states a rule for the pattern, or states that the pattern is lexical. `--min-lead` sets the smallest group that is a lead, and its default is 10.
+
+The option `--open-vowels` with `--merge-only` redoes only the merge of the open-vowel rows in the packaged pt-BR exception file. It needs none of the other input files:
+
+```bash
+python scripts/build_lexicon.py pt-BR nilc --open-vowels sources/pt-BR/open_vowels.tsv --merge-only
+```
+
+The option `--verb-forms` with `--merge-only` redoes only the merge of the verb-form rows in the packaged pt-BR exception file:
+
+```bash
+python scripts/build_lexicon.py pt-BR nilc --verb-forms sources/pt-BR/verb_forms.tsv --merge-only
+```
+
+`scripts/pt_br_verb_forms.py` makes `verb_forms.tsv` again from the verb list, the homograph file and the packaged files. With `--lexicon <file>` it first makes the verb list and the homograph file again from the unified pronunciation lexicon at the revision that the header of the verb list names. [pt-BR](languages/pt-BR.md#verb-form-rows) states the rules.
+
+Each class of pt-BR input rows has a generator in `scripts/`. A generator that needs a dataset has a first form with `--lexicon` and writes the evidence files that the second form reads, so the rows can be made again without the dataset:
+
+| Script | Rows | Evidence files |
+| :--- | :--- | :--- |
+| `pt_br_open_forms.py` | the regular plurals and the feminines of the open rows, written into `open_vowels.tsv` | `form_bases.tsv`, `form_homographs.tsv`, and the hand file `form_base_overrides.tsv` (word, parts, source: a word class from a dictionary) |
+| `strong_preterite_rows.py` | `strong_preterite.tsv` | `strong_preterite_homographs.tsv` |
+| `pt_br_infopedia_assumed.py` | `infopedia_assumed.tsv` | `infopedia_assumed_conflicts.tsv`, `infopedia_assumed_counts.tsv` |
+
+The generators read the packaged files to find the words that another class holds. The rows of one class change what the others see, so run the generators and the merge in turn until no file changes: the generators first, then `build_lexicon.py pt-BR nilc --open-vowels open_vowels.tsv --strong-preterite strong_preterite.tsv --infopedia-assumed infopedia_assumed.tsv --merge-only`, then the generators again. `--merge-only` with any of the pt-BR row options removes the later classes, merges the named classes and merges the later classes again from their committed files. [pt-BR](languages/pt-BR.md) states the rules of each class.
+
+The option `--loanwords` with `--merge-only` does the same for the loanword rows in the packaged pt-BR patch file:
+
+```bash
+python scripts/build_lexicon.py pt-BR nilc --loanwords sources/pt-BR/loanwords.tsv --merge-only
+```
+
+The option `--pt-pt-rows` with `--merge-only` redoes only the merge of the pt-PT rows in the packaged pt-PT exception file:
+
+```bash
+python scripts/build_lexicon.py pt-PT infopedia --pt-pt-rows sources/pt-PT/infopedia_rows.tsv --merge-only
+```
+
+The option `--country-names` with `--merge-only` redoes only the merge of the country-name rows in the packaged exception files of pt-PT and pt-BR. It reads one list for both lects:
+
+```bash
+python scripts/build_lexicon.py pt-PT infopedia --country-names sources/shared/country_names.tsv --merge-only
+```
+
+The option `--pt-pt-removed` with `--merge-only` removes the words of the pt-PT removal list from the packaged pt-PT exception file and its sidecar:
+
+```bash
+python scripts/build_lexicon.py pt-PT infopedia --pt-pt-removed sources/pt-PT/removed_rows.tsv --merge-only
+```
+
+The prune check records each loanword row that it removes under `loanword_rows.pruned` in the patch sidecar. The merge and the full build skip those words and print their names. To add a pruned word again, add `--restore-loanword WORD` to the build command. The full build reads the list from the packaged patch sidecar under `--out`, so a full build into an empty directory skips none.
 
 The build writes the exception file and the patch file of the code under `--out`, which defaults to `o2i_lexicons/data`. These options write reports:
 
@@ -55,6 +119,12 @@ The build writes the exception file and the patch file of the code under `--out`
 ```bash
 python scripts/measure.py en-GB ipadict:en-GB cmudict:en
 python scripts/measure.py pt-PT ep_dialects:pt-PT
+```
+
+The `cmudict` gold needs the `scriptconv` package, which converts ARPABET to IPA. The `test` extra does not install it:
+
+```bash
+uv pip install --python .venv --prerelease=allow scriptconv
 ```
 
 `measure.py` scores the lexicons of a code on a gold from another source. It scores the rules only, then the rules with the exceptions, with the patches, and with both. For each lexicon it also gives the score on the overlap, the gold words that the lexicon holds.
@@ -84,9 +154,17 @@ Run the test suite with `python -m pytest -q tests`. It validates every packaged
 | License Check | each pull request to `dev` | checks the licenses of the installed dependencies |
 | Release Alpha and Propose Stable | each merge to `dev` | publishes an alpha release to PyPI |
 
+## Inputs of the pt-PT build
+
+The `--preao` list is the output of `aspell -d pt_PT-preao dump master`, with the package aspell-pt 20251001-2. It has 995,646 lines. Its sha256 is `f9cb3583dbce40aa9b4ef6a17e0ae8fd743355b7e0313943437d688da98e7906`.
+
+The `--homographs` file is `bifonia/data/heterophonic_homographs.csv` at TigreGotico/bifonia commit `46a5b190d24622970bc916d3920c0cdb312c355d`. It has 146 words, the words of `sources/bifonia_homographs.txt`. Its sha256 is `9b6bc23feba99f9d13620f60a99bba195bede8eda2165c54fd2ad5a20424ddbf`.
+
+A full pt-PT build with these inputs does not reproduce the packaged files (TigreGotico/o2i-lexicons#148). Change a packaged pt-PT row with `--merge-only`.
+
 ## Known limits
 
-The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is in a private dataset, so only project members can rebuild the pt-BR files.
+The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
-[← pt-PT](languages/pt-PT.md) · [Home](index.md) · [Contributing →](contributing.md)
+[← pt-PT](languages/pt-PT.md) · [Home](index.md) · [Rule leads →](leads.md)

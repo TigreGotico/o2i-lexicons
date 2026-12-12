@@ -433,9 +433,9 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     # the fricative coda is the tap of the spec, and the file's [ə] is [ɐ] at the end
     ("porta", "@PÓH-T6", "ˈpoɾtɐ", "ˈpɔɾtɐ"),
     ("tarde", "@TÁR-8I", "ˈtaɾd͡ʒi", "ˈtaɾd͡ʒi"),
-    # a final rhotic goes where the rules drop it, and stays a tap where they keep it
-    ("falar", "FÁ-@LÁH", "faˈla", "faˈla"),
-    ("fizer", "FÍ-@ZÉH", "fiˈze", "fiˈzɛ"),
+    # a final rhotic stays a tap where the rules keep it, as in an infinitive
+    ("falar", "FÁ-@LÁH", "faˈlaɾ", "faˈlaɾ"),
+    ("fizer", "FÍ-@ZÉH", "fiˈzeɾ", "fiˈzɛɾ"),
     ("mar", "@MÁH", "ˈmaɾ", "ˈmaɾ"),
     # the strong rhotic stays
     ("carro", "@KÁ-HU", "ˈkaʁu", "ˈkaʁu"),
@@ -443,7 +443,7 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     ("escola", "ÊS-@KÓ-L6", "isˈkolɐ", "isˈkɔlɐ"),
     ("essencial", "Ê-SẼ-SÍ-@ÁW", "esẽsiˈaw", "esẽsiˈaw"),
     ("este", "@ÊS-7I", "ˈest͡ʃi", "ˈest͡ʃi"),
-    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡa", "ĩtɾeˈɡa"),
+    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡaɾ", "ĩtɾeˈɡaɾ"),
     # ⟨ex⟩ takes no raising: the spec keeps [e], so the sibilant is the only change
     ("explica", "ÊS-@PLÍ-K6", "eʃˈplikɐ", "esˈplikɐ"),
     # the epenthetic [i] after a stop in the coda
@@ -508,7 +508,7 @@ def test_stressed_vowel(ipa, vowel):
     ("aˈdɛptu", "aˈdepitu"),         # adepto: the epenthetic [i] after the stress
     ("ˈpaktu", "ˈpakitu"),           # pacto
     ("eˈʒipsju", "eˈʒipisiu"),       # egípcio: epenthesis and a hiatus together
-    ("faˈlaɾ", "faˈla"),             # falar: a dropped infinitive ⟨r⟩
+    ("faˈlaɾ", "faˈla"),             # falar: a reading with no final rhotic
     ("ad͡ʒivoˈɡadu", "advoˈɡadu"),    # advogado: the epenthesis before the stress
     ("ˈtaksi", "ˈtaʃi"),             # táxi: the value of ⟨x⟩
     ("ˈvou", "ˈvoo"),                # a repeated vowel leaves a tie
@@ -691,17 +691,28 @@ def test_a_lattice_that_does_not_spell_the_rules_places_no_slot(word, rules, rea
                           pt_pt_form, never_learned) == []
 
 
-@pytest.mark.parametrize("word, end, pre_ao90, headwords, dropped", [
-    ("ativo", 1, {"activo"}, set(), True),           # activo
-    ("adoção", 3, {"adopção"}, set(), True),         # adopção
-    ("direção", 4, {"direcção"}, set(), True),       # direcção
-    ("pato", 2, {"pacto"}, {"pacto"}, False),        # pacto is a word of its own
-    ("pato", 2, {"pacto", "pato"}, set(), False),    # so is pato
-    ("apagar", 1, {"acpagar"}, set(), False),        # no AO90 drop before ⟨p⟩
+@pytest.mark.parametrize("word, end, pre_ao90, dropped", [
+    ("ativo", 1, {"activo"}, True),            # activo
+    ("adoção", 3, {"adopção"}, True),          # adopção
+    ("direção", 4, {"direcção"}, True),        # direcção
+    ("pato", 2, {"pacto", "pato"}, False),     # pato is a word of its own
+    ("apagar", 1, {"acpagar"}, False),         # no AO90 drop before ⟨p⟩
 ])
-def test_ao90_dropped_consonant(word, end, pre_ao90, headwords, dropped):
-    assert lb.ao90_dropped_consonant(word, end, frozenset(pre_ao90),
-                                     frozenset(headwords)) is dropped
+def test_ao90_dropped_consonant(word, end, pre_ao90, dropped):
+    assert lb.ao90_dropped_consonant(word, end, frozenset(pre_ao90)) is dropped
+
+
+@pytest.mark.parametrize("word, end, pre_ao90", [
+    ("afetar", 3, "afectar"),
+    ("receção", 4, "recepção"),
+    ("respetivo", 5, "respectivo"),
+])
+def test_a_pre_ao90_headword_does_not_mark_a_spoken_consonant(word, end, pre_ao90):
+    # Infopédia keeps the pre-AO90 spelling as a headword of its own (afectar
+    # beside afetar). AO90 Base IV 1.º b) names afetivo among the words whose
+    # ⟨c⟩ is mute, and 1.º c) names receção among the optional ones, so the
+    # vowel before the dropped letter is the learned vowel.
+    assert lb.ao90_dropped_consonant(word, end, frozenset({pre_ao90})) is True
 
 
 def test_a_reading_with_two_primary_stresses_has_no_class():
@@ -726,6 +737,11 @@ def test_pt_pt_has_no_nasal_closing_rule():
     # fome is [ˈfɔmɨ] in pt-PT; BR_NASAL_STRESSED is a pt-BR rule.
     assert lb.cited_rule_reason("fome", "ˈfɔmɨ", frozenset(), nasal_closes=False) is None
     assert lb.cited_rule_reason("fome", "ˈfɔmi", frozenset()) is not None
+
+
+def test_a_word_can_be_a_form_of_two_verbs():
+    assert lb.rhizotonic_verb_forms("coma", frozenset({"comar", "comer"})) == ["comar", "comer"]
+    assert lb.rhizotonic_verb_forms("mesa", frozenset({"comar"})) == []
 
 
 # Cunha & Cintra pp. 429-433 give the stem vowel of these verb forms.

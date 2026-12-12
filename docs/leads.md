@@ -1,5 +1,13 @@
 # Rule leads
 
+<!-- agent-hint
+covers: the spelling patterns that patch gaps name and the leads that wait for a source
+source: `o2i_lexicons/data/patches/*/*.meta.json`, `scripts/entry_kinds.py`
+generated: no
+verify: python scripts/prune_check.py
+see: `docs/kinds.md`, `docs/contributing.md`
+-->
+
 A lead is a spelling pattern that a group of words shares, together with one error of the o2i rules at that pattern. A lead is a candidate for an o2i rule. When a rule with a cited source lands, `prune_check.py` finds the patches that the rules now read right, and they leave the package ([kinds](kinds.md)).
 
 A patch states its lead in its gap. A long lead has a section on this page, and the gap names it as `docs/leads.md § <section>`. A short lead is written into the gap itself. The last part of this page lists the leads that no entry carries yet, because each one waits for a source or for a change in the build.
@@ -34,15 +42,13 @@ The words in golp- keep the stressed [ɔ] of golpe, and the words in folclor- co
 
 ### learned words
 
-An unstressed vowel of a learned word does not reduce. Cunha & Cintra (p. 53) write: "Também não se reduziram as vogais átonas de cultismos, como o [a] de *actor*; o [ɛ] de *director*; o [ɔ] de *adopção*". Before AO90, a silent ⟨c⟩ or ⟨p⟩ marked the full vowel. AO90 drops that consonant, and pt-PT reads AO90 spelling, so the spelling has no cue left. Each word of this lead is the AO90 form of a word that the aspell pt_PT-preao list spells with ⟨a e o⟩, then a silent ⟨c p⟩, then ⟨c ç t⟩.
+An unstressed vowel before a ⟨c⟩ or ⟨p⟩ that AO90 dropped (ativo from activo, afetar from afectar) is not a lead. The Nota Explicativa of AO90, 4.2 b), states that the mute consonant does not decide that vowel: open pretonic vowels stand with no mark (corar, padeiro), and the vowel of accionar and actual reduces beside the consonant. So the AO90 spelling does not show the vowel, and its entries are exceptions with the citation `AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)`. The files hold no patch with this gap. [pt-PT](languages/pt-PT.md) quotes the clause.
 
 | Rules | Entry | Slots | Examples |
 | :--- | :--- | ---: | :--- |
-| [ɨ] | [ɛ] | 161 | adjetivo, arquitetar, abjeção |
-| [ɐ] | [a] | 66 | ativo, ator, abstração |
-| [u] | [ɔ] | 6 | adotar, adoção, noturno |
-
-The 233 entries need a rule that has the pre-AO90 form of the word.
+| [ɨ] | [ɛ] | 217 | adjetivo, afetar, receção, respetivo |
+| [ɐ] | [a] | 70 | ativo, ator, fratura |
+| [u] | [ɔ] | 6 | adotar, adotivo |
 
 ### Entries in ⟨-oide⟩
 
@@ -64,15 +70,15 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 | ⟨-osto⟩ | [o] | 33 of 33 | 16 |
 | ⟨-ostro⟩ | [o] | 28 of 28 | 23 |
 | ⟨-olho⟩ | [o] | 42 of 46 | 21 |
-| ⟨-oma⟩ | [o] | 134 of 135 | 56 |
-| ⟨-ona⟩ | [o] | 125 of 130 | 88 |
-| ⟨-ena⟩ | [e] | 88 of 90 | 56 |
-| ⟨-eno⟩ | [e] | 154 of 160 | 97 |
+| ⟨-oma⟩ | [o] | 134 of 135 | 1 |
+| ⟨-eno⟩ | [e] | 154 of 160 | 2 |
 | ⟨-edo⟩ | [e] | 64 of 68 | 54 |
 | ⟨-queta⟩ | [e] | 27 of 29 | 24 |
 | ⟨-eso⟩ | [e] | 26 of 28 | 11 |
 | ⟨-eca⟩ | [ɛ] | 110 of 110 | 1 |
 | ⟨-ose⟩ | [ɔ] | 286 of 297 | 1 |
+
+The rules read the stressed vowel of ⟨-ona⟩ and ⟨-ena⟩ (Infopédia gives [o] in 125 of 130 words and [e] in 88 of 90), and most of ⟨-oma⟩ and ⟨-eno⟩, so the files hold no entry with a gap that names ⟨-ona⟩ or ⟨-ena⟩. The entries that remain in ⟨-oma⟩ and ⟨-eno⟩ are words in a learned initial ⟨e⟩ (the section word-initial e).
 
 ### Other gaps
 
@@ -85,10 +91,9 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 | Mateus & d'Andrade 1998 p. 26 (b): [i] with no coda | 2 | ebrié and ebriés, where Infopédia gives the [i] of the page |
 | the ⟨m⟩ of ⟨mn⟩ | 3 | AO90 Base IV 2.º: "Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar". The entries indemnidade, indemnizar and indemnização pronounce the [m], and the rules drop it |
 | a doubled consonant letter | 2 | lobby and zapping. Each Infopédia word with ⟨bb dd ff gg kk ll mm nn pp tt zz⟩ has one consonant there |
-| an initial ⟨s⟩ before a consonant | 2 | snobismo and swing. The initial ⟨s⟩ is [s] in 65 of the 67 Infopédia words. The two others are schnitzel and schumpeteriano |
 | an English loan spelling | 10 | antidumping, freelance, jogging, ketchup, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
 
-Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (13 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.
+Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (10 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.
 
 ## pt-PT leads that no entry carries
 
@@ -148,7 +153,10 @@ Each one waits for a second source that marks stress.
 | pt-BR | the stem vowel of a pt-BR preterite or imperfect form | 7 |
 | pt-BR | the ⟨s⟩ of the prefix trans- before a vowel is [z] | 1 |
 | pt-BR | an English loan spelling (sexy) | 1 |
-| en-GB | en-GB spelling rules not audited | 2,151 |
+| en-GB | en-GB spelling rules not audited | 2,141 |
 | en-GB | en-GB inflection morphology | 188 |
 
 The [pt-BR](languages/pt-BR.md) and [en-GB](languages/en-GB.md) pages give the detail.
+
+---
+[← Building and pruning](building.md) · [Home](index.md) · [Contributing →](contributing.md)
