@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.11.1a1...0.12.0a1)
+
+**Merged pull requests:**
+
+- feat\(build\): shared country-name list merged into both lects [\#151](https://github.com/TigreGotico/o2i-lexicons/pull/151) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.11.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.11.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.11.0a1...0.11.1a1)
@@ -381,10 +389,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.5a1...0.7.5a2)
 
-**Merged pull requests:**
-
-- ci: check the weekly prune before it opens a pull request [\#46](https://github.com/TigreGotico/o2i-lexicons/pull/46) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.5a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.4a1...0.7.5a1)
@@ -400,10 +404,6 @@
 ## [0.7.3a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.3a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.3a1...0.7.3a2)
-
-**Merged pull requests:**
-
-- fix\(scripts\): build each lexicon against the rules alone [\#47](https://github.com/TigreGotico/o2i-lexicons/pull/47) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.3a1) (2026-11-10)
 
