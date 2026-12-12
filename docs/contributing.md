@@ -33,7 +33,7 @@ A country name that the rules misread goes into `sources/shared/country_names.ts
 | `Código de Redação` | the page or the section |
 | `EU Interinstitutional Style Guide` | the page or the section |
 
-The build refuses any other source. To add or remove a row, change the file, then run the merge command for `--country-names` in [Building and pruning](building.md). Never edit the packaged files.
+The build refuses any other source, a reading that is not an IPA string, and a row with no word or no reading. The build also stops when a word that has a reading for a lect is already in the exception file or the patch file of that lect; a word with a reading for the other lect only is not a clash. To add or remove a row, change the file, then run the merge command for `--country-names` in [Building and pruning](building.md). Never edit the packaged files.
 
 ## Exception or patch
 

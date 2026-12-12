@@ -1278,6 +1278,11 @@ def read_country_names(path: Path, code: str) -> dict[str, tuple[str, str, str]]
         if len(fields) != 5 or fields[3] not in COUNTRY_SOURCES or not fields[4].strip():
             raise SystemExit(f"{path}: the row {line!r} needs five fields, a source of {COUNTRY_SOURCES} "
                              "and a reference")
+        if not fields[0] or not (fields[1] or fields[2]):
+            raise SystemExit(f"{path}: the row {line!r} needs a word and a reading")
+        bad = [r for r in fields[1:3] if r and not is_ipa_string(r)]
+        if bad:
+            raise SystemExit(f"{path}: the row of {fields[0]} has a reading that is not an IPA string: {bad}")
         if fields[0] in rows:
             raise SystemExit(f"{path} lists a word twice: {fields[0]}")
         rows[fields[0]] = fields
