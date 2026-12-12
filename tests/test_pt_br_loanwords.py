@@ -272,7 +272,7 @@ def test_the_merge_only_option_needs_an_input(capsys):
     with pytest.raises(SystemExit) as stop:
         bl.main(["pt-BR", "nilc", "--merge-only"])
     assert stop.value.code == 2
-    assert "--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords, --pt-pt-rows or --pt-pt-removed" in capsys.readouterr().err
+    assert "--merge-only needs --open-vowels, --verb-forms, --strong-preterite, --infopedia-assumed, --loanwords, --pt-pt-rows, --country-names or --pt-pt-removed" in capsys.readouterr().err
 
 
 def write_input(tmp_path, *rows):
