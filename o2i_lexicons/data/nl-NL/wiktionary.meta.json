@@ -1,0 +1,27 @@
+{
+ "kind": "exception",
+ "code": "nl-NL",
+ "source": "wiktionary",
+ "source_url": "https://www.wiktionary.org/",
+ "tier": "crowd-scraped",
+ "licence": "CC-BY-SA-4.0",
+ "build_command": "python scripts/build_nl_foreign_entries.py",
+ "o2i_version": "10.3.3a2",
+ "stress": "rules",
+ "reasons": {
+  "fraîche": "loanword",
+  "jørgen": "proper_noun"
+ },
+ "reason_basis": {
+  "loanword": "The Dutch Wiktionary entry marks the word as from French (\"van Frans crème fraîche\").",
+  "proper_noun": "The English Wiktionary entry is a Danish male given name."
+ },
+ "citations": {
+  "fraîche": "https://nl.wiktionary.org/wiki/cr%C3%A8me_fra%C3%AEche, Dutch section: IPA /krɛːmˈfrɛʃ/, crè·me fraî·che. The Technische Handleiding (Taalunie 2016, §12.4) lists crème fraîche as a French loan that keeps its French spelling.",
+  "jørgen": "https://en.wiktionary.org/wiki/J%C3%B8rgen, Danish section: IPA /ˈjœr.ən/."
+ },
+ "reading_scope": {
+  "fraîche": "the second, stressed word of the Dutch noun crème fraîche, the only Dutch use of fraîche in the cited sources",
+  "jørgen": "the Danish given name, read as in Danish; the Technische Handleiding (Taalunie 2016, §12.5) gives no rule for foreign names, and no opened source gives a Dutch adaptation"
+ }
+}
