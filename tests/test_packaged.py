@@ -1,5 +1,5 @@
 """Every lexicon that ships in the package satisfies the contract."""
-from importlib.metadata import entry_points
+from importlib.metadata import entry_points, metadata
 
 import pytest
 
@@ -918,3 +918,26 @@ def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
     assert gaps["software"] == ("lead: pt-PT English loan spelling; Infopédia via "
                                 "TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr")
     assert gaps["email"].endswith("prints iˈmɐjɫ; stored with the pt-PT [ej] for the Lisbon [ɐj]")
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/o2i-lexicons#156")
+def test_the_metadata_names_each_licence():
+    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the Wiktionary readings.
+    expression = metadata("o2i-lexicons")["License-Expression"] or ""
+    assert set(expression.split(" AND ")) == {"Apache-2.0", "BSD-3-Clause", "CC-BY-SA-4.0"}
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/o2i-lexicons#156")
+def test_the_metadata_lists_each_licence_file():
+    package = o2i_lexicons.DATA_DIR.parent.parent
+    shipped = {p.relative_to(package).as_posix() for p in o2i_lexicons.DATA_DIR.rglob("LICENSE.*")}
+    assert shipped
+    assert shipped | {"LICENSE"} == set(metadata("o2i-lexicons").get_all("License-File") or [])
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/o2i-lexicons#156")
+@pytest.mark.parametrize("kind", FILES)
+@pytest.mark.parametrize("code", ["en-GB", "nl-NL", "pt-BR"])
+def test_the_wiktionary_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.wiktionary").read_text(encoding="utf-8")
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in notice
