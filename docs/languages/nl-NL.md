@@ -1,34 +1,84 @@
 # nl-NL
 
 <!-- agent-hint
-covers: the nl-NL exceptions, foreign words whose letters Dutch spelling does not read
-source: `scripts/build_nl_foreign_entries.py`, `o2i_lexicons/data/nl-NL/wiktionary.meta.json`
+covers: the nl-NL lexicon, its sources, the selection of the rows and the measured effect
+source: `scripts/build_nl_int_residual.py`, `scripts/nl_notation.py`, `scripts/entry_kinds.py`, `o2i_lexicons/data/nl-NL/ipadict.meta.json`
 generated: no
-verify: python -m pytest -q tests/test_nl_foreign_entries.py tests/test_packaged.py
-see: `docs/kinds.md`, `docs/data-format.md`
+verify: python -m pytest -q tests/test_nl_int_residual.py tests/test_packaged.py
+see: `docs/kinds.md`, `docs/data-format.md`, `docs/building.md`
 -->
 
-The `nl-NL` lexicon serves the o2i `nl-NL` spec. Its file is `wiktionary.tsv` in both kind directories. The patch file is empty.
+The `nl-NL` lexicon serves the o2i `nl-NL` spec. It holds common words that the rules read wrong, in sounds or in stress. Its file is `ipadict.tsv` in both kind directories.
 
-## Why these words are exceptions
+## Sources
 
-The o2i `nl-NL` spec maps only the letters that the official Dutch spelling reads. The Technische Handleiding of the Taalunie (2016) keeps the French spelling of some loans (§12.4, for example crème fraîche). It gives no rule for the letters of foreign names (§12.5). Thus the spec has no reading for ⟨ø⟩ or ⟨î⟩. The engine warns and drops such a letter. The spec does not fold the letter to a near Dutch letter, because no source gives that fold.
+| Source | Use | License |
+| :--- | :--- | :--- |
+| Dutch file of [ipa-dict](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt), pronunciations of the Instituut voor de Nederlandse Taal (INT) | the reading and the stress | CC BY. The ipa-dict README names no version. The sidecar records CC-BY-4.0. |
+| [WikiPron](https://github.com/CUNY-CL/wikipron) `nld_latn_broad` | the second source for the segments. It has no stress. | CC BY-SA 4.0 |
+| Two Wiktionary pages, in `sources/nl-NL/wiktionary_rows.tsv` | fraîche and jørgen, whose letters Dutch spelling does not read | CC BY-SA 4.0 |
 
-A word with such a letter gets an exception here. The exception holds one word and the reading of an opened source. It is not a rule for the letter.
+The INT file is an automated conversion with no manual revision of the entire set. A frequency list of subtitle words selects the candidates. It gives no reading.
 
-## Entries
+The exception file holds CC BY and CC BY-SA rows, and its sidecar records CC BY-SA 4.0. The patch file records CC BY 4.0.
 
-| Word | IPA | Class | Source | Scope |
-| :--- | :--- | :--- | :--- | :--- |
-| fraîche | frɛʃ | loanword | [nl.wiktionary, crème fraîche](https://nl.wiktionary.org/wiki/cr%C3%A8me_fra%C3%AEche), Dutch section: /krɛːmˈfrɛʃ/ | the second word of the Dutch noun crème fraîche |
-| jørgen | jœrən | proper_noun | [en.wiktionary, Jørgen](https://en.wiktionary.org/wiki/J%C3%B8rgen), Danish section: /ˈjœr.ən/ | the Danish name, read as in Danish |
+## Which words get a row
 
-The sidecar field `reading_scope` holds the scope of each reading. No opened source gives a Dutch form of Jørgen, so the entry keeps the Danish reading. All of its phones are in the `nl-NL` inventory. The engine adds the stress mark, so the rows have none (`stress` is `rules`).
+A candidate is a lowercase word of the INT file that the first 50,000 words of the frequency list hold, and that the rules alone read wrong. A candidate gets a row when all of these are true:
+
+- INT gives the word one reading in spec notation, with one stress mark.
+- The word is not a homograph.
+- Each sound is in the inventory of the spec.
+- WikiPron has a reading with the same segments (`second_source`), or WikiPron has no line for the word (`single_reading`).
+
+A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
+
+`sources/nl-NL/excluded.tsv` lists each word that gets no row, with the reason and both readings.
+
+A word such as appel, regent or voorkomen has two readings. The lexicon key is the spelling, so it gets no row.
+
+INT has no line for some words that the rules read wrong, such as naïef and crème. INT and WikiPron disagree on others, such as kapitein, miljoen and station. These words have no row.
+
+## Notation of a row
+
+A lexicon row does not pass the allophone rules of the spec, so a row holds the surface reading. `scripts/nl_notation.py` changes an INT reading to that notation:
+
+- [x ɣ h ʉ] become [χ χ ɦ ʏ].
+- ⟨r⟩ is [r] before a vowel and [ɹ] in the coda.
+- [eː øː oː] become [ei øy ou], and [eᵊ øᵊ oᵊ] before ⟨r⟩.
+- [iː yː] are short except before ⟨r⟩.
+- INT drops the ⟨n⟩ of ⟨en⟩. The row has it.
+- INT writes a glide in a hiatus. The row has none unless the spelling has the letter.
+- An assimilation that the spelling shows as two different consonants is undone.
+- The stress mark stands before the onset of the stressed syllable.
+
+## Kinds
+
+An exception has a letter value or a stress that a cited source gives as not predictable from the spelling:
+
+| Class | Source of the class |
+| :--- | :--- |
+| [ʃ tʃ] for ⟨ch sh⟩ | Taalunie 2016, Technische Handleiding §2.3.7, §2.4, §3.4 |
+| [ʒ] for ⟨g j⟩, and [ɛː] | Gussenhoven 1992 (JIPA 22), p. 46; Technische Handleiding §3.4 |
+| [ɛ] for ⟨a⟩ in an English loan | e-ANS §1.1.3.1.11 |
+| final stress in a two-syllable word that ends in ⟨-eau -on -ee⟩ | e-ANS §1.6.1 |
+
+Each other row is a patch. Its gap names a section of [rule leads](../leads.md). The sidecar field `wiktionary_rows.scope` holds the use that each Wiktionary reading covers.
+
+## Effect
+
+Dutch Wiktionary (nl.wiktionary) is not an input of the build. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
+
+| Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
+| :--- | ---: | ---: |
+| rules | 81.7 % (285 of 349) | 38.4 % (28 of 73) |
+| rules, exceptions and patches | 93.1 % (325 of 349) | 93.2 % (68 of 73) |
+
+The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 46.6 % and 49.3 % on all words. These numbers come from a sample that was drawn one time and is not in the repository.
 
 ## Build
 
-```bash
-python scripts/build_nl_foreign_entries.py
-```
+See [building](../building.md).
 
-The script holds the rows, their citations and their scopes. It writes the two TSV files and their sidecars.
+---
+[← pt-PT](pt-PT.md) · [Home](../index.md) · [Building and pruning →](../building.md)

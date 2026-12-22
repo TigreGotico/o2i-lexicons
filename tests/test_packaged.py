@@ -429,7 +429,9 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     text = all_text("pt-BR")
     assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The onset rule is Portuguese. Dutch opens a syllable with other clusters
+    # (ontslaan ɔntˈslaːn), which tests/test_nl_int_residual.py checks.
+    for code in set(o2i_lexicons.available_codes()) - {"nl-NL"}:
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
                  if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]

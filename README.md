@@ -43,7 +43,7 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 | `en-GB` | [WikiPron](https://github.com/CUNY-CL/wikipron), from Wiktionary, checked against [Britfone](https://github.com/JoseLlarena/Britfone) 3.0.1 | [docs/languages/en-GB.md](docs/languages/en-GB.md) |
 | `pt-BR` | the NILC Aeiouadô training file | [docs/languages/pt-BR.md](docs/languages/pt-BR.md) |
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
-| `nl-NL` | Wiktionary, word by word, for foreign words that Dutch spelling does not read | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
+| `nl-NL` | the INT pronunciations of ipa-dict, checked against WikiPron | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
 
 ## Documentation
 
@@ -51,4 +51,4 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 ## License
 
-The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The four data sets are CC BY-SA 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`.
+The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The data sets are CC BY-SA 4.0, except the nl-NL patch file, which is CC BY 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`.

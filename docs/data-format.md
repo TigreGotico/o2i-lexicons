@@ -66,7 +66,7 @@ A `second_source` entry agrees with a stressed reading of the second source. A `
 
 The `pt-PT` files have `lexical_classes`. It gives the class of each word whose only difference from the rules is lexical, and the second sources that agree with its reading. The `pt-BR` files have `wiktionary_readings`, which lists the words whose reading comes from pt.wiktionary and not from the NILC file.
 
-The `nl-NL` exception file has `reading_scope`: a map from each word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language.
+The `nl-NL` exception file has `wiktionary_rows`: the license and the count of the rows from Wiktionary, and `scope`, a map from each such word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language. The `nl-NL` files also have `agreement_source`, `confirmation`, `confirmation_basis`, `source_sha256` and `licence_statement`.
 
 ## Entry points
 
