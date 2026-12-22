@@ -1,0 +1,14 @@
+{
+ "kind": "patch",
+ "code": "nl-NL",
+ "source": "wiktionary",
+ "source_url": "https://www.wiktionary.org/",
+ "tier": "crowd-scraped",
+ "licence": "CC-BY-SA-4.0",
+ "build_command": "python scripts/build_nl_foreign_entries.py",
+ "o2i_version": "10.3.3a2",
+ "stress": "rules",
+ "reasons": {},
+ "reason_basis": {},
+ "gaps": {}
+}
