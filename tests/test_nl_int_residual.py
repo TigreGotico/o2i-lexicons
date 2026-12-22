@@ -34,9 +34,18 @@ import nl_notation as nl  # noqa: E402
     # the stress mark stands before the onset
     ("waarom", "ʋaːr.ˈɔm", "ʋaːˈrɔm"),
     ("ontslaan", "ɔnt.ˈslaːn", "ɔntˈslaːn"),
-    # an assimilation that the spelling undoes
-    ("onbekend", "ɔm.bə.ˈkɛnt", "ɔnbəˈkɛnt"),
-    ("zakdoek", "ˈzɑɡ.duːk", "ˈzɑkduk"),
+    # the voicing and nasal place that INT writes stay
+    ("onbekend", "ɔm.bə.ˈkɛnt", "ɔmbəˈkɛnt"),
+    ("zakdoek", "ˈzɑɡ.duːk", "ˈzɑɡduk"),
+    ("voetbal", "ˈvuːd.bɑl", "ˈvudbɑl"),
+    ("synchroon", "sɪŋ.ˈxroːn", "sɪŋˈχroun"),
+    # a restored ⟨n⟩ takes the place of ⟨k⟩ and not of ⟨b⟩ or ⟨c⟩
+    ("tegenkomen", "ˈteː.ɣə.koː.mə", "ˈteiχəŋkoumən"),
+    ("openbaar", "oː.pə.ˈbaːr", "oupənˈbaːɹ"),
+    ("boekenclub", "ˈbuː.kə.klʉp", "ˈbukənklʏp"),
+    # [oː] before [j] stays only for ⟨ooi⟩
+    ("project", "proː.ˈjɛkt", "prouˈjɛkt"),
+    ("jojo", "ˈjoː.joː", "ˈjoujou"),
 ])
 def test_an_int_reading_in_spec_notation(word, reading, expected):
     assert nl.to_spec(f"/{reading}/", word) == expected
@@ -53,6 +62,48 @@ def test_an_n_that_cannot_be_placed_gives_no_reading():
 
 def test_a_wikipron_reading_in_spec_notation():
     assert nl.to_spec(nl.wikipron_string("v r ɑ u̯ ə"), "vrouwen") == "vrɑuən"
+
+
+@pytest.mark.parametrize("word, ipa, expected", [
+    ("onbekend", "ɔmbəˈkɛnt", "ɔnbəˈkɛnt"),
+    ("zakdoek", "ˈzɑɡduk", "ˈzɑkduk"),
+    ("dankbaar", "ˈdɑŋɡbaːɹ", "ˈdɑnkbaːɹ"),
+])
+def test_the_form_that_is_compared_with_wikipron(word, ipa, expected):
+    assert nl.underlying(ipa, word) == expected
+
+
+@pytest.mark.parametrize("row, rules, reading, against", [
+    # the row undoes an assimilation that INT writes and the rules make
+    ("ˈvutbɑl", "ˈvudbɑl", "/ˈvuːd.bɑl/", True),
+    ("ˈaːnbidən", "ˈaːmbidən", "/ˈaːm.biː.də/", True),
+    # INT itself writes the difference
+    ("sɪŋˈχroun", "sɪnˈχroun", "/sɪŋ.ˈxroːn/", False),
+    # another sound differs too
+    ("ˈvutbal", "ˈvudbɑl", "/ˈvuːd.bɑl/", False),
+])
+def test_the_gate_for_voicing_and_nasal_place(row, rules, reading, against):
+    assert nl.against_source(row, rules, reading) is against
+
+
+@pytest.mark.parametrize("word, int_reading", [
+    ("ongeveer", "ɔŋχəˈveᵊɹ"), ("aanbieden", "ˈaːmbidə"), ("voetbal", "ˈvudbɑl"),
+    ("misdaad", "ˈmɪzdaːt"), ("liefde", "ˈlivdə"),
+])
+def test_an_assimilated_word_has_no_row_or_the_int_reading(word, int_reading):
+    # aanbieden: the row would add the ⟨n⟩ of ⟨en⟩ to the INT reading
+    row = packaged_lexicon("nl-NL", patches=True).get(word)
+    assert row in (None, int_reading, int_reading + "n" * (word == "aanbieden"))
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("collega's", "kɔˈleiχaːs"), ("radio's", "ˈraːdious"), ("paraplu's", "paːraːˈplys"),
+    ("pizza's", "ˈpitsaːs"), ("baby's", "ˈbeibis"),
+])
+def test_a_plural_with_an_apostrophe(word, expected):
+    engine = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL", patches=True)))
+    assert engine.transcribe_word(word) == expected
+    assert engine.transcribe_word(word.replace("'", "’")) == expected
 
 
 def test_the_comparison_of_two_sources_leaves_out_stress_r_and_high_length():
@@ -119,20 +170,23 @@ def test_the_build_applies_the_agreement_rule(tmp_path, monkeypatch):
     frequencies = tmp_path / "freq.txt"
     frequencies.write_text("hotel 4\nmachine 3\nkapitein 2\nappel 1\nlevensecht 1\n", encoding="utf-8")
     excluded = tmp_path / "excluded.tsv"
+    plurals = tmp_path / "plurals.txt"
+    plurals.write_text("hotel\nkapitein\n", encoding="utf-8")
     assert build.main(["--ipadict", str(ipadict), "--wikipron", str(wikipron),
                        "--frequencies", str(frequencies), "--out", str(tmp_path / "out"),
-                       "--excluded", str(excluded)]) == 0
+                       "--excluded", str(excluded), "--plurals", str(plurals)]) == 0
 
     exception = (tmp_path / "out" / "nl-NL" / "ipadict.tsv").read_text(encoding="utf-8")
     assert exception == "fraîche\tˈfrɛʃ\njørgen\tˈjœrən\nmachine\tmɑˈʃinə\n"
     patch = tmp_path / "out" / "patches" / "nl-NL" / "ipadict.tsv"
-    assert patch.read_text(encoding="utf-8") == "hotel\tɦouˈtɛl\n"
+    assert patch.read_text(encoding="utf-8") == "hotel\tɦouˈtɛl\nhotel's\tɦouˈtɛls\n"
     meta = json.loads((tmp_path / "out" / "nl-NL" / "ipadict.meta.json").read_text(encoding="utf-8"))
     assert meta["confirmation"] == {"machine": "second_source"}
     reasons = dict(line.split("\t")[:2] for line in excluded.read_text(encoding="utf-8").splitlines()[1:])
     assert reasons == {"appel": "INT gives several readings",
                        "kapitein": "INT disagrees with WikiPron",
-                       "levensecht": "INT does not give one stressed syllable"}
+                       "levensecht": "INT does not give one stressed syllable",
+                       "kapitein's": "a plural in ⟨'s⟩: INT does not confirm the reading of the singular"}
 
 
 @pytest.mark.parametrize("word, expected", [

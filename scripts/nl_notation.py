@@ -1,12 +1,13 @@
 """INT and WikiPron Dutch readings in the notation of the o2i nl-NL spec.
 
 The engine does not run a lexicon row through its allophone rules, so a row
-holds the surface reading that the rules write for a word they read right.
+holds a surface reading, with the voicing and nasal place that INT writes.
 """
 from __future__ import annotations
 
 import re
 import unicodedata
+from difflib import SequenceMatcher
 
 STRESS = "ˈ"
 BREAKS = frozenset({".", STRESS})
@@ -69,7 +70,7 @@ def _drop_hiatus_glides(seq: list[str], word: str) -> list[str]:
     return [t for t in out if t]
 
 
-def _vowels_and_r(seq: list[str]) -> list[str]:
+def _vowels_and_r(seq: list[str], word: str) -> list[str]:
     out = list(seq)
     for i, token in enumerate(seq):
         j = _neighbour(seq, i, 1)
@@ -82,7 +83,7 @@ def _vowels_and_r(seq: list[str]) -> list[str]:
             if after_is_coda:
                 out[j] = "u"
                 seq = seq[:j] + ["u"] + seq[j + 1:]
-        elif after == "j" and token in ("aː", "oː", "uː", "u"):
+        elif after == "j" and token in ("aː", "oː", "uː", "u") and (token != "oː" or "ooi" in word):
             out[i] = "u" if token == "uː" else token
             if after_is_coda:
                 out[j] = "i"
@@ -113,7 +114,6 @@ _VOICED = {"k": "ɡ", "p": "b", "t": "d", "s": "z", "f": "v"}
 
 
 def _assimilation(seq: list[str], word: str) -> list[str]:
-    """Undo the assimilations that INT writes and the spec does not model."""
     undo = {}
     if re.search("n[bp]", word) and not re.search("m[bp]", word):
         undo.update({("m", "b"): "n", ("m", "p"): "n"})
@@ -132,6 +132,8 @@ def _assimilation(seq: list[str], word: str) -> list[str]:
         undo.update({("z", "b"): "s", ("z", "d"): "s", ("d", "z"): "t", ("d", "s"): "t"})
     if re.search("n(g|ch)", word):
         undo[("ŋ", "χ")] = "n"
+    if "nk" in word:
+        undo.update({("ŋ", "k"): "n", ("ŋ", "ɡ"): "n"})
     out = list(seq)
     for i in reversed(range(len(out))):
         out[i] = undo.get((out[i], _at(out, _neighbour(out, i, 1))), out[i])
@@ -170,7 +172,9 @@ def _restore_n(seq: list[str], word: str) -> list[str] | None:
     """INT drops the ⟨n⟩ of ⟨en⟩; the spec writes it (lopen [ˈloupən]).
 
     The k-th nucleus of the reading is the k-th spelled vowel. ``None`` when the
-    two counts differ and an ⟨n⟩ inside the word may be missing.
+    two counts differ and an ⟨n⟩ inside the word may be missing. The restored
+    ⟨n⟩ is [ŋ] before [k] and [n] elsewhere, as the spec writes ⟨en⟩
+    (binnenkort [bɪnəŋˈkɔɹt], openbaar [oupənˈbaːɹ]).
     """
     spelled = list(_NUCLEI.finditer(word))
     nuclei = [i for i, t in enumerate(seq) if is_vowel(t)]
@@ -188,7 +192,8 @@ def _restore_n(seq: list[str], word: str) -> list[str] | None:
     for i, token in enumerate(seq):
         out.append(token)
         if i in add:
-            out.append("n")
+            after = _at(seq, _neighbour(seq, i, 1))
+            out.append("ŋ" if after == "k" and "nk" in word else "n")
     return out
 
 
@@ -203,9 +208,8 @@ def to_spec(reading: str, word: str) -> str:
     if seq is None:
         return ""
     seq = _drop_hiatus_glides(seq, word)
-    seq = _vowels_and_r(seq)
+    seq = _vowels_and_r(seq, word)
     seq = _sj(seq, word)
-    seq = _assimilation(seq, word)
     seq = _degeminate(seq)
     return "".join(_onset_mark(seq))
 
@@ -215,3 +219,41 @@ def segments(ipa: str) -> str:
     stress, the variant of ⟨r⟩ and the length of a high vowel."""
     ipa = ipa.replace(STRESS, "").replace("ˌ", "").replace("ɹ", "r")
     return re.sub("(?<=[iyu])ː", "", ipa)
+
+
+def underlying(ipa: str, word: str) -> str:
+    """*ipa* without the assimilations that WikiPron leaves out of a compound.
+
+    Only to compare the two sources: a row keeps the assimilated form.
+    """
+    return "".join(_degeminate(_assimilation(tokens(ipa), word)))
+
+
+#: Each voiced obstruent as its voiceless partner, each nasal as [n].
+_VOICE_AND_PLACE = str.maketrans("bdɡvzʒmŋ", "ptkfsʃnn")
+_CONSONANTS = frozenset("pbtdkɡfvszʃʒmnŋ")
+
+
+def stressless(ipa: str) -> tuple[str, int]:
+    """*ipa* without the place of its stress mark: its sounds and the number of
+    vowels before the stressed one."""
+    before = ipa.partition(STRESS)[0]
+    return ipa.replace(STRESS, ""), sum(map(is_vowel, tokens(before)))
+
+
+def _fold(ipa: str) -> tuple[str, int]:
+    sounds, stressed = stressless(ipa)
+    return sounds.translate(_VOICE_AND_PLACE), stressed
+
+
+def against_source(row: str, rules: str, reading: str) -> bool:
+    """Whether *row* differs from *rules* only by voicing or nasal place, and
+    does so where the INT *reading* does not."""
+    if stressless(row) == stressless(rules) or _fold(row) != _fold(rules):
+        return False
+    ours, theirs, source = ([t for t in tokens(x.translate(_SOURCE_SYMBOLS)) if t in _CONSONANTS]
+                            for x in (row, rules, reading))
+    matched = SequenceMatcher(None, "".join(source).translate(_VOICE_AND_PLACE),
+                              "".join(ours).translate(_VOICE_AND_PLACE), autojunk=False)
+    at = {m.b + k: source[m.a + k] for m in matched.get_matching_blocks() for k in range(m.size)}
+    return any(a != b and at.get(i) != a for i, (a, b) in enumerate(zip(ours, theirs)))

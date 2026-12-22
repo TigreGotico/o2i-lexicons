@@ -152,27 +152,32 @@ Each nl-NL patch holds the INT reading of a word, checked as [nl-NL](languages/n
 
 ### nl-NL stress
 
-1,690 patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
+1,809 patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
 
 ### nl-NL stress and vowels
 
-1,021 patches differ in the stressed syllable and also in a sound, mostly the vowels that the stress selects.
+907 patches differ in the stressed syllable and also in a sound, mostly the vowels that the stress selects.
 
 ### nl-NL schwa
 
-533 patches differ only where one reading has [ə] and the other a full vowel.
+571 patches differ only where one reading has [ə] and the other a full vowel.
 
 ### nl-NL vowels
 
-353 patches differ in other vowels, such as their length or quality.
+350 patches differ in other vowels, such as their length or quality.
 
 ### nl-NL consonants
 
-665 patches differ in consonants only, such as a devoicing, a linking ⟨n⟩ or ⟨sj⟩ at a morpheme boundary.
+262 patches differ in consonants only, such as a devoicing, a linking ⟨n⟩ or ⟨sj⟩ at a morpheme boundary.
 
 ### nl-NL vowels and consonants
 
-124 patches differ in vowels and in consonants, with the stressed syllable right.
+83 patches differ in vowels and in consonants, with the stressed syllable right.
+
+### nl-NL plurals in ⟨'s⟩
+
+118 patches are plurals such as radio's, which the rules read with the wrong vowel or stress. The reading is the
+reading of the singular and [s].
 
 ## pt-BR and en-GB gaps
 

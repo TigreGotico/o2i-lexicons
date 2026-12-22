@@ -433,13 +433,14 @@
   "zakhorloge": "second_source"
  },
  "confirmation_basis": {
+  "plural_of_singular": "the reading of the singular, which INT confirms, and [s]; no source reads the plural",
   "second_source": "the segments agree with a reading of agreement_source",
   "single_reading": "INT gives the word one reading, agreement_source has no line for the word, and no second source checks the reading"
  },
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
  "licence_statement": "ipa-dict README, Credits: Dutch IPA data has been provided by Instituut voor de Nederlandse Taal (INT) under a CC BY license; an automated conversion with no manual correction of the entire set. The README names no version of the licence.",
- "o2i_version": "10.3.5a2",
+ "o2i_version": "10.3.6a1",
  "reason_basis": {
   "lexical_stress": "The citation states that the final stress of the word is lexical.",
   "loanword": "The citation states a letter value that only loans have.",

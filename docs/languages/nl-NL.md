@@ -33,6 +33,14 @@ A candidate is a lowercase word of the INT file that the first 50,000 words of t
 
 A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
 
+The words congregatie and mysterieus passed a review, so the screen does not apply to them. A row that differs from the rules only by [z] for [s] after a voiceless obstruent is excluded, because e-ANS §1.3.2 makes that devoicing obligatory.
+
+To compare INT with WikiPron, the build removes from both readings the assimilations that WikiPron leaves out of a compound. The row keeps them.
+
+## Plurals in ⟨'s⟩
+
+`sources/nl-NL/apostrophe_plurals.txt` lists nouns. A noun gets a plural row when INT confirms the reading of the singular, and the rules read the plural wrong. The row is the reading of the singular and [s]. Its basis is `plural_of_singular`. The engine matches ⟨’⟩ to a row with ⟨'⟩.
+
 `sources/nl-NL/excluded.tsv` lists each word that gets no row, with the reason and both readings.
 
 A word such as appel, regent or voorkomen has two readings. The lexicon key is the spelling, so it gets no row.
@@ -49,7 +57,8 @@ A lexicon row does not pass the allophone rules of the spec, so a row holds the 
 - [iː yː] are short except before ⟨r⟩.
 - INT drops the ⟨n⟩ of ⟨en⟩. The row has it.
 - INT writes a glide in a hiatus. The row has none unless the spelling has the letter.
-- An assimilation that the spelling shows as two different consonants is undone.
+- The voicing and nasal place that INT writes stay. A restored ⟨n⟩ is [ŋ] before ⟨k⟩ and [n] elsewhere.
+- The build stops if a row differs from the rules only by voicing or nasal place, and INT does not write that difference.
 - The stress mark stands before the onset of the stressed syllable.
 
 ## Kinds
@@ -71,8 +80,8 @@ Dutch Wiktionary (nl.wiktionary) is not an input of the build. On 3,000 words dr
 
 | Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
 | :--- | ---: | ---: |
-| rules | 81.7 % (285 of 349) | 38.4 % (28 of 73) |
-| rules, exceptions and patches | 93.1 % (325 of 349) | 93.2 % (68 of 73) |
+| rules | 81.7 % (285 of 349) | 39.7 % (29 of 73) |
+| rules, exceptions and patches | 93.1 % (325 of 349) | 94.5 % (69 of 73) |
 
 The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 46.6 % and 49.3 % on all words. These numbers come from a sample that was drawn one time and is not in the repository.
 

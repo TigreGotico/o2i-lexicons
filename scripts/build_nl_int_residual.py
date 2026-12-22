@@ -19,6 +19,10 @@ stress, so the stress of every row is the stress of INT.
 
 The rows of ``sources/nl-NL/wiktionary_rows.tsv`` join the exception file.
 ``--merge-only`` redoes only that merge.
+
+A singular of ``sources/nl-NL/apostrophe_plurals.txt`` also gets a row for its
+plural in ⟨'s⟩: the reading of the singular and [s].
+
 """
 from __future__ import annotations
 
@@ -52,6 +56,8 @@ CODE = "nl-NL"
 SOURCE = "ipadict"
 ROWS = ROOT / "sources" / CODE / "wiktionary_rows.tsv"
 EXCLUDED = ROOT / "sources" / CODE / "excluded.tsv"
+PLURALS = ROOT / "sources" / CODE / "apostrophe_plurals.txt"
+PLURAL_GAP = "docs/leads.md § nl-NL plurals in ⟨'s⟩"
 SOURCE_URL = "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt"
 AGREEMENT_SOURCE = {
     "name": "wikipron",
@@ -70,6 +76,8 @@ CONFIRMATIONS = {
     "second_source": "the segments agree with a reading of agreement_source",
     "single_reading": "INT gives the word one reading, agreement_source has no line for the "
                       "word, and no second source checks the reading",
+    "plural_of_singular": "the reading of the singular, which INT confirms, and [s]; "
+                          "no source reads the plural",
 }
 REASON_BASIS = {
     "loanword": "The citation states a letter value that only loans have.",
@@ -83,6 +91,9 @@ HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "
                              "regenten", "kantelen", "negeren", "negert", "voornaam"})
 HOMOGRAPH_VERBS = ("voorkomen", "overkomen", "ondergaan", "doorlopen")
 SEPARABLE = re.compile("(aan|door|mis|om|onder|over|voor|weer)")
+
+#: Words whose INT reading passed a review, so the screens do not apply.
+REVIEWED = frozenset({"congregatie", "mysterieus"})
 
 #: Spellings and sounds of a loan, where one INT reading is not enough: an
 #: English word there has an unreliable reading.
@@ -133,6 +144,11 @@ def single_reading_screen(word: str, ipa: str, rules: str) -> str | None:
     if SEPARABLE.match(word) and word.endswith(("en", "t", "de", "te")):
         return "one source only: a prefix that can be separable or not"
     return None
+
+
+def devoiced_z(ipa: str) -> str:
+    """*ipa* with [s] for each [z] after a voiceless obstruent."""
+    return re.sub("([ptkfsχʃ]ˈ?)z", r"\1s", ipa)
 
 
 def base_reads_a(word: str, ipa: str, rules: str, readings: dict[str, list[str]]) -> bool:
@@ -206,8 +222,8 @@ def build(args: argparse.Namespace, command: str) -> dict:
         if not ipa:
             exclude(word, "the ⟨n⟩ that INT drops cannot be placed")
             continue
-        refs = [nl.to_spec(r, word) for r in wikipron.get(word, ())]
-        if any(nl.segments(r) == nl.segments(rules) for r in refs):
+        refs = [nl.underlying(nl.to_spec(r, word), word) for r in wikipron.get(word, ())]
+        if any(nl.segments(r) == nl.segments(nl.underlying(rules, word)) for r in refs):
             agreement["words the rules read as WikiPron"] += 1
             if ipa == rules:
                 agreement["converted INT equals the rules"] += 1
@@ -241,14 +257,18 @@ def build(args: argparse.Namespace, command: str) -> dict:
         if base_reads_a(word, ipa, rules, source):
             exclude(word, "INT reads ⟨a⟩ [ɛ] against its reading of the base word")
             continue
-        refs = [nl.to_spec(r, word) for r in wikipron.get(word, ())]
+        if ipa != rules and nl.stressless(devoiced_z(ipa)) == nl.stressless(rules):
+            exclude(word, "only [z] for [s] after a voiceless obstruent (ANS §1.3.2)")
+            continue
+        refs = [nl.underlying(nl.to_spec(r, word), word) for r in wikipron.get(word, ())]
+        plain = nl.underlying(ipa, word)
         if refs:
-            if not any(nl.segments(r) == nl.segments(ipa) for r in refs):
+            if not any(nl.segments(r) == nl.segments(plain) for r in refs):
                 exclude(word, "INT disagrees with WikiPron")
                 continue
             confirmation[word] = "second_source"
         else:
-            reason = single_reading_screen(word, ipa, rules)
+            reason = None if word in REVIEWED else single_reading_screen(word, plain, rules)
             if reason:
                 exclude(word, reason)
                 continue
@@ -256,6 +276,27 @@ def build(args: argparse.Namespace, command: str) -> dict:
         entries[word] = ipa
         kind, note, reason = ek.nl_nl_kind(word, rules, ipa)
         kinds[word], reasons[word] = (kind, note), reason
+
+    for noun in args.plurals.read_text(encoding="utf-8").split():
+        plural = noun + "'s"
+        converted = {nl.to_spec(r, noun) for r in source.get(noun, ())}
+        singular = entries.get(noun) or engine.transcribe_word(noun)
+        if {nl.stressless(r) for r in converted} != {nl.stressless(singular)}:
+            exclude_plural = "a plural in ⟨'s⟩: INT does not confirm the reading of the singular"
+        elif plural in spec.word_exceptions or engine.transcribe_word(plural) == singular + "s":
+            counts["plurals that the rules or the spec read right"] += 1
+            continue
+        else:
+            entries[plural] = singular + "s"
+            confirmation[plural] = "plural_of_singular"
+            kinds[plural], reasons[plural] = ("patch", PLURAL_GAP), "unclassified"
+            continue
+        excluded.append((plural, exclude_plural, " ".join(dict.fromkeys(source.get(noun, ()))), ""))
+
+    bad = [w for w, ipa in entries.items() if w in source
+           and all(nl.against_source(ipa, engine.transcribe_word(w), r) for r in source[w])]
+    if bad:
+        raise ValueError(f"rows that change voicing or nasal place against INT: {bad}")
 
     used = set(reasons.values()) - {"unclassified"}
     meta = {
@@ -301,6 +342,7 @@ def main(argv=None) -> int:
     ap.add_argument("--frequencies", type=Path, help="a word list, most frequent first")
     ap.add_argument("--top", type=int, help="read only this many words of the frequency list")
     ap.add_argument("--rows", type=Path, default=ROWS)
+    ap.add_argument("--plurals", type=Path, default=PLURALS)
     ap.add_argument("--out", type=Path, default=ROOT / "o2i_lexicons" / "data")
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache")
     ap.add_argument("--excluded", type=Path, default=EXCLUDED)

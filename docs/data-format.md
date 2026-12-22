@@ -59,7 +59,7 @@ A sidecar can hold more keys, and the schema does not check them. The `en-GB` fi
 | :--- | :--- |
 | `source_sha256` | the sha256 of the source file that `source_url` names |
 | `agreement_source` | the second source that chooses among the readings of a word: its name, version, URL, sha256, licence, accent, and the comparison that decides agreement |
-| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source` or `single_reading` |
+| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source`, `single_reading` or, in nl-NL, `plural_of_singular` |
 | `confirmation_basis` | a map from each value of `confirmation` to what it states |
 
 A `second_source` entry agrees with a stressed reading of the second source. A `single_reading` entry is the one reading that the source gives for the word, the second source has no line for the word, and no second source checked the reading. [en-GB](languages/en-GB.md) states the selection.
