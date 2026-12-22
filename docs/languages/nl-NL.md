@@ -33,7 +33,7 @@ A candidate is a lowercase word of the INT file that the first 50,000 words of t
 
 A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
 
-The words congregatie and mysterieus passed a review, so the screen does not apply to them. A row that differs from the rules only by [z] for [s] after a voiceless obstruent is excluded, because e-ANS §1.3.2 makes that devoicing obligatory.
+The build script lists two words, congregatie and mysterieus, that the screen does not apply to. INT is the one source for them. A row that differs from the rules only by [z] for [s] after a voiceless obstruent is excluded, because e-ANS §1.3.2 makes that devoicing obligatory.
 
 To compare INT with WikiPron, the build removes from both readings the assimilations that WikiPron leaves out of a compound. The row keeps them.
 

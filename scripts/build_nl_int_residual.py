@@ -92,7 +92,7 @@ HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "
 HOMOGRAPH_VERBS = ("voorkomen", "overkomen", "ondergaan", "doorlopen")
 SEPARABLE = re.compile("(aan|door|mis|om|onder|over|voor|weer)")
 
-#: Words whose INT reading passed a review, so the screens do not apply.
+#: Words that the screens of a single reading do not apply to.
 REVIEWED = frozenset({"congregatie", "mysterieus"})
 
 #: Spellings and sounds of a loan, where one INT reading is not enough: an
