@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.0a1...0.12.1a1)
+
+**Merged pull requests:**
+
+- fix\(nl-NL\): add sourced exceptions for Jørgen and fraîche [\#154](https://github.com/TigreGotico/o2i-lexicons/pull/154) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.12.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.11.1a1...0.12.0a1)
@@ -381,10 +389,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.5a2...0.7.6a1)
 
-**Merged pull requests:**
-
-- fix\(scripts\): measure the patches, refuse every gold the build read [\#49](https://github.com/TigreGotico/o2i-lexicons/pull/49) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.5a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.5a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.5a1...0.7.5a2)
@@ -392,10 +396,6 @@
 ## [0.7.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.5a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.4a1...0.7.5a1)
-
-**Merged pull requests:**
-
-- fix\(scripts\): keep an entry whose stress the rules miss [\#48](https://github.com/TigreGotico/o2i-lexicons/pull/48) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.4a1) (2026-11-10)
 
