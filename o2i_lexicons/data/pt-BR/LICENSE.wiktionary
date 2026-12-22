@@ -1,0 +1,12 @@
+Some readings in this directory come from Portuguese Wiktionary
+(https://pt.wiktionary.org/) and English Wiktionary
+(https://en.wiktionary.org/), by the Wiktionary contributors. The .meta.json
+file names the words. LICENSE.nilc covers the NILC readings.
+
+Wiktionary gives its text under the licence
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The files in this directory take that licence.
+
+Changes: the readings are in the symbols of the orthography2ipa pt-BR spec.

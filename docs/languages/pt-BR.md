@@ -257,7 +257,7 @@ A lexicon on `pt-BR` does not reach a child lect such as `pt-BR-x-sp`.
 
 ## License
 
-The files are CC BY-SA 4.0, because they hold pt.wiktionary readings beside the NILC readings. The NILC readings are BSD 3-Clause, Copyright (c) 2014, Gustavo Mendonça, and `LICENSE.nilc` beside each file holds that notice.
+The files are CC BY-SA 4.0. They hold readings from pt.wiktionary and en.wiktionary beside the NILC readings. `LICENSE.wiktionary` beside each file gives the source and the license. The NILC readings are BSD 3-Clause, Copyright (c) 2014, Gustavo Mendonça, and `LICENSE.nilc` beside each file holds that notice.
 
 ---
 [← en-GB](en-GB.md) · [Home](../index.md) · [pt-PT →](pt-PT.md)

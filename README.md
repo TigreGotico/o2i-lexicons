@@ -51,4 +51,4 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 ## License
 
-The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The four data sets are CC BY-SA 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`.
+The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The four data sets are CC BY-SA 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. A `LICENSE.wiktionary` file stands beside the en-GB, nl-NL and pt-BR readings that come from Wiktionary.
