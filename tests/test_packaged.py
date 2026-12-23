@@ -430,7 +430,8 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     text = all_text("pt-BR")
     assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The onset rule is Portuguese. The it-IT spec marks aˈtːimo and eˈsklamo.
+    for code in ("pt-BR", "pt-PT"):
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
                  if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]

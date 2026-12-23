@@ -93,6 +93,7 @@ ALLOWED_TIERS = frozenset({
     "expert-human",
     "lexicon-derived",
     "crowd-scraped",
+    "lexicon-unverified",
     "machine-generated",
 })
 
