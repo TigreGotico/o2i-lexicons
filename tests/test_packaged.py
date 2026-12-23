@@ -914,10 +914,11 @@ def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
 
 def test_the_metadata_names_each_licence():
     # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the Wiktionary readings.
-    # CC-BY-NC-SA-4.0: the Infopédia readings.
+    # CC-BY-NC-SA-4.0: the Infopédia readings. BSD-2-Clause: the CMUdict
+    # readings. MIT: the Britfone readings.
     expression = metadata("o2i-lexicons")["License-Expression"] or ""
     assert set(expression.split(" AND ")) == {
-        "Apache-2.0", "BSD-3-Clause", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0"}
+        "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0", "MIT"}
 
 
 def test_the_metadata_lists_each_licence_file():

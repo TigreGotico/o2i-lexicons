@@ -146,17 +146,18 @@ These five words differ from Infopédia in stress only. The build compares the r
 
 Each one waits for a second source that marks stress.
 
-## pt-BR and en-GB gaps
+## pt-BR and English gaps
 
 | Code | Gap | Entries |
 | :--- | :--- | ---: |
 | pt-BR | the stem vowel of a pt-BR preterite or imperfect form | 7 |
 | pt-BR | the ⟨s⟩ of the prefix trans- before a vowel is [z] | 1 |
 | pt-BR | an English loan spelling (sexy) | 1 |
-| en-GB | en-GB spelling rules not audited | 2,141 |
-| en-GB | en-GB inflection morphology | 188 |
+| en-GB | en-GB spelling rules not audited | 10,856 |
+| en-GB | en-GB inflection morphology | 123 |
+| en-US | en-US spelling rules not audited | 84,449 |
 
-The [pt-BR](languages/pt-BR.md) and [en-GB](languages/en-GB.md) pages give the detail.
+The [pt-BR](languages/pt-BR.md), [en-GB](languages/en-GB.md) and [en-US](languages/en-US.md) pages give the detail.
 
 ---
 [← Building and pruning](building.md) · [Home](index.md) · [Contributing →](contributing.md)
