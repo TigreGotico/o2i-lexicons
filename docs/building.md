@@ -31,6 +31,8 @@ The general form of a build is:
 python scripts/build_lexicon.py <code> <dataset> [input files] --report build-report.json
 ```
 
+The it-IT lexicon has its own script, `scripts/build_it_clips.py` ([it-IT](languages/it-IT.md#build)).
+
 The sidecar field `build_command` holds the command that built each packaged file. The build writes the input files by base name only. To read the command of a file:
 
 ```bash

@@ -1,0 +1,29 @@
+{
+ "agreement_source": {
+  "accent": "Italian, broad transcriptions of en.wiktionary",
+  "licence": "CC-BY-SA-4.0",
+  "name": "wikipron",
+  "normalisation": "it_notation.features on both readings: the height of each ⟨e o⟩, a glide or a vowel for each ⟨i u⟩ and [ts] or [dz] for each ⟨z⟩",
+  "sha256": "b81cc2c901b685de08f1a4428de36f39cd7b0d59fee15f7c6000f1e61a1f75a2",
+  "url": "https://github.com/CUNY-CL/wikipron/blob/master/data/scrape/tsv/ita_latn_broad.tsv",
+  "version": "ita_latn_broad"
+ },
+ "build_command": "python scripts/build_it_clips.py --clips clips_it_45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1.tsv --wikipron ita_latn_broad.tsv",
+ "code": "it-IT",
+ "confirmation": {},
+ "confirmation_basis": {
+  "second_source": "a reading of agreement_source has the heights, glides and ⟨z⟩ values of the source reading",
+  "single_reading": "agreement_source has no line for the word, so no second source checks the reading; a glide or a vowel and the value of ⟨z⟩ are those of the rules, except at the stressed vowel"
+ },
+ "gaps": {},
+ "kind": "patch",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "10.3.7a4",
+ "reason_basis": {},
+ "reasons": {},
+ "source": "clips",
+ "source_sha256": "61242407f0db00d156f0cec4a643aead6f4e477f667e52427598d3df8437bec7",
+ "source_url": "https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa/tree/45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1",
+ "stress": "source",
+ "tier": "lexicon-unverified"
+}
