@@ -88,7 +88,7 @@ REASON_BASIS = {
 #: Words with two readings by sense or by construction, which a lexicon keyed
 #: by spelling cannot choose between. A verb here also covers its forms.
 HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "regent",
-                             "regenten", "kantelen", "negeren", "negert", "voornaam"})
+                             "regenten", "kantelen", "negeren", "negert", "verkoop", "voornaam"})
 HOMOGRAPH_VERBS = ("voorkomen", "overkomen", "ondergaan", "doorlopen")
 SEPARABLE = re.compile("(aan|door|mis|om|onder|over|voor|weer)")
 

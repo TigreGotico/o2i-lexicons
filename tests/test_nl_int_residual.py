@@ -42,6 +42,8 @@ import nl_notation as nl  # noqa: E402
     # a restored ⟨n⟩ takes the place of ⟨k⟩ and not of ⟨b⟩ or ⟨c⟩
     ("tegenkomen", "ˈteː.ɣə.koː.mə", "ˈteiχəŋkoumən"),
     ("openbaar", "oː.pə.ˈbaːr", "oupənˈbaːɹ"),
+    ("tegengif", "ˈteː.ɣə.ɣɪf", "ˈteiχəŋχɪf"),
+    ("havengeld", "ˈhaː.vəŋ.ɣɛlt", "ˈɦaːvəŋχɛlt"),
     ("boekenclub", "ˈbuː.kə.klʉp", "ˈbukənklʏp"),
     # [oː] before [j] stays only for ⟨ooi⟩
     ("project", "proː.ˈjɛkt", "prouˈjɛkt"),

@@ -173,8 +173,9 @@ def _restore_n(seq: list[str], word: str) -> list[str] | None:
 
     The k-th nucleus of the reading is the k-th spelled vowel. ``None`` when the
     two counts differ and an ⟨n⟩ inside the word may be missing. The restored
-    ⟨n⟩ is [ŋ] before [k] and [n] elsewhere, as the spec writes ⟨en⟩
-    (binnenkort [bɪnəŋˈkɔɹt], openbaar [oupənˈbaːɹ]).
+    ⟨n⟩ is [ŋ] before [k] and [χ], and [n] elsewhere, as the spec writes ⟨en⟩
+    (binnenkort [bɪnəŋˈkɔɹt], tegengif [ˈteiχəŋχɪf], openbaar [oupənˈbaːɹ]).
+    INT writes that nasal in havengeld /ˈhaː.vəŋ.ɣɛlt/.
     """
     spelled = list(_NUCLEI.finditer(word))
     nuclei = [i for i, t in enumerate(seq) if is_vowel(t)]
@@ -193,7 +194,8 @@ def _restore_n(seq: list[str], word: str) -> list[str] | None:
         out.append(token)
         if i in add:
             after = _at(seq, _neighbour(seq, i, 1))
-            out.append("ŋ" if after == "k" and "nk" in word else "n")
+            velar = after == "k" and "nk" in word or after == "χ" and ("ng" in word or "nch" in word)
+            out.append("ŋ" if velar else "n")
     return out
 
 
