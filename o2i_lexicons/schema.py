@@ -49,6 +49,10 @@ A patch sidecar also has:
 ``gaps``
     A map from each word in the TSV file to the gap that keeps the rules from
     it: the orthography2ipa pull request or the rule lead that will reach it.
+
+In ``reasons``, ``citations`` and ``gaps``, the key ``*`` (:data:`EVERY_WORD`)
+holds the value of each word that the map does not name. A large file then
+needs one value, not one line per word.
 """
 from __future__ import annotations
 
@@ -66,6 +70,7 @@ __all__ = [
     "KIND_KEYS",
     "STRESS_ORIGINS",
     "STRESS_MARKS",
+    "EVERY_WORD",
     "outside_inventory",
     "validate_tsv",
     "validate_meta",
@@ -101,6 +106,10 @@ STRESS_ORIGINS = frozenset({"source", "rules"})
 #: The per-word key that each kind of sidecar adds: the citation of an
 #: exception, the gap of a patch.
 KIND_KEYS = {"exception": "citations", "patch": "gaps"}
+
+#: The key of a per-word map that stands for every word the map does not name.
+#: It is not a word: :func:`validate_tsv` accepts no word without a letter.
+EVERY_WORD = "*"
 
 #: The primary and secondary stress marks.
 STRESS_MARKS = "ˈˌ"
@@ -167,7 +176,9 @@ def validate_meta(meta: dict, code: str, entries: dict[str, str],
                   kind: str = "exception") -> list[str]:
     """Return the problems in the sidecar *meta* of the *kind* TSV file for *code*.
 
-    *entries* maps each word of that TSV file to its IPA, in file order.
+    *entries* maps each word of that TSV file to its IPA, in file order. A
+    per-word map covers a word when it names the word or holds
+    :data:`EVERY_WORD`.
     """
     words = list(entries)
     missing = [k for k in (*REQUIRED_META_KEYS, KIND_KEYS[kind]) if k not in meta]
@@ -182,11 +193,11 @@ def validate_meta(meta: dict, code: str, entries: dict[str, str],
         problems.append(f"{key} must be an object")
     else:
         for word in words:
-            note = notes.get(word)
+            note = notes.get(word, notes.get(EVERY_WORD))
             if not isinstance(note, str) or not note.strip():
                 problems.append(f"{key} has no entry for {word!r}")
         problems += [f"{key} names {word!r}, which is not in the TSV file"
-                     for word in notes if word not in entries]
+                     for word in notes if word not in entries and word != EVERY_WORD]
     if meta["code"] != code:
         problems.append(f"code {meta['code']!r} does not match directory {code!r}")
     for key in ("source", "source_url", "licence", "build_command"):
@@ -210,11 +221,11 @@ def validate_meta(meta: dict, code: str, entries: dict[str, str],
     if not isinstance(reasons, dict):
         return problems + ["reasons must be an object"]
     for word in words:
-        if word not in reasons:
+        if word not in reasons and EVERY_WORD not in reasons:
             problems.append(f"no reason class for {word!r}")
     word_set = set(words)
     for word, reason in reasons.items():
-        if word not in word_set:
+        if word not in word_set and word != EVERY_WORD:
             problems.append(f"reason for {word!r}, which is not in the TSV file")
         if reason not in REASON_CLASSES:
             problems.append(f"unknown reason class {reason!r} for {word!r}")

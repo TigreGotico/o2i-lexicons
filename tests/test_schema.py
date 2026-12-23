@@ -1,6 +1,6 @@
 import pytest
 
-from o2i_lexicons.schema import REASON_CLASSES, validate_meta, validate_tsv
+from o2i_lexicons.schema import EVERY_WORD, REASON_CLASSES, validate_meta, validate_tsv
 
 
 def good_meta(**overrides):
@@ -190,3 +190,28 @@ def test_a_letter_outside_the_spec_inventory_is_reported():
 ])
 def test_a_reading_inside_the_spec_inventory_passes(code, text):
     assert validate_tsv(text, code) == []
+
+
+def test_one_value_covers_every_word_of_a_file():
+    meta = good_meta(reasons={"*": "unclassified"}, reason_basis={},
+                     citations={"*": "a cited source"})
+    assert EVERY_WORD == "*"
+    assert validate_meta(meta, "en-GB", WORDS) == []
+
+
+def test_a_named_word_keeps_its_own_value_beside_every_word():
+    meta = good_meta(reasons={"*": "unclassified", "nato": "acronym"},
+                     citations={"*": "a cited source", "colonel": " "})
+    assert validate_meta(meta, "en-GB", WORDS) == ["citations has no entry for 'colonel'"]
+
+
+def test_the_class_of_every_word_is_checked_as_any_class():
+    meta = good_meta(reasons={"*": "guess"}, reason_basis={})
+    assert validate_meta(meta, "en-GB", WORDS) == ["unknown reason class 'guess' for '*'"]
+    assert validate_meta(good_meta(reasons={"*": "acronym"}, reason_basis={}), "en-GB", WORDS) == [
+        "reason class 'acronym' is used with no stated basis"]
+
+
+def test_the_patch_gaps_take_the_every_word_key():
+    meta = good_patch_meta(reasons={"*": "unclassified"}, gaps={"*": "lead: a"})
+    assert validate_meta(meta, "en-GB", WORDS, "patch") == []

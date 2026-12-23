@@ -53,6 +53,17 @@ The sidecar is a JSON object. `schema.validate_meta` requires these keys:
 
 The allowed tiers are `expert-human`, `lexicon-derived`, `crowd-scraped` and `machine-generated`. These are the o2i tiers that can gate a quality decision. A silver set, such as LLM output, cannot supply entries, and neither can the output of a system that o2i benchmarks against.
 
+In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word that the map does not name (`schema.EVERY_WORD`). A large file then needs one value, not one line per word. A word that has its own key takes its own value. For example, this sidecar fragment gives one gap to each patch of the file, and another gap to `yacht`:
+
+```json
+{
+ "reasons": {"*": "unclassified"},
+ "gaps": {"*": "lead: en-GB spelling rules not audited", "yacht": "lead: en-GB ⟨ch⟩"}
+}
+```
+
+`*` is not a word, so it never clashes with an entry. `prune_check.py --write` removes the keys of a word that it removes, and keeps `*`.
+
 The reason classes are `loanword`, `proper_noun`, `lexical_stress`, `irregular`, `acronym`, `homograph_default` and `unclassified`. The build assigns `acronym` and `proper_noun` from the capital letters of the source headword. In the `pt-PT` and `pt-BR` files it also assigns three classes from other evidence. A word with a loan spelling, such as ⟨k w y⟩ or a final ⟨t⟩, is `loanword`. A `pt-BR` word that the NILC file tags `N+Pr` on every line is `proper_noun`. Any other exception is `irregular`, because its citation names a source that states its class ([kinds](kinds.md)). The build gives every other word `unclassified`. For an `unclassified` entry, the kind and its note in `citations` or `gaps` carry the reason. Known limit: the `loanword` class rests on the spelling only. A loan in native spelling keeps its other class.
 
 A sidecar can hold more keys, and the schema does not check them. The `en-GB` files have these:
