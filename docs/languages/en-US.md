@@ -1,0 +1,52 @@
+# en-US
+
+<!-- agent-hint
+covers: how the en-US lexicon is built from CMUdict for General American
+source: `scripts/build_english_lexicon.py`, `scripts/en_notation.py`, `o2i_lexicons/data/patches/en-US/cmudict.meta.json`
+generated: no
+verify: python -m pytest -q tests/test_english_lexicon.py tests/test_packaged.py
+see: `docs/languages/en-GB.md`, `docs/building.md`
+-->
+
+The `en-US` lexicon serves the o2i `en-US` spec, which models General American. Its file is `cmudict.tsv` in both kind directories. The patches hold all the entries. The exception file is empty, because CMUdict does not show which words are names. So a caller must ask for the patches:
+
+```python
+from orthography2ipa import G2P, Pipeline, packaged_lexicon
+
+g2p = G2P("en-US", pipeline=Pipeline(lexicon=packaged_lexicon("en-US", patches=True)))
+```
+
+## Source
+
+The readings come from the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), file `cmudict.dict`. Its license is BSD 2-Clause, and `LICENSE.cmudict` beside the files holds the text. The sidecar field `source_url` names the file at a fixed commit, and `source_sha256` gives its sha256. The build refuses any other file. The tier is `lexicon-derived`, the tier that the o2i benchmark gives this dataset.
+
+## Notation
+
+`scripts/en_notation.py` puts each ARPABET reading in the symbols of the spec.
+
+| CMUdict | Entry |
+| :--- | :--- |
+| `AH0`, and `AH1` or `AH2` | [ə], and [ʌ] |
+| `ER0`, and `ER1` or `ER2` | [ɚ], and [ɝ] |
+| `IH` or `IY` with stress, before an /r/ that no vowel follows | [ɪə], as in beer [ˈbɪəɹ] |
+| `EH`, and `UH` or `UW`, in the same position | [ɛə], and [ʊə] |
+| `IY`, `UW` | [i], [u], with no length mark |
+| `OW` | [oʊ] |
+
+The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept. A word that ends in a consonant letter and ⟨le⟩ has no [ə] before its [l], as the spec writes it: little [ˈlɪtl].
+
+## Which words get an entry
+
+The build reads each dictionary word that has letters only, with optional apostrophes. Names stay. The [en-GB page](en-GB.md#which-words-get-an-entry) states the selection, which is the same for both codes.
+
+The comparison of a reading with the rules reads an unstressed [ɝ] and [əɹ] as [ɚ]. The spec declares [ɚ] for that sound, so this difference alone gives no entry.
+
+## Known limits
+
+- One source gives each reading, and no second source checks it.
+- CMUdict writes many surnames and abbreviations. The build keeps each one that the rules read otherwise.
+- ipa-dict `en_US` is made from CMUdict. `measure.py` refuses both as a gold for this lexicon.
+- A name that is written like a common word takes the reading of the dictionary word, because the lexicon has lowercase keys.
+
+---
+[← en-GB](en-GB.md) · [Home](../index.md) · [pt-BR →](pt-BR.md)

@@ -1,0 +1,141 @@
+"""The English lexicons: the dictionary readings in the spec notation."""
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import orthography2ipa  # noqa: E402
+from orthography2ipa import G2P, Pipeline  # noqa: E402
+from orthography2ipa.inventory import phoneme_inventory, tokenize  # noqa: E402
+
+import build_english_lexicon as build  # noqa: E402
+import en_notation as en  # noqa: E402
+import o2i_lexicons  # noqa: E402
+from o2i_lexicons.schema import outside_inventory  # noqa: E402
+
+#: The stress-free comparison of the board, without the board.
+BENCH = SimpleNamespace(
+    normalize=lambda ipa, strip_stress, broad, extra_strip="":
+        ipa.replace("ˈ", "") if strip_stress else ipa,
+    _prosody_marks=lambda code: "")
+
+
+def packaged(code):
+    """The entries of both files of *code* in this checkout."""
+    rows = {}
+    for path in (o2i_lexicons.patch_tsv_path(code), o2i_lexicons.tsv_path(code)):
+        rows.update(line.split("\t") for line in path.read_text(encoding="utf-8").splitlines())
+    return rows
+
+
+# Each value is the dictionary line in the spec symbols. Britfone: KNOW n ˈəʊ,
+# WOULD w ˈʊ d, COULD k ˈʊ d, PEOPLE p ˈiː p ə l, WATER w ˈɔː t ə,
+# ABOUT ə b ˈaʊ t, ENOUGH ɪ n ˈɐ f, THROUGH θ ɹ ˈuː, DAUGHTER d ˈɔː t ə,
+# THOUGHT θ ˈɔː t. CMUdict: N OW1, W UH1 D, K UH1 D, P IY1 P AH0 L,
+# W AO1 T ER0, AH0 B AW1 T, IH0 N AH1 F, TH R UW1, D AO1 T ER0, TH AO1 T.
+COMMON = {
+    "en-GB": {"know": "ˈnəʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpiːpl",
+              "water": "ˈwɔːtə", "about": "əˈbaʊt", "enough": "ɪˈnʌf", "through": "ˈθɹuː",
+              "daughter": "ˈdɔːtə", "thought": "ˈθɔːt"},
+    "en-US": {"know": "ˈnoʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpipl",
+              "water": "ˈwɔtɚ", "about": "əˈbaʊt", "enough": "ɪˈnʌf", "through": "ˈθɹu",
+              "daughter": "ˈdɔtɚ", "thought": "ˈθɔt"},
+}
+
+
+@pytest.mark.parametrize("code", COMMON)
+def test_common_words_read_as_the_dictionary_gives_them(code):
+    engine = G2P(code, pipeline=Pipeline(lexicon=packaged(code)))
+    assert {w: engine.transcribe_word(w) for w in COMMON[code]} == COMMON[code]
+
+
+@pytest.mark.parametrize("code", COMMON)
+def test_a_homograph_has_no_entry(code):
+    words = {"read", "lead", "wind", "tear", "bow", "row", "close", "use", "record",
+             "present", "minute", "house"}
+    assert packaged(code).keys() & words == set()
+
+
+@pytest.mark.parametrize("code", COMMON)
+def test_no_entry_holds_a_symbol_outside_the_spec_inventory(code):
+    spec = orthography2ipa.get(code)
+    inventory = phoneme_inventory(spec)
+    entries = packaged(code)
+    assert len(entries) > 1000
+    assert [w for w, ipa in entries.items()
+            if outside_inventory(tokenize(ipa, spec), inventory)] == []
+
+
+@pytest.mark.parametrize("code", COMMON)
+def test_no_entry_has_a_secondary_stress_from_a_dictionary(code):
+    source = build.SOURCES[code]["source"]
+    path = o2i_lexicons.patch_tsv_path(code)
+    assert path.name == f"{source}.tsv"
+    assert "ˌ" not in path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("reading, phones", [
+    ("b ˈʌ t ə n", (["b", "ʌ", "t", "ə", "n"], 1)),
+    ("ˌæ b ə d ˈiː n", (["æ", "b", "ə", "d", "iː", "n"], 4)),
+    ("g ˈɛ t", (["ɡ", "ɛ", "t"], 1)),
+    ("ð ə", None),
+])
+def test_a_britfone_reading_takes_the_spec_symbols(reading, phones):
+    assert en.britfone_phones(reading) == phones
+
+
+@pytest.mark.parametrize("arpabet, ipa", [
+    ("B AH1 T AH0 N", "ˈbʌtən"),
+    ("B IH1 R", "ˈbɪəɹ"),
+    ("HH EH1 R", "ˈhɛəɹ"),
+    ("P UH1 R", "ˈpʊəɹ"),
+    ("V EH1 R IY0", "ˈvɛɹi"),
+    ("B ER1 D", "ˈbɝd"),
+    ("AH0 B S T R AE1 K T", "əbˈstɹækt"),
+    ("S IH1 NG ER0", "ˈsɪŋɚ"),
+    ("Y UW1 Z D", "ˈjuzd"),
+])
+def test_an_arpabet_reading_takes_the_spec_symbols_and_onset(arpabet, ipa):
+    reading = en.arpabet_phones(arpabet.split())
+    assert en.to_ipa("x", reading, orthography2ipa.get("en-US").stress) == ipa
+
+
+def test_a_final_le_has_no_schwa_and_another_final_l_keeps_it():
+    rules = orthography2ipa.get("en-US").stress
+    little = en.arpabet_phones("L IH1 T AH0 L".split())
+    metal = en.arpabet_phones("M EH1 T AH0 L".split())
+    assert en.to_ipa("little", little, rules) == "ˈlɪtl"
+    assert en.to_ipa("metal", metal, rules) == "ˈmɛtəl"
+
+
+def test_variants_in_a_weak_vowel_are_one_reading():
+    taxes = [en.arpabet_phones(r.split()) for r in ("T AE1 K S AH0 Z", "T AE1 K S IH0 Z")]
+    record = [en.arpabet_phones(r.split()) for r in ("R AH0 K AO1 R D", "R EH1 K ER0 D")]
+    assert not build.differ_by_sense(taxes)
+    assert build.differ_by_sense(record)
+
+
+def test_the_other_word_of_a_spelling_does_not_hide_an_error(tmp_path):
+    # CMUdict: W AH1 N (win) and then W AA1 N (the Korean currency). The rules
+    # read the currency, so the verb needs an entry.
+    dictionary = build.cmudict_dictionary("won W AH1 N\nwon(2) W AA1 N\n")
+    entries, _ = build.select("en-US", dictionary, frozenset({"won"}), BENCH)
+    assert entries == {"won": "ˈwʌn"}
+
+
+def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
+    lines = ["KNOW, n ˈəʊ", "WOULD, w ˈʊ d", "WATER, w ˈɔː t ə", "READ(1), ɹ ˈiː d",
+             "READ(2), ɹ ˈɛ d", "CAT, k ˈæ t"]
+    outputs = []
+    for name, order in (("a", lines), ("b", lines[::-1])):
+        out = tmp_path / name
+        build.build("en-GB", build.britfone_dictionary("\n".join(order)), "command", BENCH,
+                    frozenset({"read"}), out)
+        outputs.append({str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*.*"))})
+    assert outputs[0] == outputs[1]
+    patch = outputs[0]["patches/en-GB/britfone.tsv"].decode("utf-8").splitlines()
+    assert {"know\tˈnəʊ", "would\tˈwʊd", "water\tˈwɔːtə"} <= set(patch)
+    assert not [row for row in patch if row.startswith(("read\t", "cat\t"))]

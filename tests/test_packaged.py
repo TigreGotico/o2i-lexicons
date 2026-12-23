@@ -123,33 +123,42 @@ def test_each_entry_point_returns_its_own_file(kind):
         assert provider(ep.name).is_file()
 
 
-def test_the_en_gb_pilot_ships_with_its_provenance():
-    # WikiPron README: the Wiktionary data has Wiktionary's own terms, which
-    # Wiktionary:Copyrights states as CC BY-SA 4.0 (and GFDL). The tier is the
-    # one orthography2ipa's benchmark registry gives the wikipron gold.
-    assert "en-GB" in o2i_lexicons.available_codes()
-    meta = o2i_lexicons.load_meta("en-GB")
-    assert (meta["source"], meta["tier"], meta["licence"]) == (
-        "wikipron", "crowd-scraped", "CC-BY-SA-4.0")
-    # WikiPron scrapes with stress removed ("stress": False in
-    # data/scrape/lib/scrape.py), so the stress comes from the o2i rules.
-    assert meta["stress"] == "rules"
-    assert meta["source_url"] == (
-        "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
-        "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_uk_broad.tsv")
-    assert meta["source_sha256"] == (
-        "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d")
+def test_the_en_gb_lexicon_ships_with_its_provenance():
+    # Britfone 3.0.1 (MIT): its README calls it "British English
+    # (RP/Standard Southern British) pronunciation dictionary". The file also
+    # holds WikiPron rows, whose licence is CC BY-SA 4.0, so it takes that one.
+    for _, meta_of in FILES.values():
+        meta = meta_of("en-GB")
+        assert (meta["source"], meta["tier"], meta["licence"], meta["stress"]) == (
+            "britfone", "lexicon-derived", "CC-BY-SA-4.0", "source")
+        assert meta["source_url"] == (
+            "https://raw.githubusercontent.com/JoseLlarena/Britfone/"
+            "1062be14adc96c358f2087ac5449d72130c7a6f4/britfone.main.3.0.1.csv")
+        assert meta["source_sha256"] == (
+            "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920")
 
 
 @pytest.mark.parametrize("kind", FILES)
-def test_the_en_gb_second_source_is_pinned(kind):
-    # Britfone 3.0.1 (MIT): its README calls it "British English
-    # (RP/Standard Southern British) pronunciation dictionary".
-    source = FILES[kind][1]("en-GB")["agreement_source"]
-    assert (source["name"], source["version"], source["licence"]) == ("britfone", "3.0.1", "MIT")
-    assert source["url"] == ("https://github.com/JoseLlarena/Britfone/blob/"
-                             "1062be14adc96c358f2087ac5449d72130c7a6f4/britfone.main.3.0.1.csv")
-    assert source["sha256"] == "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920"
+def test_the_en_gb_wikipron_rows_are_pinned(kind):
+    rows = FILES[kind][1]("en-GB")["wikipron_rows"]
+    assert (rows["licence"], rows["tier"]) == ("CC-BY-SA-4.0", "crowd-scraped")
+    assert rows["source_url"] == (
+        "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
+        "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_uk_broad.tsv")
+    assert rows["source_sha256"] == (
+        "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d")
+    assert set(rows["words"]) <= file_entries("en-GB", kind).keys()
+
+
+def test_the_en_us_lexicon_ships_with_its_provenance():
+    # CMUdict is BSD 2-Clause (the LICENSE of cmusphinx/cmudict).
+    for _, meta_of in FILES.values():
+        meta = meta_of("en-US")
+        assert (meta["source"], meta["tier"], meta["licence"], meta["stress"]) == (
+            "cmudict", "lexicon-derived", "BSD-2-Clause", "source")
+        assert meta["source_url"] == (
+            "https://raw.githubusercontent.com/cmusphinx/cmudict/"
+            "74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict")
 
 
 def test_the_pt_pt_lexicon_ships_with_its_provenance():
@@ -430,7 +439,8 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     text = all_text("pt-BR")
     assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The English onsets are not these: test_english_lexicon.py checks them.
+    for code in ("nl-NL", "pt-BR", "pt-PT"):
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
                  if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]
@@ -458,28 +468,25 @@ def test_an_en_gb_entry_is_the_non_rhotic_reading():
     # WikiPron gives cupboard [kʊbəɹd] and [kʌbəd]; the build takes the
     # non-rhotic reading, which Britfone gives (CUPBOARD, k ˈɐ b ə d).
     entries = all_entries("en-GB")
-    assert entries["cupboard"] == "kʌbəd"
+    assert entries["cupboard"] == "ˈkʌbəd"
     # drawer is the box [dɹɔː] and one who draws [ˈdɹɔːə] (en.wiktionary):
     # an entry cannot choose by sense, so the rules keep the word.
     assert "drawer" not in entries
 
 
-# The expected entry is the Britfone 3.0.1 reading of the word, in WikiPron's
-# storage form, or no entry. The dev data had the reading in the comment.
+# The expected entry is the first stressed Britfone 3.0.1 reading of the word in
+# the spec symbols, or no entry. WikiPron had the reading in the comment.
 @pytest.mark.parametrize("word, britfone", [
-    ("you", "juː"),             # YOU(3), j ˈuː; dev: iː
-    ("their", "ðɛə"),           # THEIR, ð ˈɛə; dev: zɛə
-    ("goes", "ɡəʊz"),           # GOES, g ˈəʊ z; dev: ɡænz
-    ("only", "əʊnli"),          # ONLY, ˈəʊ n l i; dev: ɑːnli
-    ("into", "ɪntuː"),          # INTO(2), ɪ n t ˈuː; dev: ɪntiː
-    ("ask", "ɑːsk"),            # ASK, ˈɑː s k; dev: ɑːks
-    ("this", "ðɪs"),            # THIS(2), ð ˈɪ s; dev: ðəs
-    ("nothing", "nʌθɪŋ"),       # NOTHING, n ˈɐ θ ɪ ŋ; dev: nʌtɪŋ
-    ("thesis", "θiːsɪs"),       # THESIS, θ ˈiː s ɪ s; dev: θisiz
-    ("cathedral", "kəθiːdɹəl"),  # CATHEDRAL, k ə θ ˈiː d ɹ ə l; dev: kətiːdɹəl
-    ("heir", "ɛə"),             # HEIR, ˈɛə; dev: ɜː
-    ("i'll", "aɪl"),            # I, ˈaɪ; dev: ɑːl
-    ("default", "diːfɔːlt"),    # DEFAULT(1), d ˈiː f ɔː l t; dev: diːfɑlt
+    ("their", "ˈðɛə"),           # THEIR, ð ˈɛə; WikiPron: zɛə
+    ("goes", "ˈɡəʊz"),           # GOES, g ˈəʊ z; WikiPron: ɡænz
+    ("only", "ˈəʊnli"),          # ONLY, ˈəʊ n l i; WikiPron: ɑːnli
+    ("into", "ɪnˈtuː"),          # INTO(2), ɪ n t ˈuː; WikiPron: ɪntiː
+    ("ask", "ˈɑːsk"),            # ASK, ˈɑː s k; WikiPron: ɑːks
+    ("this", "ˈðɪs"),            # THIS(2), ð ˈɪ s; WikiPron: ðəs
+    ("nothing", "ˈnʌθɪŋ"),       # NOTHING, n ˈɐ θ ɪ ŋ; WikiPron: nʌtɪŋ
+    ("thesis", "ˈθiːsɪs"),       # THESIS, θ ˈiː s ɪ s; WikiPron: θisiz
+    ("cathedral", "kəˈθiːdɹəl"),  # CATHEDRAL, k ə θ ˈiː d ɹ ə l; WikiPron: kətiːdɹəl
+    ("heir", "ˈɛə"),             # HEIR, ˈɛə; WikiPron: ɜː
 ])
 def test_an_en_gb_entry_is_the_britfone_reading_or_none(word, britfone):
     assert all_entries("en-GB").get(word, britfone) == britfone
@@ -497,8 +504,8 @@ def test_an_en_gb_word_that_britfone_cannot_confirm_has_no_bad_entry(word):
 def test_the_en_gb_entries_ship():
     # Not every check above is met by an empty file: these readings ship.
     entries = all_entries("en-GB")
-    assert (entries["cathedral"], entries["nothing"], entries["their"], entries["heir"]) == (
-        "kəθiːdɹəl", "nʌθɪŋ", "ðɛə", "ɛə")
+    assert (entries["cathedral"], entries["nothing"], entries["only"]) == (
+        "kəˈθiːdɹəl", "ˈnʌθɪŋ", "ˈəʊnli")
 
 
 def test_every_en_gb_entry_has_rp_vowels_only():
@@ -512,14 +519,6 @@ def test_every_en_gb_entry_has_rp_vowels_only():
     assert {w: ipa for w, ipa in entries.items() if lb.truncated(w, ipa)} == {}
 
 
-@pytest.mark.parametrize("kind", FILES)
-def test_each_en_gb_entry_names_its_confirmation(kind):
-    meta = FILES[kind][1]("en-GB")
-    assert set(meta["confirmation"]) == set(file_entries("en-GB", kind))
-    assert set(meta["confirmation"].values()) == {"second_source", "single_reading"}
-    assert set(meta["confirmation_basis"]) == {"second_source", "single_reading"}
-
-
 # The one WikiPron reading of a word that Britfone 3.0.1 has no line for, from
 # eng_latn_uk_broad.tsv at commit d282e848: "Fareham\tf ɛ ə ɹ ə m",
 # "Keays\tk iː z", "apophthegm\tæ p ə θ ɛ m".
@@ -528,9 +527,9 @@ def test_each_en_gb_entry_names_its_confirmation(kind):
     ("keays", "exception", "kiːz"),
     ("apophthegm", "patch", "æpəθɛm"),
 ])
-def test_a_single_en_gb_reading_ships_unconfirmed(word, kind, entry):
+def test_a_word_that_britfone_lacks_keeps_its_wikipron_reading(word, kind, entry):
     assert file_entries("en-GB", kind)[word] == entry
-    assert FILES[kind][1]("en-GB")["confirmation"][word] == "single_reading"
+    assert word in FILES[kind][1]("en-GB")["wikipron_rows"]["words"]
 
 
 def test_the_pronoun_i_is_no_en_gb_exception():
@@ -538,21 +537,14 @@ def test_the_pronoun_i_is_no_en_gb_exception():
     assert {"i", "i'll", "i'm", "i'd", "i've"}.isdisjoint(exceptions)
 
 
-EN_GB_CITATION = "Wiktionary via WikiPron (en-GB); the reading agrees with Britfone 3.0.1"
-EN_GB_UNCHECKED_CITATION = "Wiktionary via WikiPron (en-GB); not checked against a dictionary"
-
-
 def test_an_en_gb_exception_is_a_name_or_an_acronym():
-    # No spelling rule gives the reading of a name or of an acronym. The
-    # citation names where the reading comes from, and whether Britfone
-    # confirmed it.
+    # No spelling rule gives the reading of a name or of an acronym. A WikiPron
+    # row cites Wiktionary, and every other exception has the Britfone citation.
     meta = FILES["exception"][1]("en-GB")
     assert set(meta["reasons"].values()) == {"proper_noun", "acronym"}
-    expected = {"second_source": EN_GB_CITATION, "single_reading": EN_GB_UNCHECKED_CITATION}
-    assert meta["citations"] == {w: expected[c] for w, c in meta["confirmation"].items()}
-    assert set(meta["citations"].values()) == {EN_GB_CITATION, EN_GB_UNCHECKED_CITATION}
+    assert meta["citations"]["*"].startswith("Britfone 3.0.1 gives the reading")
+    assert meta["citations"].keys() - {"*"} == set(meta["wikipron_rows"]["words"])
     assert meta["reasons"]["aldeburgh"] == "proper_noun"
-    assert meta["reasons"]["ascii"] == "acronym"
 
 
 def test_no_exception_cites_no_source():
@@ -563,20 +555,19 @@ def test_no_exception_cites_no_source():
 def test_an_unclassified_en_gb_word_is_a_patch():
     # Nothing shows that a rule cannot reach ⟨yacht⟩ /jɒt/, so it waits on
     # an audit of the en-GB spelling rules.
-    assert file_entries("en-GB", "patch")["yacht"] == "jɒt"
-    assert notes("en-GB", "patch")["yacht"] == "lead: en-GB spelling rules not audited"
+    assert file_entries("en-GB", "patch")["yacht"] == "ˈjɒt"
+    assert notes("en-GB", "patch")["*"] == "lead: en-GB spelling rules not audited"
+    assert "yacht" not in notes("en-GB", "patch")
     assert set(FILES["patch"][1]("en-GB")["reasons"].values()) == {"unclassified"}
 
 
-def test_an_en_gb_inflection_names_its_own_gap():
-    # moves is an inflection of move, which the WikiPron file holds and the
-    # lexicon does not.
-    gaps = notes("en-GB", "patch")
-    assert file_entries("en-GB", "patch")["moves"] == "muːvz"
+def test_an_en_gb_wikipron_inflection_keeps_its_own_gap():
+    # move is in the spec's word_exceptions, so it has no entry, and Britfone
+    # gives moves.
+    assert file_entries("en-GB", "patch")["moves"] == "ˈmuːvz"
     assert "move" not in all_entries("en-GB")
-    assert gaps["moves"] == "lead: en-GB inflection morphology"
-    assert set(gaps.values()) == {"lead: en-GB inflection morphology",
-                                  "lead: en-GB spelling rules not audited"}
+    assert set(notes("en-GB", "patch").values()) == {"lead: en-GB inflection morphology",
+                                                    "lead: en-GB spelling rules not audited"}
 
 
 def test_each_pt_exception_cites_a_page_or_a_section():

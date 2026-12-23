@@ -1077,8 +1077,11 @@ def test_britfone_order_decides_between_two_agreeing_readings():
 
 
 def test_an_en_gb_homograph_is_listed_with_its_senses():
-    assert set(lb.HOMOGRAPHS["en-GB"]) == {"axes", "bases", "closer", "corps", "drawer",
-                                          "duplicate"}
+    english = set(lb.HOMOGRAPHS["en-US"])
+    assert {"read", "lead", "wind", "tear", "bow", "row", "close", "use", "record",
+            "present"} <= english
+    assert set(lb.HOMOGRAPHS["en-GB"]) - english == {"axes", "bases", "closer", "corps",
+                                                    "drawer", "duplicate"}
 
 
 def test_the_en_gb_screens_run_rhotic_first():

@@ -66,7 +66,7 @@ In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word t
 
 The reason classes are `loanword`, `proper_noun`, `lexical_stress`, `irregular`, `acronym`, `homograph_default` and `unclassified`. The build assigns `acronym` and `proper_noun` from the capital letters of the source headword. In the `pt-PT` and `pt-BR` files it also assigns three classes from other evidence. A word with a loan spelling, such as ⟨k w y⟩ or a final ⟨t⟩, is `loanword`. A `pt-BR` word that the NILC file tags `N+Pr` on every line is `proper_noun`. Any other exception is `irregular`, because its citation names a source that states its class ([kinds](kinds.md)). The build gives every other word `unclassified`. For an `unclassified` entry, the kind and its note in `citations` or `gaps` carry the reason. Known limit: the `loanword` class rests on the spelling only. A loan in native spelling keeps its other class.
 
-A sidecar can hold more keys, and the schema does not check them. The `en-GB` files have these:
+A sidecar can hold more keys, and the schema does not check them. The `en-GB` files have `wikipron_rows`: the URL, sha256, license and tier of the WikiPron file, and the list of the words whose reading comes from it. `source_sha256`, the sha256 of the file that `source_url` names, is in the `en-GB` and `en-US` files. The WikiPron sidecars under `sources/en-GB/wikipron/` have these:
 
 | Key | Content |
 | :--- | :--- |

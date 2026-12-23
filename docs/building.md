@@ -31,6 +31,8 @@ The general form of a build is:
 python scripts/build_lexicon.py <code> <dataset> [input files] --report build-report.json
 ```
 
+The two English codes have their own script ([below](#build-the-english-lexicons)).
+
 The sidecar field `build_command` holds the command that built each packaged file. The build writes the input files by base name only. To read the command of a file:
 
 ```bash
@@ -41,7 +43,7 @@ The builds need input files that the harness does not fetch:
 
 | Option | File | Where to get it |
 | :--- | :--- | :--- |
-| `--britfone` | `britfone.main.3.0.1.csv` | the file of [Britfone](https://github.com/JoseLlarena/Britfone) at the commit that the en-GB `agreement_source` names. The build checks its sha256. |
+| `--britfone` | `britfone.main.3.0.1.csv` | the file of [Britfone](https://github.com/JoseLlarena/Britfone) at commit `1062be14`. The build checks its sha256. |
 | `--homographs` | `heterophonic_homographs.csv` | `bifonia/data/heterophonic_homographs.csv` of [bifonia](https://github.com/TigreGotico/bifonia) |
 | `--preao` | `preao_words.txt` | a word list of the aspell `pt_PT-preao` dictionary, the European Portuguese spelling before AO90, one word per line |
 | `--nilc` | `unitex_sample_transcribed.txt` | `etc/unitex_sample_transcribed.txt` of [aeiouado_g2p](https://github.com/dash219/aeiouado_g2p), at the commit that the pt-BR `source_url` names |
@@ -114,6 +116,17 @@ The build writes the exception file and the patch file of the code under `--out`
 | `--excluded` | each reading and headword that the build leaves out, with the reason |
 | `--screened` | each word that the screen of the source tests, with its result |
 
+## Build the English lexicons
+
+`scripts/build_english_lexicon.py` builds `en-GB` and `en-US` from a pronouncing dictionary. It needs the dictionary file at the commit that the sidecar field `source_url` names, and it checks the sha256:
+
+```bash
+python scripts/build_english_lexicon.py en-GB --dictionary britfone.main.3.0.1.csv
+python scripts/build_english_lexicon.py en-US --dictionary cmudict.dict
+```
+
+The `en-GB` build also reads the WikiPron rows of `sources/en-GB/wikipron/`. To make those rows again, run `build_lexicon.py en-GB wikipron` with `--out sources/en-GB/wikipron`. Both builds read `sources/en/heteronyms.txt`, the titles of the en.wiktionary category "English heteronyms".
+
 ## Measure
 
 ```bash
@@ -164,7 +177,7 @@ A full pt-PT build with these inputs does not reproduce the packaged files (Tigr
 
 ## Known limits
 
-The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
+The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file, and the en-US sidecars that of the CMUdict file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
 [← pt-PT](languages/pt-PT.md) · [Home](index.md) · [Rule leads →](leads.md)

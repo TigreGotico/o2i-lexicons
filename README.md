@@ -40,7 +40,8 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 | Code | Source | Page |
 | :--- | :--- | :--- |
-| `en-GB` | [WikiPron](https://github.com/CUNY-CL/wikipron), from Wiktionary, checked against [Britfone](https://github.com/JoseLlarena/Britfone) 3.0.1 | [docs/languages/en-GB.md](docs/languages/en-GB.md) |
+| `en-GB` | [Britfone](https://github.com/JoseLlarena/Britfone) 3.0.1, and [WikiPron](https://github.com/CUNY-CL/wikipron), from Wiktionary, for the words that Britfone lacks | [docs/languages/en-GB.md](docs/languages/en-GB.md) |
+| `en-US` | the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | [docs/languages/en-US.md](docs/languages/en-US.md) |
 | `pt-BR` | the NILC Aeiouadô training file | [docs/languages/pt-BR.md](docs/languages/pt-BR.md) |
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
 | `nl-NL` | Wiktionary, word by word, for foreign words that Dutch spelling does not read | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
@@ -51,4 +52,4 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 ## License
 
-The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The pt-PT files are labelled [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no commercial use, and a changed version keeps the same license. They hold readings from Infopédia. Porto Editora holds the rights to that dictionary and gave no license for this copy. The label gives no permission from Porto Editora, and a commercial use of its data needs its permission. The label also covers the pt-BR rows that start from an Infopédia reading, and the Infopédia readings under `sources/`. `LICENSE.infopedia` beside the files holds the notice. The other three data sets are CC BY-SA 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. A `LICENSE.wiktionary` file stands beside the en-GB, nl-NL and pt-BR readings that come from Wiktionary.
+The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The pt-PT files are labelled [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no commercial use, and a changed version keeps the same license. They hold readings from Infopédia. Porto Editora holds the rights to that dictionary and gave no license for this copy. The label gives no permission from Porto Editora, and a commercial use of its data needs its permission. The label also covers the pt-BR rows that start from an Infopédia reading, and the Infopédia readings under `sources/`. `LICENSE.infopedia` beside the files holds the notice. The en-US files are BSD 2-Clause, from CMUdict. The en-GB files hold MIT readings from Britfone and CC BY-SA 4.0 readings from Wiktionary, and take CC BY-SA 4.0. The pt-BR and nl-NL files are CC BY-SA 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. A `LICENSE.wiktionary` file stands beside the en-GB, nl-NL and pt-BR readings that come from Wiktionary.
