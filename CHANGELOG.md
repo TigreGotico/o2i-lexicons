@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.12.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a1) (2026-12-23)
+## [0.12.2a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a2) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a1)
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a2)
 
 **Merged pull requests:**
 
