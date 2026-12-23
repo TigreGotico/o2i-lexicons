@@ -1,0 +1,13 @@
+The readings in this directory come from English Wiktionary
+(https://en.wiktionary.org/), by the Wiktionary contributors. WikiPron
+(https://github.com/CUNY-CL/wikipron) collected them. The field source_url of
+the .meta.json file names the WikiPron file.
+
+Wiktionary gives its text under the licence
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This directory keeps that licence.
+
+Changes: the file holds a selection of the words, with one reading for each
+word. The non-syllabic mark and the tie bars are removed.

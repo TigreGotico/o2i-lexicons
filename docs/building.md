@@ -167,7 +167,7 @@ Run the test suite with `python -m pytest -q tests`. It validates every packaged
 | Build Tests | each pull request to `dev` or `master` | runs the test suite on Python 3.11 to 3.14, then installs the built wheel in a clean venv and checks that it ships every data file |
 | Prune Check | each pull request to `dev` | runs `prune_check.py` against the latest o2i alpha |
 | Prune Stale Entries | once a week, and on request | runs `prune_check.py --write` and the test suite on the pruned files, opens a draft pull request, and starts Build Tests on its branch |
-| License Check | each pull request to `dev` | checks the licenses of the installed dependencies |
+| License Check | each pull request to `dev` | checks the licenses of the installed dependencies, and reports the licenses that the wheel ships without failing the job |
 | Release Alpha and Propose Stable | each merge to `dev` | publishes an alpha release to PyPI |
 
 ## Inputs of the pt-PT build

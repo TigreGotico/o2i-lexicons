@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.12.2a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a2)
+
+**Merged pull requests:**
+
+- ci: start fewer workflow runs for a pull request [\#158](https://github.com/TigreGotico/o2i-lexicons/pull/158) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: name the data licences in the wheel metadata [\#157](https://github.com/TigreGotico/o2i-lexicons/pull/157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.12.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.0a1...0.12.1a1)
@@ -365,25 +374,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.7a2...0.7.8a1)
 
-**Merged pull requests:**
-
-- fix\(en-GB\): take each entry from a reading that Britfone confirms [\#51](https://github.com/TigreGotico/o2i-lexicons/pull/51) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.7a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.7a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.7a1...0.7.7a2)
 
-**Merged pull requests:**
-
-- docs: shorten the README and move the detail to docs/ [\#52](https://github.com/TigreGotico/o2i-lexicons/pull/52) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.7a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.7a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.6a1...0.7.7a1)
-
-**Merged pull requests:**
-
-- fix: inventory check, code check, sdist scripts, shadowed entries [\#50](https://github.com/TigreGotico/o2i-lexicons/pull/50) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.6a1) (2026-11-10)
 
