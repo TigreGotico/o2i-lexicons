@@ -1,5 +1,5 @@
 """Every lexicon that ships in the package satisfies the contract."""
-from importlib.metadata import entry_points
+from importlib.metadata import entry_points, metadata
 
 import pytest
 
@@ -153,14 +153,15 @@ def test_the_en_gb_second_source_is_pinned(kind):
 
 
 def test_the_pt_pt_lexicon_ships_with_its_provenance():
-    # The Infopédia rows of portuguese-unified: the dataset card gives
-    # cc-by-sa-4.0, and the orthography2ipa benchmark registry gives the
+    # The Infopédia rows of portuguese-unified: the dataset card labels them
+    # CC BY-NC-SA 4.0, and the orthography2ipa benchmark registry gives the
     # portuguese_unified gold the lexicon-derived tier.
     assert "pt-PT" in o2i_lexicons.available_codes()
     assert o2i_lexicons.tsv_path("pt-PT").name == "infopedia.tsv"
     meta = o2i_lexicons.load_meta("pt-PT")
     assert (meta["source"], meta["tier"], meta["licence"]) == (
-        "infopedia", "lexicon-derived", "CC-BY-SA-4.0")
+        "infopedia", "lexicon-derived", "CC-BY-NC-SA-4.0")
+    assert o2i_lexicons.load_patch_meta("pt-PT")["licence"] == "CC-BY-NC-SA-4.0"
     assert meta["stress"] == "source"
     assert meta["source_url"].endswith(
         "/portuguese-unified-pronunciation-lexicon/resolve/main/"
@@ -918,3 +919,43 @@ def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
     assert gaps["software"] == ("lead: pt-PT English loan spelling; Infopédia via "
                                 "TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr")
     assert gaps["email"].endswith("prints iˈmɐjɫ; stored with the pt-PT [ej] for the Lisbon [ɐj]")
+
+
+def test_the_metadata_names_each_licence():
+    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the Wiktionary readings.
+    # CC-BY-NC-SA-4.0: the Infopédia readings.
+    expression = metadata("o2i-lexicons")["License-Expression"] or ""
+    assert set(expression.split(" AND ")) == {
+        "Apache-2.0", "BSD-3-Clause", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0"}
+
+
+def test_the_metadata_lists_each_licence_file():
+    package = o2i_lexicons.DATA_DIR.parent.parent
+    shipped = {p.relative_to(package).as_posix() for p in o2i_lexicons.DATA_DIR.rglob("LICENSE.*")}
+    assert shipped
+    assert shipped | {"LICENSE"} == set(metadata("o2i-lexicons").get_all("License-File") or [])
+
+
+@pytest.mark.parametrize("kind", FILES)
+@pytest.mark.parametrize("code", ["en-GB", "nl-NL", "pt-BR"])
+def test_the_wiktionary_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.wiktionary").read_text(encoding="utf-8")
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in notice
+
+
+@pytest.mark.parametrize("code, kind", [("pt-PT", "exception"), ("pt-PT", "patch"), ("pt-BR", "exception")])
+def test_the_infopedia_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.infopedia").read_text(encoding="utf-8")
+    text = " ".join(notice.split())
+    assert "Porto Editora holds the rights to the dictionary and gave no licence" in text
+    assert "https://creativecommons.org/licenses/by-nc-sa/4.0/" in text
+    assert "The label gives no permission from Porto Editora." in text
+
+
+def test_the_pt_br_notice_names_the_key_of_the_infopedia_rows():
+    notice = FILES["exception"][0]("pt-BR").with_name("LICENSE.infopedia").read_text(encoding="utf-8")
+    rows = o2i_lexicons.load_meta("pt-BR")["infopedia_assumed_rows"]["rows"]
+    assert "infopedia_assumed_rows" in notice
+    cited = {w for w, c in notes("pt-BR", "exception").items() if "Infopédia" in c}
+    assert cited == set(rows)
+    assert not any("Infopédia" in g for g in notes("pt-BR", "patch").values())
