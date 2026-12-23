@@ -665,7 +665,7 @@ def nilc_norm(bench, headword: str, reading: str, rules: str) -> str:
 #: file takes CC BY-SA 4.0 and keeps the BSD notice.
 SOURCES = {
     "wikipron": (load_wikipron, "CC-BY-SA-4.0", "wikipron", None, None, None),
-    "infopedia": (load_infopedia, "CC-BY-SA-4.0", "portuguese_unified", screen_infopedia,
+    "infopedia": (load_infopedia, "CC-BY-NC-SA-4.0", "portuguese_unified", screen_infopedia,
                   infopedia_norm, infopedia_residual),
     "nilc": (load_nilc, "CC-BY-SA-4.0", "nilc", screen_nilc, nilc_norm, nilc_residual),
 }
