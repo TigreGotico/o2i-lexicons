@@ -15,6 +15,7 @@ The `nl-NL` lexicon serves the o2i `nl-NL` spec. It holds common words that the 
 | Source | Use | License |
 | :--- | :--- | :--- |
 | Dutch file of [ipa-dict](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt), pronunciations of the Instituut voor de Nederlandse Taal (INT) | the reading and the stress | CC BY. The ipa-dict README names no version. The sidecar records CC-BY-4.0. |
+| [nl.wiktionary](https://nl.wiktionary.org) | the words that get no row, in `refused.tsv` | CC BY-SA 4.0 |
 | [WikiPron](https://github.com/CUNY-CL/wikipron) `nld_latn_broad` | the second source for the segments. It has no stress. | CC BY-SA 4.0 |
 | Two Wiktionary pages, in `sources/nl-NL/wiktionary_rows.tsv` | fraîche and jørgen, whose letters Dutch spelling does not read | CC BY-SA 4.0 |
 
@@ -29,6 +30,8 @@ A candidate is a lowercase word of the INT file that the first 50,000 words of t
 - INT gives the word one reading in spec notation, with one stress mark.
 - The word is not a homograph.
 - Each sound is in the inventory of the spec.
+- The INT reading has no voiced obstruent at the end of a syllable, unless a voiced obstruent follows. noodrem [ˈnoːd.rɛm] gets no row.
+- The word is not in `sources/nl-NL/refused.tsv`. That file lists the words for which Dutch Wiktionary (nl.wiktionary) gives another stress, or gives the reading of the rules and not the reading of INT.
 - WikiPron has a reading with the same segments (`second_source`), or WikiPron has no line for the word (`single_reading`).
 
 A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
@@ -43,7 +46,7 @@ To compare INT with WikiPron, the build removes from both readings the assimilat
 
 `sources/nl-NL/excluded.tsv` lists each word that gets no row, with the reason and both readings.
 
-A word such as appel, regent or voorkomen has two readings. The lexicon key is the spelling, so it gets no row.
+A word such as appel, regent, voorkomen or email has two readings. The lexicon key is the spelling, so it gets no row.
 
 INT has no line for some words that the rules read wrong, such as naïef and crème. INT and WikiPron disagree on others, such as kapitein, miljoen and station. These words have no row.
 
@@ -55,8 +58,9 @@ A lexicon row does not pass the allophone rules of the spec, so a row holds the 
 - ⟨r⟩ is [r] before a vowel and [ɹ] in the coda.
 - [eː øː oː] become [ei øy ou], and [eᵊ øᵊ oᵊ] before ⟨r⟩.
 - [iː yː] are short except before ⟨r⟩.
-- INT drops the ⟨n⟩ of ⟨en⟩. The row has it.
-- INT writes a glide in a hiatus. The row has none unless the spelling has the letter.
+- INT drops the ⟨n⟩ of ⟨en⟩. The row has it, also before a vowel (dierenarts [ˈdiːrənɑɹts]) and before ⟨m⟩.
+- INT writes a glide in a hiatus. The row has none, unless a letter writes the glide (diejenige, bouwwerk).
+- The [ɔj] of ⟨oi oy⟩ at the end of a syllable is [ɔi], as in the `word_exceptions` of the spec.
 - The voicing and nasal place that INT writes stay. A restored ⟨n⟩ is [ŋ] before ⟨k⟩ and [n] elsewhere.
 - The build stops if a row differs from the rules only by voicing or nasal place, and INT does not write that difference.
 - The stress mark stands before the onset of the stressed syllable.
@@ -76,14 +80,14 @@ Each other row is a patch. Its gap names a section of [rule leads](../leads.md).
 
 ## Effect
 
-Dutch Wiktionary (nl.wiktionary) is not an input of the build. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
+Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so the score of the words in the lexicon is not independent of it. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
 
 | Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
 | :--- | ---: | ---: |
-| rules | 82.8 % (289 of 349) | 36.5 % (23 of 63) |
-| rules, exceptions and patches | 93.4 % (326 of 349) | 95.2 % (60 of 63) |
+| rules | 82.8 % (289 of 349) | 31.6 % (18 of 57) |
+| rules, exceptions and patches | 93.7 % (327 of 349) | 98.2 % (56 of 57) |
 
-The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.1 % on all words. These numbers come from a sample that was drawn one time and is not in the repository.
+The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.3 % on all words. These numbers come from a sample that was drawn one time. The sample and its script are not in the repository.
 
 ## Build
 

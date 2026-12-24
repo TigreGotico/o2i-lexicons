@@ -48,6 +48,17 @@ import nl_notation as nl  # noqa: E402
     # [oː] before [j] stays only for ⟨ooi⟩
     ("project", "proː.ˈjɛkt", "prouˈjɛkt"),
     ("jojo", "ˈjoː.joː", "ˈjoujou"),
+    # a second ⟨w⟩ is the onset of the next word part
+    ("bouwwerk", "ˈbɑu.ʋɛrk", "ˈbɑuʋɛɹk"),
+    ("vrouwen", "ˈvrɑu.ʋə", "ˈvrɑuən"),
+    # ⟨oi oy⟩ is [ɔi], as in the word_exceptions of the spec
+    ("hoi", "ˈhɔj", "ˈɦɔi"),
+    # a hiatus glide goes also when another letter of the word writes [j]
+    ("jodium", "ˈjoː.diː.jʉm", "ˈjoudiʏm"),
+    ("diejenige", "ˈdiː.jə.nə.ɣə", "ˈdijənəχə"),
+    # the ⟨n⟩ of ⟨en⟩ also comes back before a vowel and before ⟨m⟩
+    ("dierenarts", "ˈdiː.rə.ɑrts", "ˈdiːrənɑɹts"),
+    ("zakenman", "ˈzaː.kə.mɑn", "ˈzaːkənmɑn"),
 ])
 def test_an_int_reading_in_spec_notation(word, reading, expected):
     assert nl.to_spec(f"/{reading}/", word) == expected
@@ -191,10 +202,69 @@ def test_the_build_applies_the_agreement_rule(tmp_path, monkeypatch):
                        "kapitein's": "a plural in ⟨'s⟩: INT does not confirm the reading of the singular"}
 
 
+@pytest.mark.parametrize("word, reading, wrong", [
+    ("noodrem", "/ˈnoːd.rɛm/", True),
+    ("hoofdagent", "/ˈhoːvd.aː.ɣɛnt/", True),
+    ("ofwel", "/ˈɔv.ʋɛl/", True),
+    ("voetbal", "/ˈvuːd.bɑl/", False),
+    ("rollend", "/ˈrɔ.lənt/", False),
+    ("onsamenhangend", "/ɔn.saː.mən.ˈhɑ.ŋɛnt/", True),
+    ("gemengd", "/ɣə.ˈmɛxt/", True),
+])
+def test_an_int_reading_that_cannot_be_right(word, reading, wrong):
+    assert (build.int_error(word, reading) is not None) is wrong
+
+
+def _build(tmp_path, rows, wikipron=(), refused=()):
+    """The entries of a build on *rows*, pairs of a word and its INT reading, and the reasons of the rest."""
+    files = {"nl.txt": "".join(f"{w}\t/{r}/\n" for w, r in rows),
+             "wikipron.tsv": "".join(f"{w}\t{r}\n" for w, r in wikipron),
+             "freq.txt": "".join(f"{w} 1\n" for w in dict.fromkeys(w for w, _ in rows)),
+             "plurals.txt": "",
+             "refused.tsv": "word\tnl_wiktionary\n" + "".join(f"{w}\t{r}\n" for w, r in refused)}
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    assert build.main(["--ipadict", str(tmp_path / "nl.txt"), "--wikipron", str(tmp_path / "wikipron.tsv"),
+                       "--frequencies", str(tmp_path / "freq.txt"), "--plurals", str(tmp_path / "plurals.txt"),
+                       "--refused", str(tmp_path / "refused.tsv"), "--out", str(tmp_path / "out"),
+                       "--excluded", str(tmp_path / "excluded.tsv")]) == 0
+    entries = {}
+    for path in (tmp_path / "out").rglob("*.tsv"):
+        entries |= dict(line.split("\t") for line in path.read_text(encoding="utf-8").splitlines())
+    lines = (tmp_path / "excluded.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    return entries, dict(line.split("\t")[:2] for line in lines)
+
+
+def test_the_build_applies_each_exclusion(tmp_path):
+    entries, reasons = _build(tmp_path, [
+        ("manier", "maː.ˈniːr"),
+        ("regent", "reː.ˈɣɛnt"),        # a homograph, one INT reading
+        ("congres", "kɔŋ.ˈɣrɛs"),       # a loan spelling with one source
+        ("plan", "ˈplɑn"),
+        ("plannen", "ˈplɛ.nə"),         # against the base word
+        ("hoogseizoen", "ˈhoːx.zɛi.zuːn"),
+        ("noodrem", "ˈnoːd.rɛm"),
+        ("dodo", "doː.ˈdoː"),
+    ], wikipron=[("plannen", "p l ɛ n ə")], refused=[("dodo", "ˈdodo")])
+    assert entries["manier"] == "maːˈniːɹ"
+    assert not {"regent", "congres", "plannen", "noodrem", "dodo"} & set(entries)
+    assert reasons["regent"] == "a homograph with two readings"
+    assert reasons["congres"] == "one source only: a loan spelling or a loan sound"
+    assert reasons["plannen"] == "INT reads ⟨a⟩ [ɛ] against its reading of the base word"
+    assert reasons["noodrem"].startswith("INT writes a voiced obstruent")
+    assert reasons["dodo"] == "nl.wiktionary disagrees with INT"
+
+
+@pytest.mark.parametrize("word", ["bouwwerk", "beeldhouwwerk", "hoi", "jodium", "gemengd", "nanking", "polsband",
+                                  "rollende", "onsamenhangend", "noodrem", "ofwel", "rose", "email", "ahoi", "dodo"])
+def test_a_word_that_the_rules_read_right_or_int_reads_wrong_has_no_row(word):
+    assert word not in packaged_lexicon("nl-NL", patches=True)
+
+
 @pytest.mark.parametrize("word, expected", [
     ("proberen", "prouˈbeᵊrən"), ("manier", "maːˈniːɹ"), ("idee", "iˈdei"),
     ("hotel", "ɦouˈtɛl"), ("bureau", "byːˈrou"), ("garage", "χaːˈraːʒə"),
-    ("machine", "mɑˈʃinə"), ("chef", "ˈʃɛf"), ("persoon", "pəɹˈsoun"),
+    ("machine", "mɑˈʃinə"), ("natuur", "naːˈtyːɹ"), ("banaan", "baːˈnaːn"), ("citroen", "siˈtrun"), ("chef", "ˈʃɛf"), ("persoon", "pəɹˈsoun"),
     ("fraîche", "ˈfrɛʃ"), ("jørgen", "ˈjœrən"),
 ])
 def test_the_packaged_rows(word, expected):

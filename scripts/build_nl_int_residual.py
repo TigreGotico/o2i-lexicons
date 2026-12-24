@@ -17,6 +17,9 @@ holds. WikiPron has the word and one of its readings has the same segments
 the screens of ``single_reading_screen`` (``single_reading``). WikiPron has no
 stress, so the stress of every row is the stress of INT.
 
+A word of ``sources/nl-NL/refused.tsv`` gets no row: nl.wiktionary gives it
+another stress or another sound than INT.
+
 The rows of ``sources/nl-NL/wiktionary_rows.tsv`` join the exception file.
 ``--merge-only`` redoes only that merge.
 
@@ -56,6 +59,7 @@ CODE = "nl-NL"
 SOURCE = "ipadict"
 ROWS = ROOT / "sources" / CODE / "wiktionary_rows.tsv"
 EXCLUDED = ROOT / "sources" / CODE / "excluded.tsv"
+REFUSED = ROOT / "sources" / CODE / "refused.tsv"
 PLURALS = ROOT / "sources" / CODE / "apostrophe_plurals.txt"
 PLURAL_GAP = "docs/leads.md § nl-NL plurals in ⟨'s⟩"
 SOURCE_URL = "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt"
@@ -88,7 +92,9 @@ REASON_BASIS = {
 #: Words with two readings by sense or by construction, which a lexicon keyed
 #: by spelling cannot choose between. A verb here also covers its forms.
 HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "regent",
-                             "regenten", "kantelen", "negeren", "negert", "verkoop", "voornaam"})
+                             "regenten", "kantelen", "negeren", "negert", "verkoop", "voornaam",
+                             # the enamel and e-mail; INT reads rose as rosé
+                             "email", "rose"})
 HOMOGRAPH_VERBS = ("voorkomen", "overkomen", "ondergaan", "doorlopen")
 SEPARABLE = re.compile("(aan|door|mis|om|onder|over|voor|weer)")
 
@@ -146,6 +152,22 @@ def single_reading_screen(word: str, ipa: str, rules: str) -> str | None:
     return None
 
 
+#: A voiced obstruent at the end of a syllable. Voicing comes only from a
+#: following voiced obstruent (voetbal), so INT is wrong before another sound.
+_VOICED_CODA = re.compile("[bdɡvzʒ]\\.ˈ?(?![bdɡɣvzʒ])")
+
+
+def int_error(word: str, reading: str) -> str | None:
+    """Why the INT *reading* cannot be right for *word*, or ``None``."""
+    if _VOICED_CODA.search(reading):
+        return "INT writes a voiced obstruent at the end of a syllable with no voiced obstruent after it"
+    if "ŋɛnt" in reading.replace(".", "") and re.search("[aeiou]ngend", word):
+        return "INT writes [ɛ] in the participle ending ⟨-end⟩"
+    if re.search("ng[^aeiou]", word) and not re.search("[ŋn]", reading):
+        return "INT has no nasal for ⟨ng⟩"
+    return None
+
+
 def devoiced_z(ipa: str) -> str:
     """*ipa* with [s] for each [z] after a voiceless obstruent."""
     return re.sub("([ptkfsχʃ]ˈ?)z", r"\1s", ipa)
@@ -189,6 +211,7 @@ def build(args: argparse.Namespace, command: str) -> dict:
     source = read_readings(args.ipadict)
     wikipron = read_readings(args.wikipron, nl.wikipron_string)
     two_readings = homographs(source)
+    refused = read_rows(args.refused)
     frequencies = [line.split()[0] for line in args.frequencies.read_text(encoding="utf-8").splitlines()]
     words = [w for w in frequencies[:args.top] if w in source]
     counts = Counter({"words of the INT file": len(source), "frequency words read": len(frequencies[:args.top]),
@@ -249,6 +272,13 @@ def build(args: argparse.Namespace, command: str) -> dict:
         counts["candidates"] += 1
         if word in two_readings:
             exclude(word, "a homograph with two readings")
+            continue
+        if word in refused:
+            exclude(word, "nl.wiktionary disagrees with INT")
+            continue
+        error = next(filter(None, (int_error(word, r) for r in source[word])), None)
+        if error:
+            exclude(word, error)
             continue
         outside = outside_inventory(tokenize(ipa, spec), inventory)
         if outside:
@@ -342,6 +372,7 @@ def main(argv=None) -> int:
     ap.add_argument("--frequencies", type=Path, help="a word list, most frequent first")
     ap.add_argument("--top", type=int, help="read only this many words of the frequency list")
     ap.add_argument("--rows", type=Path, default=ROWS)
+    ap.add_argument("--refused", type=Path, default=REFUSED)
     ap.add_argument("--plurals", type=Path, default=PLURALS)
     ap.add_argument("--out", type=Path, default=ROOT / "o2i_lexicons" / "data")
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache")

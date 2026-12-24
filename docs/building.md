@@ -126,7 +126,7 @@ python scripts/build_nl_int_residual.py --ipadict nl.txt --wikipron nld_latn_bro
 | `--wikipron` | `data/scrape/tsv/nld_latn_broad.tsv` of [WikiPron](https://github.com/CUNY-CL/wikipron) |
 | `--frequencies` | `content/2018/nl/nl_50k.txt` of [FrequencyWords](https://github.com/hermitdave/FrequencyWords): one word per line, most frequent first, the word before the first space |
 
-The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-NL/wiktionary_rows.tsv` to the exception file, and `--merge-only` redoes only that merge. The sidecar records the sha256 of the INT file and of the WikiPron file. [nl-NL](languages/nl-NL.md) states the selection.
+The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-NL/wiktionary_rows.tsv` to the exception file, and `--merge-only` redoes only that merge. It reads `sources/nl-NL/refused.tsv`, which `python scripts/nl_wiktionary_refusals.py raw-wiktextract-data.jsonl.gz` writes from the [nlwiktionary extract](https://kaikki.org/nlwiktionary/) and the packaged rows. The sidecar records the sha256 of the INT file and of the WikiPron file. [nl-NL](languages/nl-NL.md) states the selection.
 
 The o2i engine caches its compiled rules on disk. After a change to the installed rules, set `O2I_IR_CACHE` to an empty directory for a build.
 

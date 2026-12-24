@@ -53,17 +53,25 @@ def _at(seq: list[str], i: int | None) -> str:
     return "" if i is None else seq[i]
 
 
+#: A letter that writes the glide after [i] or [eː] (diejenige), and a second
+#: ⟨w⟩ after ⟨ou au⟩, the onset of the next word part (bouwwerk).
+_WRITTEN_J = re.compile("e[jy][aeiouy]")
+_WRITTEN_W = re.compile("[ao]uww")
+
+
 def _drop_hiatus_glides(seq: list[str], word: str) -> list[str]:
     """INT writes a glide in hiatus (via vijaː); the spec writes one only for a letter."""
     out = list(seq)
     for i, token in enumerate(seq):
         before, after = _at(seq, _neighbour(seq, i, -1)), _at(seq, _neighbour(seq, i, 1))
+        if token == "ʋ" and before == "ɑu" and is_vowel(after) and _WRITTEN_W.search(word):
+            continue
         if (token == "ʋ" and (before == "ɑu" or before in ("u", "uː") and not is_vowel(after))
                 or token == "j" and before in ("ɛi", "œy") and is_vowel(after)):
             out[i] = ""
         elif not is_vowel(after):
             continue
-        elif token == "j" and before in ("iː", "i", "eː") and not set("jy") & set(word):
+        elif token == "j" and before in ("iː", "i", "eː") and not _WRITTEN_J.search(word):
             out[i] = ""
         elif token == "ʋ" and before in ("yː", "y", "uː", "u", "oː") and "w" not in word:
             out[i] = ""
@@ -88,6 +96,9 @@ def _vowels_and_r(seq: list[str], word: str) -> list[str]:
             if after_is_coda:
                 out[j] = "i"
                 seq = seq[:j] + ["i"] + seq[j + 1:]
+        elif after == "j" and token == "ɔ" and after_is_coda:
+            out[j] = "i"
+            seq = seq[:j] + ["i"] + seq[j + 1:]
         elif token in _MID:
             out[i] = _MID[token][after == "r"]
         elif token in _HIGH:
@@ -165,7 +176,6 @@ def _degeminate(seq: list[str]) -> list[str]:
 #: The spelled vowels of Dutch, one match for each syllable nucleus.
 _NUCLEI = re.compile("aai|ooi|oei|eeu|ieu|aa|ee|oo|uu|ie|oe|eu|ui|ei|ij|ou|au|ai|oi|"
                      "[aeiouyàáâäèéêëíîïóôöúûü]")
-_N_NEXT = re.compile("n(?![aeiouyàáâäèéêëíîïóôöúûü])")
 
 
 def _restore_n(seq: list[str], word: str) -> list[str] | None:
@@ -175,15 +185,18 @@ def _restore_n(seq: list[str], word: str) -> list[str] | None:
     two counts differ and an ⟨n⟩ inside the word may be missing. The restored
     ⟨n⟩ is [ŋ] before [k] and [χ], and [n] elsewhere, as the spec writes ⟨en⟩
     (binnenkort [bɪnəŋˈkɔɹt], tegengif [ˈteiχəŋχɪf], openbaar [oupənˈbaːɹ]).
-    INT writes that nasal in havengeld /ˈhaː.vəŋ.ɣɛlt/.
+    INT writes that nasal in havengeld /ˈhaː.vəŋ.ɣɛlt/. An ⟨n⟩ that INT writes
+    stands after the [ə] of its reading, so it is not added again.
     """
     spelled = list(_NUCLEI.finditer(word))
     nuclei = [i for i, t in enumerate(seq) if is_vowel(t)]
     lacks = {i for i in nuclei
              if seq[i] == "ə" and _at(seq, _neighbour(seq, i, 1)) not in ("n", "m", "ŋ")}
-    en = [m.group() == "e" and bool(_N_NEXT.match(word, m.end())) for m in spelled]
+    before_m = {i for i in nuclei if seq[i] == "ə" and _at(seq, _neighbour(seq, i, 1)) == "m"}
+    en = [m.group() == "e" and word.startswith("n", m.end()) for m in spelled]
     if len(spelled) == len(nuclei):
-        add = {i for i, has_n in zip(nuclei, en) if has_n and i in lacks}
+        add = {i for i, has_n, m in zip(nuclei, en, spelled)
+               if has_n and (i in lacks or i in before_m and word.startswith("nm", m.end()))}
     else:
         add = {nuclei[-1]} & lacks if word.endswith("en") else set()
         inside = any(has_n and m.end() + 1 < len(word) for m, has_n in zip(spelled, en))
