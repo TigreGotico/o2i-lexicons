@@ -429,7 +429,9 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     text = all_text("pt-BR")
     assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The onset rule is Portuguese. Dutch opens a syllable with other clusters
+    # (ontslaan ɔntˈslaːn), which tests/test_nl_int_residual.py checks.
+    for code in set(o2i_lexicons.available_codes()) - {"nl-NL"}:
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
                  if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]
@@ -921,10 +923,11 @@ def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
 
 
 def test_the_metadata_names_each_licence():
-    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the lexicon files.
+    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-4.0: the INT readings.
+    # CC-BY-SA-4.0: the other lexicon files.
     expression = metadata("o2i-lexicons")["License-Expression"] or ""
     assert set(expression.split(" AND ")) == {
-        "Apache-2.0", "BSD-3-Clause", "CC-BY-SA-4.0"}
+        "Apache-2.0", "BSD-3-Clause", "CC-BY-4.0", "CC-BY-SA-4.0"}
 
 
 def test_the_metadata_lists_each_licence_file():
@@ -934,11 +937,18 @@ def test_the_metadata_lists_each_licence_file():
     assert shipped | {"LICENSE"} == set(metadata("o2i-lexicons").get_all("License-File") or [])
 
 
-@pytest.mark.parametrize("kind", FILES)
-@pytest.mark.parametrize("code", ["en-GB", "nl-NL", "pt-BR"])
+@pytest.mark.parametrize("code, kind", [("en-GB", "exception"), ("en-GB", "patch"), ("nl-NL", "exception"),
+                                        ("pt-BR", "exception"), ("pt-BR", "patch")])
 def test_the_wiktionary_readings_ship_with_their_notice(code, kind):
     notice = FILES[kind][0](code).with_name("LICENSE.wiktionary").read_text(encoding="utf-8")
     assert "https://creativecommons.org/licenses/by-sa/4.0/" in notice
+
+
+@pytest.mark.parametrize("kind", FILES)
+def test_the_int_readings_ship_with_their_notice(kind):
+    notice = FILES[kind][0]("nl-NL").with_name("LICENSE.int").read_text(encoding="utf-8")
+    assert "Instituut voor de Nederlandse Taal" in notice
+    assert "https://creativecommons.org/licenses/by/4.0/" in notice
 
 
 @pytest.mark.parametrize("code, kind", [("pt-PT", "exception"), ("pt-PT", "patch"), ("pt-BR", "exception")])

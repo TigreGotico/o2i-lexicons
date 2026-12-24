@@ -116,7 +116,7 @@ def drop_input_rows(words: set[str]) -> None:
 def forget(meta: dict, words: list[str]) -> None:
     """Remove from the sidecar *meta* each record of *words*."""
     for word in words:
-        for key in ("reasons", "citations", "gaps", "lexical_classes"):
+        for key in ("reasons", "citations", "gaps", "lexical_classes", "confirmation"):
             meta.get(key, {}).pop(word, None)
     used = set(meta["reasons"].values())
     meta["reason_basis"] = {r: b for r, b in meta["reason_basis"].items() if r in used}
