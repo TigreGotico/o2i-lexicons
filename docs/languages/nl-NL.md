@@ -80,10 +80,10 @@ Dutch Wiktionary (nl.wiktionary) is not an input of the build. On 3,000 words dr
 
 | Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
 | :--- | ---: | ---: |
-| rules | 81.7 % (285 of 349) | 39.7 % (29 of 73) |
-| rules, exceptions and patches | 93.1 % (325 of 349) | 94.5 % (69 of 73) |
+| rules | 82.8 % (289 of 349) | 36.5 % (23 of 63) |
+| rules, exceptions and patches | 93.4 % (326 of 349) | 95.2 % (60 of 63) |
 
-The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 46.6 % and 49.3 % on all words. These numbers come from a sample that was drawn one time and is not in the repository.
+The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.1 % on all words. These numbers come from a sample that was drawn one time and is not in the repository.
 
 ## Build
 

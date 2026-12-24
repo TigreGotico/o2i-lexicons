@@ -148,35 +148,35 @@ Each one waits for a second source that marks stress.
 
 ## nl-NL sections that gaps name
 
-Each nl-NL patch holds the INT reading of a word, checked as [nl-NL](languages/nl-NL.md) states. Its gap names the part of the reading where the rules differ. The counts are the patches of each section.
+Each nl-NL patch holds the INT reading of a word, checked as [nl-NL](languages/nl-NL.md) states. Its gap names the part of the reading where the rules differ. The `gaps` field of the sidecar holds the section of each patch.
 
 ### nl-NL stress
 
-1,809 patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
+These patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
 
 ### nl-NL stress and vowels
 
-907 patches differ in the stressed syllable and also in a sound, mostly the vowels that the stress selects.
+These patches differ in the stressed syllable and also in a sound, mostly the vowels that the stress selects.
 
 ### nl-NL schwa
 
-571 patches differ only where one reading has [ə] and the other a full vowel.
+These patches differ only where one reading has [ə] and the other a full vowel.
 
 ### nl-NL vowels
 
-350 patches differ in other vowels, such as their length or quality.
+These patches differ in other vowels, such as their length or quality.
 
 ### nl-NL consonants
 
-262 patches differ in consonants only, such as a devoicing, a linking ⟨n⟩ or ⟨sj⟩ at a morpheme boundary.
+These patches differ in consonants only, such as a devoicing, a linking ⟨n⟩ or ⟨sj⟩ at a morpheme boundary.
 
 ### nl-NL vowels and consonants
 
-83 patches differ in vowels and in consonants, with the stressed syllable right.
+These patches differ in vowels and in consonants, with the stressed syllable right.
 
 ### nl-NL plurals in ⟨'s⟩
 
-118 patches are plurals such as radio's, which the rules read with the wrong vowel or stress. The reading is the
+These patches are plurals such as radio's, which the rules read with the wrong vowel or stress. The reading is the
 reading of the singular and [s].
 
 ## pt-BR and en-GB gaps
