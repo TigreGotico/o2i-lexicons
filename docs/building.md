@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how to build, measure and prune a lexicon, and what CI runs
-source: `scripts/build_lexicon.py`, `scripts/measure.py`, `scripts/prune_check.py`, `.github/workflows/`
+source: `scripts/build_lexicon.py`, `scripts/build_nl_int_residual.py`, `scripts/measure.py`, `scripts/prune_check.py`, `.github/workflows/`
 generated: no
 verify: python scripts/build_lexicon.py --help >/dev/null && python scripts/prune_check.py --help >/dev/null && python scripts/measure.py --help >/dev/null
 see: `docs/contributing.md`, `docs/kinds.md`
@@ -114,6 +114,22 @@ The build writes the exception file and the patch file of the code under `--out`
 | `--excluded` | each reading and headword that the build leaves out, with the reason |
 | `--screened` | each word that the screen of the source tests, with its result |
 
+The nl-NL build has its own script, which needs three files:
+
+```bash
+python scripts/build_nl_int_residual.py --ipadict nl.txt --wikipron nld_latn_broad.tsv --frequencies nl_50k.txt
+```
+
+| Option | File |
+| :--- | :--- |
+| `--ipadict` | `data/nl.txt` of [ipa-dict](https://github.com/open-dict-data/ipa-dict) |
+| `--wikipron` | `data/scrape/tsv/nld_latn_broad.tsv` of [WikiPron](https://github.com/CUNY-CL/wikipron) |
+| `--frequencies` | `content/2018/nl/nl_50k.txt` of [FrequencyWords](https://github.com/hermitdave/FrequencyWords): one word per line, most frequent first, the word before the first space |
+
+The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-NL/wiktionary_rows.tsv` to the exception file, and `--merge-only` redoes only that merge. It reads `sources/nl-NL/refused.tsv`, which `python scripts/nl_wiktionary_refusals.py raw-wiktextract-data.jsonl.gz kaikki.org-dictionary-Dutch.jsonl` writes from the [nlwiktionary extract](https://kaikki.org/nlwiktionary/), the [Dutch words of enwiktionary](https://kaikki.org/dictionary/Dutch/) and the packaged rows. The sidecar records the sha256 of the INT file and of the WikiPron file. [nl-NL](languages/nl-NL.md) states the selection.
+
+The o2i engine caches its compiled rules on disk. After a change to the installed rules, set `O2I_IR_CACHE` to an empty directory for a build.
+
 ## Measure
 
 ```bash
@@ -167,4 +183,4 @@ A full pt-PT build with these inputs does not reproduce the packaged files (Tigr
 The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
-[← pt-PT](languages/pt-PT.md) · [Home](index.md) · [Rule leads →](leads.md)
+[← nl-NL](languages/nl-NL.md) · [Home](index.md) · [Rule leads →](leads.md)
