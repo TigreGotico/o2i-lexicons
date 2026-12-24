@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,15 +7,17 @@ name = "o2i-lexicons"
 dynamic = ["version"]
 description = "Pronunciation lexicons for orthography2ipa: exceptions that no spelling rule reaches, and opt-in patches for words that the rules still miss"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+# Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the
+# Wiktionary readings. CC-BY-4.0: the INT readings of nl-NL. CC-BY-NC-SA-4.0: the Infopédia readings.
+license = "Apache-2.0 AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "o2i_lexicons/data/**/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
-dependencies = ["orthography2ipa>=7.122.23a2"]
+dependencies = ["orthography2ipa>=9.1.14a6"]
 keywords = ["ipa", "lexicon", "g2p", "phonetics", "orthography2ipa"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: Apache Software License",
     "Intended Audience :: Developers",
     "Topic :: Text Processing :: Linguistic",
 ]
@@ -23,7 +25,7 @@ classifiers = [
 [project.optional-dependencies]
 # The build scripts read the prefix seams of silabificador.morphology, and a
 # test builds the sdist with the build backend.
-test = ["pytest", "silabificador>=2.1.2a1", "setuptools>=68"]
+test = ["pytest", "silabificador>=2.1.2a1", "setuptools>=77.0.3"]
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/o2i-lexicons"
@@ -37,11 +39,13 @@ Repository = "https://github.com/TigreGotico/o2i-lexicons"
 "en-GB" = "o2i_lexicons:tsv_path"
 "pt-PT" = "o2i_lexicons:tsv_path"
 "pt-BR" = "o2i_lexicons:tsv_path"
+"nl-NL" = "o2i_lexicons:tsv_path"
 
 [project.entry-points."orthography2ipa.lexicon_patches"]
 "en-GB" = "o2i_lexicons:patch_tsv_path"
 "pt-PT" = "o2i_lexicons:patch_tsv_path"
 "pt-BR" = "o2i_lexicons:patch_tsv_path"
+"nl-NL" = "o2i_lexicons:patch_tsv_path"
 
 [tool.setuptools.packages.find]
 where = ["."]

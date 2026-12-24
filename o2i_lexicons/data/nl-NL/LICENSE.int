@@ -1,0 +1,12 @@
+The readings in this directory come from the Dutch pronunciation data of the
+Instituut voor de Nederlandse Taal (INT), through ipa-dict
+(https://github.com/open-dict-data/ipa-dict, data/nl.txt). LICENSE.wiktionary
+names the source of the Wiktionary readings.
+
+The ipa-dict README says that INT provides the data under a CC BY license. It
+names no version of the license. This directory uses the label Creative Commons
+Attribution 4.0 International (CC BY 4.0) for these readings:
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: the file holds a selection of the words, and each reading is written
+in the notation of the orthography2ipa nl-NL spec.

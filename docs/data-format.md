@@ -1,6 +1,16 @@
 # Data format
 
+<!-- agent-hint
+covers: the TSV and sidecar formats, the entry points and the Python API
+source: `o2i_lexicons/schema.py`, `o2i_lexicons/__init__.py`, `pyproject.toml`
+generated: no
+verify: python -m pytest -q tests/test_schema.py tests/test_loader.py tests/test_packaged.py
+see: `docs/kinds.md`, `docs/building.md`
+-->
+
 Each language code has two directories under `o2i_lexicons/data/`. The exceptions are in `<code>/`, and the patches are in `patches/<code>/`. Each directory holds one `<source>.tsv` file and its `<source>.meta.json` sidecar. `<source>` names the dataset that supplied the readings, such as `wikipron`, `infopedia` or `nilc`.
+
+A directory can also hold `LICENSE.<name>` files, which give the source and the license of the readings. The `license-files` field of `pyproject.toml` puts each one in the wheel metadata. When a new source brings a new license, add its SPDX id to the `license` field too.
 
 `o2i_lexicons/schema.py` states the contract, and `tests/test_packaged.py` applies it to every packaged file.
 
@@ -51,12 +61,14 @@ A sidecar can hold more keys, and the schema does not check them. The `en-GB` fi
 | :--- | :--- |
 | `source_sha256` | the sha256 of the source file that `source_url` names |
 | `agreement_source` | the second source that chooses among the readings of a word: its name, version, URL, sha256, licence, accent, and the comparison that decides agreement |
-| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source` or `single_reading` |
+| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source`, `single_reading` or, in nl-NL, `plural_of_singular` |
 | `confirmation_basis` | a map from each value of `confirmation` to what it states |
 
 A `second_source` entry agrees with a stressed reading of the second source. A `single_reading` entry is the one reading that the source gives for the word, the second source has no line for the word, and no second source checked the reading. [en-GB](languages/en-GB.md) states the selection.
 
 The `pt-PT` files have `lexical_classes`. It gives the class of each word whose only difference from the rules is lexical, and the second sources that agree with its reading. The `pt-BR` files have `wiktionary_readings`, which lists the words whose reading comes from pt.wiktionary and not from the NILC file.
+
+The `nl-NL` exception file has `wiktionary_rows`: the license and the count of the rows from Wiktionary, and `scope`, a map from each such word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language. The `nl-NL` files also have `agreement_source`, `confirmation`, `confirmation_basis`, `source_sha256` and `licence_statement`.
 
 ## Entry points
 

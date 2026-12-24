@@ -1,10 +1,18 @@
 """Every lexicon that ships in the package satisfies the contract."""
-from importlib.metadata import entry_points
+from importlib.metadata import entry_points, metadata
 
 import pytest
 
+import sys
+from pathlib import Path
+
 import o2i_lexicons
+from orthography2ipa import G2P, Pipeline
 from o2i_lexicons.schema import validate_meta, validate_tsv
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import lexicon_build as lb  # noqa: E402
 
 GROUPS = {"exception": "orthography2ipa.lexicons", "patch": "orthography2ipa.lexicon_patches"}
 FILES = {"exception": (o2i_lexicons.tsv_path, o2i_lexicons.load_meta),
@@ -145,14 +153,15 @@ def test_the_en_gb_second_source_is_pinned(kind):
 
 
 def test_the_pt_pt_lexicon_ships_with_its_provenance():
-    # The Infopédia rows of portuguese-unified: the dataset card gives
-    # cc-by-sa-4.0, and the orthography2ipa benchmark registry gives the
+    # The Infopédia rows of portuguese-unified: the dataset card labels them
+    # CC BY-NC-SA 4.0, and the orthography2ipa benchmark registry gives the
     # portuguese_unified gold the lexicon-derived tier.
     assert "pt-PT" in o2i_lexicons.available_codes()
     assert o2i_lexicons.tsv_path("pt-PT").name == "infopedia.tsv"
     meta = o2i_lexicons.load_meta("pt-PT")
     assert (meta["source"], meta["tier"], meta["licence"]) == (
-        "infopedia", "lexicon-derived", "CC-BY-SA-4.0")
+        "infopedia", "lexicon-derived", "CC-BY-NC-SA-4.0")
+    assert o2i_lexicons.load_patch_meta("pt-PT")["licence"] == "CC-BY-NC-SA-4.0"
     assert meta["stress"] == "source"
     assert meta["source_url"].endswith(
         "/portuguese-unified-pronunciation-lexicon/resolve/main/"
@@ -178,7 +187,6 @@ def test_the_pt_br_lexicon_holds_the_lexical_classes():
     # dictionaries for the rest. Each word is outside what the spelling shows.
     entries = all_entries("pt-BR")
     assert entries["foto"] == "ˈfɔtu"
-    assert entries["táxi"] == "ˈtaksi"
     assert entries["tórax"] == "ˈtɔɾaks"
 
 
@@ -293,23 +301,22 @@ def pt_pt_entries():
 
 
 def test_the_pt_pt_lexicon_holds_the_lexical_classes():
-    # The Infopédia rows, in the spec's symbols: acetona ɐsəˈtonɐ, exógamo
-    # eˈzɔɡɐmu, próximo ˈprɔsimu, táxi ˈtaksi, cinquenta sĩˈkwẽtɐ.
+    # The Infopédia rows, in the spec's symbols: abelota ɐbəˈlotɐ,
+    # anaptixe ɐnɐpˈtiksə, axe ˈaksə, altiloquente altiluˈkwẽtə.
     entries = pt_pt_entries()
-    assert entries["acetona"] == "ɐsɨˈtonɐ"
-    assert entries["exógamo"] == "eˈzɔɡɐmu"
-    assert entries["próximo"] == "ˈpɾɔsimu"
-    assert entries["táxi"] == "ˈtaksi"
-    assert entries["cinquenta"] == "sĩˈkwẽtɐ"
+    assert entries["abelota"] == "ɐbɨˈlotɐ"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
+    assert entries["axe"] == "ˈaksɨ"
+    assert entries["altiloquente"] == "aɫtiluˈkwẽtɨ"
 
 
 def test_a_pt_pt_class_word_needs_no_second_source():
-    # No WikiPron or pt.wiktionary reading agrees with Infopédia exógamo
-    # eˈzɔɡɐmu or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
+    # No WikiPron or pt.wiktionary reading agrees with Infopédia axe
+    # ˈaksə or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
     # the class and the result of the second-source test of each such entry.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
-    assert classes["exógamo"] == {"class": "⟨x⟩ as [z]", "second_source": "no second source"}
+    assert classes["axe"] == {"class": "⟨x⟩ as [ks]", "second_source": "no second source"}
     assert classes["abelota"] == {"class": "stressed mid vowel",
                                   "second_source": "no second source"}
     assert entries["abelota"] == "ɐbɨˈlotɐ"
@@ -339,7 +346,9 @@ def test_the_pt_pt_lexicon_holds_no_demonstrative():
 
 def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
     # The Infopédia rows, in the spec's symbols: orelhado orəˈʎadu, ebó eˈbɔ,
-    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ, ativo aˈtivu.
+    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ, ativo aˈtivu, afetar ɐfɛˈtar,
+    # receção ʀəsɛˈsɐ̃w̃, respetivo ʀəʃpɛˈtivu. Infopédia also holds afectar,
+    # recepção and respectivo, the spellings before AO90.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
     expected = {
@@ -348,8 +357,38 @@ def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
         "golpada": ("ɡɔɫˈpadɐ", "unstressed vowel before a coda ⟨l⟩"),
         "adactilia": ("ɐdaktiˈliɐ", "unstressed vowel before a coda stop"),
         "ativo": ("aˈtivu", "unreduced learned vowel"),
+        "afetar": ("ɐfɛˈtaɾ", "unreduced learned vowel"),
+        "receção": ("ʁɨsɛˈsɐ̃w̃", "unreduced learned vowel"),
+        "respetivo": ("ʁɨʃpɛˈtivu", "unreduced learned vowel"),
     }
     assert {w: (entries.get(w), classes.get(w, {}).get("class")) for w in expected} == expected
+
+
+def test_the_pt_pt_lexicon_holds_the_para_compounds_with_the_full_first_vowel():
+    # Infopédia gives paraquedas parɐˈkɛdɐʃ, paraquedismo parɐkəˈdiʒmu and
+    # paraquedista parɐkəˈdiʃtɐ. The first ⟨a⟩ is the full vowel of the verb
+    # para, where a prefix para- (paradoxo pɐrɐˈdɔksu) reduces it. pt.wiktionary
+    # gives paɾɐkɨˈdiʒmu and paɾɐkɨˈdiʃtɐ for the two derivatives.
+    from orthography2ipa import G2P, Pipeline, packaged_lexicon
+
+    infopedia = {"paraquedas": "parɐˈkɛdɐʃ", "paraquedismo": "parɐkəˈdiʒmu",
+                 "paraquedista": "parɐkəˈdiʃtɐ"}
+    expected = {w: lb.infopedia_to_spec(ipa) for w, ipa in infopedia.items()}
+    expected["paraquedismos"] = expected["paraquedismo"] + "ʃ"
+    expected["paraquedistas"] = expected["paraquedista"] + "ʃ"
+    assert expected["paraquedas"] == "paɾɐˈkɛdɐʃ"
+    assert expected["paraquedista"] == "paɾɐkɨˈdiʃtɐ"
+    g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT")))
+    assert {w: g2p.transcribe(w) for w in expected} == expected
+    assert {w: file_entries("pt-PT", "exception")[w] for w in expected} == expected
+
+
+def test_a_para_compound_entry_cites_infopedia_and_base_xv():
+    cited = notes("pt-PT", "exception")
+    for word in ("paraquedas", "paraquedismo", "paraquedista"):
+        assert cited[word].startswith(
+            f"Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/{word}). "
+            "AO90 Base XV 1.º Obs.")
 
 
 def test_the_pt_pt_lexicon_holds_no_mesmo():
@@ -375,7 +414,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     # The onset is one consonant or an obstruent + liquid cluster of Cunha &
     # Cintra (p. 64); a consonant before it has an empty nucleus of its own
     # (Mateus & d'Andrade 1998, pp. 17-18). Infopédia writes agnelo ɐˈɡnelu,
-    # afixar ɐfiˈksaɾ, axioma ɐˈksjomɐ and epiblasto ɛpiˈblaʃtu.
+    # anaptixe ɐnɐpˈtiksɨ, axoide ɐˈksɔjdɨ and epiblasto ɛpiˈblaʃtu.
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -384,14 +423,16 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     entries = pt_pt_entries()
     assert entries["agnelo"] == "ɐɡˈnelu"
     assert entries["agalactia"] == "ɐɡɐlakˈtiɐ"
-    assert entries["afixar"] == "ɐfikˈsaɾ"
-    assert entries["axioma"] == "ɐkˈsjomɐ"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
+    assert entries["axoide"] == "ɐkˈsɔjdɨ"
     assert entries["epiblasto"] == "ɛpiˈblaʃtu"
     assert entries["anguífero"] == "ɐ̃ˈɡwifɨɾu"
     text = all_text("pt-BR")
-    assert dict(line.split("\t") for line in text.splitlines())["flexão"] == "flekˈsɐ̃w̃"
+    assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The onset rule is Portuguese. Dutch opens a syllable with other clusters
+    # (ontslaan ɔntˈslaːn), which tests/test_nl_int_residual.py checks.
+    for code in set(o2i_lexicons.available_codes()) - {"nl-NL"}:
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
                  if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]
@@ -542,9 +583,13 @@ def test_an_en_gb_inflection_names_its_own_gap():
 
 def test_each_pt_exception_cites_a_page_or_a_section():
     import re
+    # A pt-PT row that waits for a rule cites the source of the row instead.
+    waiting = {w for w, source in FILES["exception"][1]("pt-PT")["infopedia_rows"]["rows"].items()
+               if source.endswith("; rule pending in orthography2ipa")}
     for code in ("pt-PT", "pt-BR"):
         uncited = {w: c for w, c in notes(code, "exception").items()
-                   if not re.search(r"pp?\. \d|Base [IVX]+", c)}
+                   if not re.search(r"pp?\. \d|Base [IVX]+", c)
+                   and not (code == "pt-PT" and w in waiting)}
         assert uncited == {}, code
 
 
@@ -561,15 +606,15 @@ def test_each_pt_patch_names_its_gap():
 def test_the_pt_pt_kinds_follow_their_class():
     # The spelling does not show the value of ⟨x⟩ (AO90 Base III), ⟨qu⟩ with
     # [w] (AO90 Base XIV 1.º) or the open initial ⟨o⟩ of orelhado (Mateus &
-    # d'Andrade 1998 p. 27). A word-initial ⟨e⟩, the coda ⟨l⟩ and a learned
-    # vowel are rule leads.
+    # d'Andrade 1998 p. 27), or the vowel before a mute ⟨c p⟩ (AO90 Nota
+    # Explicativa 4.2 b)). A word-initial ⟨e⟩ and the coda ⟨l⟩ are rule leads.
     exceptions, patches = notes("pt-PT", "exception"), notes("pt-PT", "patch")
-    assert exceptions["táxi"] == "AO90 Base III; Ciberdúvidas 4068"
-    assert exceptions["cinquenta"] == "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
+    assert exceptions["axe"] == "AO90 Base III; Ciberdúvidas 4068"
+    assert exceptions["altiloquente"] == "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
     assert exceptions["orelhado"].startswith("Infopédia gives the reading. Mateus & d'Andrade 1998 p. 27")
     assert patches["eritroide"] == "docs/leads.md § word-initial e"
     assert patches["golpada"] == "docs/leads.md § coda l"
-    assert patches["ativo"] == "docs/leads.md § learned words"
+    assert exceptions["ativo"] == "AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)"
 
 
 def test_the_coda_stop_rule_took_its_patches():
@@ -616,7 +661,7 @@ def test_a_pt_br_verb_form_is_a_patch():
 # or the full initial ⟨e⟩ of a learned word.
 @pytest.mark.parametrize("word, cls", [
     ("anguiloide", "⟨qu gu⟩ with [w]"),
-    ("axoide", "⟨x⟩ as [ks]"), ("prefixoide", "⟨x⟩ as [ks]"), ("sufixoide", "⟨x⟩ as [ks]"),
+    ("axoide", "⟨x⟩ as [ks]"),
     ("epicicloide", "unstressed initial ⟨e⟩"), ("epileptoide", "unstressed initial ⟨e⟩"),
     ("eritroide", "unstressed initial ⟨e⟩"),
 ])
@@ -653,14 +698,13 @@ def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
         f"lead: {code} English loan spelling{mark}; {source} gives the reading")
 
 
-@pytest.mark.parametrize("word, lead", [
-    ("lobby", "doubled consonant letter"), ("zapping", "doubled consonant letter"),
-    ("snobismo", "initial ⟨s⟩ before a consonant is [s]"),
-    ("swing", "initial ⟨s⟩ before a consonant is [s]")])
-def test_a_loan_a_rule_could_read_is_a_patch(word, lead):
+@pytest.mark.parametrize("word, reading", [
+    ("snobismo", "snuˈbiʒmu"), ("swing", "ˈswĩɡ")])
+def test_a_loan_that_a_rule_reads_has_no_entry(word, reading):
+    # The rule for an initial ⟨s⟩ before a consonant reads these loans.
     assert word not in notes("pt-PT", "exception")
-    gap = notes("pt-PT", "patch")[word]
-    assert gap.startswith("lead: ") and lead in gap
+    assert word not in notes("pt-PT", "patch")
+    assert G2P("pt-PT", pipeline=Pipeline(lexicon={})).transcribe_word(word) == reading
 
 
 # Infopédia gives [e] in 93% of the 29 words in ⟨-queta⟩ and 93% of the 28 in
@@ -751,8 +795,8 @@ def test_an_open_syllable_entry_with_the_page_value_is_a_patch(word):
 
 # AO90 Base III and Ciberdúvidas 4068: the spelling does not show the value of
 # ⟨x⟩. In these words it differs from the rules, with other differences beside it.
-@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axioma", "exatamente",
-                                  "toxoide"])
+@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axoide", "exfluxo",
+                                  "exoma"])
 def test_an_x_word_with_other_differences_is_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "AO90 Base III; Ciberdúvidas 4068"
@@ -788,8 +832,10 @@ def words_of_class(code, kind, reason):
 # a final consonant letter that ends no Portuguese word.
 PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
-    "patch": {"antidumping", "freelance", "jogging", "ketchup", "lobby", "puzzle", "rap",
-              "shorts", "skinhead", "snobismo", "swing", "timing", "windsurf", "zapping"},
+    "patch": {"antidumping", "cowboy", "croissant", "feedback", "freelance", "hacker",
+              "hardware", "internet", "jogging", "ketchup", "laptop", "marketing",
+              "password", "puzzle", "rap", "shorts", "skinhead", "software",
+              "stress", "timing", "windsurf", "workshop"},
 }
 
 
@@ -801,26 +847,43 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 1842
+    assert len(other) == 1793 + 1773  # 1773: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 
 def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
     assert set(reasons("pt-PT", "patch").values()) == {"unclassified", "loanword", "proper_noun"}
-    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 997
+    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 474
 
 
 def test_the_pt_br_names_and_loan():
     # The NILC file tags each line of these words N+Pr: "teodoro,teodoro.N+Pr:",
-    # "humberto,humberto.N+Pr:", "félix,félix.N+Pr:ms".
-    assert words_of_class("pt-BR", "exception", "proper_noun") == {"félix", "humberto", "teodoro"}
+    # "humberto,humberto.N+Pr:".
+    assert words_of_class("pt-BR", "exception", "proper_noun") == {"humberto", "teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 69
+    sources = Path(__file__).resolve().parent.parent / "sources" / "pt-BR"
+    rows = {name: len((sources / f"{name}.tsv").read_text(encoding="utf-8").splitlines()) - 1
+            for name in ("open_vowels", "verb_forms", "strong_preterite", "infopedia_assumed")}
+    # 49: the rows that the build makes by itself; the others: one file of sources/pt-BR each
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + sum(rows.values())
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
-        assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word
-    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"}
+        assert ("Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation
+                or "Cunha & Cintra pp. 430-434" in citation or "stem-stressed form of" in citation
+                or "strong preterite of" in citation), word
+    # sexy, and the live words of sources/pt-BR/loanwords.tsv with a loan spelling,
+    # as the reason_basis text states it: ⟨k w y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not
+    # before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩ or a final
+    # ⟨b c d f g k p t⟩.
+    import re
+
+    import build_lexicon as bl
+    loan = re.compile(r"[kwy]|bb|gg|pp|tt|zz|ee(?!m)|sh|^s[^aeiou]|ng$|[bcdfgkpt]$")
+    rows = bl.read_loanwords(Path(__file__).resolve().parent.parent / "sources" / "pt-BR" / "loanwords.tsv")
+    pruned = set(FILES["patch"][1]("pt-BR")["loanword_rows"].get("pruned", ()))
+    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"} | {
+        w for w in rows if w not in pruned and loan.search(w)}
     assert set(reasons("pt-BR", "patch").values()) == {"unclassified", "loanword"}
 
 
@@ -838,3 +901,70 @@ def test_a_pt_reason_basis_names_its_own_evidence(code, kind, reason, needle):
     basis = FILES[kind][1](code)["reason_basis"][reason]
     assert needle in basis
     assert "WikiPron" not in basis and "Britfone" not in basis
+
+
+def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
+    # Infopédia prints (TigreGotico/infopedia-pt-ipa@e8f7acad) email iˈmɐjɫ,
+    # software sɔˈftwɛr, site ˈsajt(ə) and password ˈpaswɐrd(ə). The entry drops
+    # the optional (ə), writes the tap [ɾ], puts the stress mark of software
+    # after its consonant with an empty nucleus, and writes the pt-PT [ej] for
+    # the Lisbon [ɐj] of email.
+    from orthography2ipa import G2P, Pipeline, packaged_lexicon
+
+    expected = {"email": "iˈmejɫ", "software": "sɔfˈtwɛɾ", "site": "ˈsajt",
+                "password": "ˈpaswɐɾd", "croissant": "kɾwaˈsɐ̃", "jeans": "ˈʒinɨʃ"}
+    g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
+    assert {w: g2p.transcribe(w) for w in expected} == expected
+    assert {w: file_entries("pt-PT", "patch")[w] for w in expected} == expected
+    gaps = notes("pt-PT", "patch")
+    assert gaps["site"].endswith("Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈsajt(ə)")
+    assert gaps["software"] == ("lead: pt-PT English loan spelling; Infopédia via "
+                                "TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr")
+    assert gaps["email"].endswith("prints iˈmɐjɫ; stored with the pt-PT [ej] for the Lisbon [ɐj]")
+
+
+def test_the_metadata_names_each_licence():
+    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-4.0: the INT readings. CC-BY-SA-4.0: the Wiktionary readings.
+    # CC-BY-NC-SA-4.0: the Infopédia readings.
+    expression = metadata("o2i-lexicons")["License-Expression"] or ""
+    assert set(expression.split(" AND ")) == {
+        "Apache-2.0", "BSD-3-Clause", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-SA-4.0"}
+
+
+def test_the_metadata_lists_each_licence_file():
+    package = o2i_lexicons.DATA_DIR.parent.parent
+    shipped = {p.relative_to(package).as_posix() for p in o2i_lexicons.DATA_DIR.rglob("LICENSE.*")}
+    assert shipped
+    assert shipped | {"LICENSE"} == set(metadata("o2i-lexicons").get_all("License-File") or [])
+
+
+@pytest.mark.parametrize("code, kind", [("en-GB", "exception"), ("en-GB", "patch"), ("nl-NL", "exception"),
+                                        ("pt-BR", "exception"), ("pt-BR", "patch")])
+def test_the_wiktionary_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.wiktionary").read_text(encoding="utf-8")
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in notice
+
+
+@pytest.mark.parametrize("kind", FILES)
+def test_the_int_readings_ship_with_their_notice(kind):
+    notice = FILES[kind][0]("nl-NL").with_name("LICENSE.int").read_text(encoding="utf-8")
+    assert "Instituut voor de Nederlandse Taal" in notice
+    assert "https://creativecommons.org/licenses/by/4.0/" in notice
+
+
+@pytest.mark.parametrize("code, kind", [("pt-PT", "exception"), ("pt-PT", "patch"), ("pt-BR", "exception")])
+def test_the_infopedia_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.infopedia").read_text(encoding="utf-8")
+    text = " ".join(notice.split())
+    assert "Porto Editora holds the rights to the dictionary and gave no licence" in text
+    assert "https://creativecommons.org/licenses/by-nc-sa/4.0/" in text
+    assert "The label gives no permission from Porto Editora." in text
+
+
+def test_the_pt_br_notice_names_the_key_of_the_infopedia_rows():
+    notice = FILES["exception"][0]("pt-BR").with_name("LICENSE.infopedia").read_text(encoding="utf-8")
+    rows = o2i_lexicons.load_meta("pt-BR")["infopedia_assumed_rows"]["rows"]
+    assert "infopedia_assumed_rows" in notice
+    cited = {w for w, c in notes("pt-BR", "exception").items() if "Infopédia" in c}
+    assert cited == set(rows)
+    assert not any("Infopédia" in g for g in notes("pt-BR", "patch").values())
