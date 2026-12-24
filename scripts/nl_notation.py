@@ -53,9 +53,9 @@ def _at(seq: list[str], i: int | None) -> str:
     return "" if i is None else seq[i]
 
 
-#: A letter that writes the glide after [i] or [eː] (diejenige), and a second
+#: A letter that writes the glide after [i] or [eː] (diejenige, pyjama), and a second
 #: ⟨w⟩ after ⟨ou au⟩, the onset of the next word part (bouwwerk).
-_WRITTEN_J = re.compile("e[jy][aeiouy]")
+_WRITTEN_J = re.compile("(?:e[jy]|yj)[aeiouy]")
 _WRITTEN_W = re.compile("[ao]uww")
 
 

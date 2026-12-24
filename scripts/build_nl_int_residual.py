@@ -154,12 +154,16 @@ def single_reading_screen(word: str, ipa: str, rules: str) -> str | None:
 
 #: A voiced obstruent at the end of a syllable. Voicing comes only from a
 #: following voiced obstruent (voetbal), so INT is wrong before another sound.
-_VOICED_CODA = re.compile("[bdɡvzʒ]\\.ˈ?(?![bdɡɣvzʒ])")
+_VOICED_CODA = re.compile("([bdɡvzʒ])\\.(?!ˈ?[bdɡɣvzʒ])ˈ?(.)")
 
 
-def int_error(word: str, reading: str) -> str | None:
-    """Why the INT *reading* cannot be right for *word*, or ``None``."""
-    if _VOICED_CODA.search(reading):
+def int_error(word: str, reading: str, wikipron: list[str]) -> str | None:
+    """Why the INT *reading* cannot be right for *word*, or ``None``.
+
+    A voiced coda that WikiPron also writes (sandwich) is no error.
+    """
+    codas = {"".join(m.groups()) for m in _VOICED_CODA.finditer(reading)}
+    if any(not any(coda in r.replace(" ", "") for r in wikipron) for coda in codas):
         return "INT writes a voiced obstruent at the end of a syllable with no voiced obstruent after it"
     if "ŋɛnt" in reading.replace(".", "") and re.search("[aeiou]ngend", word):
         return "INT writes [ɛ] in the participle ending ⟨-end⟩"
@@ -276,7 +280,7 @@ def build(args: argparse.Namespace, command: str) -> dict:
         if word in refused:
             exclude(word, "nl.wiktionary disagrees with INT")
             continue
-        error = next(filter(None, (int_error(word, r) for r in source[word])), None)
+        error = next(filter(None, (int_error(word, r, wikipron.get(word, [])) for r in source[word])), None)
         if error:
             exclude(word, error)
             continue

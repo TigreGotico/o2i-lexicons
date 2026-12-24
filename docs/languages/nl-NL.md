@@ -15,7 +15,7 @@ The `nl-NL` lexicon serves the o2i `nl-NL` spec. It holds common words that the 
 | Source | Use | License |
 | :--- | :--- | :--- |
 | Dutch file of [ipa-dict](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt), pronunciations of the Instituut voor de Nederlandse Taal (INT) | the reading and the stress | CC BY. The ipa-dict README names no version. The sidecar records CC-BY-4.0. |
-| [nl.wiktionary](https://nl.wiktionary.org) | the words that get no row, in `refused.tsv` | CC BY-SA 4.0 |
+| [nl.wiktionary](https://nl.wiktionary.org) and [en.wiktionary](https://en.wiktionary.org) | the words that get no row, in `refused.tsv` | CC BY-SA 4.0 |
 | [WikiPron](https://github.com/CUNY-CL/wikipron) `nld_latn_broad` | the second source for the segments. It has no stress. | CC BY-SA 4.0 |
 | Two Wiktionary pages, in `sources/nl-NL/wiktionary_rows.tsv` | fraîche and jørgen, whose letters Dutch spelling does not read | CC BY-SA 4.0 |
 
@@ -30,8 +30,8 @@ A candidate is a lowercase word of the INT file that the first 50,000 words of t
 - INT gives the word one reading in spec notation, with one stress mark.
 - The word is not a homograph.
 - Each sound is in the inventory of the spec.
-- The INT reading has no voiced obstruent at the end of a syllable, unless a voiced obstruent follows. noodrem [ˈnoːd.rɛm] gets no row.
-- The word is not in `sources/nl-NL/refused.tsv`. That file lists the words for which Dutch Wiktionary (nl.wiktionary) gives another stress, or gives the reading of the rules and not the reading of INT.
+- The INT reading has no voiced obstruent at the end of a syllable, unless a voiced obstruent follows or WikiPron has the same sounds. noodrem [ˈnoːd.rɛm] gets no row.
+- The word is not in `sources/nl-NL/refused.tsv`. That file lists the words for which Dutch Wiktionary (nl.wiktionary) gives another stress, or gives the reading of the rules and not the reading of INT. A word stays when the Dutch section of English Wiktionary (en.wiktionary) supports INT, as for minister [miˈnɪstəɹ].
 - WikiPron has a reading with the same segments (`second_source`), or WikiPron has no line for the word (`single_reading`).
 
 A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
@@ -80,12 +80,12 @@ Each other row is a patch. Its gap names a section of [rule leads](../leads.md).
 
 ## Effect
 
-Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so the score of the words in the lexicon is not independent of it. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
+Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so both scores with the lexicon depend on it. The score of the rules does not. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
 
 | Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
 | :--- | ---: | ---: |
-| rules | 82.8 % (289 of 349) | 31.6 % (18 of 57) |
-| rules, exceptions and patches | 93.7 % (327 of 349) | 98.2 % (56 of 57) |
+| rules | 82.8 % (289 of 349) | 33.3 % (20 of 60) |
+| rules, exceptions and patches | 93.7 % (327 of 349) | 96.7 % (58 of 60) |
 
 The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.3 % on all words. These numbers come from a sample that was drawn one time. The sample and its script are not in the repository.
 

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_nl_int_residual as build  # noqa: E402
 import entry_kinds as ek  # noqa: E402
 import nl_notation as nl  # noqa: E402
+import nl_wiktionary_refusals as refusals  # noqa: E402
 
 
 @pytest.mark.parametrize("word, reading, expected", [
@@ -55,6 +56,7 @@ import nl_notation as nl  # noqa: E402
     ("hoi", "ˈhɔj", "ˈɦɔi"),
     # a hiatus glide goes also when another letter of the word writes [j]
     ("jodium", "ˈjoː.diː.jʉm", "ˈjoudiʏm"),
+    ("pyjama", "piː.ˈjaː.maː", "piˈjaːmaː"),
     ("diejenige", "ˈdiː.jə.nə.ɣə", "ˈdijənəχə"),
     # the ⟨n⟩ of ⟨en⟩ also comes back before a vowel and before ⟨m⟩
     ("dierenarts", "ˈdiː.rə.ɑrts", "ˈdiːrənɑɹts"),
@@ -203,6 +205,9 @@ def test_the_build_applies_the_agreement_rule(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("word, reading, wrong", [
+    ("abdij", "/ɑb.ˈdɛi/", False),
+    ("misbruiken", "/mɪz.ˈbrœy.kə/", False),
+    ("hardop", "/hɑrd.ˈɔp/", True),
     ("noodrem", "/ˈnoːd.rɛm/", True),
     ("hoofdagent", "/ˈhoːvd.aː.ɣɛnt/", True),
     ("ofwel", "/ˈɔv.ʋɛl/", True),
@@ -212,7 +217,23 @@ def test_the_build_applies_the_agreement_rule(tmp_path, monkeypatch):
     ("gemengd", "/ɣə.ˈmɛxt/", True),
 ])
 def test_an_int_reading_that_cannot_be_right(word, reading, wrong):
-    assert (build.int_error(word, reading) is not None) is wrong
+    assert (build.int_error(word, reading, []) is not None) is wrong
+
+
+def test_a_voiced_coda_that_wikipron_confirms():
+    assert build.int_error("sandwich", "/ˈsɛnd.ʋɪtʃ/", ["s ɛ n d ʋ ɪ t ʃ"]) is None
+    assert build.int_error("sandwich", "/ˈsɛnd.ʋɪtʃ/", ["s ɛ n t ʋ ɪ t ʃ"])
+
+
+@pytest.mark.parametrize("row, rules, dutch, english, refused", [
+    ("miˈnɪstəɹ", "ˈminɪstəɹ", ["ˈminɪstər"], ["/miˈnɪs.tər/"], False),
+    ("ˈzouvɛɹ", "zouˈvɛɹ", ["zoˈvɛr"], [], True),
+    ("ˈtɛŋkən", "ˈtɑŋkən", ["/ˈtɑŋ.kə(n)/"], ["/ˈtɛŋkə(n)/"], False),
+    ("ˈtɛŋkən", "ˈtɑŋkən", ["/ˈtɑŋ.kə(n)/"], [], True),
+    ("ˈtɛŋkən", "ˈtɑŋkən", ["/ˈtɛŋ.kə(n)/"], [], False),
+])
+def test_two_wiktionaries_decide_a_refusal(row, rules, dutch, english, refused):
+    assert refusals.contradicts(row, rules, dutch, english) is refused
 
 
 def _build(tmp_path, rows, wikipron=(), refused=()):
