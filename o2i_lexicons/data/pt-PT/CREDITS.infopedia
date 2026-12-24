@@ -1,0 +1,6 @@
+The readings in this directory come from Infopédia
+(https://www.infopedia.pt/), the dictionary of Porto Editora, through the
+dataset portuguese-unified-pronunciation-lexicon
+(https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon).
+
+Changes: the readings are in the symbols of the orthography2ipa pt-PT spec.

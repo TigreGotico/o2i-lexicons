@@ -8,8 +8,8 @@ dynamic = ["version"]
 description = "Pronunciation lexicons for orthography2ipa: exceptions that no spelling rule reaches, and opt-in patches for words that the rules still miss"
 readme = "README.md"
 # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the
-# Wiktionary readings. CC-BY-NC-SA-4.0: the Infopédia readings.
-license = "Apache-2.0 AND BSD-3-Clause AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0"
+# lexicon files.
+license = "Apache-2.0 AND BSD-3-Clause AND CC-BY-SA-4.0"
 license-files = ["LICENSE", "o2i_lexicons/data/**/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
@@ -52,9 +52,9 @@ where = ["."]
 include = ["o2i_lexicons*"]
 
 [tool.setuptools.package-data]
-o2i_lexicons = ["data/*/*.tsv", "data/*/*.meta.json", "data/*/LICENSE.*",
+o2i_lexicons = ["data/*/*.tsv", "data/*/*.meta.json", "data/*/LICENSE.*", "data/*/CREDITS.*",
                 "data/patches/*/*.tsv", "data/patches/*/*.meta.json",
-                "data/patches/*/LICENSE.*"]
+                "data/patches/*/LICENSE.*", "data/patches/*/CREDITS.*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "o2i_lexicons.version.VERSION_STR" }

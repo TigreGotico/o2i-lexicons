@@ -1,0 +1,5 @@
+Some readings in this directory take the height of the stressed vowel from
+Infopédia (https://www.infopedia.pt/), the dictionary of Porto Editora. The key
+infopedia_assumed_rows of the .meta.json file names the words.
+
+Changes: orthography2ipa gives the rest of each reading.
