@@ -28,9 +28,9 @@ a patch: ``--write`` removes it from the file, the sidecar and
 ``sources/pt-PT/infopedia_rows.tsv``. A row of another class stays an exception.
 Every row of ``sources/pt-BR/verb_forms.tsv`` waits for a rule in the same way.
 
-An entry whose word the spec's ``word_exceptions`` hold never applies, because
-the spec wins over a lexicon. The check lists such a shadowed entry as it lists
-a stale one: ``--write`` removes a shadowed patch, and a shadowed exception
+An entry whose word the spec's ``word_exceptions`` hold replaces the cited row
+of the spec, and no file may hold one. The check lists such an entry as it lists
+a stale one: ``--write`` removes such a patch, and such an exception
 fails the check.
 
 The script checks the files of this checkout, never an installed copy.
@@ -126,7 +126,7 @@ def drop_input_rows(words: set[str]) -> None:
 def forget(meta: dict, words: list[str]) -> None:
     """Remove from the sidecar *meta* each record of *words*."""
     for word in words:
-        for key in ("reasons", "citations", "gaps", "lexical_classes"):
+        for key in ("reasons", "citations", "gaps", "lexical_classes", "confirmation"):
             meta.get(key, {}).pop(word, None)
     used = set(meta["reasons"].values())
     meta["reason_basis"] = {r: b for r, b in meta["reason_basis"].items() if r in used}

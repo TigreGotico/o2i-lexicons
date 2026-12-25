@@ -216,7 +216,7 @@ def test_an_exception_whose_stress_the_rules_miss_is_not_stale(packaged):
 
 
 def test_an_entry_that_the_spec_holds_is_shadowed():
-    # The en-GB spec lists prove in word_exceptions, and the spec wins.
+    # The en-GB spec lists prove in word_exceptions, so no entry may replace that row.
     entries = {"colonel": "kɜːnəl", "prove": "pɹuːv"}
     assert prune_check.shadowed_entries("en-GB", entries) == ["prove"]
 

@@ -18,7 +18,7 @@ Read the pages in this order:
 4. [en-US](languages/en-US.md): the CMUdict readings and the General American target.
 5. [pt-BR](languages/pt-BR.md): the NILC data and the map to the `pt-BR` norm.
 6. [pt-PT](languages/pt-PT.md): the Infopédia data and the map to the `pt-PT` norm.
-7. [nl-NL](languages/nl-NL.md): the foreign words that Dutch spelling does not read, with their Wiktionary sources.
+7. [nl-NL](languages/nl-NL.md): the INT data, the WikiPron check and the map to the `nl-NL` spec notation.
 8. [Building and pruning](building.md): the build, measure and prune scripts, their inputs, and the CI jobs.
 9. [Rule leads](leads.md): the spelling patterns that the patch gaps name, with their evidence, and the leads that wait for a source.
 10. [Contributing](contributing.md): how to add or correct an entry, and when an entry is a patch.

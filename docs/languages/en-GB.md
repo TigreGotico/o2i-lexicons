@@ -32,7 +32,7 @@ The merged files take CC BY-SA 4.0. `LICENSE.britfone` and `LICENSE.wiktionary` 
 
 The build reads each dictionary word that has letters only, with optional apostrophes. For each word:
 
-1. The word gets no entry when the spec's `word_exceptions` hold it, because the spec wins over a lexicon.
+1. The word gets no entry when the spec's `word_exceptions` hold it, because an entry would replace the cited row of the spec.
 2. A reading with no primary stress is a weak form (to [tə]) and drops out. So a closed-class word takes its strong form.
 3. A homograph gets no entry, because a lexicon keyed by spelling cannot choose by sense. A homograph is a word of `lexicon_build.HOMOGRAPHS`. It is also a word of the en.wiktionary list of heteronyms (`sources/en/heteronyms.txt`) with two dictionary readings that differ in more than an unstressed weak vowel. `NOT_BY_SENSE` in the build script names the words of that list whose readings no sense chooses between, such as with and process. Only the first reading of these words counts.
 4. The word needs no entry when the rules alone give one of its readings, in sounds and in the stressed syllable.

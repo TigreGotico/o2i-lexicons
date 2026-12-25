@@ -8,9 +8,9 @@ dynamic = ["version"]
 description = "Pronunciation lexicons for orthography2ipa: exceptions that no spelling rule reaches, and opt-in patches for words that the rules still miss"
 readme = "README.md"
 # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the
-# Wiktionary readings. CC-BY-NC-SA-4.0: the Infopédia readings. BSD-2-Clause:
-# the CMUdict readings. MIT: the Britfone readings.
-license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT"
+# Wiktionary readings. CC-BY-4.0: the INT readings of nl-NL. CC-BY-NC-SA-4.0: the
+# Infopédia readings. BSD-2-Clause: the CMUdict readings. MIT: the Britfone readings.
+license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-SA-4.0 AND CC-BY-NC-SA-4.0 AND MIT"
 license-files = ["LICENSE", "o2i_lexicons/data/**/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"

@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.13.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.13.0a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.2a2...0.13.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl-NL\): a lexicon of common words from the INT pronunciations [\#161](https://github.com/TigreGotico/o2i-lexicons/pull/161) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.12.2a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a2) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a2)
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.2a1...0.12.2a2)
+
+## [0.12.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a1)
 
 **Merged pull requests:**
 

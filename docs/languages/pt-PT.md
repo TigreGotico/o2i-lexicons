@@ -155,4 +155,4 @@ The files hold paraquedas, paraquedismo, paraquedista and the plurals of the las
 A lexicon on `pt-PT` does not reach a child lect such as `pt-PT-x-lisbon`.
 
 ---
-[← pt-BR](pt-BR.md) · [Home](../index.md) · [Building and pruning →](../building.md)
+[← pt-BR](pt-BR.md) · [Home](../index.md) · [nl-NL →](nl-NL.md)

@@ -1146,8 +1146,8 @@ def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
-    # The en-GB spec lists prove in word_exceptions, and the spec wins over a
-    # lexicon, so the build gives prove no entry. WikiPron and Britfone both
+    # The en-GB spec lists prove in word_exceptions, and an entry would replace
+    # that row, so the build gives prove no entry. WikiPron and Britfone both
     # read it [pɹuːv]; the rules read [ˈpɹuːv] from the spec.
     from types import SimpleNamespace
 
