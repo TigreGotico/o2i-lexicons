@@ -106,7 +106,7 @@ def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: froze
         if not lb.WORD_RE.match(word):
             counts["not a word of letters"] += 1
             continue
-        readings = list(dict.fromkeys(en.to_ipa(word, r, spec.stress) for r in found))
+        readings = list(dict.fromkeys(en.to_ipa(r, spec.stress) for r in found))
         if word in spec.word_exceptions:
             counts["held by the spec's word_exceptions"] += 1
             held = spec.word_exceptions[word].replace("ˈ", "")

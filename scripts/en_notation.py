@@ -6,7 +6,6 @@ stress mark before the onset of the stressed syllable.
 """
 from __future__ import annotations
 
-import re
 
 from orthography2ipa.stress import syllabify_for_mark
 from orthography2ipa.types import StressRules
@@ -30,9 +29,6 @@ UNSTRESSED = {"AH": "ə", "ER": "ɚ"}
 #: A stressed vowel before a coda /r/, as the en-US spec writes NEAR, SQUARE
 #: and CURE: beer [bɪəɹ], hair [hɛəɹ], poor [pʊəɹ].
 BEFORE_CODA_R = {"IH": "ɪə", "IY": "ɪə", "EH": "ɛə", "UH": "ʊə", "UW": "ʊə"}
-
-#: A word that ends in a consonant letter and ⟨le⟩, with an optional ⟨s⟩ or ⟨d⟩.
-FINAL_LE_RE = re.compile(r"[b-df-hj-np-tv-xz]le[sd]?$")
 
 Reading = tuple[list[str], int]
 
@@ -70,20 +66,12 @@ def arpabet_phones(reading: list[str]) -> Reading | None:
     return phones, stressed[0]
 
 
-def to_ipa(word: str, reading: Reading, rules: StressRules) -> str:
+def to_ipa(reading: Reading, rules: StressRules) -> str:
     """*reading* of *word* as one string with its stress mark.
 
-    A final ⟨le⟩ after a consonant letter is written as the spec writes it,
-    with no schwa before the [l]: little [ˈlɪtl]. The mark stands before the
-    longest onset that the o2i stress *rules* accept.
+    The mark stands before the longest onset that the o2i stress *rules* accept.
     """
     phones, stressed = list(reading[0]), reading[1]
-    if FINAL_LE_RE.search(word):
-        for i in range(len(phones) - 1, max(len(phones) - 4, 0), -1):
-            if phones[i] == "l" and phones[i - 1] == "ə" and i - 1 > stressed \
-                    and not _is_vowel(phones[i - 2]) and len(phones) - i <= 2:
-                del phones[i - 1]
-                break
     start = stressed
     while start and not _is_vowel(phones[start - 1]):
         start -= 1

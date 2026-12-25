@@ -24,22 +24,22 @@ BENCH = SimpleNamespace(normalize=board_like_normalize, _prosody_marks=lambda co
 
 
 def test_an_entry_the_rules_reach_is_stale():
-    # English ⟨cat⟩ is /kæt/; ⟨colonel⟩ is /ˈkɜːnəl/, which no letter-by-letter
+    # English ⟨cat⟩ is /kæt/; ⟨mainwaring⟩ is /ˈmænəɹɪŋ/, which no letter-by-letter
     # reading gives.
-    entries = {"cat": "kæt", "colonel": "ˈkɜːnəl"}
+    entries = {"cat": "kæt", "mainwaring": "ˈmænəɹɪŋ"}
     assert prune_check.stale_entries("en-GB", entries, BENCH, "rules") == ["cat"]
 
 
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_a_process_wide_lexicon_does_not_reach_the_check(tmp_path):
-    # A plain engine reads colonel from this lexicon, so the entry would pass
+    # A plain engine reads mainwaring from this lexicon, so the entry would pass
     # as stale. The check reads the rules alone.
-    entries = {"colonel": "ˈkɜːnəl"}
+    entries = {"mainwaring": "ˈmænəɹɪŋ"}
     source = tmp_path / "en-GB.tsv"
-    source.write_text("colonel\tˈkɜːnəl\n", encoding="utf-8")
+    source.write_text("mainwaring\tˈmænəɹɪŋ\n", encoding="utf-8")
     orthography2ipa.register_lexicon("en-GB", str(source))
     try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == entries["colonel"]
+        assert orthography2ipa.G2P("en-GB").transcribe_word("mainwaring") == entries["mainwaring"]
         assert prune_check.stale_entries("en-GB", entries, BENCH, "rules") == []
     finally:
         orthography2ipa.clear_lexicons()
@@ -105,14 +105,14 @@ SIDECAR = {"code": "en-GB", "source": "wikipron", "source_url": "https://example
 
 
 def test_write_prunes_a_stale_patch(packaged):
-    # The rules read cat /kæt/; colonel stays wrong.
-    root = packaged({"colonel": "kɜːnəl"}, {"cat": "kæt", "colonel": "kɜːnəl"})
+    # The rules read cat /kæt/; mainwaring stays wrong.
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"cat": "kæt", "mainwaring": "mænəɹɪŋ"})
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write"]) == 0
     patches = root / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     meta = json.loads((patches / "wikipron.meta.json").read_text(encoding="utf-8"))
-    assert (meta["gaps"], meta["reasons"]) == ({"colonel": "lead: x"}, {"colonel": "unclassified"})
+    assert (meta["gaps"], meta["reasons"]) == ({"mainwaring": "lead: x"}, {"mainwaring": "unclassified"})
     assert meta["o2i_version"] == orthography2ipa.version.VERSION_STR
     assert prune_check.main(["--cache", str(root)]) == 0
 
@@ -127,7 +127,7 @@ def test_a_stale_exception_fails_and_stays(packaged):
 
 
 def test_an_empty_patch_file_is_checked(packaged):
-    root = packaged({"colonel": "kɜːnəl"}, {})
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {})
     report = root / "report.json"
     assert prune_check.main(["--cache", str(root), "--write", "--report", str(report)]) == 0
     assert json.loads(report.read_text(encoding="utf-8"))["codes"] == {"en-GB": {
@@ -137,16 +137,16 @@ def test_an_empty_patch_file_is_checked(packaged):
 
 
 def test_write_stops_when_a_written_file_fails_the_schema(packaged):
-    # The prune keeps colonel, whose reading holds a digit, which is not IPA.
-    root = packaged({"colonel": "kɜːnəl"}, {"cat": "kæt", "colonel": "kɜːn3l"})
+    # The prune keeps mainwaring, whose reading holds a digit, which is not IPA.
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"cat": "kæt", "mainwaring": "mænəɹ3ŋ"})
     report = root / "report.json"
-    with pytest.raises(SystemExit, match=r"wikipron.tsv line 1: IPA not NFC / not IPA-only: 'kɜːn3l'"):
+    with pytest.raises(SystemExit, match=r"wikipron.tsv line 1: IPA not NFC / not IPA-only: 'mænəɹ3ŋ'"):
         prune_check.main(["--cache", str(root), "--write", "--report", str(report)])
     assert not report.exists()
 
 
 def test_write_stops_when_a_written_sidecar_fails_the_schema(packaged):
-    root = packaged({"colonel": "kɜːnəl"}, {"cat": "kæt", "colonel": "kɜːnəl"},
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"cat": "kæt", "mainwaring": "mænəɹɪŋ"},
                     patch_meta={"tier": "llm-generated"})
     report = root / "report.json"
     with pytest.raises(SystemExit, match="tier 'llm-generated' cannot supply entries"):
@@ -156,7 +156,7 @@ def test_write_stops_when_a_written_sidecar_fails_the_schema(packaged):
 
 def test_write_stops_when_a_written_file_leaves_the_inventory(packaged):
     # [q] is IPA, but the en-GB spec has no such sound.
-    root = packaged({"colonel": "kɜːnəl"}, {"cat": "kæt", "colonel": "kɜːnəq"})
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"cat": "kæt", "mainwaring": "mænəɹɪq"})
     report = root / "report.json"
     with pytest.raises(SystemExit, match="wikipron.tsv line 1: outside the en-GB inventory: q"):
         prune_check.main(["--cache", str(root), "--write", "--report", str(report)])
@@ -216,26 +216,26 @@ def test_an_exception_whose_stress_the_rules_miss_is_not_stale(packaged):
 
 
 def test_an_entry_that_the_spec_holds_is_shadowed():
-    # The en-GB spec lists prove in word_exceptions, so no entry may replace that row.
-    entries = {"colonel": "kɜːnəl", "prove": "pɹuːv"}
-    assert prune_check.shadowed_entries("en-GB", entries) == ["prove"]
+    # The en-GB spec lists quay in word_exceptions, so no entry may replace that row.
+    entries = {"mainwaring": "mænəɹɪŋ", "quay": "kiː"}
+    assert prune_check.shadowed_entries("en-GB", entries) == ["quay"]
 
 
 def test_write_removes_a_shadowed_patch(packaged):
-    root = packaged({"colonel": "kɜːnəl"}, {"colonel": "kɜːnəl", "prove": "pɹuːv"})
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"mainwaring": "mænəɹɪŋ", "quay": "kweɪ"})
     report = root / "report.json"
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write", "--report", str(report)]) == 0
     patches = root / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     assert json.loads(report.read_text(encoding="utf-8"))["codes"]["en-GB"]["patch"] == {
-        "entries": 2, "stale": [], "shadowed": ["prove"]}
+        "entries": 2, "stale": [], "shadowed": ["quay"]}
 
 
 def test_a_shadowed_exception_fails_and_stays(packaged):
-    root = packaged({"prove": "pɹuːv"}, {})
+    root = packaged({"quay": "kiː"}, {})
     assert prune_check.main(["--cache", str(root), "--write"]) == 1
-    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "prove\tpɹuːv\n"
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "quay\tkiː\n"
 
 
 WAITING = "value of x: Infopédia; rule pending in orthography2ipa"
@@ -249,22 +249,22 @@ def input_rows(path, rows):
 
 
 def test_a_row_that_waits_for_a_rule_leaves_like_a_patch(packaged, monkeypatch, tmp_path):
-    # The rules read cat /kæt/. The row of cat waits for a rule; the row of colonel is permanent.
-    rows = {"cat": WAITING, "colonel": PERMANENT}
-    root = packaged({"cat": "kæt", "colonel": "kɜːnəl"}, {}, exception_meta={
+    # The rules read cat /kæt/. The row of cat waits for a rule; the row of mainwaring is permanent.
+    rows = {"cat": WAITING, "mainwaring": PERMANENT}
+    root = packaged({"cat": "kæt", "mainwaring": "mænəɹɪŋ"}, {}, exception_meta={
         "infopedia_rows": {"count": 2, "classes": {"value of x": 1, "stressed mid vowel": 1},
                            "rule": "r", "rows": rows}})
     path = tmp_path / "infopedia_rows.tsv"
-    input_rows(path, [("cat", "kæt", WAITING), ("colonel", "kɜːnəl", PERMANENT)])
+    input_rows(path, [("cat", "kæt", WAITING), ("mainwaring", "mænəɹɪŋ", PERMANENT)])
     monkeypatch.setattr(prune_check, "INPUT_ROWS", path)
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write"]) == 0
-    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     meta = json.loads((root / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
-    assert meta["infopedia_rows"]["rows"] == {"colonel": PERMANENT}
+    assert meta["infopedia_rows"]["rows"] == {"mainwaring": PERMANENT}
     assert meta["infopedia_rows"]["count"] == 1
     assert meta["infopedia_rows"]["classes"] == {"stressed mid vowel": 1}
-    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "colonel"]
+    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "mainwaring"]
 
 
 def test_a_permanent_row_that_the_rules_read_fails_and_stays(packaged, monkeypatch, tmp_path):
@@ -283,19 +283,19 @@ VERB_FORM = "stem-stressed form of levar: Cunha & Cintra pp. 430-432; rule pendi
 
 
 def test_a_verb_form_row_leaves_when_the_rules_read_the_word(packaged, monkeypatch, tmp_path):
-    # The rules read cat /kæt/, so its verb-form row is stale; colonel stays wrong and its row stays.
-    root = packaged({"cat": "kæt", "colonel": "kɜːnəl"}, {}, exception_meta={
+    # The rules read cat /kæt/, so its verb-form row is stale; mainwaring stays wrong and its row stays.
+    root = packaged({"cat": "kæt", "mainwaring": "mænəɹɪŋ"}, {}, exception_meta={
         "verb_form_rows": {"count": 2, "classes": {"first": 2}, "rule": "r",
-                           "rows": {"cat": "levar", "colonel": "levar"}}})
+                           "rows": {"cat": "levar", "mainwaring": "levar"}}})
     path = tmp_path / "verb_forms.tsv"
     path.write_text("word\tipa\tsource\tverbs\n" + "".join(
-        f"{w}\t{i}\t{VERB_FORM}\tlevar\n" for w, i in (("cat", "kæt"), ("colonel", "kɜːnəl"))), encoding="utf-8")
+        f"{w}\t{i}\t{VERB_FORM}\tlevar\n" for w, i in (("cat", "kæt"), ("mainwaring", "mænəɹɪŋ"))), encoding="utf-8")
     monkeypatch.setattr(prune_check, "VERB_FORM_ROWS", path)
     monkeypatch.setattr(prune_check, "INPUT_ROWS", tmp_path / "none.tsv")
     (tmp_path / "none.tsv").write_text("word\tipa\tsource\turl\n", encoding="utf-8")
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write"]) == 0
-    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     meta = json.loads((root / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
-    assert meta["verb_form_rows"] == {"count": 1, "classes": {"first": 1}, "rule": "r", "rows": {"colonel": "levar"}}
-    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "colonel"]
+    assert meta["verb_form_rows"] == {"count": 1, "classes": {"first": 1}, "rule": "r", "rows": {"mainwaring": "levar"}}
+    assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "mainwaring"]

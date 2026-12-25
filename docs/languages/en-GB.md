@@ -26,7 +26,7 @@ The merged files take CC BY-SA 4.0. `LICENSE.britfone` and `LICENSE.wiktionary` 
 
 ## Notation
 
-`scripts/en_notation.py` puts each Britfone reading in the symbols of the spec. It writes [ɐ] as [ʌ] and ⟨g⟩ as [ɡ]. A word that ends in a consonant letter and ⟨le⟩ has no [ə] before its [l], as the spec writes it: little [ˈlɪtl]. The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
+`scripts/en_notation.py` puts each Britfone reading in the symbols of the spec. It writes [ɐ] as [ʌ] and ⟨g⟩ as [ɡ]. The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
 
 ## Which words get an entry
 

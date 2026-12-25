@@ -6,7 +6,7 @@
  },
  "kind": "patch",
  "licence": "BSD-2-Clause",
- "o2i_version": "10.3.7a4",
+ "o2i_version": "11.1.0a2",
  "reason_basis": {},
  "reasons": {
   "*": "unclassified"

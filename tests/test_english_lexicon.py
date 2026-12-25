@@ -37,10 +37,10 @@ def packaged(code):
 # THOUGHT θ ˈɔː t. CMUdict: N OW1, W UH1 D, K UH1 D, P IY1 P AH0 L,
 # W AO1 T ER0, AH0 B AW1 T, IH0 N AH1 F, TH R UW1, D AO1 T ER0, TH AO1 T.
 COMMON = {
-    "en-GB": {"know": "ˈnəʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpiːpl",
+    "en-GB": {"know": "ˈnəʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpiːpəl",
               "water": "ˈwɔːtə", "about": "əˈbaʊt", "enough": "ɪˈnʌf", "through": "ˈθɹuː",
               "daughter": "ˈdɔːtə", "thought": "ˈθɔːt"},
-    "en-US": {"know": "ˈnoʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpipl",
+    "en-US": {"know": "ˈnoʊ", "would": "ˈwʊd", "could": "ˈkʊd", "people": "ˈpipəl",
               "water": "ˈwɔtɚ", "about": "əˈbaʊt", "enough": "ɪˈnʌf", "through": "ˈθɹu",
               "daughter": "ˈdɔtɚ", "thought": "ˈθɔt"},
 }
@@ -100,15 +100,13 @@ def test_a_britfone_reading_takes_the_spec_symbols(reading, phones):
 ])
 def test_an_arpabet_reading_takes_the_spec_symbols_and_onset(arpabet, ipa):
     reading = en.arpabet_phones(arpabet.split())
-    assert en.to_ipa("x", reading, orthography2ipa.get("en-US").stress) == ipa
+    assert en.to_ipa(reading, orthography2ipa.get("en-US").stress) == ipa
 
 
-def test_a_final_le_has_no_schwa_and_another_final_l_keeps_it():
+def test_a_final_le_and_another_final_l_keep_the_schwa_of_the_dictionary():
     rules = orthography2ipa.get("en-US").stress
-    little = en.arpabet_phones("L IH1 T AH0 L".split())
-    metal = en.arpabet_phones("M EH1 T AH0 L".split())
-    assert en.to_ipa("little", little, rules) == "ˈlɪtl"
-    assert en.to_ipa("metal", metal, rules) == "ˈmɛtəl"
+    for arpabet, ipa in (("L IH1 T AH0 L", "ˈlɪtəl"), ("M EH1 T AH0 L", "ˈmɛtəl")):
+        assert en.to_ipa(en.arpabet_phones(arpabet.split()), rules) == ipa
 
 
 def test_variants_in_a_weak_vowel_are_one_reading():
@@ -118,16 +116,16 @@ def test_variants_in_a_weak_vowel_are_one_reading():
     assert build.differ_by_sense(record)
 
 
-def test_the_other_word_of_a_spelling_does_not_hide_an_error(tmp_path):
-    # CMUdict: W AH1 N (win) and then W AA1 N (the Korean currency). The rules
-    # read the currency, so the verb needs an entry.
-    dictionary = build.cmudict_dictionary("won W AH1 N\nwon(2) W AA1 N\n")
-    entries, _ = build.select("en-US", dictionary, frozenset({"won"}), BENCH)
-    assert entries == {"won": "ˈwʌn"}
+def test_the_other_word_of_a_spelling_does_not_hide_an_error(monkeypatch):
+    monkeypatch.setattr(build, "NOT_BY_SENSE", frozenset({"lever"}))
+    # CMUdict: L EH1 V ER0 and then L IY1 V ER0. The rules read the second one.
+    dictionary = build.cmudict_dictionary("lever L EH1 V ER0\nlever(2) L IY1 V ER0\n")
+    entries, _ = build.select("en-US", dictionary, frozenset({"lever"}), BENCH)
+    assert entries == {"lever": "ˈlɛvɚ"}
 
 
 def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
-    lines = ["KNOW, n ˈəʊ", "WOULD, w ˈʊ d", "WATER, w ˈɔː t ə", "READ(1), ɹ ˈiː d",
+    lines = ["BURIAL, b ˈɛ ɹ ɪə l", "EXEC, ˌɛ g z ˈɛ k", "SIERRA, s ɪ ˈɛə ɹ ə", "READ(1), ɹ ˈiː d",
              "READ(2), ɹ ˈɛ d", "CAT, k ˈæ t"]
     outputs = []
     for name, order in (("a", lines), ("b", lines[::-1])):
@@ -137,5 +135,5 @@ def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
         outputs.append({str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*.*"))})
     assert outputs[0] == outputs[1]
     patch = outputs[0]["patches/en-GB/britfone.tsv"].decode("utf-8").splitlines()
-    assert {"know\tˈnəʊ", "would\tˈwʊd", "water\tˈwɔːtə"} <= set(patch)
+    assert {"burial\tˈbɛɹɪəl", "exec\tɛɡˈzɛk", "sierra\tsɪˈɛəɹə"} <= set(patch)
     assert not [row for row in patch if row.startswith(("read\t", "cat\t"))]

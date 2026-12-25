@@ -33,7 +33,7 @@ The readings come from the [CMU Pronouncing Dictionary](https://github.com/cmusp
 | `IY`, `UW` | [i], [u], with no length mark |
 | `OW` | [oʊ] |
 
-The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept. A word that ends in a consonant letter and ⟨le⟩ has no [ə] before its [l], as the spec writes it: little [ˈlɪtl].
+The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
 
 ## Which words get an entry
 

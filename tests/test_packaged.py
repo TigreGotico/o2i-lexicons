@@ -505,8 +505,8 @@ def test_an_en_gb_word_that_britfone_cannot_confirm_has_no_bad_entry(word):
 def test_the_en_gb_entries_ship():
     # Not every check above is met by an empty file: these readings ship.
     entries = all_entries("en-GB")
-    assert (entries["cathedral"], entries["nothing"], entries["only"]) == (
-        "kəˈθiːdɹəl", "ˈnʌθɪŋ", "ˈəʊnli")
+    assert (entries["sierra"], entries["virus"], entries["endless"]) == (
+        "sɪˈɛəɹə", "ˈvaɪɹəs", "ˈɛndlɪs")
 
 
 def test_every_en_gb_entry_has_rp_vowels_only():
@@ -554,19 +554,19 @@ def test_no_exception_cites_no_source():
 
 
 def test_an_unclassified_en_gb_word_is_a_patch():
-    # Nothing shows that a rule cannot reach ⟨yacht⟩ /jɒt/, so it waits on
+    # Nothing shows that a rule cannot reach ⟨sierra⟩ /sɪˈɛəɹə/, so it waits on
     # an audit of the en-GB spelling rules.
-    assert file_entries("en-GB", "patch")["yacht"] == "ˈjɒt"
+    assert file_entries("en-GB", "patch")["sierra"] == "sɪˈɛəɹə"
     assert notes("en-GB", "patch")["*"] == "lead: en-GB spelling rules not audited"
-    assert "yacht" not in notes("en-GB", "patch")
+    assert "sierra" not in notes("en-GB", "patch")
     assert set(FILES["patch"][1]("en-GB")["reasons"].values()) == {"unclassified"}
 
 
 def test_an_en_gb_wikipron_inflection_keeps_its_own_gap():
-    # move is in the spec's word_exceptions, so it has no entry, and Britfone
-    # gives moves.
-    assert file_entries("en-GB", "patch")["moves"] == "ˈmuːvz"
-    assert "move" not in all_entries("en-GB")
+    # dove is in the spec's word_exceptions, so it has no entry, and WikiPron
+    # gives doves.
+    assert file_entries("en-GB", "patch")["doves"] == "dʌvz"
+    assert "dove" not in all_entries("en-GB")
     assert set(notes("en-GB", "patch").values()) == {"lead: en-GB inflection morphology",
                                                     "lead: en-GB spelling rules not audited"}
 

@@ -186,9 +186,9 @@ reading of the singular and [s].
 | pt-BR | the stem vowel of a pt-BR preterite or imperfect form | 7 |
 | pt-BR | the ⟨s⟩ of the prefix trans- before a vowel is [z] | 1 |
 | pt-BR | an English loan spelling (sexy) | 1 |
-| en-GB | en-GB spelling rules not audited | 10,856 |
-| en-GB | en-GB inflection morphology | 123 |
-| en-US | en-US spelling rules not audited | 84,449 |
+| en-GB | en-GB spelling rules not audited | 4,805 |
+| en-GB | en-GB inflection morphology | 101 |
+| en-US | en-US spelling rules not audited | 66,565 |
 
 The [pt-BR](languages/pt-BR.md), [en-GB](languages/en-GB.md) and [en-US](languages/en-US.md) pages give the detail.
 
