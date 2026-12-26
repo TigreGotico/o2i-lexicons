@@ -80,14 +80,14 @@ Each other row is a patch. Its gap names a section of [rule leads](../leads.md).
 
 ## Effect
 
-Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so both scores with the lexicon depend on it. The score of the rules does not. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
+Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so the scores with the lexicon depend on it. The score of the rules does not. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
 
-| Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
+| Engine | Stressed syllable right | Same sounds |
 | :--- | ---: | ---: |
-| rules | 82.8 % (289 of 349) | 33.3 % (20 of 60) |
-| rules, exceptions and patches | 93.7 % (327 of 349) | 96.7 % (58 of 60) |
+| rules | 94.6 % (330 of 349) | 48.4 % (251 of 519) |
+| rules, exceptions and patches | 94.6 % (330 of 349) | 49.5 % (257 of 519) |
 
-The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.3 % on all words. These numbers come from a sample that was drawn one time. The sample and its script are not in the repository.
+The lexicon has 16 of the 519 words. The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation. The scores are for orthography2ipa 11.4.0a2. The sample and its script are not in the repository.
 
 ## Build
 

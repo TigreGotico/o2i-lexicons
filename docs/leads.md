@@ -152,7 +152,7 @@ Each nl-NL patch holds the INT reading of a word, checked as [nl-NL](languages/n
 
 ### nl-NL stress
 
-These patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
+These patches differ from the rules in the stressed syllable only, as waarbij [ˈʋaːɹbɛi] for the rules [ʋaːɹˈbɛi].
 
 ### nl-NL stress and vowels
 
