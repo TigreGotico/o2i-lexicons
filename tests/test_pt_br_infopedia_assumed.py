@@ -22,6 +22,8 @@ CONFLICTS = SOURCES / "infopedia_assumed_conflicts.tsv"
 CLASSES = SOURCES / "infopedia_assumed_classes.tsv"
 SAMPLE = SOURCES / "infopedia_assumed_sample.tsv"
 SOURCE = "Infopédia pt-PT reading, assumed for pt-BR"
+#: The rows of the run that left the file because the rules read them.
+N_READ_BY_RULES = 16
 USER_SENTENCE = ("if only find a citation to a pt lect, it may still be reasonable to assume it for the others "
                  "unless something contradicts it")
 # The rows that the review of the first version asked to remove, and the single rows named with them.
@@ -95,7 +97,9 @@ def test_a_native_spelling_has_no_loan_letters_and_no_final_consonant_but_lmnrsz
     ("guelfo", "ɡwɛwfu", "mismatch"),         # a w that the rules do not write
 ])
 def test_the_whole_reading_of_wikipron_is_compared_after_the_notation_folds(word, wikipron, verdict):
-    assert pia.compare(pia.assumed_reading(word), wikipron) == verdict
+    # a word that the rules read open has no assumed reading; its row reading is the rules reading
+    rules = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
+    assert pia.compare(pia.assumed_reading(word) or rules.transcribe(word), wikipron) == verdict
 
 
 def test_the_folds_keep_the_consonants_and_the_number_of_vowels():
@@ -188,8 +192,9 @@ def test_a_word_that_a_brazilian_source_reads_close_is_in_the_conflict_file_and_
 
 def test_the_counts_file_follows_the_rows_and_the_ruling():
     counts = {line[0]: int(line[1]) for line in tsv(SOURCES / "infopedia_assumed_counts.tsv")}
-    assert counts[pia.STEPS[7]] == len(rows())
-    assert counts["wikipron agrees"] + counts["no wikipron entry"] == len(rows())
+    # the counts are those of the run of the generator; a row leaves the file when the rules read it
+    assert counts[pia.STEPS[7]] == len(rows()) + N_READ_BY_RULES
+    assert counts["wikipron agrees"] + counts["no wikipron entry"] == len(rows()) + N_READ_BY_RULES
     steps = [counts[s] for s in pia.STEPS[:7]]
     assert steps == sorted(steps, reverse=True)
     agree, conflict = (counts[f"covered words that {w}, before the class step"] for w in ("agree", "conflict"))
@@ -210,28 +215,28 @@ def test_the_build_merges_the_class_with_its_own_source_and_citation():
     lexicon = o2i.packaged_lexicon("pt-BR")
     first = dict(list(found.items())[:5])
     assert {w: lexicon.get(w) for w in first} == first
-    assert {w: lexicon.get(w) for w in ("peça", "senhora")} == {"peça": "ˈpɛsɐ", "senhora": "sẽˈɲɔɾɐ"}
+    assert {w: lexicon.get(w) for w in ("carioca", "voga")} == {"carioca": "kaɾiˈɔkɐ", "voga": "ˈvɔɡɐ"}
 
 
 def test_a_cited_row_beats_an_assumed_row(tmp_path):
     """A word that another row holds, or the patch file, keeps its row, and the sidecar counts the assumption as superseded."""
     path = tmp_path / "infopedia_assumed.tsv"
-    path.write_text(f"word\tipa\tsource\nherege\teˈɾɛʒi\t{SOURCE}\nmorna\tˈmɔɾnɐ\t{SOURCE}\ngode\tˈɡɔd͡ʒi\t{SOURCE}\n",
+    path.write_text(f"word\tipa\tsource\nbitola\tbiˈtɔlɐ\t{SOURCE}\ncachola\tkaˈʃɔlɐ\t{SOURCE}\ngode\tˈɡɔd͡ʒi\t{SOURCE}\n",
                     encoding="utf-8")
-    entries = {"herege": "eˈɾeʒi"}   # a Brazilian source gives the close vowel
+    entries = {"bitola": "biˈtolɐ"}   # a Brazilian source gives the close vowel
     meta = {"citations": {}, "reasons": {}}
     bl.merge_assumed(entries, meta, path, frozenset({"gode"}))
-    assert entries == {"herege": "eˈɾeʒi", "morna": "ˈmɔɾnɐ"}
+    assert entries == {"bitola": "biˈtolɐ", "cachola": "kaˈʃɔlɐ"}
     assert meta["infopedia_assumed_rows"]["superseded"] == 2 and meta["infopedia_assumed_rows"]["count"] == 1
-    assert list(meta["citations"]) == ["morna"]
+    assert list(meta["citations"]) == ["cachola"]
     bl.without_assumed(entries, meta)
-    assert entries == {"herege": "eˈɾeʒi"} and "infopedia_assumed_rows" not in meta and meta["citations"] == {}
+    assert entries == {"bitola": "biˈtolɐ"} and "infopedia_assumed_rows" not in meta and meta["citations"] == {}
 
 
 @pytest.mark.parametrize("row", [
-    f"pote\tˈpot͡ʃi\t{SOURCE}",                # the rules reading
-    f"pote\tˈpɔt͡ʃi\tInfopédia pt-PT reading",   # another source
-    f"pote\tˈpɔt͡ʃe\t{SOURCE}",                # not the rules reading with one vowel open
+    f"chote\tˈʃot͡ʃi\t{SOURCE}",                # the rules reading
+    f"chote\tˈʃɔt͡ʃi\tInfopédia pt-PT reading",   # another source
+    f"chote\tˈʃɔt͡ʃe\t{SOURCE}",                # not the rules reading with one vowel open
 ])
 def test_the_reader_refuses_a_row_that_is_not_the_open_rules_reading(tmp_path, row):
     path = tmp_path / "infopedia_assumed.tsv"
@@ -253,10 +258,10 @@ def test_a_sister_word_that_is_a_conflict_or_reads_close_removes_the_row():
     assert [c["word"] for c in found if not c["drop"]] == []
     assert ("baitolo", "sister", "baitola: conflict") in conflict and ("baitola", "WikiPron", "bajtola") in conflict
     # the sister is no Infopédia headword: a Brazilian reading with the close vowel is enough
-    found, conflict, _ = words({"gola": ["ˈɡɔlɐ"]}, wikipron={"golo": ["ɡolu"]})
-    assert found == [] and [(c[0], c[1]) for c in conflict] == [("gola", "sister")]
-    found, conflict, _ = words({"gola": ["ˈɡɔlɐ"]}, wikipron={"golo": ["ɡɔlu"]})
-    assert [c["word"] for c in found] == ["gola"] and conflict == []
+    found, conflict, _ = words({"rola": ["ˈʁɔlɐ"]}, wikipron={"rolo": ["ʁolu"]})
+    assert found == [] and [(c[0], c[1]) for c in conflict] == [("rola", "sister")]
+    found, conflict, _ = words({"rola": ["ˈʁɔlɐ"]}, wikipron={"rolo": ["ʁɔlu"]})
+    assert [c["word"] for c in found] == ["rola"] and conflict == []
 
 
 def test_a_regional_row_with_another_height_or_another_stress_removes_the_row():
@@ -278,29 +283,29 @@ def test_a_word_that_only_its_accented_spelling_has_in_a_brazilian_source_has_no
 
 
 def test_the_generator_makes_a_candidate_from_an_open_infopedia_reading():
-    found, conflict, counts = words({"pote": ["ˈpɔtɨ"]})
-    assert [(c["word"], c["ipa"], c["class"], c["covered"]) for c in found] == [("pote", "ˈpɔt͡ʃi", "ote", False)]
+    found, conflict, counts = words({"chote": ["ˈʃɔtɨ"]})
+    assert [(c["word"], c["ipa"], c["class"], c["covered"]) for c in found] == [("chote", "ˈʃɔt͡ʃi", "ote", False)]
     assert conflict == [] and counts[pia.STEPS[6]] == 1
 
 
 @pytest.mark.parametrize("name, kwargs", [
-    ("NILC", {"nilc": {"pote": ["ˈpo.te"]}}),
-    ("Michaelis", {"michaelis": {"pote": ["ˈpoti"]}}),
-    ("pt.wiktionary", {"wiktionary": {"pote": ["ˈpot͡ʃi"]}}),
-    ("WikiPron", {"wikipron": {"pote": ["pot͡ʃi"]}}),
-    ("WikiPron both heights", {"wikipron": {"pote": ["pɔt͡ʃi", "pot͡ʃi"]}}),
-    ("WikiPron whole reading", {"wikipron": {"pote": ["pɔtɐs", "pɔta"]}}),
+    ("NILC", {"nilc": {"chote": ["ˈʃo.te"]}}),
+    ("Michaelis", {"michaelis": {"chote": ["ˈʃoti"]}}),
+    ("pt.wiktionary", {"wiktionary": {"chote": ["ˈʃot͡ʃi"]}}),
+    ("WikiPron", {"wikipron": {"chote": ["ʃot͡ʃi"]}}),
+    ("WikiPron both heights", {"wikipron": {"chote": ["ʃɔt͡ʃi", "ʃot͡ʃi"]}}),
+    ("WikiPron whole reading", {"wikipron": {"chote": ["ʃɔtɐs", "ʃɔta"]}}),
 ])
 def test_a_brazilian_source_that_contradicts_the_row_removes_it_and_lists_the_word(name, kwargs):
-    found, conflict, counts = words({"pote": ["ˈpɔtɨ"]}, **kwargs)
+    found, conflict, counts = words({"chote": ["ˈʃɔtɨ"]}, **kwargs)
     assert [(c["word"], c["agrees"], c["drop"]) for c in found] == (
-        [("pote", False, True)] if name.startswith("WikiPron") else [])
-    assert [(c[0], c[1]) for c in conflict] == [("pote", name)]
+        [("chote", False, True)] if name.startswith("WikiPron") else [])
+    assert [(c[0], c[1]) for c in conflict] == [("chote", name)]
 
 
 def test_wikipron_agrees_when_a_reading_has_the_same_consonants_vowels_and_open_stressed_vowel():
-    found, conflict, _ = words({"pote": ["ˈpɔtɨ"]}, wikipron={"pote": ["pɔte", "pɔt͡ʃi"]})
-    assert [(c["word"], c["covered"], c["agrees"], c["drop"]) for c in found] == [("pote", True, True, False)]
+    found, conflict, _ = words({"chote": ["ˈʃɔtɨ"]}, wikipron={"chote": ["ʃɔte", "ʃɔt͡ʃi"]})
+    assert [(c["word"], c["covered"], c["agrees"], c["drop"]) for c in found] == [("chote", True, True, False)]
     assert conflict == []
 
 
@@ -308,10 +313,10 @@ def test_wikipron_agrees_when_a_reading_has_the_same_consonants_vowels_and_open_
     ("an accent", {}, {"pó": ["ˈpɔ"]}),
     ("a nasal consonant", {}, {"tema": ["ˈtɛmɐ"]}),
     ("a form in -emos", {}, {"sopremos": ["suˈprɛmuʃ"]}),
-    ("another height", {}, {"pote": ["ˈpɔtɨ", "ˈpotɨ"]}),
-    ("the bifonia list", {"bifonia": frozenset({"pote"})}, {"pote": ["ˈpɔtɨ"]}),
-    ("two VOLP entries", {"volp": {"pote": 2}}, {"pote": ["ˈpɔtɨ"]}),
-    ("a file that holds the word", {"held": frozenset({"pote"})}, {"pote": ["ˈpɔtɨ"]}),
+    ("another height", {}, {"chote": ["ˈʃɔtɨ", "ˈʃotɨ"]}),
+    ("the bifonia list", {"bifonia": frozenset({"chote"})}, {"chote": ["ˈʃɔtɨ"]}),
+    ("two VOLP entries", {"volp": {"chote": 2}}, {"chote": ["ˈʃɔtɨ"]}),
+    ("a file that holds the word", {"held": frozenset({"chote"})}, {"chote": ["ˈʃɔtɨ"]}),
     ("the rules read it open", {}, {"fé": ["ˈfɛ"]}),
     ("a loan spelling", {}, {"job": ["ˈʒɔb"]}),
 ])

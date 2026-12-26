@@ -54,36 +54,31 @@ The exception file also holds rows for words whose stressed ⟨e⟩ or ⟨o⟩ h
 4. The word is not a homograph: it is not in the bifonia list, and VOLP lists no other word of the same spelling with a mark.
 5. The rules do not already read the word open, and the word is not in the exception file.
 
-An inflected form has no Michaelis entry, because Michaelis lists headwords. Such a form, for example pode, quero, novos or olhos, gets a row when all of these hold:
+An inflected form has no Michaelis entry, because Michaelis lists headwords. Such a form gets a row when all of these hold:
 
 1. Every Brazil reading of its en.wiktionary entry prints the open vowel. The row names the revision of the page.
 2. The NILC file prints the open vowel too.
 3. Tests 4 and 5 of the list above hold.
 
-A headword that the NILC file and pt.wiktionary lack, such as correto, direto, dialeto and trajeto, gets a row with the source `Michaelis, en.wiktionary revision <number>` when all of these hold:
+A headword that the NILC file and pt.wiktionary lack, such as abjeto, bisneto and calote, gets a row with the source `Michaelis, en.wiktionary revision <number>` when all of these hold:
 
 1. Michaelis gives the open vowel.
 2. Every Brazil reading of its en.wiktionary entry prints the open vowel. The row names the revision of the page.
 3. Tests 3, 4 and 5 of the first list hold.
 
-A headword with no NILC line and no pt.wiktionary line, for example senhora, meteoro, delta, estresse and pote, gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. NILC prints both heights for senhora and embora. The rows follow the ruling of the maintainer, who accepts the Michaelis reading and the en.wiktionary Brazil lines against that NILC line. The row of senhora also names Aulete Digital (Rio), which prints «(se.nho.ra)[ó]». A headword with no NILC line, no pt.wiktionary line and no Michaelis line, and with a Brazil line in en.wiktionary that prints the open vowel, gets a row when a source that does not come from en.wiktionary prints it too. WikiPron pt-BR copies the en.wiktionary lines, so it does not count for this rule. Morna is such a headword. The en.wiktionary revision of morna is 93358383, and its Brazil lines print [ˈmɔʁ.nɐ]. The revision of Diego is 94588628, and its Brazil line prints «/d͡ʒiˈɛ.ɡu/», an explicit open é of the editor. The second source of morna is Aulete Digital (the entry morno prints «[Fem.: ó.Pl.: ó.]»), and WikiPron pt-BR prints `morna m ɔ ɾ n ɐ`. Diego is one named exception: it is a proper name, which the dictionaries do not list, so it has no second source. Its row stands on the en.wiktionary revision alone, because the editor of that revision wrote the open é into the respelling (`{{pt-IPA|[e:é]}}`), and no saved source prints another height. WikiPron pt-BR prints `Diego d͡ʒ i ɛ ɡ u`, which is a copy of that line. This rule admits no other word on en.wiktionary alone. Priberam, a European dictionary, prints «Feminino: morna |mó|. Plural: mornos |mó|.», and it is support only.
+A headword with no NILC line and no pt.wiktionary line gets a row in the same way: Michaelis gives the open vowel, and every Brazil reading of its en.wiktionary entry prints it. The row names the revision of the page. A headword with no NILC line, no pt.wiktionary line and no Michaelis line, and with a Brazil line in en.wiktionary that prints the open vowel, gets a row when a source that does not come from en.wiktionary prints it too. WikiPron pt-BR copies the en.wiktionary lines, so it does not count for this rule.
 
-A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets a row when a Brazilian dictionary (Aulete Digital, Michaelis) prints the open vowel and no saved source prints another height. Enquete and mornos are such headwords, and ceratose has no such source and no row.
+A headword with no Brazil line in en.wiktionary and no NILC or pt.wiktionary line gets a row when a Brazilian dictionary (Aulete Digital, Michaelis) prints the open vowel and no saved source prints another height. Mornos is such a headword.
 
 | Word | Reading | Source |
 | :--- | :--- | :--- |
-| morna | [ˈmɔɾnɐ] | en.wiktionary, WikiPron pt-BR and Aulete Digital, as above. The masculine morno keeps the close [o] and has no row. |
 | mornos | [ˈmɔɾnus] | Aulete Digital, entry morno: «(mor.no)[ô]» and «[Pl.: ó.]». |
 | mornas | [ˈmɔɾnɐs] | The regular plural of morna. |
-| enquete | [ĩˈkɛt͡ʃi] | Aulete Digital: «enquete (en.que.te)[é] sf.1. Pesquisa de opinião». Michaelis prints [ẽˈkɛti]. |
 | enquetes | [ĩˈkɛt͡ʃis] | The regular plural of enquete. |
-| diego | [d͡ʒiˈɛɡu] | en.wiktionary revision 94588628 alone, the named exception above. |
 
-The noun morna, the music of Cape Verde, has one reading on record, the open one. The key of a proper name is its lower-case spelling, and the engine looks a word up in lower case, so the row of diego reads for Diego. A proper noun has no plural row, and a plural has no plural row: `sources/pt-BR/form_base_overrides.tsv` marks diego and mornos with `-`. A noun that is also a verb form has a row when the verb form has the same height and a source: peça is also the present subjunctive of pedir, which has the open [ɛ] in peço and peça (WikiPron pt-BR; Cunha & Cintra p. 404 for the stem of the subjunctive and p. 434 for pedir).
+The key of a proper name is its lower-case spelling, and the engine looks a word up in lower case. A proper noun has no plural row, and a plural has no plural row: `sources/pt-BR/form_base_overrides.tsv` marks a proper name and mornos with `-`.
 
-The rows of a metaphony form cite Cunha & Cintra. Pages 197-198 list the nouns whose plural has the open vowel (esforço), and p. 267 lists the adjectives whose feminine has it (disposto, disposta). The source of a word that the pages do not print names the word that it follows and ends with `partial`: compostos follows posto and imposto, and exposta follows disposta.
-
-A rhizotonic present form of a verb of the first conjugation gets a row with the source `rhizotonic form of <verb>; Cunha & Cintra p. 431`, such as injete, afeta, objetas and coleta. Cunha & Cintra give the stem vowel of these forms as open in Brazil: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429), and «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical» (p. 431, Observações 1). The page gives three exceptions: the vowel is in the diphthong ⟨ei⟩ (cheiro), a nasal consonant follows it (remo), or a palatal consonant follows it (fecho, desejo). The verb chegar and its derivatives keep the close vowel (p. 431, Observações 2). The file reader accepts such a row only when all of these hold:
+A rhizotonic present form of a verb of the first conjugation gets a row with the source `rhizotonic form of <verb>; Cunha & Cintra p. 431`, such as injetes, afeta, objetas and coletam. Cunha & Cintra give the stem vowel of these forms as open in Brazil: «contrapõem-se levo, levas, leva e levam, com e semiaberto [ɛ]» (p. 429), and «Seguem o modelo de levar os verbos da 1.ª conjugação que têm e gráfico no radical» (p. 431, Observações 1). The page gives three exceptions: the vowel is in the diphthong ⟨ei⟩ (cheiro), a nasal consonant follows it (remo), or a palatal consonant follows it (fecho, desejo). The verb chegar and its derivatives keep the close vowel (p. 431, Observações 2). The file reader accepts such a row only when all of these hold:
 
 1. The verb ends in ⟨ar⟩, and the last vowel of its stem is a written ⟨e⟩ with only consonants after it.
 2. The consonant after that ⟨e⟩ is not ⟨m⟩, ⟨n⟩, ⟨ch⟩, ⟨lh⟩, ⟨j⟩ or ⟨x⟩, the stem does not end in ⟨c⟩, ⟨ç⟩ or ⟨g⟩, and the verb is not chegar or a derivative of it.
@@ -96,7 +91,7 @@ A form that is also a noun or an adjective with the close vowel gets no row: col
 
 Every open row has its regular plural, and every open masculine adjective in -o has its feminine and the plural of its feminine. The open vowel of a singular stays open in the plural, and the open vowel of a masculine stays open in its feminine. A form of a close masculine gets no row: espessa, the feminine of espesso, has none. `scripts/pt_br_open_forms.py` writes these rows into `sources/pt-BR/open_vowels.tsv`. The source of a plural is `regular plural of <word>`, and the source of a feminine is `feminine of <word>`. The reading is the rules reading of the form with the stressed vowel of the open row.
 
-The base of a form is an open row of `open_vowels.tsv`, or an open row of the exception file that no input file made (foto, rocha, atleta, maior, nessa). The plural of a word in -a, -e or -o takes s, and the plural of a word in -r or -z takes es. A plural or a feminine needs a singular that is a noun or an adjective. When a pt-BR row of the unified lexicon gives a part of speech for the word and none is a noun, an adjective or a pronoun, the word has no form row, whatever NILC tags: perto is an adverb, so pertos has no row. `sources/pt-BR/form_base_overrides.tsv` (word, parts, source) comes first. It names a word class that a dictionary gives and the unified lexicon lacks. The unified lexicon tags exceto only as a preposition, and Aulete Digital lists it as a little-used adjective («adj. excetuado») and as a noun of law («s. m. (jur.)»), so exceto is a base and excetos has its row. The entry of Aulete marks the stressed vowel as open («exceto (ex.ce.to)[é]»), which is a second source of the vowel. When no pt-BR row gives a part of speech, the NILC tags and the Michaelis headword test decide. A word has no form row either when it is a proper noun, an adverb or a numeral with no noun reading, a verb form that Michaelis does not list as a headword, or a word with an irregular plural (qualquer). The feminine comes from the NILC line of the feminine, or from a Brazilian row of the masculine that the unified lexicon tags as an adjective. `sources/pt-BR/form_bases.tsv` holds the part of speech and the feminine of each base. `sources/pt-BR/form_homographs.tsv` holds each form that a Brazilian dictionary reads close.
+The base of a form is an open row of `open_vowels.tsv`, an open row of the exception file that no input file made, or a word of `sources/pt-BR/form_bases.tsv` that the rules read open (foto, rocha, atleta, maior, nessa). A word that the rules read open has no row of its own. The plural of a word in -a, -e or -o takes s, and the plural of a word in -r or -z takes es. A plural or a feminine needs a singular that is a noun or an adjective. When a pt-BR row of the unified lexicon gives a part of speech for the word and none is a noun, an adjective or a pronoun, the word has no form row, whatever NILC tags: perto is an adverb, so pertos has no row. `sources/pt-BR/form_base_overrides.tsv` (word, parts, source) comes first. It names a word class that a dictionary gives and the unified lexicon lacks. The unified lexicon tags exceto only as a preposition, and Aulete Digital lists it as a little-used adjective («adj. excetuado») and as a noun of law («s. m. (jur.)»), so exceto is a base and excetos has its row. The entry of Aulete marks the stressed vowel as open («exceto (ex.ce.to)[é]»), which is a second source of the vowel. When no pt-BR row gives a part of speech, the NILC tags and the Michaelis headword test decide. A word has no form row either when it is a proper noun, an adverb or a numeral with no noun reading, a verb form that Michaelis does not list as a headword, or a word with an irregular plural (qualquer). The feminine comes from the NILC line of the feminine, or from a Brazilian row of the masculine that the unified lexicon tags as an adjective. `sources/pt-BR/form_bases.tsv` holds the part of speech and the feminine of each base. `sources/pt-BR/form_homographs.tsv` holds each form that a Brazilian dictionary reads close.
 
 A form that the homograph guard refuses gets no row: the guard refuses retas as a verb form with another height (infinitive reter). A form that a pt-BR file holds already keeps that row. A shipped row that the guard refuses stays: it is on `sources/homograph_rows_shipped.txt`. The file reader (`bl.read_open_vowels`) accepts a form row only when `pt_br_open_forms.forms_of` makes it from its open row.
 
@@ -110,7 +105,7 @@ The reading is the rules output with only the stressed vowel set to the agreed h
 
 ## Verb-form rows
 
-The exception file also holds one row for each stem-stressed present form of a verb whose stressed stem vowel is open. The rules read such a vowel close, so a form such as pesam needs a row. The rows live in `sources/pt-BR/verb_forms.tsv`, one row per word with the word, the reading, the source and the verbs. The build merges that file into the exception file after the open-vowel rows (`--verb-forms`). `scripts/pt_br_verb_forms.py` makes the file from the verb list `sources/pt-BR/verb_infinitives.txt` (the pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, in the dataset revision that its header names). The source of a row reads `stem-stressed form of <verb>: Cunha & Cintra pp. <pages>; rule pending in orthography2ipa`, and `scripts/prune_check.py` removes the row when the rules read the word right.
+The exception file also holds one row for each stem-stressed present form of a verb whose stressed stem vowel is open. The rules read such a vowel close, so a form such as pesam needs a row. A form that the rules read open needs no row, and the file holds none, as for peço and pede. The rows live in `sources/pt-BR/verb_forms.tsv`, one row per word with the word, the reading, the source and the verbs. The build merges that file into the exception file after the open-vowel rows (`--verb-forms`). `scripts/pt_br_verb_forms.py` makes the file from the verb list `sources/pt-BR/verb_infinitives.txt` (the pt-BR Michaelis headwords in -ar, -er and -ir that a row of any region tags VERB, in the dataset revision that its header names). The source of a row reads `stem-stressed form of <verb>: Cunha & Cintra pp. <pages>; rule pending in orthography2ipa`, and `scripts/prune_check.py` removes the row when the rules read the word right.
 
 Cunha & Cintra (Nova Gramática do Português Contemporâneo) give the height of the stem vowel by conjugation:
 
@@ -142,7 +137,7 @@ A form has a row only when `verb_form_height` gives `open` for every verb of the
 
 ## Strong-preterite rows
 
-The exception file also holds one row for each form of a strong preterite stem that has an open stressed ⟨e⟩. The rules read such a vowel close, so a form such as pudesse needs a row. The rows live in `sources/pt-BR/strong_preterite.tsv`, one row per word with the word, the reading, the source and the verbs. `scripts/strong_preterite_rows.py` makes the file. The build merges it after the verb-form rows (`--strong-preterite`).
+The exception file also holds one row for each form of a strong preterite stem that has an open stressed ⟨e⟩. The rules read such a vowel close in a form such as mantiveram, so that form needs a row. The rows live in `sources/pt-BR/strong_preterite.tsv`, one row per word with the word, the reading, the source and the verbs. `scripts/strong_preterite_rows.py` makes the file. The build merges it after the verb-form rows (`--strong-preterite`).
 
 The stems are fiz-, tiv-, estiv-, pud-, pus-, quis-, soub-, coub-, troux-, diss-, houv-, vi-, d- and the stems of the compounds of these verbs (manter, conter, obter, propor, compor, refazer, satisfazer, intervir, convir, provir). The compounds come from `sources/pt-BR/verb_infinitives.txt`, except the compounds of pôr, which the script lists, because that file holds only verbs in -ar, -er and -ir. The verb ver and its compounds are not in this class. The endings are -eram, -este, -estes, -era, -eras, -esse, -esses, -essem, -erem, -ermos, -eres and -er.
 
@@ -187,7 +182,7 @@ Numbers of the last run of `scripts/pt_br_infopedia_assumed.py`:
 
 - The covered words that pass tests 1 to 7: 755 agree and 101 conflict, 88.2 percent agreement.
 - After the cut of 2 classes (127 candidates): 713 agree and 85 conflict, 89.3 percent. This is below 95 percent, so only the classes that reach 95 percent ship.
-- Shipped: 2 classes, 344 rows. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
+- Shipped: 2 classes, 344 rows. The rules read 16 of these words with the open vowel, so those words have no row, and the file holds 328 rows. The counts that follow are for the 344. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
 - The checks beyond the word itself refuse 42 candidates as a sister word, 45 for a regional row and 4 for the Brazilian spelling.
 
 What the numbers say about the error of the rows:
@@ -241,9 +236,9 @@ WikiPron mines the same Wiktionary pages, so a WikiPron pt-BR score is not indep
 | Kind | Classes |
 | :--- | :--- |
 | Exception | the height of a stressed mid vowel, and the value of ⟨x⟩ |
-| Patch | the stem vowel of a verb form that the NILC file tags only as a verb, the ⟨s⟩ of trans- before a vowel, and a loan spelled outside the native system (the loanword rows included) |
+| Patch | a loan spelled outside the native system (the loanword rows included) |
 
-The stem vowel of a rhizotonic present form follows the model verbs of Cunha & Cintra (*Nova Gramática do Português Contemporâneo*, pp. 429-433), so a rule can read it. The sidecars give the exact citation or gap of each word.
+The sidecars give the exact citation or gap of each word.
 
 ## Known limits
 

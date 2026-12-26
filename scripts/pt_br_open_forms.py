@@ -54,9 +54,17 @@ def is_generated(source: str) -> bool:
     return source.startswith((PLURAL, FEMININE))
 
 
+def rules_base(word: str) -> str | None:
+    """The rules reading of *word* when it has the open stressed vowel, or ``None``. Such a word needs no row,
+    and its plural and feminine still start from it."""
+    reading = orows.rules_engine(CODE).transcribe(word)
+    return reading if orows.height(reading) == "open" else None
+
+
 def base_rows() -> dict[str, str]:
     """``{word: reading}`` of each open row that a plural or a feminine may start from: the hand rows of
-    ``open_vowels.tsv`` and the other open rows of the exception file that no input file made.
+    ``open_vowels.tsv``, the other open rows of the exception file that no input file made, and each word of
+    ``form_bases.tsv`` that the rules read open.
 
     A form row is not a base, and a plural of a plural is not made. A feminine row is a base of its plural.
     """
@@ -67,6 +75,9 @@ def base_rows() -> dict[str, str]:
     for word, ipa in exceptions.items():
         if word not in merged and orows.height(ipa) == "open":
             rows[word] = ipa
+    for word, _, _ in orows.read_rows(BASES):
+        if word not in rows and (reading := rules_base(word)):
+            rows[word] = reading
     return dict(sorted(rows.items()))
 
 

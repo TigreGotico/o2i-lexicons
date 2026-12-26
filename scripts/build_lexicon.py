@@ -753,8 +753,9 @@ OPEN_VOWEL_RULE = ('a non-Portal source gives positive evidence of the open vowe
                    'and no non-Portal source disagrees; Michaelis alone never supplies a row; an inflected '
                    'form, which Michaelis does not list, has the open vowel in every Brazil reading of its '
                    'en.wiktionary entry and in NILC; a row whose source is "regular plural of <word>" is '
-                   'the regular plural of an open row with the reading of the rules and the open vowel of that row, '
-                   'and "feminine of <word>" is the feminine in -a of an open adjective in -o; a row whose source is '
+                   'the regular plural of an open row, or of a word that the rules read open, with the reading of the '
+                   'rules and the open vowel of that word, and "feminine of <word>" is the feminine in -a of such '
+                   'an adjective in -o; a row whose source is '
                    '"rhizotonic form of <verb>; Cunha & Cintra p. 431" is a rhizotonic present form of a '
                    'first-conjugation verb with a written e in the stem, which the grammar gives as [ɛ]; '
                    'a headword that NILC and pt.wiktionary lack gets a row when Michaelis gives the open vowel '
@@ -834,7 +835,7 @@ def read_open_vowels(path: Path, base: dict[str, str] | None = None) -> dict[str
 
     A row with the source ``regular plural of <word>`` or ``feminine of <word>`` is a form of an open row
     (``pt_br_open_forms.forms_of``). That row is in the file, or it is a row of *base*, the entries of the
-    exception file, which holds the open rows of NILC. A row with the source
+    exception file, which holds the open rows of NILC, or the rules read the word open (``pof.rules_base``). A row with the source
     ``rhizotonic form of <verb>; Cunha & Cintra p. 431`` passes ``is_rhizotonic_row``.
     """
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:]]
@@ -849,7 +850,7 @@ def read_open_vowels(path: Path, base: dict[str, str] | None = None) -> dict[str
         if sources.startswith((OPEN_VOWEL_PLURAL, OPEN_VOWEL_FEMININE)):
             singular = sources.removeprefix(OPEN_VOWEL_PLURAL).removeprefix(OPEN_VOWEL_FEMININE)
             own = by_word.get(singular)
-            singular_ipa = own[0] if own else base.get(singular)
+            singular_ipa = own[0] if own else base.get(singular) or pof.rules_base(singular)
             made = [] if singular_ipa is None or (own and own[1].startswith(OPEN_VOWEL_PLURAL)) \
                 else pof.forms_of(singular, singular_ipa, singular[:-1] + "a" if singular.endswith("o") else "")
             if (word, ipa, sources) not in made:
