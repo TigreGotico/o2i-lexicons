@@ -186,14 +186,13 @@ def test_the_pt_br_lexicon_holds_the_lexical_classes():
     # Expected readings: Barbosa & Albano 2004 for sete, and the standard
     # dictionaries for the rest. Each word is outside what the spelling shows.
     entries = all_entries("pt-BR")
-    assert entries["foto"] == "ˈfɔtu"
     assert entries["tórax"] == "ˈtɔɾaks"
 
 
 def test_a_wiktionary_reading_is_named_in_the_sidecar():
     for kind, (_, meta_of) in FILES.items():
         assert set(meta_of("pt-BR")["wiktionary_readings"]) <= file_entries("pt-BR", kind).keys()
-    assert "deboche" in o2i_lexicons.load_meta("pt-BR")["wiktionary_readings"]
+    assert "zoonose" in o2i_lexicons.load_meta("pt-BR")["wiktionary_readings"]
 
 
 def test_the_pt_br_entries_use_the_spec_symbols():
@@ -344,11 +343,27 @@ def test_the_pt_pt_lexicon_holds_no_demonstrative():
     assert pt_pt_entries().keys() & demonstratives == set()
 
 
+#: Readings of removed rows: the rules give each of them, so no file holds the word.
+RULES_READ = {
+    "pt-BR": {"foto": "ˈfɔtu", "melo": "ˈmɛlu", "deram": "ˈdɛɾɐ̃w̃"},
+    "pt-PT": {"ativo": "aˈtivu", "afetar": "ɐfɛˈtaɾ", "receção": "ʁɨsɛˈsɐ̃w̃", "respetivo": "ʁɨʃpɛˈtivu",
+              "etiqueta": "itiˈketɐ", "obeso": "ɔˈbezu", "aceso": "ɐˈsezu", "eca": "ˈɛkɐ",
+              "preta": "ˈpɾetɐ", "careta": "kɐˈɾetɐ"},
+}
+
+
+@pytest.mark.parametrize("code", RULES_READ)
+def test_a_word_that_the_rules_read_has_no_entry(code):
+    from orthography2ipa import G2P, Pipeline
+
+    rules = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+    assert {w: rules.transcribe_word(w) for w in RULES_READ[code]} == RULES_READ[code]
+    assert not RULES_READ[code].keys() & all_entries(code).keys()
+
+
 def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
     # The Infopédia rows, in the spec's symbols: orelhado orəˈʎadu, ebó eˈbɔ,
-    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ, ativo aˈtivu, afetar ɐfɛˈtar,
-    # receção ʀəsɛˈsɐ̃w̃, respetivo ʀəʃpɛˈtivu. Infopédia also holds afectar,
-    # recepção and respectivo, the spellings before AO90.
+    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
     expected = {
@@ -356,15 +371,11 @@ def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
         "ebó": ("eˈbɔ", "unstressed initial ⟨e⟩"),
         "golpada": ("ɡɔɫˈpadɐ", "unstressed vowel before a coda ⟨l⟩"),
         "adactilia": ("ɐdaktiˈliɐ", "unstressed vowel before a coda stop"),
-        "ativo": ("aˈtivu", "unreduced learned vowel"),
-        "afetar": ("ɐfɛˈtaɾ", "unreduced learned vowel"),
-        "receção": ("ʁɨsɛˈsɐ̃w̃", "unreduced learned vowel"),
-        "respetivo": ("ʁɨʃpɛˈtivu", "unreduced learned vowel"),
     }
     assert {w: (entries.get(w), classes.get(w, {}).get("class")) for w in expected} == expected
 
 
-def test_the_pt_pt_lexicon_holds_the_para_compounds_with_the_full_first_vowel():
+def test_the_para_compounds_read_with_the_full_first_vowel():
     # Infopédia gives paraquedas parɐˈkɛdɐʃ, paraquedismo parɐkəˈdiʒmu and
     # paraquedista parɐkəˈdiʃtɐ. The first ⟨a⟩ is the full vowel of the verb
     # para, where a prefix para- (paradoxo pɐrɐˈdɔksu) reduces it. pt.wiktionary
@@ -380,15 +391,7 @@ def test_the_pt_pt_lexicon_holds_the_para_compounds_with_the_full_first_vowel():
     assert expected["paraquedista"] == "paɾɐkɨˈdiʃtɐ"
     g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT")))
     assert {w: g2p.transcribe(w) for w in expected} == expected
-    assert {w: file_entries("pt-PT", "exception")[w] for w in expected} == expected
-
-
-def test_a_para_compound_entry_cites_infopedia_and_base_xv():
-    cited = notes("pt-PT", "exception")
-    for word in ("paraquedas", "paraquedismo", "paraquedista"):
-        assert cited[word].startswith(
-            f"Infopédia gives the reading (https://www.infopedia.pt/dicionarios/lingua-portuguesa/{word}). "
-            "AO90 Base XV 1.º Obs.")
+    assert not expected.keys() & all_entries("pt-PT").keys()
 
 
 def test_the_pt_pt_lexicon_holds_no_mesmo():
@@ -614,7 +617,6 @@ def test_the_pt_pt_kinds_follow_their_class():
     assert exceptions["orelhado"].startswith("Infopédia gives the reading. Mateus & d'Andrade 1998 p. 27")
     assert patches["eritroide"] == "docs/leads.md § word-initial e"
     assert patches["golpada"] == "docs/leads.md § coda l"
-    assert exceptions["ativo"] == "AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)"
 
 
 def test_the_coda_stop_rule_took_its_patches():
@@ -646,49 +648,12 @@ def test_the_oia_and_oico_rule_took_its_exceptions():
     assert {w: g2p.transcribe_word(w) for w in OIA_OICO} == OIA_OICO
 
 
-def test_a_pt_br_verb_form_is_a_patch():
-    # NILC tags melo melar.V:P1s only, a rhizotonic form of the levar model.
-    patches = notes("pt-BR", "patch")
-    assert patches["melo"].startswith("Cunha & Cintra pp. 429-433")
-    assert patches["deram"] == "lead: the stem vowel of a pt-BR preterite or imperfect form"
-    assert "foto" in notes("pt-BR", "exception")
-
-
-# Infopédia gives the open diphthong [ɔj] in each of these ⟨-oide⟩ words, and
-# orthography2ipa reads that ending as [ɔj] (PT_SUFFIX_OIDE_OPEN). The stressed
-# vowel is no longer what separates the entry from the rules, so the class
-# names only the part that still differs: the [ks] of ⟨x⟩, the [w] of ⟨gu⟩,
-# or the full initial ⟨e⟩ of a learned word.
-@pytest.mark.parametrize("word, cls", [
-    ("anguiloide", "⟨qu gu⟩ with [w]"),
-    ("axoide", "⟨x⟩ as [ks]"),
-    ("epicicloide", "unstressed initial ⟨e⟩"), ("epileptoide", "unstressed initial ⟨e⟩"),
-    ("eritroide", "unstressed initial ⟨e⟩"),
-])
-def test_an_oide_entry_has_no_stressed_vowel_class(word, cls):
-    assert "ɔj" in pt_pt_entries()[word]
-    assert lexical_classes("pt-PT")[word]["class"] == cls
-
-
-# AO90 Base I 2.º keeps ⟨k w y⟩ "c) Em siglas, símbolos e mesmo em palavras
-# adotadas como unidades de medida de curso internacional: ... kW-kilowatt".
-# It names no other loan of the lexicon and gives no reading. In Infopédia a
-# doubled consonant letter other than ⟨rr ss cc⟩ is one consonant in each of
-# 174 single words, and an initial ⟨s⟩ before a consonant is [s] in 65 of 67.
-def test_only_kilowatt_cites_ao90_base_i():
-    for code, source in (("pt-PT", "Infopédia"), ("pt-BR", "NILC")):
-        for word, citation in notes(code, "exception").items():
-            assert "Base I 2.º-3.º" not in citation, (code, word)
-    assert notes("pt-PT", "exception")["kilowatt"].startswith("AO90 Base I 2.º c)")
-
-
 # No source states that the reading of a loan is lexical (docs/kinds.md: "A
 # cited source must state that class"), so a loan is a patch. Its gap names the
 # English loan spelling, and ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ where the word has one.
 @pytest.mark.parametrize("code, word, mark", [
     ("pt-PT", "antidumping", " (final ⟨-ing⟩)"), ("pt-PT", "freelance", ""),
-    ("pt-PT", "jogging", " (final ⟨-ing⟩)"), ("pt-PT", "ketchup", " (⟨tch⟩)"),
-    ("pt-PT", "puzzle", " (⟨zz⟩)"), ("pt-PT", "rap", ""), ("pt-PT", "shorts", ""),
+    ("pt-PT", "jogging", " (final ⟨-ing⟩)"), ("pt-PT", "puzzle", " (⟨zz⟩)"), ("pt-PT", "rap", ""), ("pt-PT", "shorts", ""),
     ("pt-PT", "skinhead", ""), ("pt-PT", "timing", " (final ⟨-ing⟩)"),
     ("pt-PT", "windsurf", ""), ("pt-BR", "sexy", "")])
 def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
@@ -713,8 +678,8 @@ def test_a_loan_that_a_rule_reads_has_no_entry(word, reading):
 # read states the height of these endings, so each entry is a patch with the
 # family as its lead.
 @pytest.mark.parametrize("word, ending, value", [
-    ("etiqueta", "queta", "e"), ("obeso", "eso", "e"), ("aceso", "eso", "e"),
-    ("eca", "eca", "ɛ"), ("ose", "ose", "ɔ"),
+    ("arqueta", "queta", "e"), ("adeso", "eso", "e"), ("arrepeso", "eso", "e"),
+    ("ose", "ose", "ɔ"),
 ])
 def test_an_ending_family_entry_is_a_patch_with_its_lead(word, ending, value):
     assert word in file_entries("pt-PT", "patch")
@@ -725,7 +690,7 @@ def test_an_ending_family_entry_is_a_patch_with_its_lead(word, ending, value):
 
 # With the feminines of the 18 ⟨-reto⟩ adjectives that have [ɛ], ⟨-reta⟩ has
 # [e] in 47 of 64 Infopédia words, under 90%. ⟨gu⟩ + ⟨-eta⟩ has 9 words.
-@pytest.mark.parametrize("word", ["preta", "careta", "creta", "malagueta", "fugueta"])
+@pytest.mark.parametrize("word", ["creta", "malagueta", "fugueta"])
 def test_a_reta_or_gueta_entry_stays_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩"
@@ -795,8 +760,7 @@ def test_an_open_syllable_entry_with_the_page_value_is_a_patch(word):
 
 # AO90 Base III and Ciberdúvidas 4068: the spelling does not show the value of
 # ⟨x⟩. In these words it differs from the rules, with other differences beside it.
-@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axoide", "exfluxo",
-                                  "exoma"])
+@pytest.mark.parametrize("word", ["axoide", "exfluxo", "exoma"])
 def test_an_x_word_with_other_differences_is_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "AO90 Base III; Ciberdúvidas 4068"
@@ -833,7 +797,7 @@ def words_of_class(code, kind, reason):
 PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
     "patch": {"antidumping", "cowboy", "croissant", "feedback", "freelance", "hacker",
-              "hardware", "internet", "jogging", "ketchup", "laptop", "marketing",
+              "hardware", "jogging", "laptop", "marketing",
               "password", "puzzle", "rap", "shorts", "skinhead", "software",
               "stress", "timing", "windsurf", "workshop"},
 }
@@ -847,26 +811,25 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     other = {w for w, r in reasons("pt-PT", "exception").items()
              if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 1793 + 1773  # 1773: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
+    assert len(other) == 1502 + 1618  # 1618: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") == other
 
 
 def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
     assert set(reasons("pt-PT", "patch").values()) == {"unclassified", "loanword", "proper_noun"}
-    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 474
+    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 406
 
 
 def test_the_pt_br_names_and_loan():
-    # The NILC file tags each line of these words N+Pr: "teodoro,teodoro.N+Pr:",
-    # "humberto,humberto.N+Pr:".
-    assert words_of_class("pt-BR", "exception", "proper_noun") == {"humberto", "teodoro"}
+    # The NILC file tags each line of this word N+Pr: "teodoro,teodoro.N+Pr:".
+    assert words_of_class("pt-BR", "exception", "proper_noun") == {"teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
     assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
     sources = Path(__file__).resolve().parent.parent / "sources" / "pt-BR"
     rows = {name: len((sources / f"{name}.tsv").read_text(encoding="utf-8").splitlines()) - 1
             for name in ("open_vowels", "verb_forms", "strong_preterite", "infopedia_assumed")}
-    # 49: the rows that the build makes by itself; the others: one file of sources/pt-BR each
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 49 + sum(rows.values())
+    # 7: the rows that the build makes by itself; the others: one file of sources/pt-BR each
+    assert len(words_of_class("pt-BR", "exception", "irregular")) == 7 + sum(rows.values())
     for word in words_of_class("pt-BR", "exception", "irregular"):
         citation = notes("pt-BR", "exception")[word]
         assert ("Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation

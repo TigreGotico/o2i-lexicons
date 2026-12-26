@@ -23,9 +23,9 @@ The word starts with a learned first element under an unstressed ⟨e⟩ in an o
 | Initial vowel in the entry | Entries | Examples |
 | :--- | ---: | :--- |
 | [e] | 95 | epibolia, epicanto, epiciclo, epicureu |
-| [ɛ] | 27 | ecologia, ecológico, epiblasto, epicamente |
+| [ɛ] | 26 | ecologia, ecológico, epiblasto, ecologismo |
 
-The 122 entries need a rule that knows the learned elements and the value of each one.
+The 121 entries need a rule that knows the learned elements and the value of each one.
 
 ### coda l
 
@@ -42,13 +42,13 @@ The words in golp- keep the stressed [ɔ] of golpe, and the words in folclor- co
 
 ### learned words
 
-An unstressed vowel before a ⟨c⟩ or ⟨p⟩ that AO90 dropped (ativo from activo, afetar from afectar) is not a lead. The Nota Explicativa of AO90, 4.2 b), states that the mute consonant does not decide that vowel: open pretonic vowels stand with no mark (corar, padeiro), and the vowel of accionar and actual reduces beside the consonant. So the AO90 spelling does not show the vowel, and its entries are exceptions with the citation `AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)`. The files hold no patch with this gap. [pt-PT](languages/pt-PT.md) quotes the clause.
+An unstressed vowel before a ⟨c⟩ or ⟨p⟩ that AO90 dropped (afetivo from afectivo, ativismo from activismo) is not a lead. The Nota Explicativa of AO90, 4.2 b), states that the mute consonant does not decide that vowel: open pretonic vowels stand with no mark (corar, padeiro), and the vowel of accionar and actual reduces beside the consonant. So the AO90 spelling does not show the vowel, and its entries are exceptions with the citation `AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)`. The files hold no patch with this gap. [pt-PT](languages/pt-PT.md) quotes the clause.
 
 | Rules | Entry | Slots | Examples |
 | :--- | :--- | ---: | :--- |
-| [ɨ] | [ɛ] | 217 | adjetivo, afetar, receção, respetivo |
-| [ɐ] | [a] | 70 | ativo, ator, fratura |
-| [u] | [ɔ] | 6 | adotar, adotivo |
+| [ɨ] | [ɛ] | 91 | afetivo, afetação, apercetivo, bissetriz |
+| [ɐ] | [a] | 39 | ativismo, atratividade, batismal, contrafação |
+| [u] | [ɔ] | 1 | adotante |
 
 ### Entries in ⟨-oide⟩
 
@@ -66,16 +66,16 @@ An ending is a lead when its stressed vowel takes one value in at least 90% of a
 
 | Ending | Value | Infopédia | Entries |
 | :--- | :--- | ---: | ---: |
-| ⟨-orro⟩ | [o] | 29 of 29 | 13 |
-| ⟨-osto⟩ | [o] | 33 of 33 | 16 |
+| ⟨-orro⟩ | [o] | 29 of 29 | 12 |
+| ⟨-osto⟩ | [o] | 33 of 33 | 12 |
 | ⟨-ostro⟩ | [o] | 28 of 28 | 23 |
 | ⟨-olho⟩ | [o] | 42 of 46 | 21 |
 | ⟨-oma⟩ | [o] | 134 of 135 | 1 |
 | ⟨-eno⟩ | [e] | 154 of 160 | 2 |
-| ⟨-edo⟩ | [e] | 64 of 68 | 54 |
-| ⟨-queta⟩ | [e] | 27 of 29 | 24 |
-| ⟨-eso⟩ | [e] | 26 of 28 | 11 |
-| ⟨-eca⟩ | [ɛ] | 110 of 110 | 1 |
+| ⟨-edo⟩ | [e] | 64 of 68 | 47 |
+| ⟨-queta⟩ | [e] | 27 of 29 | 22 |
+| ⟨-eso⟩ | [e] | 26 of 28 | 7 |
+| ⟨-eca⟩ | [ɛ] | 110 of 110 | 0 |
 | ⟨-ose⟩ | [ɔ] | 286 of 297 | 1 |
 
 The rules read the stressed vowel of ⟨-ona⟩ and ⟨-ena⟩ (Infopédia gives [o] in 125 of 130 words and [e] in 88 of 90), and most of ⟨-oma⟩ and ⟨-eno⟩, so the files hold no entry with a gap that names ⟨-ona⟩ or ⟨-ena⟩. The entries that remain in ⟨-oma⟩ and ⟨-eno⟩ are words in a learned initial ⟨e⟩ (the section word-initial e).
@@ -84,24 +84,24 @@ The rules read the stressed vowel of ⟨-ona⟩ and ⟨-ena⟩ (Infopédia gives
 
 | Gap | Entries | Evidence |
 | :--- | ---: | :--- |
-| an unstressed ⟨a⟩ before a coda stop keeps [a] | 74 | orthography2ipa#2218 opens ⟨e o⟩ before a stop and a consonant (Cunha & Cintra pp. 53 and 88) and leaves ⟨a⟩ out |
+| an unstressed ⟨a⟩ before a coda stop keeps [a] | 26 | orthography2ipa#2218 opens ⟨e o⟩ before a stop and a consonant (Cunha & Cintra pp. 53 and 88) and leaves ⟨a⟩ out |
 | the source reduces a vowel before a coda stop that orthography2ipa#2218 keeps full | 18 | Infopédia gives [ɨ] or [u] where the rule gives [ɛ] or [ɔ] |
 | the source has a close mid vowel before a coda stop | 2 | Infopédia gives [e] or [o] where the rule gives [ɛ] or [ɔ] |
 | the stems honest- and honor- take an initial [u] | 11 | Infopédia gives an initial [u] in 11 of the 12 words of the two stems |
 | Mateus & d'Andrade 1998 p. 26 (b): [i] with no coda | 2 | ebrié and ebriés, where Infopédia gives the [i] of the page |
 | the ⟨m⟩ of ⟨mn⟩ | 3 | AO90 Base IV 2.º: "Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar". The entries indemnidade, indemnizar and indemnização pronounce the [m], and the rules drop it |
 | a doubled consonant letter | 2 | lobby and zapping. Each Infopédia word with ⟨bb dd ff gg kk ll mm nn pp tt zz⟩ has one consonant there |
-| an English loan spelling | 10 | antidumping, freelance, jogging, ketchup, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
+| an English loan spelling | 9 | antidumping, freelance, jogging, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
 
-Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (10 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (23 entries) marks a word with no pattern.
+Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (9 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (22 entries) marks a word with no pattern.
 
 ## pt-PT leads that no entry carries
 
 ### ⟨-oio⟩
 
-The 18 Infopédia words in a stressed ⟨-oio⟩ split: [oj] in 10 (apoio, arroio, joio, poio) and [ɔj] in 8 (comboio, foio, loio, paloio). The spelling does not show the value. The 1945 Acordo, Base XVI, drops the acute of comboio "por idêntica falta de pronúncia uniforme". The rules give [oj] in all 18 words.
+The 18 Infopédia words in a stressed ⟨-oio⟩ split: [oj] in 10 (apoio, arroio, joio, poio) and [ɔj] in 8 (comboio, foio, loio, paloio). The spelling does not show the value. The 1945 Acordo, Base XVI, drops the acute of comboio "por idêntica falta de pronúncia uniforme". The rules give [ɔj] in comboio and [oj] in the other 17 words.
 
-comboio is [ɔj] in Infopédia [kõˈbɔju], WikiPron pt-PT and the Portal da Língua Portuguesa Lisbon reading. The files hold it as an exception with the stressed-mid-vowel class. A word list in o2i can take it.
+comboio is [ɔj] in Infopédia [kõˈbɔju], WikiPron pt-PT and the Portal da Língua Portuguesa Lisbon reading. No entry holds it.
 
 ### Derivatives of an open ⟨oi⟩
 
@@ -126,7 +126,7 @@ A search for a source that states this vowel, or its cause, found none. Cunha & 
 
 ### Nouns with a verb-form homograph
 
-breja, brejo, estro, obra and relho have an open stressed vowel in Infopédia (ˈbrɛʒɐ, ˈɔbrɐ), and the rules give a close one. Each word is also a rhizotonic form of a verb (breger, estrar, obrar, relhar), and Cunha & Cintra (pp. 429-433) decide the stem vowel of such a verb form. So the build keeps each word a lead with no class, and the files hold the five words as no-lead patches. The verb rule gives the vowel of the verb form. It may not decide the vowel of the noun, so the build needs a part-of-speech test before it applies that rule.
+breja, brejo, estro and relho have an open stressed vowel in Infopédia (breja ˈbrɛʒɐ), and the rules give a close one. Each word is also a rhizotonic form of a verb (breger, estrar, relhar), and Cunha & Cintra (pp. 429-433) decide the stem vowel of such a verb form. So the build keeps each word a lead with no class, and the files hold the four words as no-lead patches. The verb rule gives the vowel of the verb form. It may not decide the vowel of the noun, so the build needs a part-of-speech test before it applies that rule.
 
 ### sequoia
 
@@ -183,8 +183,6 @@ reading of the singular and [s].
 
 | Code | Gap | Entries |
 | :--- | :--- | ---: |
-| pt-BR | the stem vowel of a pt-BR preterite or imperfect form | 7 |
-| pt-BR | the ⟨s⟩ of the prefix trans- before a vowel is [z] | 1 |
 | pt-BR | an English loan spelling (sexy) | 1 |
 | en-GB | en-GB spelling rules not audited | 2,141 |
 | en-GB | en-GB inflection morphology | 188 |
