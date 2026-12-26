@@ -105,12 +105,11 @@ def waiting_rows(meta: dict) -> set[str]:
             if source.endswith(lb.PT_PT_PENDING)} | set(meta.get("verb_form_rows", {}).get("rows", {}))
 
 
-def drop_input_rows(words: set[str]) -> None:
-    """Remove the rows of *words* from the inputs, so that a merge does not add them again."""
-    for path in (INPUT_ROWS, VERB_FORM_ROWS):
-        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-        path.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
-                        encoding="utf-8")
+def drop_input_rows(path: Path, words: set[str]) -> None:
+    """Remove the rows of *words* from the input *path*, so that a merge does not add them again."""
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    path.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
+                    encoding="utf-8")
 
 
 def forget(meta: dict, words: list[str]) -> None:
@@ -180,8 +179,10 @@ def main(argv=None) -> int:
                 for word in removed:
                     del entries[word]
                 forget(meta, removed)
-                if waiting:
-                    drop_input_rows(set(removed) & waiting)
+                # An input holds the rows of one lect: the same word of the other lect stays.
+                for key, path in (("infopedia_rows", INPUT_ROWS), ("verb_form_rows", VERB_FORM_ROWS)):
+                    if key in meta and waiting:
+                        drop_input_rows(path, set(removed) & waiting)
                 meta["o2i_version"] = VERSION_STR
                 written = lb.write_lexicon(tsv.parent, tsv.stem, entries, meta)
                 problems = written_problems(*written, code, kind)

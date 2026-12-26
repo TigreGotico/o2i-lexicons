@@ -299,3 +299,19 @@ def test_a_verb_form_row_leaves_when_the_rules_read_the_word(packaged, monkeypat
     meta = json.loads((root / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
     assert meta["verb_form_rows"] == {"count": 1, "classes": {"first": 1}, "rule": "r", "rows": {"colonel": "levar"}}
     assert [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()] == ["word", "colonel"]
+
+
+def test_a_pruned_verb_form_stays_in_the_input_of_the_other_lect(packaged, monkeypatch, tmp_path):
+    # The two inputs hold the rows of two lects, and one word can have a row in each.
+    root = packaged({"cat": "kæt"}, {}, exception_meta={
+        "verb_form_rows": {"count": 1, "classes": {"first": 1}, "rule": "r", "rows": {"cat": "levar"}}})
+    verb_forms = tmp_path / "verb_forms.tsv"
+    verb_forms.write_text(f"word\tipa\tsource\tverbs\ncat\tkæt\t{VERB_FORM}\tlevar\n", encoding="utf-8")
+    other = tmp_path / "infopedia_rows.tsv"
+    input_rows(other, [("cat", "kæt", PERMANENT)])
+    before = other.read_text(encoding="utf-8")
+    monkeypatch.setattr(prune_check, "VERB_FORM_ROWS", verb_forms)
+    monkeypatch.setattr(prune_check, "INPUT_ROWS", other)
+    assert prune_check.main(["--cache", str(root), "--write"]) == 0
+    assert verb_forms.read_text(encoding="utf-8") == "word\tipa\tsource\tverbs\n"
+    assert other.read_text(encoding="utf-8") == before
