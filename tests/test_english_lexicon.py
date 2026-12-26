@@ -125,7 +125,7 @@ def test_the_other_word_of_a_spelling_does_not_hide_an_error(monkeypatch):
 
 
 def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
-    lines = ["BURIAL, b ˈɛ ɹ ɪə l", "EXEC, ˌɛ g z ˈɛ k", "SIERRA, s ɪ ˈɛə ɹ ə", "READ(1), ɹ ˈiː d",
+    lines = ["BURIAL, b ˈɛ ɹ ɪə l", "EXEC, ˌɛ g z ˈɛ k", "ABSCOND, ə b s k ˈɒ n d", "READ(1), ɹ ˈiː d",
              "READ(2), ɹ ˈɛ d", "CAT, k ˈæ t"]
     outputs = []
     for name, order in (("a", lines), ("b", lines[::-1])):
@@ -135,5 +135,5 @@ def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
         outputs.append({str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*.*"))})
     assert outputs[0] == outputs[1]
     patch = outputs[0]["patches/en-GB/britfone.tsv"].decode("utf-8").splitlines()
-    assert {"burial\tˈbɛɹɪəl", "exec\tɛɡˈzɛk", "sierra\tsɪˈɛəɹə"} <= set(patch)
+    assert {"burial\tˈbɛɹɪəl", "exec\tɛɡˈzɛk", "abscond\təbˈskɒnd"} <= set(patch)
     assert not [row for row in patch if row.startswith(("read\t", "cat\t"))]

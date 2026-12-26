@@ -508,8 +508,8 @@ def test_an_en_gb_word_that_britfone_cannot_confirm_has_no_bad_entry(word):
 def test_the_en_gb_entries_ship():
     # Not every check above is met by an empty file: these readings ship.
     entries = all_entries("en-GB")
-    assert (entries["sierra"], entries["virus"], entries["endless"]) == (
-        "sɪˈɛəɹə", "ˈvaɪɹəs", "ˈɛndlɪs")
+    assert (entries["abscond"], entries["virus"], entries["endless"]) == (
+        "əbˈskɒnd", "ˈvaɪɹəs", "ˈɛndlɪs")
 
 
 def test_every_en_gb_entry_has_rp_vowels_only():
@@ -557,11 +557,11 @@ def test_no_exception_cites_no_source():
 
 
 def test_an_unclassified_en_gb_word_is_a_patch():
-    # Nothing shows that a rule cannot reach ⟨sierra⟩ /sɪˈɛəɹə/, so it waits on
+    # Nothing shows that a rule cannot reach ⟨abscond⟩ /əbˈskɒnd/, so it waits on
     # an audit of the en-GB spelling rules.
-    assert file_entries("en-GB", "patch")["sierra"] == "sɪˈɛəɹə"
+    assert file_entries("en-GB", "patch")["abscond"] == "əbˈskɒnd"
     assert notes("en-GB", "patch")["*"] == "lead: en-GB spelling rules not audited"
-    assert "sierra" not in notes("en-GB", "patch")
+    assert "abscond" not in notes("en-GB", "patch")
     assert set(FILES["patch"][1]("en-GB")["reasons"].values()) == {"unclassified"}
 
 

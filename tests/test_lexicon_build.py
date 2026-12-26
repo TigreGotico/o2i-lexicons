@@ -1103,22 +1103,22 @@ def test_storage_forms_drop_only_the_marks_named():
 
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
-    # The rules read colonel ˈkɒlənəl. A lexicon in $ORTHOGRAPHY2IPA_LEXICON_DIR
-    # reads it kɜːnəl, the gold reading, so an engine that sees that lexicon
-    # finds colonel right and leaves it out of the build.
+    # The rules read mainwaring ˈmeɪnwəɹɪŋ. A lexicon in $ORTHOGRAPHY2IPA_LEXICON_DIR
+    # reads it mænəɹɪŋ, the gold reading, so an engine that sees that lexicon
+    # finds mainwaring right and leaves it out of the build.
     from types import SimpleNamespace
 
     import orthography2ipa
 
     planted = tmp_path / "planted"
     planted.mkdir()
-    (planted / "en-GB.tsv").write_text("colonel\tkɜːnəl\n", encoding="utf-8")
+    (planted / "en-GB.tsv").write_text("mainwaring\tmænəɹɪŋ\n", encoding="utf-8")
     monkeypatch.setenv("ORTHOGRAPHY2IPA_LEXICON_DIR", str(planted))
     orthography2ipa.clear_lexicons()
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("colonel", "kɜːnəl")],
+        load_wikipron=lambda code, limit: [("mainwaring", "mænəɹɪŋ")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1132,17 +1132,17 @@ def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
     # Here the gold is the bench above, and Britfone is one line.
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("COLONEL, k ˈɜː n ə l\n", encoding="utf-8")
+    britfone.write_text("MAINWARING, m ˈæ n ə ɹ ɪ ŋ\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == "ˈkɜːnəl"
+        assert orthography2ipa.G2P("en-GB").transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
         report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                           inputs={"britfone": britfone})
     finally:
         orthography2ipa.clear_lexicons()
     assert (report["rules_right"], report["entries"]) == (0, 1)
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
@@ -1157,7 +1157,7 @@ def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("prove", "p ɹ uː v"), ("yacht", "j ɒ t")],
+        load_wikipron=lambda code, limit: [("prove", "p ɹ uː v"), ("coxswain", "k ɒ k s ə n")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1169,9 +1169,9 @@ def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
     monkeypatch.setattr(bl.o2i_harness, "harness_sha256", lambda cache: "0" * 64)
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     monkeypatch.setattr(bl.orthography2ipa.G2P, "transcribe_word",
-                        lambda self, word: {"prove": "ˈpɹɒv", "yacht": "ˈjætʃt"}[word])
+                        lambda self, word: {"prove": "ˈpɹɒv", "coxswain": "ˈkɒksweɪn"}[word])
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("PROVE, p ɹ ˈuː v\nYACHT, j ˈɒ t\n", encoding="utf-8")
+    britfone.write_text("PROVE, p ɹ ˈuː v\nCOXSWAIN, k ˈɒ k s ə n\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     excluded = tmp_path / "excluded.tsv"
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
@@ -1179,7 +1179,7 @@ def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
     assert report["excluded"]["the spec's word_exceptions hold the word"] == 1
     assert "prove\tthe spec's word_exceptions hold the word" in excluded.read_text(encoding="utf-8")
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "yacht\tjɒt\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "coxswain\tkɒksən\n"
 
 
 def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_word(
@@ -1190,15 +1190,15 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     import json
     from types import SimpleNamespace
 
-    gold = [("yacht", "j ɒ t"),                               # one reading, no Britfone line
+    gold = [("coxswain", "k ɒ k s ə n"),                        # one reading, no Britfone line
             ("Rhyl", "ɹ ɪ l"),                                # a name, one reading, no line
-            ("colonel", "k ɜː n ə l"), ("colonel", "k ɜː n l̩"),  # two readings, no line
+            ("mainwaring", "m æ n ə ɹ ɪ ŋ"), ("mainwaring", "m æ n ɹ ɪ ŋ"),  # two readings, no line
             ("thesis", "θ ɛ s ɪ s"),                          # one reading, Britfone disagrees
             ("dye", "d aɪ"),                                  # Britfone has a weak form only
             ("rere", "ɾ iː ɾ"),                               # one reading, rhotic
-            ("goes", "ɡ æ n z"), ("goes", "ɡ ə ʊ z")]         # Britfone chooses
-    rules = {"yacht": "ˈjætʃt", "rhyl": "ˈɹaɪl", "colonel": "ˈkɒlənəl", "thesis": "ˈθɛzɪs",
-             "dye": "ˈdiː", "rere": "ˈɹɛɹ", "goes": "ˈɡɒz"}
+            ("boatswain", "b æ s ə n"), ("boatswain", "b ə ʊ s ə n")]         # Britfone chooses
+    rules = {"coxswain": "ˈkɒksweɪn", "rhyl": "ˈɹaɪl", "mainwaring": "ˈmeɪnwəɹɪŋ", "thesis": "ˈθɛzɪs",
+             "dye": "ˈdiː", "rere": "ˈɹɛɹ", "boatswain": "ˈbəʊtsweɪn"}
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
@@ -1216,7 +1216,7 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     monkeypatch.setattr(bl.orthography2ipa.G2P, "transcribe_word",
                         lambda self, word: rules[word.lower()])
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("DYE, d aɪ\nGOES, g ˈəʊ z\nTHESIS, θ ˈiː s ɪ s\n", encoding="utf-8")
+    britfone.write_text("DYE, d aɪ\nBOATSWAIN, b ˈəʊ s ə n\nTHESIS, θ ˈiː s ɪ s\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                       inputs={"britfone": britfone})
@@ -1229,14 +1229,14 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     out = tmp_path / "out"
     assert (out / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "rhyl\tɹɪl\n"
     assert (out / "patches" / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == (
-        "goes\tɡəʊz\nyacht\tjɒt\n")
+        "boatswain\tbəʊsən\ncoxswain\tkɒksən\n")
     exception_meta = json.loads((out / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
     patch_meta = json.loads((out / "patches" / "en-GB" / "wikipron.meta.json")
                             .read_text(encoding="utf-8"))
     assert exception_meta["confirmation"] == {"rhyl": "single_reading"}
     assert exception_meta["citations"] == {
         "rhyl": "Wiktionary via WikiPron (en-GB); not checked against a dictionary"}
-    assert patch_meta["confirmation"] == {"goes": "second_source", "yacht": "single_reading"}
+    assert patch_meta["confirmation"] == {"boatswain": "second_source", "coxswain": "single_reading"}
     assert set(patch_meta["confirmation_basis"]) == {"second_source", "single_reading"}
 
 
