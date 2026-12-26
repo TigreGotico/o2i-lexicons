@@ -1,5 +1,5 @@
 {
- "build_command": "python scripts/build_english_lexicon.py en-GB --dictionary britfone.csv",
+ "build_command": "python scripts/build_english_lexicon.py en-GB --dictionary britfone.main.3.0.1.csv",
  "citations": {
   "*": "Britfone 3.0.1 gives the reading; the WikiPron headword of the word is a name or an acronym",
   "aachen": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
@@ -948,7 +948,7 @@
  "code": "en-GB",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "11.1.0a2",
+ "o2i_version": "11.4.1a2",
  "reason_basis": {
   "acronym": "The source headword is written in capitals only.",
   "proper_noun": "The source headword starts with a capital letter, is not written in capitals only, and is not the English pronoun I or a contraction of it (I'm, I'll, I'd, I've). Neither WikiPron nor Britfone gives a part of speech, so the class rests on the capital. Known misses: a capitalised word that is not a name, such as a proper adjective or the name of a language (English, French), takes this class."
@@ -1259,7 +1259,6 @@
   "fauci": "proper_noun",
   "fbi": "acronym",
   "fengxian": "proper_noun",
-  "fiona": "proper_noun",
   "fios": "proper_noun",
   "florence": "proper_noun",
   "foege": "proper_noun",
@@ -1560,7 +1559,6 @@
   "mimoň": "proper_noun",
   "minogue": "proper_noun",
   "missoula": "proper_noun",
-  "missouri": "proper_noun",
   "mithraeum": "proper_noun",
   "mixe": "proper_noun",
   "mmo": "acronym",
@@ -1569,7 +1567,6 @@
   "molochize": "proper_noun",
   "molyneux": "proper_noun",
   "montagnard": "proper_noun",
-  "montreal": "proper_noun",
   "monyash": "proper_noun",
   "morell": "proper_noun",
   "mosuo": "proper_noun",

@@ -14,7 +14,7 @@ license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-
 license-files = ["LICENSE", "o2i_lexicons/data/**/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
-dependencies = ["orthography2ipa>=11.1.0a2"]
+dependencies = ["orthography2ipa>=11.4.1a2"]
 keywords = ["ipa", "lexicon", "g2p", "phonetics", "orthography2ipa"]
 classifiers = [
     "Development Status :: 3 - Alpha",
