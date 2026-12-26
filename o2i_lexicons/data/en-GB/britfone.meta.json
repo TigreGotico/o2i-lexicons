@@ -50,7 +50,6 @@
   "asaf": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
   "asaph": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
   "athena": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
-  "athenians": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
   "austroasiatic": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
   "avignon": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
   "ayres": "Wiktionary via WikiPron (en-GB); not checked against a dictionary",
@@ -948,7 +947,7 @@
  "code": "en-GB",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "11.4.1a2",
+ "o2i_version": "11.6.0a2",
  "reason_basis": {
   "acronym": "The source headword is written in capitals only.",
   "proper_noun": "The source headword starts with a capital letter, is not written in capitals only, and is not the English pronoun I or a contraction of it (I'm, I'll, I'd, I've). Neither WikiPron nor Britfone gives a part of speech, so the class rests on the capital. Known misses: a capitalised word that is not a name, such as a proper adjective or the name of a language (English, French), takes this class."
@@ -1007,7 +1006,6 @@
   "asaph": "proper_noun",
   "ascii": "acronym",
   "athena": "proper_noun",
-  "athenians": "proper_noun",
   "austroasiatic": "proper_noun",
   "avignon": "proper_noun",
   "ayres": "proper_noun",
@@ -2013,7 +2011,6 @@
    "asaf",
    "asaph",
    "athena",
-   "athenians",
    "austroasiatic",
    "avignon",
    "ayres",

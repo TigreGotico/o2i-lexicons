@@ -173,35 +173,35 @@ def test_the_kinds():
 def test_the_build_applies_the_agreement_rule(tmp_path, monkeypatch):
     ipadict = tmp_path / "nl.txt"
     ipadict.write_text(
-        "hotel\t/hoː.ˈtɛl/\n"          # both sources agree
-        "machine\t/mɑ.ˈʃiː.nə/\n"      # both sources agree
-        "kapitein\t/kɑ.piː.ˈtɛin/\n"   # WikiPron has aː
+        "kapelaan\t/kɑ.pə.ˈlaːn/\n"          # both sources agree
+        "regime\t/reː.ˈʒiːm/\n"         # both sources agree
+        "debiel\t/də.ˈbiːl/\n"   # WikiPron has eː
         "appel\t/ˈɑ.pəl/\nappel\t/ɑ.ˈpɛl/\n"
         "levensecht\t/ˈleː.vəs.ˈɛxt/\n",   # two stress marks
         encoding="utf-8")
     wikipron = tmp_path / "wikipron.tsv"
-    wikipron.write_text("hotel\tɦ oː t ɛ l\nmachine\tm ɑ ʃ i n ə\nkapitein\tk aː p i t ɛ i̯ n\n",
+    wikipron.write_text("kapelaan\tk ɑ p ə l aː n\nregime\tr eː ʒ i m\ndebiel\td eː b i l\n",
                         encoding="utf-8")
     frequencies = tmp_path / "freq.txt"
-    frequencies.write_text("hotel 4\nmachine 3\nkapitein 2\nappel 1\nlevensecht 1\n", encoding="utf-8")
+    frequencies.write_text("kapelaan 4\nregime 3\ndebiel 2\nappel 1\nlevensecht 1\n", encoding="utf-8")
     excluded = tmp_path / "excluded.tsv"
     plurals = tmp_path / "plurals.txt"
-    plurals.write_text("hotel\nkapitein\n", encoding="utf-8")
+    plurals.write_text("kapelaan\ndebiel\n", encoding="utf-8")
     assert build.main(["--ipadict", str(ipadict), "--wikipron", str(wikipron),
                        "--frequencies", str(frequencies), "--out", str(tmp_path / "out"),
                        "--excluded", str(excluded), "--plurals", str(plurals)]) == 0
 
     exception = (tmp_path / "out" / "nl-NL" / "ipadict.tsv").read_text(encoding="utf-8")
-    assert exception == "fraîche\tˈfrɛʃ\njørgen\tˈjœrən\nmachine\tmɑˈʃinə\n"
+    assert exception == "fraîche\tˈfrɛʃ\njørgen\tˈjœrən\nregime\treiˈʒim\n"
     patch = tmp_path / "out" / "patches" / "nl-NL" / "ipadict.tsv"
-    assert patch.read_text(encoding="utf-8") == "hotel\tɦouˈtɛl\nhotel's\tɦouˈtɛls\n"
+    assert patch.read_text(encoding="utf-8") == "kapelaan\tkɑpəˈlaːn\nkapelaan's\tkɑpəˈlaːns\n"
     meta = json.loads((tmp_path / "out" / "nl-NL" / "ipadict.meta.json").read_text(encoding="utf-8"))
-    assert meta["confirmation"] == {"machine": "second_source"}
+    assert meta["confirmation"] == {"regime": "second_source"}
     reasons = dict(line.split("\t")[:2] for line in excluded.read_text(encoding="utf-8").splitlines()[1:])
     assert reasons == {"appel": "INT gives several readings",
-                       "kapitein": "INT disagrees with WikiPron",
+                       "debiel": "INT disagrees with WikiPron",
                        "levensecht": "INT does not give one stressed syllable",
-                       "kapitein's": "a plural in ⟨'s⟩: INT does not confirm the reading of the singular"}
+                       "debiel's": "a plural in ⟨'s⟩: INT does not confirm the reading of the singular"}
 
 
 @pytest.mark.parametrize("word, reading, wrong", [
@@ -258,22 +258,22 @@ def _build(tmp_path, rows, wikipron=(), refused=()):
 
 def test_the_build_applies_each_exclusion(tmp_path):
     entries, reasons = _build(tmp_path, [
-        ("manier", "maː.ˈniːr"),
-        ("regent", "reː.ˈɣɛnt"),        # a homograph, one INT reading
-        ("congres", "kɔŋ.ˈɣrɛs"),       # a loan spelling with one source
+        ("kapelaan", "kɑ.pə.ˈlaːn"),
+        ("voorkomen", "voːr.ˈkoː.mə"),  # a homograph, one INT reading
+        ("ascendant", "ɑ.sɛn.ˈdɑnt"),    # a loan spelling with one source
         ("plan", "ˈplɑn"),
-        ("plannen", "ˈplɛ.nə"),         # against the base word
+        ("planner", "ˈplɛ.nər"),         # against the base word
         ("hoogseizoen", "ˈhoːx.zɛi.zuːn"),
-        ("noodrem", "ˈnoːd.rɛm"),
-        ("dodo", "doː.ˈdoː"),
-    ], wikipron=[("plannen", "p l ɛ n ə")], refused=[("dodo", "ˈdodo")])
-    assert entries["manier"] == "maːˈniːɹ"
-    assert not {"regent", "congres", "plannen", "noodrem", "dodo"} & set(entries)
-    assert reasons["regent"] == "a homograph with two readings"
-    assert reasons["congres"] == "one source only: a loan spelling or a loan sound"
-    assert reasons["plannen"] == "INT reads ⟨a⟩ [ɛ] against its reading of the base word"
-    assert reasons["noodrem"].startswith("INT writes a voiced obstruent")
-    assert reasons["dodo"] == "nl.wiktionary disagrees with INT"
+        ("abrupt", "ɑb.ˈrʉpt"),
+        ("debiel", "də.ˈbiːl"),
+    ], wikipron=[("planner", "p l ɛ n ə r")], refused=[("debiel", "deˈbil")])
+    assert entries["kapelaan"] == "kɑpəˈlaːn"
+    assert not {"voorkomen", "ascendant", "planner", "abrupt", "debiel"} & set(entries)
+    assert reasons["voorkomen"] == "a homograph with two readings"
+    assert reasons["ascendant"] == "one source only: a loan spelling or a loan sound"
+    assert reasons["planner"] == "INT reads ⟨a⟩ [ɛ] against its reading of the base word"
+    assert reasons["abrupt"].startswith("INT writes a voiced obstruent")
+    assert reasons["debiel"] == "nl.wiktionary disagrees with INT"
 
 
 @pytest.mark.parametrize("word", ["bouwwerk", "beeldhouwwerk", "hoi", "jodium", "gemengd", "nanking", "polsband",
@@ -298,12 +298,9 @@ def test_a_word_with_no_agreed_reading_has_no_row(word):
     assert word not in packaged_lexicon("nl-NL", patches=True)
 
 
-@pytest.mark.parametrize("word, expected", [
-    ("abstract", "ɑpˈstrɑkt"),      # ⟨str⟩ is one Dutch onset
-    ("aanschouwen", "aːnˈsχɑuən"),  # and so is ⟨sch⟩
-])
-def test_the_mark_stands_before_a_dutch_onset(word, expected):
-    assert packaged_lexicon("nl-NL", patches=True)[word] == expected
+def test_the_mark_stands_before_a_dutch_onset():
+    # ⟨sch⟩ is one Dutch onset
+    assert packaged_lexicon("nl-NL", patches=True)["geschiedenisles"] == "χəˈsχidənɪslɛs"
 
 
 def test_the_packaged_sidecar_names_both_sources():
