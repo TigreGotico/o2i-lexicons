@@ -90,7 +90,6 @@ The rules read the stressed vowel of ⟨-ona⟩ and ⟨-ena⟩ (Infopédia gives
 | the stems honest- and honor- take an initial [u] | 11 | Infopédia gives an initial [u] in 11 of the 12 words of the two stems |
 | Mateus & d'Andrade 1998 p. 26 (b): [i] with no coda | 2 | ebrié and ebriés, where Infopédia gives the [i] of the page |
 | the ⟨m⟩ of ⟨mn⟩ | 3 | AO90 Base IV 2.º: "Conservam-se ou eliminam-se, facultativamente, quando se proferem numa pronúncia culta [...] o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar". The entries indemnidade, indemnizar and indemnização pronounce the [m], and the rules drop it |
-| a doubled consonant letter | 2 | lobby and zapping. Each Infopédia word with ⟨bb dd ff gg kk ll mm nn pp tt zz⟩ has one consonant there |
 | an English loan spelling | 9 | antidumping, freelance, jogging, puzzle, rap, shorts, skinhead, timing, windsurf. The gap names ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ when the word has one, and Infopédia gives the reading |
 
 Two gaps name no lead. `PT_STRESSED_E_PREPALATAL_CLOSE misfires` (9 entries) marks a stressed ⟨e⟩ before ⟨lh nh j ch⟩ where orthography2ipa#2215 gives [e] and Infopédia gives [ɛ]. `no lead: the rules miss the word outside every class and lead` (22 entries) marks a word with no pattern.
