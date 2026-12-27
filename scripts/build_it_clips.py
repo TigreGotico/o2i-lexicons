@@ -22,6 +22,9 @@ A word of the frequency list that CLIPS lacks gets the reading of its host when
 it is a verb with an enclitic (guardami) or a word that lost a final ⟨e⟩
 (signor), because neither moves the stress (``derived``).
 
+A word of ``sources/it-IT/withheld.tsv`` gets no entry, because its CLIPS reading is wrong. The file
+gives the reason.
+
 A word of the spec's ``word_exceptions`` gets no entry: the entry would replace the cited reading.
 
 """
@@ -55,6 +58,7 @@ CODE = "it-IT"
 SOURCE = "clips"
 SOURCES = ROOT / "sources" / CODE
 EXCLUDED = SOURCES / "excluded.tsv"
+WITHHELD = SOURCES / "withheld.tsv"
 SPEC_CONFLICTS = SOURCES / "spec_conflicts.tsv"
 SOURCE_URL = ("https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa/"
               "tree/{revision}")
@@ -183,7 +187,8 @@ def build(args: argparse.Namespace, command: str) -> dict:
     bench = o2i_harness.load_benchmark(args.cache)
     import prune_check
 
-    clips = read_clips(args.clips)
+    withheld = {line.split("\t")[0] for line in args.withheld.read_text(encoding="utf-8").splitlines()[1:]}
+    clips = {word: raw for word, raw in read_clips(args.clips).items() if word not in withheld}
     wikipron = read_wikipron(args.wikipron)
     counts = Counter({"CLIPS words": len(clips)})
     excluded: list[tuple[str, str, str, str]] = []
@@ -244,7 +249,7 @@ def build(args: argparse.Namespace, command: str) -> dict:
 
     for line in args.frequencies.read_text(encoding="utf-8").splitlines():
         word = line.split()[0]
-        if word in clips or word in entries or word in spec.word_exceptions or not lb.WORD_RE.match(word):
+        if word in withheld or word in clips or word in entries or word in spec.word_exceptions or not lb.WORD_RE.match(word):
             continue
         form = derived(word, clips)
         if form is None:
@@ -324,6 +329,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "o2i_lexicons" / "data")
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache")
     ap.add_argument("--excluded", type=Path, default=EXCLUDED)
+    ap.add_argument("--withheld", type=Path, default=WITHHELD)
     ap.add_argument("--spec-conflicts", type=Path, default=SPEC_CONFLICTS)
     ap.add_argument("--report", type=Path)
     args = ap.parse_args(argv)

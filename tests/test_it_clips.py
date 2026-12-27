@@ -126,6 +126,7 @@ CLIPS = """word\tipa\tsampa\tdmi\tsource_id
 botte\tˈbotte\t\t\t
 botte\tˈbɔtte\t\t\t
 casa\tˈkasa\t\t\t
+guardatelo\tˈɡwardatelo\t\t\t
 metro\tmeˈtrɔ\t\t\t
 metro\tˈmɛtro\t\t\t
 perche'\tperˈke\t\t\t
@@ -143,6 +144,8 @@ tempo\tt e m p o
 
 # signor is signore without the last vowel.
 FREQUENCIES = "metro 9\nsignor 8\n"
+# The stress of guardatelo is on the ending of guardate.
+WITHHELD = "word\treason\nguardatelo\twrong stress\n"
 
 
 def build(folder: Path):
@@ -150,10 +153,12 @@ def build(folder: Path):
     (folder / "clips.tsv").write_text(CLIPS, encoding="utf-8")
     (folder / "wikipron.tsv").write_text(WIKIPRON, encoding="utf-8")
     (folder / "words.txt").write_text(FREQUENCIES, encoding="utf-8")
+    (folder / "withheld.tsv").write_text(WITHHELD, encoding="utf-8")
     assert build_it_clips.main([
         "--clips", str(folder / "clips.tsv"), "--wikipron", str(folder / "wikipron.tsv"),
         "--frequencies", str(folder / "words.txt"), "--out", str(folder / "data"),
         "--excluded", str(folder / "excluded.tsv"),
+        "--withheld", str(folder / "withheld.tsv"),
         "--spec-conflicts", str(folder / "conflicts.tsv")]) == 0
     return {p.relative_to(folder).as_posix(): p.read_text(encoding="utf-8")
             for p in sorted(folder.rglob("*")) if p.is_file()}

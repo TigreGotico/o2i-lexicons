@@ -1842,6 +1842,7 @@ chiacchierami	ˈkjakːjerami	lexical_stress	form of chiacchiera, which CLIPS rea
 chiamagli	ˈkjamaʎʎi	lexical_stress	form of chiama, which CLIPS reads with this stem
 chiamatosi	kjaˈmatosi	irregular	form of chiamato, which CLIPS reads with this stem
 chicchesia	kikːeˈsia	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+chiedetelo	kjeˈdetelo	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 chiedici	ˈkjɛditʃi	irregular	form of chiedi, which CLIPS reads with this stem
 chiedila	ˈkjɛdila	irregular	form of chiedi, which CLIPS reads with this stem
 chiedili	ˈkjɛdili	irregular	form of chiedi, which CLIPS reads with this stem
@@ -3880,7 +3881,6 @@ gangster	ˈɡɛnster	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 ganza	ˈɡandza	irregular	CLIPS
 ganzi	ˈɡandzi	irregular	CLIPS
 ganzo	ˈɡandzo	irregular	CLIPS
-garage	ɡaˈraʒ	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 garamond	ˈɡaramond	lexical_stress	form of gara, which CLIPS reads with this stem
 garni	ɡarˈni	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 garze	ˈɡardze	irregular	CLIPS
@@ -4800,6 +4800,7 @@ ipotiroideo	ipotirojˈdɛo	irregular	a word rule of orthography2ipa 11.10; CLIPS
 ipsocromo	ipsoˈkrɔmo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 iran	iˈran	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 iraq	iˈrak	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+irene	iˈrɛne	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with the reading of the base word or name
 iridelcosi	iridelˈkɔzi	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 irideo	iriˈdɛo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 iridocleisi	iridoˈklɛjzi	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -5030,6 +5031,14 @@ legaci	ˈleɡatʃi	lexical_stress	form of lega, which CLIPS reads with this stem
 legagli	ˈleɡaʎʎi	lexical_stress	form of lega, which CLIPS reads with this stem
 legaiolo	leɡaˈjɔlo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 leggere	ˈlɛdːʒere	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+leggergli	ˈlɛdːʒerʎi	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggerla	ˈlɛdːʒerla	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggerle	ˈlɛdːʒerle	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggerli	ˈlɛdːʒerli	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggerlo	ˈlɛdːʒerlo	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggermi	ˈlɛdːʒermi	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggerti	ˈlɛdːʒerti	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
+leggervi	ˈlɛdːʒervi	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with its own row of the infinitive
 leggigli	ˈledːʒiʎʎi	lexical_stress	form of leggi, which CLIPS reads with this stem
 leggila	ˈledːʒila	lexical_stress	form of leggi, which CLIPS reads with this stem
 leggili	ˈledːʒili	lexical_stress	form of leggi, which CLIPS reads with this stem
@@ -5526,6 +5535,10 @@ mettersi	ˈmetːersi	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 mettertelo	ˈmetːertelo	irregular	form of mette, which CLIPS reads with this stem
 metterti	ˈmetːerti	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 mettervi	ˈmetːervi	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+mettetela	meˈtːetela	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+mettetele	meˈtːetele	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+metteteli	meˈtːeteli	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+mettetelo	meˈtːetelo	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 mevio	ˈmɛvjo	irregular	form of mere, which CLIPS reads with this stem
 mezzadria	medːzaˈdria	irregular	CLIPS
 mezzaluna	medːzaˈluna	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -5544,7 +5557,9 @@ micetoidea	mitʃetojˈdɛa	irregular	a word rule of orthography2ipa 11.10; CLIPS
 micetoidee	mitʃetojˈdɛe	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 micetoidei	mitʃetojˈdɛj	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 micetoideo	mitʃetojˈdɛo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+michela	miˈkɛla	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with the reading of the base word or name
 michelangelo	mikeˈlanʲdʒelo	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+michele	miˈkɛle	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with the reading of the base word or name
 michelin	mikeˈlin	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 microbiologia	mikrobioloˈdʒia	irregular	CLIPS
 microchip	mikroˈkip	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -6778,6 +6793,10 @@ premila	ˈprɛmila	irregular	form of premi, which CLIPS reads with this stem
 premili	ˈprɛmili	irregular	form of premi, which CLIPS reads with this stem
 premimi	ˈprɛmimi	irregular	form of premi, which CLIPS reads with this stem
 prence	ˈprɛnʲtʃe	irregular	form of pare, which CLIPS reads with this stem
+prendetela	prenˈdetela	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+prendetele	prenˈdetele	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+prendeteli	prenˈdeteli	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+prendetelo	prenˈdetelo	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 prendetene	prenˈdetene	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 prendici	ˈprɛnditʃi	irregular	form of prendi, which CLIPS reads with this stem
 prenotaci	preˈnotatʃi	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -6801,6 +6820,7 @@ preppy	ˈprɛpːi	irregular	form of pare, which CLIPS reads with this stem
 preprint	preˈprint	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 prequoio	preˈkwɔjo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 presbiopia	prezbioˈpia	irregular	CLIPS
+presbiteri	prezˈbiteri	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with the reading of the base word or name
 prescienzia	preʃˈʃɛntsja	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 presentaci	preˈzɛntatʃi	irregular	form of presenta, which CLIPS reads with this stem
 presentagli	preˈzɛntaʎʎi	irregular	form of presenta, which CLIPS reads with this stem
@@ -8396,6 +8416,7 @@ scoppiami	ˈskɔpːjami	irregular	form of scoppia, which CLIPS reads with this s
 scopra	ˈskɔpra	irregular	form of scopo, which CLIPS reads with this stem
 scopre	ˈskɔpre	irregular	form of scopo, which CLIPS reads with this stem
 scopri	ˈskɔpri	irregular	form of scopo, which CLIPS reads with this stem
+scoprilo	ˈskɔprilo	lexical_stress	orthography2ipa 11.10; CLIPS disagrees with the reading of the base word or name
 scopro	ˈskɔpro	irregular	form of scopo, which CLIPS reads with this stem
 scorano	ˈskɔrano	irregular	form of scorre, which CLIPS reads with this stem
 scorbuto	ˈskɔrbuto	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -8731,6 +8752,7 @@ sme	ˈzmɛ	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron ha
 smerdo	ˈzmɛrdo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 smettere	ˈzmetːere	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 smetterla	ˈzmetːerla	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+smettetela	zmeˈtːetela	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 smettigli	ˈzmetːiʎʎi	lexical_stress	form of smetti, which CLIPS reads with this stem
 smettili	ˈzmetːili	lexical_stress	form of smetti, which CLIPS reads with this stem
 smettilo	ˈzmetːilo	lexical_stress	form of smetti, which CLIPS reads with this stem
@@ -9668,6 +9690,8 @@ toccami	ˈtɔkːami	irregular	form of tocca, which CLIPS reads with this stem
 toccasana	tokːaˈsana	irregular	CLIPS
 tofu	ˈtɔfu	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 toglici	ˈtɔʎʎitʃi	irregular	form of togli, which CLIPS reads with this stem
+toglietele	toʎˈʎetele	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+toglietelo	toʎˈʎetelo	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 toilette	tojˈlɛtːe	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 tokaj	toˈkaj	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 tokamak	tokaˈmak	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -9900,6 +9924,9 @@ ubriacala	uˈbrjakala	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS
 ubriacali	uˈbrjakali	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ubriacalo	uˈbrjakalo	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ubriacami	uˈbrjakami	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+uccidetela	utːʃiˈdetela	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+uccideteli	utːʃiˈdeteli	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
+uccidetelo	utːʃiˈdetelo	lexical_stress	orthography2ipa 11.10; CLIPS stresses the stem of a plural imperative with a pronoun
 uccidici	uˈtːʃiditʃi	lexical_stress	form of uccidi, which CLIPS reads with this stem
 uccidigli	uˈtːʃidiʎʎi	lexical_stress	form of uccidi, which CLIPS reads with this stem
 uccisa	uˈtːʃiza	irregular	CLIPS and en.wiktionary, by WikiPron

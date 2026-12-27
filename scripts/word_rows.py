@@ -57,20 +57,17 @@ def forget(meta: dict, word: str) -> None:
             value.pop(word, None)
 
 
-def merge(code: str, rows: dict[str, tuple[str, str, str]]) -> dict[str, int]:
-    exceptions, patches = o2i_lexicons.tsv_path(code), o2i_lexicons.patch_tsv_path(code)
-    entries, meta = read_entries(exceptions), o2i_lexicons.load_meta(code)
-    patched, patch_meta = read_entries(patches), o2i_lexicons.load_patch_meta(code)
+def remove(entries: dict[str, str], meta: dict) -> None:
+    """Drop the word rows, so that *entries* and *meta* are those of the build."""
     for word in meta.pop("word_rows", {}).get("words", ()):
         entries.pop(word, None)
         forget(meta, word)
+
+
+def add(entries: dict[str, str], meta: dict, code: str, rows: dict[str, tuple[str, str, str]]) -> None:
     refused = sorted(w for w in rows if w in lb.HOMOGRAPHS.get(code, ()))
     if refused:
         raise SystemExit(f"{code}: {len(refused)} rows are homographs: {refused[:20]}")
-    replaced = [w for w in rows if w in patched]
-    for word in replaced:
-        del patched[word]
-        forget(patch_meta, word)
     for word, (ipa, reason, source) in rows.items():
         forget(meta, word)
         entries[word] = ipa
@@ -83,6 +80,18 @@ def merge(code: str, rows: dict[str, tuple[str, str, str]]) -> dict[str, int]:
     if rows and "confirmation" in meta:
         meta["confirmation_basis"]["word_row"] = "the citation of the word names its source"
     meta["word_rows"] = {"count": len(rows), "input": f"sources/{code}/word_rows.tsv", "words": sorted(rows)}
+
+
+def merge(code: str, rows: dict[str, tuple[str, str, str]]) -> dict[str, int]:
+    exceptions, patches = o2i_lexicons.tsv_path(code), o2i_lexicons.patch_tsv_path(code)
+    entries, meta = read_entries(exceptions), o2i_lexicons.load_meta(code)
+    patched, patch_meta = read_entries(patches), o2i_lexicons.load_patch_meta(code)
+    remove(entries, meta)
+    add(entries, meta, code, rows)
+    replaced = [w for w in rows if w in patched]
+    for word in replaced:
+        del patched[word]
+        forget(patch_meta, word)
     lb.write_lexicon(exceptions.parent, exceptions.stem, entries, meta)
     lb.write_lexicon(patches.parent, patches.stem, patched, patch_meta)
     return {"rows in": len(rows), "patches replaced": len(replaced), "exception entries": len(entries),

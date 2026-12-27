@@ -58,7 +58,7 @@ WikiPron has no stress, so no second source checks the stressed syllable of an e
 - A word for which no WikiPron reading agrees with CLIPS.
 - A word for which the sounds of CLIPS do not align with the sounds of the rules.
 
-`sources/it-IT/excluded.tsv` lists each word that the build leaves out, with the reason. `sources/it-IT/spec_conflicts.tsv` lists each `word_exceptions` word of the spec that neither CLIPS nor WikiPron agrees with.
+`sources/it-IT/withheld.tsv` lists the words whose CLIPS reading is wrong, with the reason: CLIPS stresses the stem in guardatelo and partecipato, and opens the vowel of mettere in permettermi. `sources/it-IT/excluded.tsv` lists each word that the build leaves out, with the reason. `sources/it-IT/spec_conflicts.tsv` lists each `word_exceptions` word of the spec that neither CLIPS nor WikiPron agrees with.
 
 ## Build
 
