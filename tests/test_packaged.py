@@ -444,6 +444,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     found = {}
     # The onset rule is Portuguese. test_nl_int_residual.py and test_english_lexicon.py
     # check the onsets of the other languages.
+    # The it-IT spec marks aˈtːimo and eˈsklamo.
     for code in ("pt-BR", "pt-PT"):
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())

@@ -62,7 +62,8 @@ def test_silver_and_competitor_tiers_are_refused(tier):
         f"tier {tier!r} cannot supply entries"]
 
 
-@pytest.mark.parametrize("tier", ["expert-human", "lexicon-derived", "crowd-scraped", "machine-generated"])
+@pytest.mark.parametrize("tier", ["expert-human", "lexicon-derived", "crowd-scraped",
+                                  "lexicon-unverified", "machine-generated"])
 def test_gating_tiers_are_accepted(tier):
     assert validate_meta(good_meta(tier=tier), "en-GB", WORDS) == []
 

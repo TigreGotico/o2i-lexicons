@@ -51,7 +51,18 @@ The sidecar is a JSON object. `schema.validate_meta` requires these keys:
 | `citations` | exception files only: a map from each word to its citation |
 | `gaps` | patch files only: a map from each word to its gap |
 
-The allowed tiers are `expert-human`, `lexicon-derived`, `crowd-scraped` and `machine-generated`. These are the o2i tiers that can gate a quality decision. A silver set, such as LLM output, cannot supply entries, and neither can the output of a system that o2i benchmarks against.
+The allowed tiers are `expert-human`, `lexicon-derived`, `crowd-scraped`, `lexicon-unverified` and `machine-generated`. These are the o2i tiers that can gate a quality decision. A silver set, such as LLM output, cannot supply entries, and neither can the output of a system that o2i benchmarks against.
+
+In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word that the map does not name (`schema.EVERY_WORD`). A large file then needs one value, not one line per word. A word that has its own key takes its own value. For example, this sidecar fragment gives one gap to each patch of the file, and another gap to `yacht`:
+
+```json
+{
+ "reasons": {"*": "unclassified"},
+ "gaps": {"*": "lead: en-GB spelling rules not audited", "yacht": "lead: en-GB ⟨ch⟩"}
+}
+```
+
+`*` is not a word, so it never clashes with an entry. `prune_check.py --write` removes the keys of a word that it removes, and keeps `*`.
 
 In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word that the map does not name (`schema.EVERY_WORD`). A large file then needs one value, not one line per word. A word that has its own key takes its own value. For example, this sidecar fragment gives one gap to each patch of the file, and another gap to `yacht`:
 
