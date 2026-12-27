@@ -32,6 +32,15 @@ print(g2p.transcribe("colocam"))  # koˈlɔkɐ̃w̃
 
 The rules alone give `aˈfetu` for `afeto`.
 
+Dutch, Italian and English also have a fragment: the stress of words and the parts of compounds, which the rules use for words that no lexicon lists. It serves the regional specs too:
+
+```python
+from orthography2ipa import packaged_fragments
+
+g2p = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL", patches=True),
+                                     fragments=packaged_fragments("nl-NL")))
+```
+
 ## Exceptions and patches
 
 An exception is a word that no spelling rule can reach, and it carries a citation. `packaged_lexicon(code)` always returns the exceptions. A patch is a word that a rule could reach but that the rules do not read right yet. Each patch records its gap, and a patch leaves the package when its rule lands. You get the patches only with `patches=True`. [docs/kinds.md](docs/kinds.md) states the full contract.

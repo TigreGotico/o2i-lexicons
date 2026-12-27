@@ -50,6 +50,26 @@ Repository = "https://github.com/TigreGotico/o2i-lexicons"
 "pt-BR" = "o2i_lexicons:patch_tsv_path"
 "nl-NL" = "o2i_lexicons:patch_tsv_path"
 
+[project.entry-points."orthography2ipa.fragments"]
+"en-AU" = "o2i_lexicons:fragment_path"
+"en-CA" = "o2i_lexicons:fragment_path"
+"en-GB" = "o2i_lexicons:fragment_path"
+"en-GB-x-scotland" = "o2i_lexicons:fragment_path"
+"en-IE" = "o2i_lexicons:fragment_path"
+"en-US" = "o2i_lexicons:fragment_path"
+"en-ZA" = "o2i_lexicons:fragment_path"
+"it-IT" = "o2i_lexicons:fragment_path"
+"it-IT-x-marche" = "o2i_lexicons:fragment_path"
+"it-IT-x-roma" = "o2i_lexicons:fragment_path"
+"it-IT-x-toscana" = "o2i_lexicons:fragment_path"
+"it-IT-x-umbria" = "o2i_lexicons:fragment_path"
+"nl-BE" = "o2i_lexicons:fragment_path"
+"nl-BE-x-antwerp" = "o2i_lexicons:fragment_path"
+"nl-NL" = "o2i_lexicons:fragment_path"
+"nl-NL-x-groninge" = "o2i_lexicons:fragment_path"
+"nl-NL-x-limburg" = "o2i_lexicons:fragment_path"
+"nl-NL-x-polder" = "o2i_lexicons:fragment_path"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["o2i_lexicons*"]
@@ -57,7 +77,8 @@ include = ["o2i_lexicons*"]
 [tool.setuptools.package-data]
 o2i_lexicons = ["data/*/*.tsv", "data/*/*.meta.json", "data/*/LICENSE.*",
                 "data/patches/*/*.tsv", "data/patches/*/*.meta.json",
-                "data/patches/*/LICENSE.*"]
+                "data/patches/*/LICENSE.*",
+                "data/fragments/*.json"]
 
 [tool.setuptools.dynamic]
 version = { attr = "o2i_lexicons.version.VERSION_STR" }

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
+import word_rows  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
@@ -357,11 +358,13 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     meta = json.loads((PACKAGED / "infopedia.meta.json").read_text(encoding="utf-8"))
     rows = read_rows()
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
+    word_rows.remove(entries, meta)
     bl.without_pt_pt_rows(entries, meta)
     assert len(entries) == 1515
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
+    word_rows.add(entries, meta, "pt-PT", word_rows.read_rows(INPUT.with_name("word_rows.tsv")))
     bl.lb.write_lexicon(tmp_path, "infopedia", entries, meta)
     for name in ("infopedia.tsv", "infopedia.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()

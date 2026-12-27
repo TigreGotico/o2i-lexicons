@@ -81,14 +81,30 @@ The `pt-PT` files have `lexical_classes`. It gives the class of each word whose 
 
 The `nl-NL` exception file has `wiktionary_rows`: the license and the count of the rows from Wiktionary, and `scope`, a map from each such word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language. The `nl-NL` files also have `agreement_source`, `confirmation`, `confirmation_basis`, `source_sha256` and `licence_statement`.
 
+## Fragments
+
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the o2i engine word data that its rules use. `data/fragments/<language>.json` is an IR fragment with a `stress` part, as section 3.5.2 of the o2i IR document describes it:
+
+| Key | Content |
+| :--- | :--- |
+| `stress_words` | the stressed syllable of a word, which its inflected forms keep |
+| `compound_parts`, `compound_links` | the parts of Dutch compounds, and the letters that link them |
+| `second_stress_beginnings` | the beginnings of the words with the stress on the second syllable |
+| the lists of endings | the endings that place the stress, and the endings that leave it in its place |
+
+`langs` names each code that the fragment serves, a language and its regional specs. The sidecar `<language>.meta.json` gives the license, the source and the number of entries, and `source_notes` names the file with the page or the count for the entries. A new code goes in `langs`, in the sidecar and in the entry points of `pyproject.toml`.
+
+A key of a fragment replaces the whole key of the spec. So each list holds the entries of the spec too.
+
 ## Entry points
 
-The package declares one entry point per code in two groups. o2i reads them only when a caller asks for a packaged lexicon.
+The package declares one entry point per code in three groups. o2i reads them only when a caller asks for a packaged lexicon.
 
 | Group | Loads | Read by |
 | :--- | :--- | :--- |
 | `orthography2ipa.lexicons` | `o2i_lexicons:tsv_path` | `packaged_lexicon(code)` |
 | `orthography2ipa.lexicon_patches` | `o2i_lexicons:patch_tsv_path` | `packaged_lexicon(code, patches=True)` |
+| `orthography2ipa.fragments` | `o2i_lexicons:fragment_path` | `packaged_fragments(code)` |
 
 o2i calls the loaded function with the name of the entry point, and the function returns the path of the TSV file. `packaged_lexicon` resolves the code first, so `pt` reaches `pt-PT`, and `pt-br` reaches `pt-BR`. A sub-lect such as `pt-PT-x-lisbon` has no file, and `packaged_lexicon` raises `LookupError` for it.
 

@@ -132,6 +132,18 @@ The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-
 
 The o2i engine caches its compiled rules on disk. After a change to the installed rules, set `O2I_IR_CACHE` to an empty directory for a build.
 
+## Merge the word rows
+
+A dictionary build does not give every word that the spelling rules read wrong. A dictionary can lack an inflected form, a compound or a name, and a screen can refuse a reading. `sources/<code>/word_rows.tsv` holds these words. Its columns are `word`, `ipa`, `reason` (a reason class of [the data format](data-format.md)) and `source`. The source names the dictionary, the base form, the verb or the parts of the compound that give the reading. When no dictionary has the word, the source says so.
+
+Run the merge after the build of the language:
+
+```bash
+python scripts/word_rows.py nl-NL
+```
+
+A row replaces the entry that the build gives the same word. The script stops when a row is a word of `lexicon_build.HOMOGRAPHS`. The field `word_rows` of the sidecar lists the words, so a second run gives the same files, and a row that leaves the input also leaves the package.
+
 ## Build the English lexicons
 
 `scripts/build_english_lexicon.py` builds `en-GB` and `en-US` from a pronouncing dictionary. It needs the dictionary file at the commit that the sidecar field `source_url` names, and it checks the sha256:

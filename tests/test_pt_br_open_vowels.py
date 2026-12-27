@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
 import pt_br_open_forms as pof  # noqa: E402
+import word_rows  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-BR" / "open_vowels.tsv"
 VERB_FORMS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
@@ -426,12 +427,14 @@ def test_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     rows = bl.read_open_vowels(INPUT)
     assert len(rows) == n_rows
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _) in rows.items()}
+    word_rows.remove(entries, meta)
     for name in reversed(list(bl.ROW_CLASSES)):
         bl.ROW_CLASSES[name][2](entries, meta)
     assert len(entries) == 8  # the rows that the build makes by itself
     patched_words = frozenset(packaged_rows(PATCHES))
     for name in bl.ROW_CLASSES:
         bl.ROW_CLASSES[name][1](entries, meta, ROOT / "sources" / "pt-BR" / bl.ROW_FILES[name], patched_words)
+    word_rows.add(entries, meta, "pt-BR", word_rows.read_rows(INPUT.with_name("word_rows.tsv")))
     bl.lb.write_lexicon(tmp_path, "nilc", entries, meta)
     for name in ("nilc.tsv", "nilc.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
@@ -472,7 +475,8 @@ def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
     entries = dict(line.split("\t") for line in (tmp_path / "nilc.tsv").read_text(encoding="utf-8").splitlines())
     meta = json.loads((tmp_path / "nilc.meta.json").read_text(encoding="utf-8"))
     assert len(entries) == 8 + len(kept) - 1 + sum(
-        meta[key]["count"] for key in ("verb_form_rows", "strong_preterite_rows", "infopedia_assumed_rows"))
+        meta[key]["count"] for key in ("verb_form_rows", "strong_preterite_rows", "infopedia_assumed_rows",
+                                         "word_rows"))
     assert "voga" not in entries and "voga" not in meta["citations"] and "voga" not in meta["reasons"]
     assert meta["open_vowel_rows"]["count"] == len(kept) - 1 and "voga" not in meta["open_vowel_rows"]["rows"]
 

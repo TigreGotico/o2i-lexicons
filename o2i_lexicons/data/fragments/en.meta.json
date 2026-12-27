@@ -1,0 +1,21 @@
+{
+ "kind": "fragment",
+ "langs": [
+  "en-AU",
+  "en-CA",
+  "en-GB",
+  "en-GB-x-scotland",
+  "en-IE",
+  "en-US",
+  "en-ZA"
+ ],
+ "licence": "CC-BY-SA-4.0",
+ "source": "Jones 1919 and 1922, Britfone and CMUdict, as the source file names them",
+ "source_notes": "sources/en-GB/stress_sources.txt",
+ "entries": {
+  "antepenult_stress_endings": 57,
+  "neutral_endings": 178,
+  "second_stress_beginnings": 1455,
+  "stress_words": 2004
+ }
+}

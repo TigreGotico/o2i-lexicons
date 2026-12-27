@@ -1670,6 +1670,8 @@ def single_readings(readings: dict[str, list[str]]) -> dict[str, list[str]]:
 #: Headwords with two readings by sense, per language: headword -> the senses.
 #: A lexicon entry cannot choose by context, so the rules keep the word.
 _ENGLISH_HOMOGRAPHS = {
+    "a": "the article [ə] and the name of the letter [eɪ] (en.wiktionary: a)",
+    "an": "the weak form [ən] and the strong form [æn] of the article (en.wiktionary: an)",
     "read": "the present [ɹiːd] and the past [ɹɛd] (en.wiktionary: read)",
     "lead": "the verb [liːd] and the metal [lɛd] (en.wiktionary: lead)",
     "live": "the verb [lɪv] and the adjective [laɪv] (en.wiktionary: live)",
