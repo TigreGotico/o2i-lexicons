@@ -64,22 +64,33 @@ In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word t
 
 `*` is not a word, so it never clashes with an entry. `prune_check.py --write` removes the keys of a word that it removes, and keeps `*`.
 
+In `reasons`, `citations` and `gaps`, the key `*` holds the value of each word that the map does not name (`schema.EVERY_WORD`). A large file then needs one value, not one line per word. A word that has its own key takes its own value. For example, this sidecar fragment gives one gap to each patch of the file, and another gap to `yacht`:
+
+```json
+{
+ "reasons": {"*": "unclassified"},
+ "gaps": {"*": "lead: en-GB spelling rules not audited", "yacht": "lead: en-GB ⟨ch⟩"}
+}
+```
+
+`*` is not a word, so it never clashes with an entry. `prune_check.py --write` removes the keys of a word that it removes, and keeps `*`.
+
 The reason classes are `loanword`, `proper_noun`, `lexical_stress`, `irregular`, `acronym`, `homograph_default` and `unclassified`. The build assigns `acronym` and `proper_noun` from the capital letters of the source headword. In the `pt-PT` and `pt-BR` files it also assigns three classes from other evidence. A word with a loan spelling, such as ⟨k w y⟩ or a final ⟨t⟩, is `loanword`. A `pt-BR` word that the NILC file tags `N+Pr` on every line is `proper_noun`. Any other exception is `irregular`, because its citation names a source that states its class ([kinds](kinds.md)). The build gives every other word `unclassified`. For an `unclassified` entry, the kind and its note in `citations` or `gaps` carry the reason. Known limit: the `loanword` class rests on the spelling only. A loan in native spelling keeps its other class.
 
-A sidecar can hold more keys, and the schema does not check them. The `en-GB` files have these:
+A sidecar can hold more keys, and the schema does not check them. The `en-GB` files have `wikipron_rows`: the URL, sha256, license and tier of the WikiPron file, and the list of the words whose reading comes from it. `source_sha256`, the sha256 of the file that `source_url` names, is in the `en-GB` and `en-US` files. The WikiPron sidecars under `sources/en-GB/wikipron/` have these:
 
 | Key | Content |
 | :--- | :--- |
 | `source_sha256` | the sha256 of the source file that `source_url` names |
 | `agreement_source` | the second source that chooses among the readings of a word: its name, version, URL, sha256, licence, accent, and the comparison that decides agreement |
-| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source` or `single_reading` |
+| `confirmation` | a map from each word of the TSV file to the basis of its entry: `second_source`, `single_reading` or, in nl-NL, `plural_of_singular` |
 | `confirmation_basis` | a map from each value of `confirmation` to what it states |
 
 A `second_source` entry agrees with a stressed reading of the second source. A `single_reading` entry is the one reading that the source gives for the word, the second source has no line for the word, and no second source checked the reading. [en-GB](languages/en-GB.md) states the selection.
 
 The `pt-PT` files have `lexical_classes`. It gives the class of each word whose only difference from the rules is lexical, and the second sources that agree with its reading. The `pt-BR` files have `wiktionary_readings`, which lists the words whose reading comes from pt.wiktionary and not from the NILC file.
 
-The `nl-NL` exception file has `reading_scope`: a map from each word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language.
+The `nl-NL` exception file has `wiktionary_rows`: the license and the count of the rows from Wiktionary, and `scope`, a map from each such word to the use that its reading covers, for example one word of a multiword noun, or a name read as in its own language. The `nl-NL` files also have `agreement_source`, `confirmation`, `confirmation_basis`, `source_sha256` and `licence_statement`.
 
 ## Entry points
 

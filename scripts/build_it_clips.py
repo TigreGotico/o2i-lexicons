@@ -16,9 +16,11 @@ reading agrees, the word goes to ``sources/it-IT/excluded.tsv``. WikiPron has
 no stress, so the stress of every entry is the stress of CLIPS.
 
 A word with two CLIPS readings that differ in one of these values is a possible
-homograph. It gets an entry only when WikiPron agrees with exactly one of them
-and ``sources/it-IT/single_readings.txt`` names it: the other reading of CLIPS
-is then not a common word.
+homograph. It gets an entry only when WikiPron agrees with exactly one of them.
+
+A word of the frequency list that CLIPS lacks gets the reading of its host when
+it is a verb with an enclitic (guardami) or a word that lost a final ⟨e⟩
+(signor), because neither moves the stress (``derived``).
 
 A word of the spec's ``word_exceptions`` gets no entry, because the spec wins.
 
@@ -28,6 +30,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shlex
 import sys
 from collections import Counter, defaultdict
@@ -51,7 +54,6 @@ from o2i_lexicons.schema import EVERY_WORD, outside_inventory
 CODE = "it-IT"
 SOURCE = "clips"
 SOURCES = ROOT / "sources" / CODE
-SINGLE_READINGS = SOURCES / "single_readings.txt"
 EXCLUDED = SOURCES / "excluded.tsv"
 SPEC_CONFLICTS = SOURCES / "spec_conflicts.tsv"
 SOURCE_URL = ("https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa/"
@@ -71,6 +73,10 @@ CONFIRMATIONS = {
     "single_reading": "agreement_source has no line for the word, so no second source checks "
                       "the reading; a glide or a vowel and the value of ⟨z⟩ are those of the "
                       "rules, except at the stressed vowel",
+    "enclitic": "CLIPS lacks the form; it has the stress and the values of its verb, because an "
+                "enclitic pronoun does not move the stress",
+    "truncated": "CLIPS lacks the form; it has the stress and the values of the full word, "
+                 "which ends in ⟨e⟩",
 }
 #: One note covers every entry. It names the statement behind each class.
 CITATION = ("Canepari 2026 (DìPIn): the height of a stressed ⟨e o⟩ is found word by word in a "
@@ -140,6 +146,30 @@ def spec_conflicts(spec, clips: dict, wikipron: dict) -> list[tuple[str, str, st
     return rows
 
 
+#: A pronoun after an imperative or an infinitive.
+_ENCLITIC = re.compile("(?:(?:me|te|ce|ve|se|glie)(?:lo|la|li|le|ne)|mi|ti|ci|vi|si|lo|la|li|le|ne|gli)$")
+
+
+def derived(word: str, clips: dict[str, list[str]]) -> tuple[str, str, str] | None:
+    """The host of a form that CLIPS lacks, a CLIPS reading for the form, and the
+    kind of the form. The reading holds the values and the stress of the host."""
+    if word[-1] in "rln" and len(clips.get(word + "e", ())) == 1 and clips[word + "e"][0][-1] == "e":
+        return word + "e", clips[word + "e"][0][:-1], "truncated"
+    found = _ENCLITIC.search(word)
+    if not found:
+        return None
+    stem, clitic = word[:found.start()], found.group()
+    host = stem + "e" if stem.endswith("r") else stem
+    if len(stem) < 3 or stem[-1] not in "aeir" or len(clips.get(host, ())) != 1:
+        return None
+    reading = clips[host][0]
+    if stem != host:
+        reading = reading[:-1]
+    if it.STRESS not in reading:
+        return None
+    return host, reading + clitic.replace("gli", "ʎ" if clitic != "gli" else "ʎi").replace("c", "tʃ"), "enclitic"
+
+
 def write_table(path: Path, header: tuple[str, ...], rows: list[tuple[str, ...]]) -> None:
     path.write_text("".join("\t".join(r) + "\n" for r in [header, *sorted(rows)]),
                     encoding="utf-8")
@@ -155,7 +185,6 @@ def build(args: argparse.Namespace, command: str) -> dict:
 
     clips = read_clips(args.clips)
     wikipron = read_wikipron(args.wikipron)
-    single_readings = frozenset(args.single_readings.read_text(encoding="utf-8").split())
     counts = Counter({"CLIPS words": len(clips)})
     excluded: list[tuple[str, str, str, str]] = []
     entries: dict[str, str] = {}
@@ -193,7 +222,7 @@ def build(args: argparse.Namespace, command: str) -> dict:
             continue
         agreeing = [r for r in readings if any(it.agrees(r, second) for second in seconds)]
         if len(readings) > 1:
-            if len(agreeing) != 1 or word not in single_readings:
+            if len(agreeing) != 1:
                 exclude("several CLIPS readings")
                 continue
         elif seconds and not agreeing:
@@ -211,6 +240,31 @@ def build(args: argparse.Namespace, command: str) -> dict:
         entries[word] = ipa
         confirmation[word] = "second_source" if agreeing else "single_reading"
         if it.stress_position(reading) != it.stress_position(rules):
+            lexical_stress.add(word)
+
+    for line in args.frequencies.read_text(encoding="utf-8").splitlines():
+        word = line.split()[0]
+        if word in clips or word in entries or word in spec.word_exceptions or not lb.WORD_RE.match(word):
+            continue
+        form = derived(word, clips)
+        if form is None:
+            continue
+        host, reading, kind = form
+        rules_ipa = engine.transcribe_word(word)
+        rules = it.sounds(rules_ipa)
+        source = it.sounds(entries.get(host, engine.transcribe_word(host)))
+        values = it.sounds(reading)
+        built = it.transfer(rules, values, False)
+        if built is None or [s.base for s in source][:3] != [s.base for s in values][:3]:
+            counts[f"{kind}: no alignment with the rules"] += 1
+            continue
+        # The heights are those of the entry of the host, which WikiPron may correct.
+        for mine, theirs in zip(built, source):
+            if mine.base in ("E", "O", "ts") and mine.base == theirs.base:
+                mine.text = theirs.text
+        ipa = mark(built, True, spec.stress)
+        if ipa != rules_ipa and not outside_inventory(tokenize(ipa, spec), inventory):
+            entries[word], confirmation[word] = ipa, kind
             lexical_stress.add(word)
 
     right = prune_check.stale_entries(CODE, entries, bench, "source")
@@ -265,7 +319,8 @@ def main(argv=None) -> int:
     ap.add_argument("--clips", type=Path, required=True,
                     help="the TSV file of TigreGotico/clips-italian-lexicon-ipa")
     ap.add_argument("--wikipron", type=Path, required=True, help="ita_latn_broad.tsv of WikiPron")
-    ap.add_argument("--single-readings", type=Path, default=SINGLE_READINGS)
+    ap.add_argument("--frequencies", type=Path, required=True,
+                    help="a word list; it only names the clitic and truncated forms to derive")
     ap.add_argument("--out", type=Path, default=ROOT / "o2i_lexicons" / "data")
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache")
     ap.add_argument("--excluded", type=Path, default=EXCLUDED)
@@ -273,7 +328,8 @@ def main(argv=None) -> int:
     ap.add_argument("--report", type=Path)
     args = ap.parse_args(argv)
     command = (f"python scripts/build_it_clips.py --clips {shlex.quote(args.clips.name)} "
-               f"--wikipron {shlex.quote(args.wikipron.name)}")
+               f"--wikipron {shlex.quote(args.wikipron.name)} "
+               f"--frequencies {shlex.quote(args.frequencies.name)}")
     report = build(args, command)
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",

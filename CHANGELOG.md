@@ -1,8 +1,28 @@
 # Changelog
 
+## [0.14.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.14.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.13.0a1...0.14.0a1)
+
+**Merged pull requests:**
+
+- feat: English dictionaries, and rows that orthography2ipa 11.6 reads right leave [\#165](https://github.com/TigreGotico/o2i-lexicons/pull/165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.13.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.13.0a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.2a2...0.13.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl-NL\): a lexicon of common words from the INT pronunciations [\#161](https://github.com/TigreGotico/o2i-lexicons/pull/161) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.12.2a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a2) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a2)
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.2a1...0.12.2a2)
+
+## [0.12.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.12.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.12.1a1...0.12.2a1)
 
 **Merged pull requests:**
 
@@ -337,10 +357,6 @@
 ## [0.7.10a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.10a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.9a1...0.7.10a1)
-
-**Merged pull requests:**
-
-- fix\(pt\): cite the dictionary for a loan, and AO90 Base I only for kilowatt [\#56](https://github.com/TigreGotico/o2i-lexicons/pull/56) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.9a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.9a1) (2026-11-10)
 

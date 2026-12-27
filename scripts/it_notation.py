@@ -17,12 +17,14 @@ from typing import Optional
 STRESS = "ˈ"
 VOWELS = frozenset("aeɛioɔu")
 
-_SOUND = re.compile("tː?[ʃs]ː?|dː?[ʒz]ː?|.ː?")
+_SOUND = re.compile("tː?[ʃs]ː?|dː?[ʒz]ː?|nʲ|.ː?")
 _DROP = str.maketrans({"͡": None, "͜": None, "ˌ": None, ".": None, " ": None, "‿": None,
                        "g": "ɡ"})
 #: The sounds that two readings can disagree on, folded to one symbol each.
 _BASE = {"e": "E", "ɛ": "E", "o": "O", "ɔ": "O", "i": "I", "j": "I", "u": "U", "w": "U",
-         "z": "s", "dz": "ts"}
+         "z": "s", "dz": "ts",
+         # The spec writes the place of a nasal; the sources write [n].
+         "ŋ": "n", "ɱ": "n", "ʲ": "n"}
 _SWAP_VOICE = str.maketrans("tsdz", "dzts")
 _FEATURES = frozenset({"E", "O", "I", "U", "ts"})
 _GLIDES = {"i": "j", "u": "w"}

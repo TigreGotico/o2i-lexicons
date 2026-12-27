@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: how to build, measure and prune a lexicon, and what CI runs
-source: `scripts/build_lexicon.py`, `scripts/measure.py`, `scripts/prune_check.py`, `.github/workflows/`
+source: `scripts/build_lexicon.py`, `scripts/build_nl_int_residual.py`, `scripts/measure.py`, `scripts/prune_check.py`, `.github/workflows/`
 generated: no
 verify: python scripts/build_lexicon.py --help >/dev/null && python scripts/prune_check.py --help >/dev/null && python scripts/measure.py --help >/dev/null
 see: `docs/contributing.md`, `docs/kinds.md`
@@ -31,6 +31,7 @@ The general form of a build is:
 python scripts/build_lexicon.py <code> <dataset> [input files] --report build-report.json
 ```
 
+The two English codes have their own script ([below](#build-the-english-lexicons)).
 The it-IT lexicon has its own script, `scripts/build_it_clips.py` ([it-IT](languages/it-IT.md#build)).
 
 The sidecar field `build_command` holds the command that built each packaged file. The build writes the input files by base name only. To read the command of a file:
@@ -43,7 +44,7 @@ The builds need input files that the harness does not fetch:
 
 | Option | File | Where to get it |
 | :--- | :--- | :--- |
-| `--britfone` | `britfone.main.3.0.1.csv` | the file of [Britfone](https://github.com/JoseLlarena/Britfone) at the commit that the en-GB `agreement_source` names. The build checks its sha256. |
+| `--britfone` | `britfone.main.3.0.1.csv` | the file of [Britfone](https://github.com/JoseLlarena/Britfone) at commit `1062be14`. The build checks its sha256. |
 | `--homographs` | `heterophonic_homographs.csv` | `bifonia/data/heterophonic_homographs.csv` of [bifonia](https://github.com/TigreGotico/bifonia) |
 | `--preao` | `preao_words.txt` | a word list of the aspell `pt_PT-preao` dictionary, the European Portuguese spelling before AO90, one word per line |
 | `--nilc` | `unitex_sample_transcribed.txt` | `etc/unitex_sample_transcribed.txt` of [aeiouado_g2p](https://github.com/dash219/aeiouado_g2p), at the commit that the pt-BR `source_url` names |
@@ -116,6 +117,33 @@ The build writes the exception file and the patch file of the code under `--out`
 | `--excluded` | each reading and headword that the build leaves out, with the reason |
 | `--screened` | each word that the screen of the source tests, with its result |
 
+The nl-NL build has its own script, which needs three files:
+
+```bash
+python scripts/build_nl_int_residual.py --ipadict nl.txt --wikipron nld_latn_broad.tsv --frequencies nl_50k.txt
+```
+
+| Option | File |
+| :--- | :--- |
+| `--ipadict` | `data/nl.txt` of [ipa-dict](https://github.com/open-dict-data/ipa-dict) |
+| `--wikipron` | `data/scrape/tsv/nld_latn_broad.tsv` of [WikiPron](https://github.com/CUNY-CL/wikipron) |
+| `--frequencies` | `content/2018/nl/nl_50k.txt` of [FrequencyWords](https://github.com/hermitdave/FrequencyWords): one word per line, most frequent first, the word before the first space |
+
+The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-NL/wiktionary_rows.tsv` to the exception file, and `--merge-only` redoes only that merge. It reads `sources/nl-NL/refused.tsv`, which `python scripts/nl_wiktionary_refusals.py raw-wiktextract-data.jsonl.gz kaikki.org-dictionary-Dutch.jsonl` writes from the [nlwiktionary extract](https://kaikki.org/nlwiktionary/), the [Dutch words of enwiktionary](https://kaikki.org/dictionary/Dutch/) and the packaged rows. The sidecar records the sha256 of the INT file and of the WikiPron file. [nl-NL](languages/nl-NL.md) states the selection.
+
+The o2i engine caches its compiled rules on disk. After a change to the installed rules, set `O2I_IR_CACHE` to an empty directory for a build.
+
+## Build the English lexicons
+
+`scripts/build_english_lexicon.py` builds `en-GB` and `en-US` from a pronouncing dictionary. It needs the dictionary file at the commit that the sidecar field `source_url` names, and it checks the sha256:
+
+```bash
+python scripts/build_english_lexicon.py en-GB --dictionary britfone.main.3.0.1.csv
+python scripts/build_english_lexicon.py en-US --dictionary cmudict.dict
+```
+
+The `en-GB` build also reads the WikiPron rows of `sources/en-GB/wikipron/`. To make those rows again, run `build_lexicon.py en-GB wikipron` with `--out sources/en-GB/wikipron`. Both builds read `sources/en/heteronyms.txt`, the titles of the en.wiktionary category "English heteronyms". Both builds download the WikiPron file of the accent at a pinned commit and check its sha256. A word whose dictionary reading WikiPron contradicts, and whose rules reading it confirms, gets no entry when both readings stress the same vowel.
+
 ## Measure
 
 ```bash
@@ -140,7 +168,7 @@ python scripts/prune_check.py            # exits 1 when an entry is stale
 python scripts/prune_check.py --write    # removes the stale patches in place
 ```
 
-[Exceptions and patches](kinds.md) states what a stale entry means for each kind. The check also lists each entry that the spec's `word_exceptions` shadow. `--write` removes a shadowed patch, and a shadowed exception fails the check. `--write` checks each file that it writes against the schema, and exits with status 1 when one fails. `--report` writes the stale words as JSON.
+[Exceptions and patches](kinds.md) states what a stale entry means for each kind. The check also lists each entry whose word the spec's `word_exceptions` hold. `--write` removes such a patch, and such an exception fails the check. `--write` checks each file that it writes against the schema, and exits with status 1 when one fails. `--report` writes the stale words as JSON.
 
 `measure.py` and `prune_check.py` read the files of the checkout, never an installed copy of the package.
 
@@ -166,7 +194,7 @@ A full pt-PT build with these inputs does not reproduce the packaged files (Tigr
 
 ## Known limits
 
-The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
+The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file, and the en-US sidecars that of the CMUdict file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
-[← pt-PT](languages/pt-PT.md) · [Home](index.md) · [Rule leads →](leads.md)
+[← nl-NL](languages/nl-NL.md) · [Home](index.md) · [Rule leads →](leads.md)

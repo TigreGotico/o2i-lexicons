@@ -8,17 +8,19 @@
   "url": "https://github.com/CUNY-CL/wikipron/blob/master/data/scrape/tsv/ita_latn_broad.tsv",
   "version": "ita_latn_broad"
  },
- "build_command": "python scripts/build_it_clips.py --clips clips_it_45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1.tsv --wikipron ita_latn_broad.tsv",
+ "build_command": "python scripts/build_it_clips.py --clips clips_it_45b8bb3c74a25e5ccbac2f8fb40b64e9f80996f1.tsv --wikipron ita_latn_broad.tsv --frequencies it.txt",
  "code": "it-IT",
  "confirmation": {},
  "confirmation_basis": {
+  "enclitic": "CLIPS lacks the form; it has the stress and the values of its verb, because an enclitic pronoun does not move the stress",
   "second_source": "a reading of agreement_source has the heights, glides and ⟨z⟩ values of the source reading",
-  "single_reading": "agreement_source has no line for the word, so no second source checks the reading; a glide or a vowel and the value of ⟨z⟩ are those of the rules, except at the stressed vowel"
+  "single_reading": "agreement_source has no line for the word, so no second source checks the reading; a glide or a vowel and the value of ⟨z⟩ are those of the rules, except at the stressed vowel",
+  "truncated": "CLIPS lacks the form; it has the stress and the values of the full word, which ends in ⟨e⟩"
  },
  "gaps": {},
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "10.4.0a1",
+ "o2i_version": "11.10.0a2",
  "reason_basis": {},
  "reasons": {},
  "source": "clips",

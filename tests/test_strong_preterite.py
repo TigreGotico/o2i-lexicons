@@ -18,7 +18,7 @@ INPUT = ROOT / "sources" / "pt-BR" / "strong_preterite.tsv"
 PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portuguese" / "number-words"
 GRAMMAR = PAPERS / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt"
 
-# The rules read these close: pudesse puˈdesi, der ˈdeɾ, mantiveram mɐ̃t͡ʃiˈveɾɐ̃w̃.
+# Forms with an open ⟨e⟩. The file holds a row only for those that the rules read close (mantiveram mɐ̃t͡ʃiˈveɾɐ̃w̃).
 ROWS = {
     "pudesse": "puˈdɛsi",
     "der": "ˈdɛɾ",
@@ -32,8 +32,8 @@ ROWS = {
     "trouxessem": "tɾowˈsɛsẽj̃",
     "soubermos": "sowˈbɛɾmus",
 }
-# ser and ir read close: no row, and the rules already give the close vowel.
-CLOSE_CONTROLS = {"fosse": "ˈfosi", "fora": "ˈfoɾɐ", "for": "ˈfoɾ", "foram": "ˈfoɾɐ̃w̃"}
+# ser and ir have no row. The rules read fora, which is also the adverb, with the open vowel.
+CLOSE_CONTROLS = {"fosse": "ˈfosi", "fora": "ˈfɔɾɐ", "for": "ˈfoɾ", "foram": "ˈfoɾɐ̃w̃"}
 # The forms in -emos stay close in Brazil (Cunha & Cintra p. 85, obs. 1.ª: the vowels before m and n are semifechadas): no row. A written accent needs no row.
 NO_ROW = ("fizemos", "tivemos", "pudemos", "tivéssemos", "pusemos")
 # A contraction or a dictionary headword with a close vowel keeps the form out.
@@ -45,8 +45,8 @@ def packaged():
 
 
 def test_the_strong_preterite_forms_get_the_open_vowel():
-    lexicon = packaged()
-    assert {w: lexicon.get(w) for w in ROWS} == ROWS
+    engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=packaged()))
+    assert {w: engine.transcribe(w) for w in ROWS} == ROWS
 
 
 def test_a_row_is_the_rules_reading_with_only_the_stressed_e_open():
@@ -112,9 +112,9 @@ def test_the_sidecar_lists_the_rows_with_their_source():
     rows = bl.read_strong_preterite(INPUT)
     assert meta["strong_preterite_rows"]["count"] == len(rows)
     assert set(meta["strong_preterite_rows"]["rows"]) == set(rows)
-    assert meta["citations"]["pudesse"] == ("strong preterite of poder: inferred from the accent of the same tense; "
-                                            "Cunha & Cintra pp. 84 and 87")
-    assert meta["reasons"]["pudesse"] == "irregular"
+    assert meta["citations"]["mantiveram"] == ("strong preterite of manter: inferred from the accent of the same tense; "
+                                               "Cunha & Cintra pp. 84 and 87")
+    assert meta["reasons"]["mantiveram"] == "irregular"
 
 
 def test_the_grammar_pages_print_the_accents_that_the_rows_infer():
