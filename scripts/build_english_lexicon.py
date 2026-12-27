@@ -85,8 +85,8 @@ ONE_READING_OF_TWO = frozenset({"row"})
 RIGHT_IN_THE_RULES = {"en-US": frozenset({"houses"})}
 #: CMUdict entries with a typing error: pigmented and interpolate with no [n],
 #: animating with a final [ɡ], kilometre with the sounds of another word.
-TYPING_ERRORS = {"en-US": frozenset({"animating", "antinomy", "interpolate", "interpolation",
-                                     "kilometre", "pigmented"})}
+TYPING_ERRORS = {"en-US": frozenset({"animating", "antinomy", "interpolate", "interpolated", "interpolation",
+                                     "interpolations", "kilometre", "kilometres", "pigmented", "writhed"})}
 _NUCLEUS = re.compile("a[ɪʊ]|eɪ|[oə]ʊ|ɔɪ|[ɪʊɛ]ə|[aeiouæɑɒɔəɚɛɜɝɪʊʌ]")
 NAME_CITATION = ("Britfone 3.0.1 gives the reading; the WikiPron headword of the word is "
                  "a name or an acronym")
