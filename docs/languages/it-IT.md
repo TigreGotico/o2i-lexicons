@@ -39,15 +39,22 @@ Each entry is an exception ([kinds](../kinds.md)). Its note is one citation for 
 | :--- | :--- |
 | `second_source` | a WikiPron reading has the same heights, glides and ⟨z⟩ values as the CLIPS reading |
 | `single_reading` | WikiPron has no line for the word |
+| `enclitic` | CLIPS lacks the form. It is a verb with a pronoun (guardami), and the pronoun does not move the stress |
+| `truncated` | CLIPS lacks the form. It is a word that lost its final ⟨e⟩ (signor), and the stress stays |
+| `word_row` | the row comes from `sources/it-IT/word_rows.tsv`, and its citation names its source |
 
 WikiPron has no stress, so no second source checks the stressed syllable of an entry. For the same reason, a vowel letter ⟨i u⟩ after a vowel in WikiPron agrees with a glide and with a stressed vowel. In `confirmation`, the key `*` holds the value of each word that the map does not name.
 
+## The word rows
+
+`sources/it-IT/word_rows.tsv` holds words for which the build gives no reading or a wrong one: loans and names (computer), verb forms that CLIPS lacks, and words whose CLIPS reading has a stress that the other forms of the word contradict (dicevamo). [Merge the word rows](../building.md#merge-the-word-rows) describes the file.
+
 ## Words with no entry
 
-- A word of the spec's `word_exceptions`, because the spec wins over a lexicon.
-- A word that CLIPS does not hold. CLIPS has no line for many function words, such as ho and questo. It writes a final accent as an apostrophe (perche'), and the build does not read these rows.
+- A word of the spec's `word_exceptions`, because an entry would replace the cited reading of the spec.
+- A word that neither CLIPS nor the word rows hold. CLIPS has no line for many function words, such as ho and questo. It writes a final accent as an apostrophe (perche'), and the build does not read these rows.
 - A word that the rules read right.
-- A word with two CLIPS readings that differ in height, stress, glide or ⟨z⟩, such as botte, pesca, venti and ancora. The exception is a word that `sources/it-IT/single_readings.txt` names: WikiPron agrees with one reading only, and the other reading is not a common word (essere).
+- A word with two CLIPS readings that differ in height, stress, glide or ⟨z⟩, such as botte, pesca, venti and ancora. When WikiPron agrees with exactly one of them (essere, metro), the word gets that reading.
 - A word for which no WikiPron reading agrees with CLIPS.
 - A word for which the sounds of CLIPS do not align with the sounds of the rules.
 
@@ -56,10 +63,11 @@ WikiPron has no stress, so no second source checks the stressed syllable of an e
 ## Build
 
 ```bash
-python scripts/build_it_clips.py --clips clips_it.tsv --wikipron ita_latn_broad.tsv
+python scripts/build_it_clips.py --clips clips_it.tsv --wikipron ita_latn_broad.tsv --frequencies it.txt
+python scripts/word_rows.py it-IT
 ```
 
-`--clips` is the TSV file of the CLIPS dataset at the revision in `source_url`. `--wikipron` is the WikiPron file. To count the entries of the file:
+`--clips` is the TSV file of the CLIPS dataset at the revision in `source_url`. `--wikipron` is the WikiPron file. `--frequencies` is a word list with one word at the start of each line. It gives only the names of the forms to derive, never a reading. To count the entries of the file:
 
 ```bash
 python -c "import o2i_lexicons; print(len(o2i_lexicons.tsv_path('it-IT').read_text(encoding='utf-8').splitlines()))"

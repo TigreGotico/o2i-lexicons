@@ -18,6 +18,7 @@ import build_it_clips  # noqa: E402
 import it_notation as it  # noqa: E402
 import o2i_harness  # noqa: E402
 import o2i_lexicons  # noqa: E402
+import word_rows  # noqa: E402
 
 
 def entries():
@@ -44,8 +45,8 @@ def entries():
     # CLIPS peˈriodo and riˈɛsko, as WikiPron writes them: a hiatus.
     ("periodo", "peˈriodo"),
     ("riesco", "riˈɛsko"),
-    # CLIPS ˈtsio, which WikiPron also gives: the value of ⟨z⟩.
-    ("zio", "ˈtsio"),
+    # WikiPron dz i o. CLIPS has ˈtsio, and WikiPron has that reading too.
+    ("zio", "ˈdzio"),
     # CLIPS ˈpɔi: the glide of the spec for the vowel letter of CLIPS.
     ("poi", "ˈpɔj"),
 ])
@@ -70,6 +71,9 @@ def test_a_homograph_has_no_entry(word):
 
 
 def test_no_entry_differs_from_the_rules_only_in_s_and_z():
+    # A word row can hold the [z] of a word that the rules read with [s] (ucciso).
+    rows = word_rows.read_rows(word_rows.ROOT / "sources" / "it-IT" / "word_rows.tsv")
+    built = [(w, ipa) for w, ipa in entries().items() if w not in rows]
     rules = G2P("it-IT", expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
 
     def one_sibilant(ipa):
@@ -77,7 +81,7 @@ def test_no_entry_differs_from_the_rules_only_in_s_and_z():
         return ipa.replace("dz", "D").replace("dːz", "Dː").replace("z", "s")
 
     # Every tenth entry: the engine needs minutes for the whole file.
-    assert [w for w, ipa in list(entries().items())[::10]
+    assert [w for w, ipa in built[::10]
             if one_sibilant(rules.transcribe_word(w)) == one_sibilant(ipa)] == []
 
 
@@ -126,6 +130,7 @@ metro\tmeˈtrɔ\t\t\t
 metro\tˈmɛtro\t\t\t
 perche'\tperˈke\t\t\t
 tempo\tˈtɛmpo\t\t\t
+signore\tsiɲˈɲore\t\t\t
 zio\tˈtsio\t\t\t
 """
 WIKIPRON = """botte\tb o t t e
@@ -136,14 +141,18 @@ tempo\tt e m p o
 """
 
 
+# signor is signore without the last vowel.
+FREQUENCIES = "metro 9\nsignor 8\n"
+
+
 def build(folder: Path):
     folder.mkdir()
     (folder / "clips.tsv").write_text(CLIPS, encoding="utf-8")
     (folder / "wikipron.tsv").write_text(WIKIPRON, encoding="utf-8")
-    (folder / "single.txt").write_text("metro\n", encoding="utf-8")
+    (folder / "words.txt").write_text(FREQUENCIES, encoding="utf-8")
     assert build_it_clips.main([
         "--clips", str(folder / "clips.tsv"), "--wikipron", str(folder / "wikipron.tsv"),
-        "--single-readings", str(folder / "single.txt"), "--out", str(folder / "data"),
+        "--frequencies", str(folder / "words.txt"), "--out", str(folder / "data"),
         "--excluded", str(folder / "excluded.tsv"),
         "--spec-conflicts", str(folder / "conflicts.tsv")]) == 0
     return {p.relative_to(folder).as_posix(): p.read_text(encoding="utf-8")
@@ -167,10 +176,10 @@ def test_the_build_is_deterministic_and_selects_by_source(tmp_path, offline_harn
     assert first == second
     # zio has one source: its ⟨z⟩ stays with the rules, so it needs no entry.
     # casa differs from the rules in [s] only.
-    assert first["data/it-IT/clips.tsv"] == "metro\tˈmɛtro\n"
+    assert first["data/it-IT/clips.tsv"] == "metro\tˈmɛtro\nsignor\tsiɲˈɲor\n"
     excluded = {line.split("\t")[0]: line.split("\t")[1]
                 for line in first["excluded.tsv"].splitlines()[1:]}
     assert excluded == {"botte": "several CLIPS readings",
                         "tempo": "CLIPS disagrees with WikiPron"}
     meta = json.loads(first["data/it-IT/clips.meta.json"])
-    assert meta["confirmation"] == {"*": "second_source"}
+    assert meta["confirmation"] == {"*": "second_source", "signor": "truncated"}

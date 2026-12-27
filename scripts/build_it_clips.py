@@ -22,7 +22,7 @@ A word of the frequency list that CLIPS lacks gets the reading of its host when
 it is a verb with an enclitic (guardami) or a word that lost a final ⟨e⟩
 (signor), because neither moves the stress (``derived``).
 
-A word of the spec's ``word_exceptions`` gets no entry, because the spec wins.
+A word of the spec's ``word_exceptions`` gets no entry: the entry would replace the cited reading.
 
 """
 from __future__ import annotations

@@ -76,8 +76,12 @@ def merge(code: str, rows: dict[str, tuple[str, str, str]]) -> dict[str, int]:
         entries[word] = ipa
         meta["reasons"][word] = reason
         meta["citations"][word] = source
+        if "confirmation" in meta:
+            meta["confirmation"][word] = "word_row"
     for reason in {r for _, r, _ in rows.values()}:
         meta["reason_basis"].setdefault(reason, BASIS[reason])
+    if rows and "confirmation" in meta:
+        meta["confirmation_basis"]["word_row"] = "the citation of the word names its source"
     meta["word_rows"] = {"count": len(rows), "input": f"sources/{code}/word_rows.tsv", "words": sorted(rows)}
     lb.write_lexicon(exceptions.parent, exceptions.stem, entries, meta)
     lb.write_lexicon(patches.parent, patches.stem, patched, patch_meta)
