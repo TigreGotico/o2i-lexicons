@@ -83,6 +83,11 @@ NOT_BY_SENSE = frozenset("andrea can clothes detail evelyn fine outside process 
 ONE_READING_OF_TWO = frozenset({"row"})
 #: CMUdict has only [s] here. WikiPron also has [z], the reading of the rules.
 RIGHT_IN_THE_RULES = {"en-US": frozenset({"houses"})}
+#: CMUdict entries with a typing error: pigmented and interpolate with no [n],
+#: animating with a final [ɡ], kilometre with the sounds of another word.
+TYPING_ERRORS = {"en-US": frozenset({"animating", "antinomy", "interpolate", "interpolation",
+                                     "kilometre", "pigmented"})}
+_NUCLEUS = re.compile("a[ɪʊ]|eɪ|[oə]ʊ|ɔɪ|[ɪʊɛ]ə|[aeiouæɑɒɔəɚɛɜɝɪʊʌ]")
 NAME_CITATION = ("Britfone 3.0.1 gives the reading; the WikiPron headword of the word is "
                  "a name or an acronym")
 
@@ -135,6 +140,11 @@ def inflection_of_homograph(word: str, dictionary: dict[str, list[en.Reading]],
     return False
 
 
+def stressed_nucleus(ipa: str) -> tuple[int, int]:
+    """The place of the stressed nucleus and the number of nuclei. A diphthong is one."""
+    return len(_NUCLEUS.findall(ipa.split("ˈ")[0])), len(_NUCLEUS.findall(ipa))
+
+
 def refuted(code: str, entries: dict[str, str], gold: dict[str, list[str]], bench) -> list[str]:
     """The words of *entries* whose *gold* has the sounds of the rules and not those of the entry.
 
@@ -147,9 +157,12 @@ def refuted(code: str, entries: dict[str, str], gold: dict[str, list[str]], benc
     def fold(ipa: str) -> str:
         return norm(ipa).replace("ː", "").replace("ɪ", "ə")
 
+    def stressed_alike(word: str, ipa: str) -> bool:
+        rules, entry = norm(engine.transcribe_word(word), False), norm(ipa, False)
+        return lb.same_stress(rules, entry) or stressed_nucleus(rules) == stressed_nucleus(entry)
+
     unlike = {w: gold[w] for w, ipa in entries.items()
-              if w in gold and fold(ipa) not in {fold(g) for g in gold[w]}
-              and lb.same_stress(norm(engine.transcribe_word(w), False), norm(ipa, False))}
+              if w in gold and fold(ipa) not in {fold(g) for g in gold[w]} and stressed_alike(w, ipa)}
     out: set[str] = set()
     for n in range(max(map(len, unlike.values()), default=0)):
         nth = {w: g[n] for w, g in unlike.items() if len(g) > n}
@@ -191,7 +204,7 @@ def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: froze
         right.update(prune_check.stale_entries(code, nth, bench, "source"))
     counts["the rules give a dictionary reading"] = len(right)
 
-    right |= RIGHT_IN_THE_RULES.get(code, frozenset())
+    right |= RIGHT_IN_THE_RULES.get(code, frozenset()) | TYPING_ERRORS.get(code, frozenset())
     entries = {}
     for word, readings in pending.items():
         if word in right:

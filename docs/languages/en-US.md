@@ -45,6 +45,7 @@ The comparison of a reading with the rules reads an unstressed [ɝ] and [əɹ] a
 
 - One source gives each reading. WikiPron checks only the words that it holds.
 - An entry can differ from the rules only in a weak vowel ([ɪ] or [ə]), because the entry keeps the vowel of CMUdict.
+- Some CMUdict entries have a typing error (*pigmented* with no [n]). `build_english_lexicon.TYPING_ERRORS` lists them, and they give no entry.
 - CMUdict writes many surnames and abbreviations. The build keeps each one that the rules read otherwise.
 - ipa-dict `en_US` is made from CMUdict. `measure.py` refuses both as a gold for this lexicon.
 - A name that is written like a common word takes the reading of the dictionary word, because the lexicon has lowercase keys.

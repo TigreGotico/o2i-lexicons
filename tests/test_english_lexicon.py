@@ -3,7 +3,6 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -186,3 +185,13 @@ def test_a_verb_form_of_a_noun_and_verb_pair_is_no_homograph():
                   "abuses": [(["ə", "b", "j", "u", "z", "ɪ", "z"], 3)]}
     assert not build.inflection_of_homograph("abusing", dictionary, frozenset({"abuse"}))
     assert build.inflection_of_homograph("abuses", dictionary, frozenset({"abuse"}))
+
+
+def test_wikipron_refutes_a_diphthong_in_the_stressed_syllable(monkeypatch):
+    # CMUdict has scythe with [ɪ]. WikiPron and the rules have [aɪ] in the one syllable.
+    monkeypatch.setattr(build, "G2P", lambda *args, **kwargs: SimpleNamespace(transcribe_word=lambda w: "ˈsaɪð"))
+    assert build.refuted("en-US", {"scythe": "ˈsɪθ"}, {"scythe": ["saɪð"]}, BENCH) == ["scythe"]
+
+
+def test_a_reading_that_wikipron_refutes_and_a_typing_error_have_no_entry():
+    assert packaged("en-US").keys() & {"scythe", "writhe", "lipid", "privatize", "pigmented", "kilometre"} == set()
