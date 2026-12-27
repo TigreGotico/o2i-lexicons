@@ -151,7 +151,7 @@ Each nl-NL patch holds the INT reading of a word, checked as [nl-NL](languages/n
 
 ### nl-NL stress
 
-These patches differ from the rules in the stressed syllable only, as manier [maːˈniːɹ] for the rules [ˈmaːniːɹ].
+These patches differ from the rules in the stressed syllable only, as waarbij [ˈʋaːɹbɛi].
 
 ### nl-NL stress and vowels
 
@@ -183,9 +183,9 @@ reading of the singular and [s].
 | Code | Gap | Entries |
 | :--- | :--- | ---: |
 | pt-BR | an English loan spelling (sexy) | 1 |
-| en-GB | en-GB spelling rules not audited | 4,805 |
-| en-GB | en-GB inflection morphology | 101 |
-| en-US | en-US spelling rules not audited | 66,565 |
+| en-GB | en-GB spelling rules not audited | 4,109 |
+| en-GB | en-GB inflection morphology | 98 |
+| en-US | en-US spelling rules not audited | 62,403 |
 
 The [pt-BR](languages/pt-BR.md), [en-GB](languages/en-GB.md) and [en-US](languages/en-US.md) pages give the detail.
 

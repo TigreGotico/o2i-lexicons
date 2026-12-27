@@ -66,12 +66,8 @@ import o2i_lexicons  # noqa: E402
 from o2i_lexicons.schema import validate_meta, validate_tsv  # noqa: E402
 
 
-def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> list[str]:
-    """The words of *entries* that the rules alone now transcribe right.
-
-    *stress* is the ``stress`` field of the file's sidecar.
-    """
-    engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+def normaliser(code: str, bench):
+    """The function that puts a reading of *code* in the form that the comparison uses."""
     extra = bench._prosody_marks(code)
 
     def norm(ipa: str, strip_stress: bool = True) -> str:
@@ -80,6 +76,16 @@ def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> lis
             ipa = ipa.replace(spelling, sound)
         return ipa
 
+    return norm
+
+
+def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> list[str]:
+    """The words of *entries* that the rules alone now transcribe right.
+
+    *stress* is the ``stress`` field of the file's sidecar.
+    """
+    engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+    norm = normaliser(code, bench)
     stale = []
     for word, ipa in entries.items():
         try:

@@ -26,7 +26,7 @@ The merged files take CC BY-SA 4.0. `LICENSE.britfone` and `LICENSE.wiktionary` 
 
 ## Notation
 
-`scripts/en_notation.py` puts each Britfone reading in the symbols of the spec. It writes [ɐ] as [ʌ] and ⟨g⟩ as [ɡ]. The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
+`scripts/en_notation.py` puts each Britfone reading in the symbols of the spec. It writes [ɐ] as [ʌ] and ⟨g⟩ as [ɡ]. It writes [ɪə] as [iə], the spelling of the spec for a weak vowel and a schwa (audience), except in the stressed syllable and at the end of a word in ⟨ere eer ear eir⟩ (atmosphere). The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
 
 ## Which words get an entry
 
@@ -34,9 +34,10 @@ The build reads each dictionary word that has letters only, with optional apostr
 
 1. The word gets no entry when the spec's `word_exceptions` hold it, because an entry would replace the cited row of the spec.
 2. A reading with no primary stress is a weak form (to [tə]) and drops out. So a closed-class word takes its strong form.
-3. A homograph gets no entry, because a lexicon keyed by spelling cannot choose by sense. A homograph is a word of `lexicon_build.HOMOGRAPHS`. It is also a word of the en.wiktionary list of heteronyms (`sources/en/heteronyms.txt`) with two dictionary readings that differ in more than an unstressed weak vowel. `NOT_BY_SENSE` in the build script names the words of that list whose readings no sense chooses between, such as with and process. Only the first reading of these words counts.
+3. A homograph gets no entry, because a lexicon keyed by spelling cannot choose by sense. A homograph is a word of `lexicon_build.HOMOGRAPHS`. It is also a word of the en.wiktionary list of heteronyms (`sources/en/heteronyms.txt`) with two dictionary readings that differ in more than an unstressed weak vowel. `NOT_BY_SENSE` in the build script names the words of that list whose readings no sense chooses between, such as with and process. Only the first reading of these words counts. An inflection of a homograph is a homograph too: the ⟨s⟩ form (contents, rows), and another form when its base has two sounds for one stress pattern (rowed) or when it has two readings itself.
 4. The word needs no entry when the rules alone give one of its readings, in sounds and in the stressed syllable.
-5. Otherwise the first reading of the dictionary is the entry.
+5. The word gets no entry when WikiPron has the sounds of the rules and not those of the dictionary. This removes the errors of a dictionary, such as Britfone lantern with a final [t].
+6. Otherwise the first reading of the dictionary is the entry.
 
 The build holds no word back because other words share its spelling pattern.
 
@@ -60,7 +61,8 @@ An exception is a name or an acronym, because no spelling rule gives the reading
 
 ## Known limits
 
-- One source gives each reading, and no second source checks it.
+- One source gives each reading. WikiPron checks only the words that it holds.
+- An entry can differ from the rules only in a weak vowel ([ɪ] or [ə]), because the entry keeps the vowel of Britfone.
 - Britfone is not independent of WikiPron or CMUdict. Its README says that its transcriptions start from cmudict and take the British readings from Wiktionary, Wikipedia and published dictionaries.
 - The lexicon does not hold the words that only CMUdict has.
 - A patch leaves the package only when an o2i rule change reads its word right.

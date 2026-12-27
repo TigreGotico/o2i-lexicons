@@ -55,7 +55,8 @@ def test_common_words_read_as_the_dictionary_gives_them(code):
 @pytest.mark.parametrize("code", COMMON)
 def test_a_homograph_has_no_entry(code):
     words = {"read", "lead", "wind", "tear", "bow", "row", "close", "use", "record",
-             "present", "minute", "house"}
+             "present", "minute", "house",
+             "contents", "subjects", "protests", "contrasts", "rows", "rowed", "sows", "leads"}
     assert packaged(code).keys() & words == set()
 
 
@@ -82,6 +83,7 @@ def test_no_entry_has_a_secondary_stress_from_a_dictionary(code):
     ("ˌæ b ə d ˈiː n", (["æ", "b", "ə", "d", "iː", "n"], 4)),
     ("g ˈɛ t", (["ɡ", "ɛ", "t"], 1)),
     ("ð ə", None),
+    ("ˈɔː d ɪə n s", (["ɔː", "d", "iə", "n", "s"], 0)),
 ])
 def test_a_britfone_reading_takes_the_spec_symbols(reading, phones):
     assert en.britfone_phones(reading) == phones
@@ -89,9 +91,9 @@ def test_a_britfone_reading_takes_the_spec_symbols(reading, phones):
 
 @pytest.mark.parametrize("arpabet, ipa", [
     ("B AH1 T AH0 N", "ˈbʌtən"),
-    ("B IH1 R", "ˈbɪəɹ"),
-    ("HH EH1 R", "ˈhɛəɹ"),
-    ("P UH1 R", "ˈpʊəɹ"),
+    ("B IH1 R", "ˈbɪɹ"),
+    ("HH EH1 R", "ˈhɛɹ"),
+    ("P UH1 R", "ˈpʊɹ"),
     ("V EH1 R IY0", "ˈvɛɹi"),
     ("B ER1 D", "ˈbɝd"),
     ("AH0 B S T R AE1 K T", "əbˈstɹækt"),
@@ -120,20 +122,41 @@ def test_the_other_word_of_a_spelling_does_not_hide_an_error(monkeypatch):
     monkeypatch.setattr(build, "NOT_BY_SENSE", frozenset({"lever"}))
     # CMUdict: L EH1 V ER0 and then L IY1 V ER0. The rules read the second one.
     dictionary = build.cmudict_dictionary("lever L EH1 V ER0\nlever(2) L IY1 V ER0\n")
-    entries, _ = build.select("en-US", dictionary, frozenset({"lever"}), BENCH)
+    entries, _ = build.select("en-US", dictionary, frozenset({"lever"}), BENCH, {})
     assert entries == {"lever": "ˈlɛvɚ"}
 
 
 def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):
-    lines = ["BURIAL, b ˈɛ ɹ ɪə l", "EXEC, ˌɛ g z ˈɛ k", "ABSCOND, ə b s k ˈɒ n d", "READ(1), ɹ ˈiː d",
+    lines = ["AUTHENTIC, ɔː θ ˈɛ n t ɪ k", "EXEC, ˌɛ g z ˈɛ k", "ABSCOND, ə b s k ˈɒ n d", "READ(1), ɹ ˈiː d",
              "READ(2), ɹ ˈɛ d", "CAT, k ˈæ t"]
     outputs = []
     for name, order in (("a", lines), ("b", lines[::-1])):
         out = tmp_path / name
         build.build("en-GB", build.britfone_dictionary("\n".join(order)), "command", BENCH,
-                    frozenset({"read"}), out)
+                    frozenset({"read"}), {}, out)
         outputs.append({str(p.relative_to(out)): p.read_bytes() for p in sorted(out.rglob("*.*"))})
     assert outputs[0] == outputs[1]
     patch = outputs[0]["patches/en-GB/britfone.tsv"].decode("utf-8").splitlines()
-    assert {"burial\tˈbɛɹɪəl", "exec\tɛɡˈzɛk", "abscond\təbˈskɒnd"} <= set(patch)
+    assert {"authentic\tɔːˈθɛntɪk", "exec\tɛɡˈzɛk", "abscond\təbˈskɒnd"} <= set(patch)
     assert not [row for row in patch if row.startswith(("read\t", "cat\t"))]
+
+
+def test_a_near_vowel_at_the_end_of_a_word_stays():
+    assert en.britfone_phones("ˈæ t m ə s f ɪə", "atmosphere")[0][-1] == "ɪə"
+
+
+def test_wikipron_and_the_rules_together_refute_a_reading():
+    # Britfone: DEFLECTION, ɹ ɪ f l ˈɛ k ʃ ə n. WikiPron gives d ɪ f l ɛ k ʃ ə n.
+    dictionary = build.britfone_dictionary("DEFLECTION, ɹ ɪ f l ˈɛ k ʃ ə n\nEXEC, ˌɛ g z ˈɛ k")
+    gold = {"deflection": ["dɪflɛkʃən"], "exec": ["ɛksɛk"]}
+    entries, report = build.select("en-GB", dictionary, frozenset(), BENCH, gold)
+    assert entries == {"exec": "ɛɡˈzɛk"}
+    assert report["refuted"] == ["deflection"]
+
+
+@pytest.mark.parametrize("code, words", [
+    ("en-GB", {"deflection", "geese", "lantern", "lordship", "flask"}),
+    ("en-US", {"pear", "beer", "houses"}),
+])
+def test_a_word_that_the_rules_read_right_has_no_entry(code, words):
+    assert packaged(code).keys() & words == set()

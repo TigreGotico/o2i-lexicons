@@ -1,7 +1,7 @@
 # nl-NL
 
 <!-- agent-hint
-covers: the nl-NL lexicon, its sources, the selection of the rows and the measured effect
+covers: the nl-NL lexicon, its sources and the selection of the rows
 source: `scripts/build_nl_int_residual.py`, `scripts/nl_notation.py`, `scripts/entry_kinds.py`, `o2i_lexicons/data/nl-NL/ipadict.meta.json`
 generated: no
 verify: python -m pytest -q tests/test_nl_int_residual.py tests/test_packaged.py
@@ -31,12 +31,12 @@ A candidate is a lowercase word of the INT file that the first 50,000 words of t
 - The word is not a homograph.
 - Each sound is in the inventory of the spec.
 - The INT reading has no voiced obstruent at the end of a syllable, unless a voiced obstruent follows or WikiPron has the same sounds. noodrem [ˈnoːd.rɛm] gets no row.
-- The word is not in `sources/nl-NL/refused.tsv`. That file lists the words for which Dutch Wiktionary (nl.wiktionary) gives another stress, or gives the reading of the rules and not the reading of INT. A word stays when the Dutch section of English Wiktionary (en.wiktionary) supports INT, as for minister [miˈnɪstəɹ].
+- The word is not in `sources/nl-NL/refused.tsv`. That file lists the words for which Dutch Wiktionary (nl.wiktionary) gives another stress, or gives the reading of the rules and not the reading of INT. A word stays when the Dutch section of English Wiktionary (en.wiktionary) supports INT.
 - WikiPron has a reading with the same segments (`second_source`), or WikiPron has no line for the word (`single_reading`).
 
 A `single_reading` candidate also passes a screen. The word has three letters or more. It has no loan spelling and no loan sound. INT does not read its ⟨a⟩ as [ɛ]. It is not a verb form with a prefix that can be separable.
 
-The build script lists two words, congregatie and mysterieus, that the screen does not apply to. INT is the one source for them. A row that differs from the rules only by [z] for [s] after a voiceless obstruent is excluded, because e-ANS §1.3.2 makes that devoicing obligatory.
+A row that differs from the rules only by [z] for [s] after a voiceless obstruent is excluded, because e-ANS §1.3.2 makes that devoicing obligatory.
 
 To compare INT with WikiPron, the build removes from both readings the assimilations that WikiPron leaves out of a compound. The row keeps them.
 
@@ -48,7 +48,7 @@ To compare INT with WikiPron, the build removes from both readings the assimilat
 
 A word such as appel, regent, voorkomen or email has two readings. The lexicon key is the spelling, so it gets no row.
 
-INT has no line for some words that the rules read wrong, such as naïef and crème. INT and WikiPron disagree on others, such as kapitein, miljoen and station. These words have no row.
+INT has no line for some words that the rules read wrong, such as naïef. INT and WikiPron disagree on others. These words have no row.
 
 ## Notation of a row
 
@@ -58,8 +58,8 @@ A lexicon row does not pass the allophone rules of the spec, so a row holds the 
 - ⟨r⟩ is [r] before a vowel and [ɹ] in the coda.
 - [eː øː oː] become [ei øy ou], and [eᵊ øᵊ oᵊ] before ⟨r⟩.
 - [iː yː] are short except before ⟨r⟩.
-- INT drops the ⟨n⟩ of ⟨en⟩. The row has it, also before a vowel (dierenarts [ˈdiːrənɑɹts]) and before ⟨m⟩.
-- INT writes a glide in a hiatus. The row has none, unless a letter writes the glide (diejenige, bouwwerk).
+- INT drops the ⟨n⟩ of ⟨en⟩. The row has it, also before a vowel and before ⟨m⟩.
+- INT writes a glide in a hiatus. The row has none, unless a letter writes the glide (ingooien [ˈɪŋχoːjən]).
 - The [ɔj] of ⟨oi oy⟩ at the end of a syllable is [ɔi], as in the `word_exceptions` of the spec.
 - The voicing and nasal place that INT writes stay. A restored ⟨n⟩ is [ŋ] before ⟨k⟩ and [n] elsewhere.
 - The build stops if a row differs from the rules only by voicing or nasal place, and INT does not write that difference.
@@ -77,17 +77,6 @@ An exception has a letter value or a stress that a cited source gives as not pre
 | final stress in a two-syllable word that ends in ⟨-eau -on -ee⟩ | e-ANS §1.6.1 |
 
 Each other row is a patch. Its gap names a section of [rule leads](../leads.md). The sidecar field `wiktionary_rows.scope` holds the use that each Wiktionary reading covers.
-
-## Effect
-
-Dutch Wiktionary (nl.wiktionary) gives no reading to the lexicon. It only refuses words, so both scores with the lexicon depend on it. The score of the rules does not. On 3,000 words drawn at random from the frequency list, 519 have a reading there. The stress score counts the words of two syllables or more whose reading has a stress mark.
-
-| Engine | Stressed syllable right, all 519 words | Stressed syllable right, words in the lexicon |
-| :--- | ---: | ---: |
-| rules | 82.8 % (289 of 349) | 33.3 % (20 of 60) |
-| rules, exceptions and patches | 93.7 % (327 of 349) | 96.7 % (58 of 60) |
-
-The segment scores are low for both engines, because nl.wiktionary writes vowels and length in another notation: 47.4 % and 49.3 % on all words. These numbers come from a sample that was drawn one time. The sample and its script are not in the repository.
 
 ## Build
 

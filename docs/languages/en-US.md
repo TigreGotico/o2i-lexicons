@@ -28,9 +28,9 @@ The readings come from the [CMU Pronouncing Dictionary](https://github.com/cmusp
 | :--- | :--- |
 | `AH0`, and `AH1` or `AH2` | [ə], and [ʌ] |
 | `ER0`, and `ER1` or `ER2` | [ɚ], and [ɝ] |
-| `IH` or `IY` with stress, before an /r/ that no vowel follows | [ɪə], as in beer [ˈbɪəɹ] |
-| `EH`, and `UH` or `UW`, in the same position | [ɛə], and [ʊə] |
-| `IY`, `UW` | [i], [u], with no length mark |
+| `IY` with stress, before an /r/ that no vowel follows | [ɪ], the vowel of beer [ˈbɪɹ] |
+| `UW` with stress, in the same position | [ʊ], the vowel of cure [ˈkjʊɹ] |
+| `IY`, `UW` in other positions | [i], [u], with no length mark |
 | `OW` | [oʊ] |
 
 The entry keeps the primary stress only. The stress mark stands before the longest onset that the o2i stress rules accept.
@@ -43,7 +43,8 @@ The comparison of a reading with the rules reads an unstressed [ɝ] and [əɹ] a
 
 ## Known limits
 
-- One source gives each reading, and no second source checks it.
+- One source gives each reading. WikiPron checks only the words that it holds.
+- An entry can differ from the rules only in a weak vowel ([ɪ] or [ə]), because the entry keeps the vowel of CMUdict.
 - CMUdict writes many surnames and abbreviations. The build keeps each one that the rules read otherwise.
 - ipa-dict `en_US` is made from CMUdict. `measure.py` refuses both as a gold for this lexicon.
 - A name that is written like a common word takes the reading of the dictionary word, because the lexicon has lowercase keys.

@@ -26,9 +26,13 @@ ARPABET = {
 #: The unstressed AH and ER: the schwa and the r-coloured schwa (en-US spec notes).
 UNSTRESSED = {"AH": "ə", "ER": "ɚ"}
 
-#: A stressed vowel before a coda /r/, as the en-US spec writes NEAR, SQUARE
-#: and CURE: beer [bɪəɹ], hair [hɛəɹ], poor [pʊəɹ].
-BEFORE_CODA_R = {"IH": "ɪə", "IY": "ɪə", "EH": "ɛə", "UH": "ʊə", "UW": "ʊə"}
+#: A stressed close vowel before a coda /r/, as the en-US spec writes NEAR and
+#: CURE: here [hɪɹ], cure [kjʊɹ].
+BEFORE_CODA_R = {"IY": "ɪ", "UW": "ʊ"}
+
+#: The final letters of a word whose last [ɪə] is the NEAR vowel (atmosphere).
+#: Another unstressed [ɪə] is [i] and a schwa, which the en-GB spec writes [iə].
+NEAR_SPELLINGS = ("ere", "eer", "ear", "eir", "eres", "eers", "ears")
 
 Reading = tuple[list[str], int]
 
@@ -37,13 +41,14 @@ def _is_vowel(phone: str) -> bool:
     return phone[0] in IPA_VOWELS
 
 
-def britfone_phones(reading: str) -> Reading | None:
-    """A Britfone reading (``b ˈʌ t ə n``), or ``None`` unless it has one primary stress."""
+def britfone_phones(reading: str, word: str = "") -> Reading | None:
+    """The Britfone reading (``b ˈʌ t ə n``) of *word*, or ``None`` unless it has one primary stress."""
     phones = reading.replace("g", "ɡ").split()
     stressed = [i for i, p in enumerate(phones) if p.startswith("ˈ")]
     if len(stressed) != 1:
         return None
-    return [p.lstrip("ˈˌ") for p in phones], stressed[0]
+    near = word.endswith(NEAR_SPELLINGS)
+    return [p.lstrip("ˈˌ") if p != "ɪə" or near else "iə" for p in phones], stressed[0]
 
 
 def arpabet_phones(reading: list[str]) -> Reading | None:

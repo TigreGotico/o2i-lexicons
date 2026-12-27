@@ -9,7 +9,9 @@ stress only. The first reading with one primary stress is the entry, so a weak
 form without stress never is. A word gets an entry only when the rules alone
 read it unlike every such reading, in sounds or in the stressed syllable
 (``prune_check.stale_entries``). A word of the spec's ``word_exceptions`` and a
-homograph get none. No word is held back because other words share its pattern.
+homograph get none. A word whose WikiPron reading has the sounds of the rules
+and not those of the dictionary gets none either. No word is held back because
+other words share its pattern.
 
 The en-GB files also keep the WikiPron rows of ``sources/en-GB/wikipron`` for
 the words that Britfone does not hold. ``build_lexicon.py en-GB wikipron --out
@@ -22,6 +24,7 @@ import hashlib
 import json
 import re
 import sys
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -57,6 +60,15 @@ SOURCES = {
         "licence": "BSD-2-Clause",
     },
 }
+#: The WikiPron files that check a dictionary reading, at the commit of the en-GB rows.
+CHECK_URL = ("https://raw.githubusercontent.com/CUNY-CL/wikipron/"
+             "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/")
+CHECKS = {
+    "en-GB": ("eng_latn_uk_broad.tsv",
+              "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d"),
+    "en-US": ("eng_latn_us_broad.tsv",
+              "f304b8f0565466e8abfe4c04a30d99421e1590d2aa17c4a08ebfa5942c587e75"),
+}
 HETERONYMS = ROOT / "sources" / "en" / "heteronyms.txt"
 WIKIPRON = ROOT / "sources" / "en-GB" / "wikipron"
 #: Words of the heteronym list whose dictionary readings no sense or part of
@@ -66,12 +78,15 @@ WIKIPRON = ROOT / "sources" / "en-GB" / "wikipron"
 #: rare word (fine, reading, us, won). Only the first reading counts for them.
 NOT_BY_SENSE = frozenset("andrea can clothes detail evelyn fine outside process reading "
                          "research us with won".split())
+#: Homographs of the list with one dictionary reading, so no pair of readings
+#: shows them: CMUdict has row in a line only, and not row, a quarrel.
+ONE_READING_OF_TWO = frozenset({"row"})
 NAME_CITATION = ("Britfone 3.0.1 gives the reading; the WikiPron headword of the word is "
                  "a name or an acronym")
 
 
 def britfone_dictionary(text: str) -> dict[str, list[en.Reading]]:
-    return {word: [r for r in map(en.britfone_phones, found) if r]
+    return {word: [r for r in (en.britfone_phones(f, word) for f in found) if r]
             for word, found in lb.britfone_readings(text).items()}
 
 
@@ -94,8 +109,45 @@ def differ_by_sense(readings: list[en.Reading]) -> bool:
                 for phones, stressed in readings}) > 1
 
 
+def inflection_of_homograph(word: str, dictionary: dict[str, list[en.Reading]],
+                            heteronyms: frozenset[str]) -> bool:
+    """Whether *word* is an inflection that is as ambiguous as its base.
+
+    The ⟨s⟩ form of a homograph is a noun or a verb (contents, rows). Another
+    form is a verb form only, so it is ambiguous when the readings of the base
+    differ in a sound of one stress pattern (row, rowed) or when its own do.
+    """
+    for ending in ("'s", "s", "es", "ed", "d", "ing", "er", "ers"):
+        base = word.removesuffix(ending)
+        for stem in (base, base + "e"):
+            if base == word or stem not in heteronyms or stem in NOT_BY_SENSE:
+                continue
+            if stem in ONE_READING_OF_TWO:
+                return True
+            found = dictionary.get(stem, [])
+            if not differ_by_sense(found):
+                continue
+            if ending in ("'s", "s", "es") or differ_by_sense(dictionary[word]):
+                return True
+            if len({stressed for _, stressed in found}) == 1:
+                return True
+    return False
+
+
+def refuted(code: str, entries: dict[str, str], gold: dict[str, list[str]], bench) -> list[str]:
+    """The words of *entries* whose *gold* has the sounds of the rules and not those of the entry."""
+    norm = prune_check.normaliser(code, bench)
+    unlike = {w: gold[w] for w, ipa in entries.items()
+              if w in gold and norm(ipa) not in {norm(g) for g in gold[w]}}
+    out: set[str] = set()
+    for n in range(max(map(len, unlike.values()), default=0)):
+        nth = {w: g[n] for w, g in unlike.items() if len(g) > n}
+        out.update(prune_check.stale_entries(code, nth, bench, "rules"))
+    return sorted(out)
+
+
 def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: frozenset[str],
-           bench) -> tuple[dict[str, str], dict]:
+           bench, gold: dict[str, list[str]]) -> tuple[dict[str, str], dict]:
     """The entries that *dictionary* gives *code*, and the report of the selection."""
     spec = get_spec(code)
     inventory = phoneme_inventory(spec)
@@ -115,7 +167,8 @@ def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: froze
         elif not readings:
             counts["no reading with one primary stress"] += 1
         elif word in listed or (word in heteronyms and word not in NOT_BY_SENSE
-                                and differ_by_sense(found)):
+                                and (word in ONE_READING_OF_TWO or differ_by_sense(found))) \
+                or inflection_of_homograph(word, dictionary, heteronyms):
             counts["homograph"] += 1
             homographs.append(word)
         else:
@@ -135,8 +188,13 @@ def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: froze
             counts["a sound outside the spec inventory"] += 1
             continue
         entries[word] = readings[0]
+    against = refuted(code, entries, gold, bench)
+    counts["WikiPron has the reading of the rules"] = len(against)
+    for word in against:
+        del entries[word]
     counts["entries from the dictionary"] = len(entries)
     return entries, {"counts": dict(counts), "homographs": homographs,
+                     "refuted": against,
                      "word_exceptions_contradicted": contradictions}
 
 
@@ -160,8 +218,8 @@ def sidecar(code: str, kind: str, command: str, tier: str) -> dict:
 
 
 def build(code: str, dictionary: dict[str, list[en.Reading]], command: str, bench,
-          heteronyms: frozenset[str], out: Path) -> dict:
-    entries, report = select(code, dictionary, heteronyms, bench)
+          heteronyms: frozenset[str], gold: dict[str, list[str]], out: Path) -> dict:
+    entries, report = select(code, dictionary, heteronyms, bench, gold)
     tier = "lexicon-derived"
     parts = {kind: ({}, sidecar(code, kind, command, tier)) for kind in ("exception", "patch")}
     names: dict[str, str] = {}
@@ -208,6 +266,23 @@ def read_word_list(path: Path) -> frozenset[str]:
                      if line and not line.startswith("#"))
 
 
+def read_check(code: str, cache: Path) -> dict[str, list[str]]:
+    """The WikiPron readings that check *code*, by word."""
+    name, sha256 = CHECKS[code]
+    path = cache / "gold" / name
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(CHECK_URL + name, path)
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise SystemExit(f"{path} is not the file at {CHECK_URL}{name}")
+    out: dict[str, list[str]] = {}
+    for line in data.decode("utf-8").splitlines():
+        word, reading = line.split("\t")[:2]
+        out.setdefault(lb.lexicon_key(word), []).append(reading.replace(" ", ""))
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("code", choices=SOURCES)
@@ -224,11 +299,12 @@ def main(argv=None) -> int:
     read = britfone_dictionary if args.code == "en-GB" else cmudict_dictionary
     report = build(args.code, read(data.decode("utf-8")),
                    f"python scripts/build_english_lexicon.py {args.code} --dictionary {args.dictionary.name}",
-                   o2i_harness.load_benchmark(args.cache), read_word_list(args.heteronyms), args.out)
+                   o2i_harness.load_benchmark(args.cache), read_word_list(args.heteronyms),
+                   read_check(args.code, args.cache), args.out)
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                encoding="utf-8")
-    print(json.dumps({k: v for k, v in report.items() if k != "homographs"},
+    print(json.dumps({k: v for k, v in report.items() if k not in ("homographs", "refuted")},
                      ensure_ascii=False, indent=1))
     return 0
 
