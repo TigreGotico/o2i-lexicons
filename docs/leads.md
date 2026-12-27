@@ -183,9 +183,9 @@ reading of the singular and [s].
 | Code | Gap | Entries |
 | :--- | :--- | ---: |
 | pt-BR | an English loan spelling (sexy) | 1 |
-| en-GB | en-GB spelling rules not audited | 4,109 |
+| en-GB | en-GB spelling rules not audited | 4,161 |
 | en-GB | en-GB inflection morphology | 98 |
-| en-US | en-US spelling rules not audited | 62,403 |
+| en-US | en-US spelling rules not audited | 63,343 |
 
 The [pt-BR](languages/pt-BR.md), [en-GB](languages/en-GB.md) and [en-US](languages/en-US.md) pages give the detail.
 

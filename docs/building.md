@@ -141,7 +141,7 @@ python scripts/build_english_lexicon.py en-GB --dictionary britfone.main.3.0.1.c
 python scripts/build_english_lexicon.py en-US --dictionary cmudict.dict
 ```
 
-The `en-GB` build also reads the WikiPron rows of `sources/en-GB/wikipron/`. To make those rows again, run `build_lexicon.py en-GB wikipron` with `--out sources/en-GB/wikipron`. Both builds read `sources/en/heteronyms.txt`, the titles of the en.wiktionary category "English heteronyms". Both builds download the WikiPron file of the accent at a pinned commit and check its sha256. A word whose dictionary reading WikiPron contradicts, and whose rules reading it confirms, gets no entry.
+The `en-GB` build also reads the WikiPron rows of `sources/en-GB/wikipron/`. To make those rows again, run `build_lexicon.py en-GB wikipron` with `--out sources/en-GB/wikipron`. Both builds read `sources/en/heteronyms.txt`, the titles of the en.wiktionary category "English heteronyms". Both builds download the WikiPron file of the accent at a pinned commit and check its sha256. A word whose dictionary reading WikiPron contradicts, and whose rules reading it confirms, gets no entry when both readings stress the same vowel.
 
 ## Measure
 

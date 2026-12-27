@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -160,3 +161,28 @@ def test_wikipron_and_the_rules_together_refute_a_reading():
 ])
 def test_a_word_that_the_rules_read_right_has_no_entry(code, words):
     assert packaged(code).keys() & words == set()
+
+
+@pytest.mark.parametrize("code, expected", [
+    ("en-GB", {"reading": "ˈɹiːdɪŋ", "bibliography": "bɪbliˈɒɡɹəfi", "ratio": "ˈɹeɪʃiəʊ",
+               "hampshire": "ˈhæmpʃɪə"}),
+    ("en-US", {"reading": "ˈɹidɪŋ", "abusing": "əˈbjuzɪŋ", "stiletto": "stəˈlɛtoʊ", "untidy": "ənˈtaɪdi",
+               "wounding": "ˈwundɪŋ"}),
+])
+def test_no_filter_removes_a_right_entry(code, expected):
+    engine = G2P(code, pipeline=Pipeline(lexicon=packaged(code)))
+    assert {w: engine.transcribe_word(w) for w in expected} == expected
+
+
+def test_wikipron_refutes_nothing_where_the_stress_differs(monkeypatch):
+    # The rules read stiletto [ˈstɪlɛtoʊ]; WikiPron has the same sounds and no stress.
+    monkeypatch.setattr(build, "G2P", lambda *args, **kwargs: SimpleNamespace(transcribe_word=lambda w: "ˈstɪlɛtoʊ"))
+    assert build.refuted("en-US", {"stiletto": "stɪˈlætoʊ"}, {"stiletto": ["stɪlɛtoʊ"]}, BENCH) == []
+
+
+def test_a_verb_form_of_a_noun_and_verb_pair_is_no_homograph():
+    dictionary = {"abuse": [(["ə", "b", "j", "u", "s"], 3), (["ə", "b", "j", "u", "z"], 3)],
+                  "abusing": [(["ə", "b", "j", "u", "z", "ɪ", "ŋ"], 3)],
+                  "abuses": [(["ə", "b", "j", "u", "z", "ɪ", "z"], 3)]}
+    assert not build.inflection_of_homograph("abusing", dictionary, frozenset({"abuse"}))
+    assert build.inflection_of_homograph("abuses", dictionary, frozenset({"abuse"}))

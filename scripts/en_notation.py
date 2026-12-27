@@ -32,7 +32,7 @@ BEFORE_CODA_R = {"IY": "ɪ", "UW": "ʊ"}
 
 #: The final letters of a word whose last [ɪə] is the NEAR vowel (atmosphere).
 #: Another unstressed [ɪə] is [i] and a schwa, which the en-GB spec writes [iə].
-NEAR_SPELLINGS = ("ere", "eer", "ear", "eir", "eres", "eers", "ears")
+NEAR_SPELLINGS = ("ere", "eer", "ear", "eir", "eres", "eers", "ears", "eare", "shire", "chandelier")
 
 Reading = tuple[list[str], int]
 
@@ -48,7 +48,11 @@ def britfone_phones(reading: str, word: str = "") -> Reading | None:
     if len(stressed) != 1:
         return None
     near = word.endswith(NEAR_SPELLINGS)
-    return [p.lstrip("ˈˌ") if p != "ɪə" or near else "iə" for p in phones], stressed[0]
+    phones = [p.lstrip("ˈˌ") for p in phones]
+    # The spec writes the weak vowel before another vowel as [i]: audience, ratio, bibliography.
+    phones = ["i" if p == "ɪ" and i != stressed[0] and i + 1 < len(phones) and _is_vowel(phones[i + 1]) else p
+              for i, p in enumerate(phones)]
+    return [p if p != "ɪə" or near or i == stressed[0] else "iə" for i, p in enumerate(phones)], stressed[0]
 
 
 def arpabet_phones(reading: list[str]) -> Reading | None:

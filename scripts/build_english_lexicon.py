@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 
-from orthography2ipa import get as get_spec  # noqa: E402
+from orthography2ipa import G2P, Pipeline, get as get_spec  # noqa: E402
 from orthography2ipa.inventory import phoneme_inventory, tokenize  # noqa: E402
 from orthography2ipa.lexicon import parse_lexicon_text  # noqa: E402
 from orthography2ipa.version import VERSION_STR  # noqa: E402
@@ -81,6 +81,8 @@ NOT_BY_SENSE = frozenset("andrea can clothes detail evelyn fine outside process 
 #: Homographs of the list with one dictionary reading, so no pair of readings
 #: shows them: CMUdict has row in a line only, and not row, a quarrel.
 ONE_READING_OF_TWO = frozenset({"row"})
+#: CMUdict has only [s] here. WikiPron also has [z], the reading of the rules.
+RIGHT_IN_THE_RULES = {"en-US": frozenset({"houses"})}
 NAME_CITATION = ("Britfone 3.0.1 gives the reading; the WikiPron headword of the word is "
                  "a name or an acronym")
 
@@ -114,9 +116,11 @@ def inflection_of_homograph(word: str, dictionary: dict[str, list[en.Reading]],
     """Whether *word* is an inflection that is as ambiguous as its base.
 
     The ⟨s⟩ form of a homograph is a noun or a verb (contents, rows). Another
-    form is a verb form only, so it is ambiguous when the readings of the base
-    differ in a sound of one stress pattern (row, rowed) or when its own do.
+    form is a verb form only (abusing), so it is ambiguous when it has two
+    readings itself, or when both words of the base are verbs (rowed).
     """
+    if word in NOT_BY_SENSE:
+        return False
     for ending in ("'s", "s", "es", "ed", "d", "ing", "er", "ers"):
         base = word.removesuffix(ending)
         for stem in (base, base + "e"):
@@ -124,21 +128,28 @@ def inflection_of_homograph(word: str, dictionary: dict[str, list[en.Reading]],
                 continue
             if stem in ONE_READING_OF_TWO:
                 return True
-            found = dictionary.get(stem, [])
-            if not differ_by_sense(found):
+            if not differ_by_sense(dictionary.get(stem, [])):
                 continue
             if ending in ("'s", "s", "es") or differ_by_sense(dictionary[word]):
-                return True
-            if len({stressed for _, stressed in found}) == 1:
                 return True
     return False
 
 
 def refuted(code: str, entries: dict[str, str], gold: dict[str, list[str]], bench) -> list[str]:
-    """The words of *entries* whose *gold* has the sounds of the rules and not those of the entry."""
+    """The words of *entries* whose *gold* has the sounds of the rules and not those of the entry.
+
+    WikiPron marks no stress, so it refutes nothing where the rules stress
+    another vowel than the entry. A weak vowel or a length mark is no difference.
+    """
     norm = prune_check.normaliser(code, bench)
+    engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+
+    def fold(ipa: str) -> str:
+        return norm(ipa).replace("ː", "").replace("ɪ", "ə")
+
     unlike = {w: gold[w] for w, ipa in entries.items()
-              if w in gold and norm(ipa) not in {norm(g) for g in gold[w]}}
+              if w in gold and fold(ipa) not in {fold(g) for g in gold[w]}
+              and lb.same_stress(norm(engine.transcribe_word(w), False), norm(ipa, False))}
     out: set[str] = set()
     for n in range(max(map(len, unlike.values()), default=0)):
         nth = {w: g[n] for w, g in unlike.items() if len(g) > n}
@@ -180,6 +191,7 @@ def select(code: str, dictionary: dict[str, list[en.Reading]], heteronyms: froze
         right.update(prune_check.stale_entries(code, nth, bench, "source"))
     counts["the rules give a dictionary reading"] = len(right)
 
+    right |= RIGHT_IN_THE_RULES.get(code, frozenset())
     entries = {}
     for word, readings in pending.items():
         if word in right:
