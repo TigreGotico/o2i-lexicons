@@ -1432,7 +1432,7 @@ def full_form_first(readings: list[str]) -> list[str]:
 
 #: The vowel letters of the readings, each a syllable nucleus unless a
 #: non-syllabic mark follows it.
-VOWELS = frozenset("aɐeɛəɨioɔuʊɪæyøœɑɒʌɜɘɯ")
+VOWELS = frozenset("aɐeɛəɨioɔuʊɪæyøœɑɒʌɜɘɯɚɝ")
 GLIDES = frozenset("jwɥ")
 
 
@@ -1669,7 +1669,26 @@ def single_readings(readings: dict[str, list[str]]) -> dict[str, list[str]]:
 
 #: Headwords with two readings by sense, per language: headword -> the senses.
 #: A lexicon entry cannot choose by context, so the rules keep the word.
+_ENGLISH_HOMOGRAPHS = {
+    "read": "the present [ɹiːd] and the past [ɹɛd] (en.wiktionary: read)",
+    "lead": "the verb [liːd] and the metal [lɛd] (en.wiktionary: lead)",
+    "live": "the verb [lɪv] and the adjective [laɪv] (en.wiktionary: live)",
+    "wind": "moving air [wɪnd] and the verb to turn [waɪnd] (en.wiktionary: wind)",
+    "tear": "the drop from the eye [tɪə] and the verb to rip [tɛə] (en.wiktionary: tear)",
+    "bow": "the weapon and the knot [bəʊ] and the verb to bend [baʊ] (en.wiktionary: bow)",
+    "row": "the line [ɹəʊ] and the quarrel [ɹaʊ] (en.wiktionary: row)",
+    "close": "the adjective [kləʊs] and the verb [kləʊz] (en.wiktionary: close)",
+    "use": "the noun [juːs] and the verb [juːz] (en.wiktionary: use)",
+    "record": "the noun, stressed on the first syllable, and the verb, stressed on the second (en.wiktionary: record)",
+    "present": "the noun and adjective, stressed on the first syllable, and the verb, stressed on the second (en.wiktionary: present)",
+    "house": "the noun [haʊs] and the verb [haʊz] (en.wiktionary: house)",
+    "mouth": "the noun [maʊθ] and the verb [maʊð] (en.wiktionary: mouth)",
+    "entrance": "the way in [ˈɛntɹəns] and the verb to delight [ɪnˈtɹɑːns] (en.wiktionary: entrance)",
+    "sewer": "the drain [ˈsuːə] and one who sews [ˈsəʊə] (en.wiktionary: sewer)",
+}
+
 HOMOGRAPHS = {
+    "en-US": _ENGLISH_HOMOGRAPHS,
     "pt-PT": {
         "pola": "the archaic contraction of por + a [pulɐ] and the noun [ˈpɔlɐ] "
                 "(pt.wiktionary: Contração (ô), Substantivo 2 (ó))",
@@ -1677,6 +1696,7 @@ HOMOGRAPHS = {
                      "and «fragueiro 2 |güei|» (frágua + -eiro) (priberam_dlpo_fragueiro.html)",
     },
     "en-GB": {
+        **_ENGLISH_HOMOGRAPHS,
         "axes": "the plural of axe [ˈæksɪz] and of axis [ˈæksiːz] "
                 "(en.wiktionary: Etymology 1, Etymology 3)",
         "bases": "the plural of base [ˈbeɪsɪz] and of basis [ˈbeɪsiːz] "

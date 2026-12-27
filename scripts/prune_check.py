@@ -7,7 +7,8 @@ Each entry is transcribed by an engine with an empty lexicon, so the check sees
 the rules alone, and compared with the entry's IPA under the board's broad,
 stress-free normalisation. In a file whose sidecar gives ``"stress": "source"``,
 the entry's stress is part of its reading, so the rules must also stress the
-same vowel. In a ``rules`` file the entry has no stress mark and the rules place
+same vowel; an entry of such a file with no stress mark is compared by its
+sounds. ``NOTATION`` folds the spellings of one sound. In a ``rules`` file the entry has no stress mark and the rules place
 the stress anyway. An entry that now matches is stale: the rules reach it, so
 the lexicon must not hold it.
 
@@ -27,9 +28,9 @@ a patch: ``--write`` removes it from the file, the sidecar and
 ``sources/pt-PT/infopedia_rows.tsv``. A row of another class stays an exception.
 Every row of ``sources/pt-BR/verb_forms.tsv`` waits for a rule in the same way.
 
-An entry whose word the spec's ``word_exceptions`` hold never applies, because
-the spec wins over a lexicon. The check lists such a shadowed entry as it lists
-a stale one: ``--write`` removes a shadowed patch, and a shadowed exception
+An entry whose word the spec's ``word_exceptions`` hold replaces the cited row
+of the spec, and no file may hold one. The check lists such an entry as it lists
+a stale one: ``--write`` removes such a patch, and such an exception
 fails the check.
 
 The script checks the files of this checkout, never an installed copy.
@@ -45,6 +46,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_ROWS = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 VERB_FORM_ROWS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
+
+#: code -> spellings of one sound that the comparison folds, applied in order.
+#: The en-US spec writes the r-coloured schwa [ɚ]; its rules also write an
+#: unstressed [ɝ] or [əɹ] for it. The stress mark tells [ɝ] from [ɚ].
+NOTATION = {"en-US": (("ɝ", "ɚ"), ("əɹ", "ɚ"))}
 # The checkout goes on the path before any import of o2i_lexicons, which
 # lexicon_build makes, so an installed copy cannot take its place.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
@@ -60,17 +66,26 @@ import o2i_lexicons  # noqa: E402
 from o2i_lexicons.schema import validate_meta, validate_tsv  # noqa: E402
 
 
+def normaliser(code: str, bench):
+    """The function that puts a reading of *code* in the form that the comparison uses."""
+    extra = bench._prosody_marks(code)
+
+    def norm(ipa: str, strip_stress: bool = True) -> str:
+        ipa = bench.normalize(ipa, strip_stress=strip_stress, broad=True, extra_strip=extra)
+        for spelling, sound in NOTATION.get(code, ()):
+            ipa = ipa.replace(spelling, sound)
+        return ipa
+
+    return norm
+
+
 def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> list[str]:
     """The words of *entries* that the rules alone now transcribe right.
 
     *stress* is the ``stress`` field of the file's sidecar.
     """
     engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
-    extra = bench._prosody_marks(code)
-
-    def norm(ipa: str, strip_stress: bool = True) -> str:
-        return bench.normalize(ipa, strip_stress=strip_stress, broad=True, extra_strip=extra)
-
+    norm = normaliser(code, bench)
     stale = []
     for word, ipa in entries.items():
         try:
@@ -80,7 +95,8 @@ def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> lis
         hyp = norm(rules)
         if not hyp or hyp != norm(ipa):
             continue
-        if stress == "rules" or lb.same_stress(norm(rules, False), norm(ipa, False)):
+        # An entry with no stress mark leaves the stress to the rules.
+        if stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False)):
             stale.append(word)
     return sorted(stale)
 
@@ -105,12 +121,11 @@ def waiting_rows(meta: dict) -> set[str]:
             if source.endswith(lb.PT_PT_PENDING)} | set(meta.get("verb_form_rows", {}).get("rows", {}))
 
 
-def drop_input_rows(words: set[str]) -> None:
-    """Remove the rows of *words* from the inputs, so that a merge does not add them again."""
-    for path in (INPUT_ROWS, VERB_FORM_ROWS):
-        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-        path.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
-                        encoding="utf-8")
+def drop_input_rows(path: Path, words: set[str]) -> None:
+    """Remove the rows of *words* from the input *path*, so that a merge does not add them again."""
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    path.write_text("".join(line for line in lines if line.split("\t")[0] not in words),
+                    encoding="utf-8")
 
 
 def forget(meta: dict, words: list[str]) -> None:
@@ -120,6 +135,9 @@ def forget(meta: dict, words: list[str]) -> None:
             meta.get(key, {}).pop(word, None)
     used = set(meta["reasons"].values())
     meta["reason_basis"] = {r: b for r, b in meta["reason_basis"].items() if r in used}
+    rows = meta.get("wikipron_rows")
+    if rows:
+        rows["words"] = [w for w in rows["words"] if w not in words]
     rows = meta.get("loanword_rows")
     if rows:
         gone = [w for w in words if w in rows["rows"]]
@@ -180,8 +198,10 @@ def main(argv=None) -> int:
                 for word in removed:
                     del entries[word]
                 forget(meta, removed)
-                if waiting:
-                    drop_input_rows(set(removed) & waiting)
+                # An input holds the rows of one lect: the same word of the other lect stays.
+                for key, path in (("infopedia_rows", INPUT_ROWS), ("verb_form_rows", VERB_FORM_ROWS)):
+                    if key in meta and waiting:
+                        drop_input_rows(path, set(removed) & waiting)
                 meta["o2i_version"] = VERSION_STR
                 written = lb.write_lexicon(tsv.parent, tsv.stem, entries, meta)
                 problems = written_problems(*written, code, kind)
