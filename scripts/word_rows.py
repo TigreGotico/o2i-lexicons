@@ -56,6 +56,8 @@ def forget(meta: dict, word: str) -> None:
     for value in meta.values():
         if isinstance(value, dict):
             value.pop(word, None)
+            if word in value.get("words", ()):
+                value["words"].remove(word)
 
 
 def remove(entries: dict[str, str], meta: dict) -> None:

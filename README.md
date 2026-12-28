@@ -32,7 +32,7 @@ print(g2p.transcribe("colocam"))  # koˈlɔkɐ̃w̃
 
 The rules alone give `aˈfetu` for `afeto`.
 
-Dutch, Italian and English also have a fragment: the stress of words and the parts of compounds, which the rules use for words that no lexicon lists. It serves the regional specs too:
+Dutch, Italian, English and Portuguese also have a fragment: the stress of words and the parts of compounds, which the rules use for words that no lexicon lists. It serves the regional specs too:
 
 ```python
 from orthography2ipa import packaged_fragments
@@ -55,6 +55,7 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
 | `nl-NL` | the INT pronunciations of ipa-dict, checked against WikiPron | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
 | `it-IT` | the CLIPS Italian lexicon, checked against [WikiPron](https://github.com/CUNY-CL/wikipron) | [docs/languages/it-IT.md](docs/languages/it-IT.md) |
+| 52 regional codes, such as `nl-BE`, `en-AU`, `pt-AO` and `it-IT-x-roma` | the readings of the national lexicon, with the sounds of the variety | [docs/languages/regional.md](docs/languages/regional.md) |
 
 ## Documentation
 
@@ -62,4 +63,4 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 ## License
 
-The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The pt-PT files are labelled [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no commercial use, and a changed version keeps the same license. They hold readings from Infopédia. Porto Editora holds the rights to that dictionary and gave no license for this copy. The label gives no permission from Porto Editora, and a commercial use of its data needs its permission. The label also covers the pt-BR rows that start from an Infopédia reading, and the Infopédia readings under `sources/`. `LICENSE.infopedia` beside the files holds the notice. The it-IT files are CC BY-SA 4.0. The en-US files are BSD 2-Clause, from CMUdict. The en-GB files hold MIT readings from Britfone and CC BY-SA 4.0 readings from Wiktionary, and take CC BY-SA 4.0. The pt-BR and nl-NL files are CC BY-SA 4.0, except the nl-NL patch file, which is CC BY 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. `LICENSE.int` beside the nl-NL files names the Instituut voor de Nederlandse Taal, the source of those readings. A `LICENSE.wiktionary` file stands beside the readings that come from Wiktionary.
+The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The pt-PT files are labelled [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): no commercial use, and a changed version keeps the same license. They hold readings from Infopédia. Porto Editora holds the rights to that dictionary and gave no license for this copy. The label gives no permission from Porto Editora, and a commercial use of its data needs its permission. The label also covers the pt-BR rows that start from an Infopédia reading, and the Infopédia readings under `sources/`. `LICENSE.infopedia` beside the files holds the notice. The it-IT files are CC BY-SA 4.0. The en-US files are BSD 2-Clause, from CMUdict. The en-GB files hold MIT readings from Britfone and CC BY-SA 4.0 readings from Wiktionary, and take CC BY-SA 4.0. The pt-BR and nl-NL files are CC BY-SA 4.0, except the nl-NL patch file, which is CC BY 4.0, and the pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. `LICENSE.int` beside the nl-NL files names the Instituut voor de Nederlandse Taal, the source of those readings. A regional file keeps the license of the national file that it starts from, and the notice stands beside the national file. A `LICENSE.wiktionary` file stands beside the readings that come from Wiktionary.

@@ -154,7 +154,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 10426,
+  "count": 10424,
   "input": "sources/nl-NL-x-limburg/word_rows.tsv",
   "words": [
    "aalbes",
@@ -2125,7 +2125,6 @@
    "contrarevolutie",
    "contrasigneren",
    "contraspionage",
-   "controle",
    "controleorgaan",
    "controversieel",
    "controversieels",
@@ -10536,7 +10535,6 @@
    "zoethoutsuiker",
    "zolderetage",
    "zomersmering",
-   "zone",
    "zoneclips",
    "zonegrens",
    "zonne-energie",

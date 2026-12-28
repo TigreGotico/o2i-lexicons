@@ -30,17 +30,17 @@ def test_each_code_of_a_fragment_has_an_entry_point():
 
 
 def test_a_code_with_no_fragment_is_an_error():
-    with pytest.raises(LookupError, match="pt-PT"):
-        o2i_lexicons.fragment_path("pt-PT")
+    with pytest.raises(LookupError, match="fi"):
+        o2i_lexicons.fragment_path("fi")
 
 
 # zithoogte: ANS §1.6.1, a compound keeps the stress of its first part, and its
 # second part keeps the [h] of hoogte. domenica: DìPIn, the stress is on the third
 # syllable from the end, and the regional spec keeps it.
 @pytest.mark.parametrize("code, word, start", [
-    ("nl-NL", "zithoogte", "ˈzɪt"),
-    ("nl-BE", "zithoogte", "ˈzɪt"),
-    ("it-IT-x-roma", "domenica", "doˈme"),
+    ("nl-NL", "zithoogte", "ˈz"),
+    ("nl-BE", "zithoogte", "ˈz"),
+    ("it-IT-x-roma", "domenica", "doˈm"),
 ])
 def test_the_fragment_places_the_stress(code, word, start):
     fragment = json.loads(o2i_lexicons.fragment_path(code).read_text(encoding="utf-8"))

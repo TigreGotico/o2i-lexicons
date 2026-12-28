@@ -69,7 +69,7 @@ An exception is a name or an acronym, because no spelling rule gives the reading
 
 ## Word rows
 
-`sources/en-GB/word_rows.tsv` holds words that Britfone and WikiPron lack or that a screen refuses: derived forms, names, and the usual reading of a homograph over the limit of the spec (`homograph_default`). The source of a row is a printed dictionary, or the entry of the base word. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py en-GB` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
+`sources/en-GB/word_rows.tsv` holds words that Britfone and WikiPron lack or that a screen refuses: derived forms, names, and the usual reading of a homograph over the limit of the spec (`homograph_default`). The source of a row is a Britfone or WikiPron entry, or the entry of the base word. When neither dictionary has the word, the row starts from the CMUdict entry. The row then has the consonants and the stress of CMUdict with the vowels of RP. When the American entry differs from British use, the source text says that no dictionary entry has this form. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py en-GB` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
 
 ---
 [← Data format](../data-format.md) · [Home](../index.md) · [en-US →](en-US.md)

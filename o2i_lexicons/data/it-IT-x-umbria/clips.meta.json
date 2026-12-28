@@ -316,7 +316,6 @@
   "fruttuosi": "irregular",
   "fruttuoso": "irregular",
   "ftiriasi": "irregular",
-  "garage": "irregular",
   "gasolio": "irregular",
   "gazzosa": "irregular",
   "geomorfosi": "irregular",
@@ -807,7 +806,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3548,
+  "count": 3547,
   "input": "sources/it-IT-x-umbria/word_rows.tsv",
   "words": [
    "abasia",
@@ -2360,7 +2359,6 @@
    "gamosepale",
    "gamosepali",
    "gamosepalo",
-   "garage",
    "gasano",
    "gasificano",
    "gasifichi",

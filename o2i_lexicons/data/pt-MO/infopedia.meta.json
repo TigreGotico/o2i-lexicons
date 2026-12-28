@@ -13,7 +13,13 @@
  },
  "reasons": {
   "*": "irregular",
-  "pró-atividade": "lexical_stress"
+  "anti-hidrofóbico": "lexical_stress",
+  "dinamometamórfico": "lexical_stress",
+  "macaco-cinomolgo": "lexical_stress",
+  "odontoscópio": "lexical_stress",
+  "pró-atividade": "lexical_stress",
+  "teorba": "lexical_stress",
+  "tomara-que-caia": "lexical_stress"
  },
  "source": "infopedia",
  "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon",

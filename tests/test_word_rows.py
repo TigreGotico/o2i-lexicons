@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import o2i_lexicons
+from o2i_lexicons.schema import EVERY_WORD
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -22,7 +23,8 @@ def test_each_row_is_packaged_with_its_source(code):
     rows = wr.read_rows(ROOT / "sources" / code / "word_rows.tsv")
     entries, meta = wr.read_entries(o2i_lexicons.tsv_path(code)), o2i_lexicons.load_meta(code)
     assert {w: entries.get(w) for w in rows} == {w: r[0] for w, r in rows.items()}
-    assert {w: meta["citations"].get(w) for w in rows} == {w: r[2] for w, r in rows.items()}
+    citations = meta["citations"]
+    assert {w: citations.get(w, citations.get(EVERY_WORD)) for w in rows} == {w: r[2] for w, r in rows.items()}
     assert not set(rows) & set(wr.read_entries(o2i_lexicons.patch_tsv_path(code)))
 
 
