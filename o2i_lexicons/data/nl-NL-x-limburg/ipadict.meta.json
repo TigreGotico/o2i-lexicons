@@ -155,7 +155,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 10424,
+  "count": 10422,
   "input": "sources/nl-NL-x-limburg/word_rows.tsv",
   "words": [
    "aalbes",
@@ -2863,7 +2863,6 @@
    "elfendertigst",
    "eliminatieproces",
    "elixir",
-   "email",
    "emanatietheorie",
    "emancipatiebeginsel",
    "emancipatiebeleid",
@@ -7736,7 +7735,6 @@
    "regenperiode",
    "regenpijp",
    "regenput",
-   "regent",
    "regentschap",
    "regeringsadviseur",
    "regeringsambtenaar",

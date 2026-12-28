@@ -1480,7 +1480,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3757,
+  "count": 3755,
   "input": "sources/en-GB-x-scotland/word_rows.tsv",
   "words": [
    "aare",
@@ -2602,7 +2602,6 @@
    "duiker",
    "dumber",
    "dunbartonshire",
-   "dungaree",
    "durex",
    "durrës",
    "dyer",
@@ -3717,7 +3716,6 @@
    "mozartian",
    "muhtar",
    "muir",
-   "mungaree",
    "murder-suicide",
    "murdock",
    "murmured",

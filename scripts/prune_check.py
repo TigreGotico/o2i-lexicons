@@ -124,7 +124,7 @@ def written_problems(tsv: Path, meta_file: Path, code: str, kind: str) -> list[s
 
 def shadowed_entries(code: str, entries: dict[str, str]) -> list[str]:
     """The words of *entries* that the spec's ``word_exceptions`` hold."""
-    exceptions = get_spec(code).word_exceptions
+    exceptions = get_spec(code).word_exceptions or {}
     return sorted(w for w in entries if w in exceptions)
 
 

@@ -122,7 +122,6 @@
   "verkeerspolitie": "lexical_stress",
   "verkies": "lexical_stress",
   "verkiezen": "lexical_stress",
-  "verkoop": "lexical_stress",
   "verkoopapparaat": "lexical_stress",
   "verkoopcijfers": "lexical_stress",
   "verkoopdatum": "lexical_stress",
@@ -372,7 +371,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 767,
+  "count": 766,
   "input": "sources/nl-NL-x-groninge/word_rows.tsv",
   "words": [
    "cederen",
@@ -654,7 +653,6 @@
    "verkiezingsbrochure",
    "verkiezingscampagne",
    "verkleinglas",
-   "verkoop",
    "verkoopapparaat",
    "verkoopchef",
    "verkoopcijfers",
