@@ -182,7 +182,7 @@ Numbers of the last run of `scripts/pt_br_infopedia_assumed.py`:
 
 - The covered words that pass tests 1 to 7: 755 agree and 101 conflict, 88.2 percent agreement.
 - After the cut of 2 classes (127 candidates): 713 agree and 85 conflict, 89.3 percent. This is below 95 percent, so only the classes that reach 95 percent ship.
-- Shipped: 2 classes, 344 rows. The rules read 16 of these words with the open vowel, so those words have no row, and the file holds 328 rows. The counts that follow are for the 344. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
+- Shipped: 2 classes, 344 rows. The rules read 191 of these words with the open vowel (every word in -oide among them), so those words have no row, and the file holds 153 rows. The counts that follow are for the 344. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
 - The checks beyond the word itself refuse 42 candidates as a sister word, 45 for a regional row and 4 for the Brazilian spelling.
 
 What the numbers say about the error of the rows:
