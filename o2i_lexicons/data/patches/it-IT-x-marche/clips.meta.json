@@ -1,0 +1,14 @@
+{
+ "build_command": "python scripts/word_rows.py it-IT-x-marche",
+ "code": "it-IT-x-marche",
+ "gaps": {},
+ "kind": "patch",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "11.10.0a2",
+ "reason_basis": {},
+ "reasons": {},
+ "source": "clips",
+ "source_url": "https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa",
+ "stress": "source",
+ "tier": "machine-generated"
+}

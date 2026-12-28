@@ -1,0 +1,34 @@
+{
+ "build_command": "python scripts/word_rows.py en-AU",
+ "citations": {
+  "*": "the reading of the en-GB word with the sounds of en-AU, by orthography2ipa 11.10"
+ },
+ "code": "en-AU",
+ "kind": "exception",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "11.10.0a2",
+ "reason_basis": {
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
+  "lexical_stress": "The spelling does not show the stressed syllable of the word; the source of the row gives it."
+ },
+ "reasons": {
+  "*": "irregular",
+  "austere": "lexical_stress"
+ },
+ "source": "britfone",
+ "source_url": "https://github.com/JoseLlarena/Britfone",
+ "stress": "source",
+ "tier": "machine-generated",
+ "word_rows": {
+  "count": 6,
+  "input": "sources/en-AU/word_rows.tsv",
+  "words": [
+   "austere",
+   "falconers",
+   "persevere",
+   "provost",
+   "revere",
+   "salvation"
+  ]
+ }
+}

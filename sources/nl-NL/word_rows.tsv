@@ -256,7 +256,7 @@ aerobics	eᵊˈrɔbɪks	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 aerodynamica	aːeᵊroudiˈnaːmikaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 aerosol	aːeᵊrouˈsɔl	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 afbetalingstermijn	ˈɑvbətaːlɪŋstɛɹmɛin	irregular	INT pronunciation data (ipa-dict nl.txt)
-afchecken	ˈɑfʃɛkən	irregular	INT pronunciation data (ipa-dict nl.txt)
+afchecken	ˈɑftʃɛkən	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 afdeinzen	ˈɑvdɛinzən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 afdekverf	ˈɑvdɛkfɛɹf	irregular	INT pronunciation data (ipa-dict nl.txt)
 afdelingschef	ˈɑvdeilɪŋʃɛf	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -703,13 +703,13 @@ arcadia	ɑɹˈkaːdiaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 arcanum	ɑɹˈkaːnʏm	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 archiefbeelden	ɑɹˈχivbeildən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 archiefruimte	ɑɹˈχifrœymtə	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-architect	ɑɹʒiˈtɛkt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
+architect	ɑɹχiˈtɛkt	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad), with the stress of INT: architect
 architecten	ɑɹχiˈtɛktən	lexical_stress	inflected form of architect, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
-architectonisch	ɑɹʒitɛkˈtounis	irregular	INT pronunciation data (ipa-dict nl.txt)
-architectonische	ɑɹʒitɛkˈtounisə	irregular	inflected form of architectonisch, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
-architecturaal	ɑɹʒitɛktyˈraːl	irregular	the stress and the consonants of INT (ipa-dict nl.txt), with a vowel of the orthography2ipa rules
-architecturale	ɑɹʒitɛktyˈraːlə	irregular	inflected form of architecturaal, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
-architectuur	ɑɹʒitɛkˈtyːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
+architectonisch	ɑɹχitɛkˈtounis	irregular	the stem of architect, which WikiPron (nld_latn_broad) gives, with the stress of INT
+architectonische	ɑɹχitɛkˈtounisə	irregular	inflected form of architectonisch, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+architecturaal	ɑɹχitɛktyˈraːl	irregular	the stem of architect, which WikiPron (nld_latn_broad) gives, with the stress of INT
+architecturale	ɑɹχitɛktyˈraːlə	irregular	inflected form of architecturaal, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+architectuur	ɑɹχitɛkˈtyːɹ	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad), with the stress of INT: architectuur
 archivaris	ɑɹχiˈvaːrɪs	lexical_stress	the stress and the consonants of INT (ipa-dict nl.txt), with a vowel of the orthography2ipa rules
 archivering	ɑɹχiˈveᵊrɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 areaalheffing	ˈaːreiaːlɦɛfɪŋ	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
@@ -1106,7 +1106,7 @@ beeldscherpte	ˈbeiltsχɛɹptə	irregular	INT pronunciation data (ipa-dict nl.t
 beeldsignaal	ˈbeiltsɪnjaːl	irregular	INT pronunciation data (ipa-dict nl.txt)
 beelzebub	bəˈɛlzəbʏp	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 beenmergcel	ˈbeinmɛɹχsɛl	irregular	INT pronunciation data (ipa-dict nl.txt)
-beenmergontsteking	ˈbeimɛɹχɔntsteikɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
+beenmergontsteking	ˈbeinmɛɹχɔntsteikɪŋ	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 beestenbende	ˈbeistənbɛndə	irregular	INT pronunciation data (ipa-dict nl.txt)
 beestmens	ˈbeistmɛns	irregular	INT pronunciation data (ipa-dict nl.txt)
 beethebben	ˈbeitɦɛbən	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -1845,8 +1845,8 @@ champagnekoeler	ʃɑmˈpɑnjəkuləɹ	lexical_stress	INT pronunciation data (ipa
 champagnekurk	ʃɑmˈpɑnjəkʏɹk	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 champagnewijn	ʃɑmˈpɑnjəʋɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 champetter	ʃɑmˈpɛtəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-champignon	ʃɑmpiˈɔn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-champignons	ʃɑmpiˈɔns	lexical_stress	inflected form of champignon, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+champignon	ʃɑmpinˈjɔn	irregular	en.wiktionary, by WikiPron (nld_latn_broad), with the stress of INT: champignon
+champignons	ʃɑmpinˈjɔns	lexical_stress	inflected form of champignon, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 champignonsaus	ʃɑmpiˈɔnsɑus	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 champignonsoep	ʃɑmpiˈɔnsup	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 champion	ˈʃɑmpiɔn	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
@@ -1931,7 +1931,7 @@ chemicalien	χeimiˈkaːliən	lexical_stress	INT pronunciation data (ipa-dict nl
 chemotherapeuticum	ˈχeimoutəraːpœytikʏm	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 chenille	ʃeiˈniə	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 chequeboek	ˈʃɛɡbuk	irregular	INT pronunciation data (ipa-dict nl.txt)
-chequeboekje	ˈʃɛkbukjə	irregular	inflected form of chequeboek, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+chequeboekje	ˈʃɛɡbukjə	irregular	inflected form of chequeboek, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 chequedienst	ˈʃɛɡdinst	irregular	INT pronunciation data (ipa-dict nl.txt)
 cheques	ˈʃɛks	irregular	inflected form of cheque, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 cherubijn	χeᵊryˈbɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -3601,7 +3601,7 @@ epiglottis	eipiˈχlɔtɪs	lexical_stress	the stress and the consonants of INT (
 epilepticus	eipiˈlɛptikʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 episcopaal	eipɪskouˈpaːl	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 episode	eipiˈzoudə	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-episodes	eipiˈsoudəs	lexical_stress	inflected form of episode, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+episodes	eipiˈzoudəs	lexical_stress	inflected form of episode, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 epistel	eiˈpɪstəl	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 epistemologie	eipɪsteimoulouˈχi	irregular	INT pronunciation data (ipa-dict nl.txt)
 epitheel	eipiˈteil	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -5567,8 +5567,8 @@ incasso	ɪŋˈkɑsou	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 incassobureau	ɪŋˈkɑsoubyːrou	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 incestueus	ɪnsɛstyˈøys	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 inch	ˈɪntʃ	irregular	INT pronunciation data (ipa-dict nl.txt)
-incheckbalie	ˈɪnʃɛɡbaːli	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-inchecken	ˈɪnʃɛkən	irregular	INT pronunciation data (ipa-dict nl.txt)
+incheckbalie	ˈɪntʃɛɡbaːli	lexical_stress	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
+inchecken	ˈɪntʃɛkən	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 incheckte	ˈɪntʃɛktə	irregular	inflected form of inchecken, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 inclinatiekompas	ˈɪŋklinaːtsikɔmpɑs	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 incluis	ɪŋˈklœys	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -5633,8 +5633,8 @@ infectiegevaar	ɪnˈfɛksiχəvaːɹ	irregular	INT pronunciation data (ipa-dict 
 infectiehaard	ˈɪnfɛksiɦaːɹt	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 infectieziekte	ɪnˈfɛksiziktə	irregular	INT pronunciation data (ipa-dict nl.txt)
 inferieur	ɪnfəriˈøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-inferieure	ɪnfəriˈjøᵊrə	lexical_stress	inflected form of inferieur, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
-inferieuren	ɪnfəriˈjøᵊrən	lexical_stress	inflected form of inferieur, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+inferieure	ɪnfəriˈøᵊrə	lexical_stress	inflected form of inferieur, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+inferieuren	ɪnfəriˈøᵊrən	lexical_stress	inflected form of inferieur, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 infertiliteit	ɪnfɛɹtiliˈtɛit	irregular	INT pronunciation data (ipa-dict nl.txt)
 infiltraat	ɪnfɪlˈtraːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 infiltratietechniek	ɪnfɪlˈtraːtsitɛχnik	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -7358,7 +7358,7 @@ melkchocolade	ˈmɛlkʃoukoulaːdə	lexical_stress	INT pronunciation data (ipa-d
 melkmachine	ˈmɛlkmɑʃinə	irregular	INT pronunciation data (ipa-dict nl.txt)
 melkserum	ˈmɛlkseᵊrʏm	irregular	INT pronunciation data (ipa-dict nl.txt)
 melodieus	meiloudiˈøys	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-melodieuze	meiloudiˈjøːzə	lexical_stress	inflected form of melodieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+melodieuze	meiloudiˈøyzə	lexical_stress	inflected form of melodieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 meloenen	məˈlunən	lexical_stress	inflected form of meloen, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 meloengewelf	meiˈluŋχəʋɛlf	irregular	the stress and the consonants of INT (ipa-dict nl.txt), with a vowel of the orthography2ipa rules
 memento	məˈmɛntou	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -7809,7 +7809,7 @@ myocard	miouˈkɑɹt	lexical_stress	a word rule of orthography2ipa 11.10, from n
 myosotis	miouˈsoutɪs	lexical_stress	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 mysterie	mɪsˈteᵊri	irregular	INT pronunciation data (ipa-dict nl.txt)
 mysterieus	mɪsteᵊriˈøys	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-mysterieuze	mɪsteᵊriˈjøːzə	lexical_stress	inflected form of mysterieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+mysterieuze	mɪsteᵊriˈøyzə	lexical_stress	inflected form of mysterieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 mysticisme	mɪstiˈsɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt)
 mysticus	ˈmɪstikʏs	irregular	INT pronunciation data (ipa-dict nl.txt)
 mystieke	mɪsˈtikə	irregular	inflected form of mystiek, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
@@ -10205,7 +10205,7 @@ projectmanagers	prouˈjɛktmɛnəʒəɹs	lexical_stress	inflected form of projec
 projectontwikkelaar	prouˈjɛktɔntʋɪkəlaːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 projectontwikkeling	prouˈjɛktɔntʋɪkəlɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 projectoren	proujɛkˈtoᵊrən	lexical_stress	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
-projectresearch	prouˈjɛktrisʏɹʃ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
+projectresearch	prouˈjɛktrisʏɹtʃ	loanword	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 prolaps	prouˈlɑps	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 proleet	prouˈleit	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 prolongatiecontract	proulɔŋˈχaːtsikɔntrɑkt	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -10837,7 +10837,7 @@ researchteam	riˈsʏɹtʃtim	lexical_stress	INT pronunciation data (ipa-dict nl.
 resectie	rəˈsɛksi	irregular	INT pronunciation data (ipa-dict nl.txt)
 reseda	ˈreiseidaː	irregular	INT pronunciation data (ipa-dict nl.txt)
 reservaat	reizəɹˈvaːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-reservaten	reisəɹˈvaːtən	lexical_stress	inflected form of reservaat, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+reservaten	reizəɹˈvaːtən	lexical_stress	inflected form of reservaat, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 reserve	rəˈsɛɹvə	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 reserve-eenheid	rəˈsɛɹvəeinɦɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 reserve-energie	rəˈsɛɹvəeinɛɹʒi	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -11032,7 +11032,7 @@ romanschrijfster	rouˈmɑnsχrɛifstəɹ	lexical_stress	INT pronunciation data (
 romanticus	rouˈmɑntikʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 romeinen	rouˈmɛinən	lexical_stress	inflected form of romein, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 rompwervel	ˈrɔmpʋɛɹvəl	irregular	INT pronunciation data (ipa-dict nl.txt)
-rondbreimachine	ˈrɔndbrɛimɑχinə	irregular	INT pronunciation data (ipa-dict nl.txt)
+rondbreimachine	ˈrɔndbrɛimɑʃinə	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 ronddelen	ˈrɔndeilən	irregular	INT pronunciation data (ipa-dict nl.txt)
 ronddrentelen	ˈrɔndrɛntələn	irregular	INT pronunciation data (ipa-dict nl.txt)
 rondeau	rɔnˈdou	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -11484,7 +11484,7 @@ serieel	seᵊriˈeil	irregular	INT pronunciation data (ipa-dict nl.txt)
 serieus	seᵊriˈøys	irregular	INT pronunciation data (ipa-dict nl.txt)
 serieusheid	seᵊriˈøysɦɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 serieux	seᵊriˈøy	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-serieuze	seᵊriˈjøːzə	lexical_stress	inflected form of serieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+serieuze	seᵊriˈøyzə	lexical_stress	inflected form of serieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 sering	səˈrɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 seringen	səˈrɪŋən	lexical_stress	inflected form of sering, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 sermoen	sɛɹˈmun	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -12074,7 +12074,7 @@ step-in	stɛˈpɪn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 sterallures	ˈstɛrɑlyːrəs	irregular	INT pronunciation data (ipa-dict nl.txt)
 stereo-apparaat	ˈsteᵊreiouɑpaːraːt	irregular	INT pronunciation data (ipa-dict nl.txt)
 stereo-installatie	ˈsteᵊreiouɪnstɑlaːtsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-stereo-isomeer	ˈsteᵊreiouizoumeᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
+stereo-isomeer	ˈsteᵊreioːisoumeᵊɹ	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 stereo-ontvanger	ˈsteᵊreiouɔntfɑŋəɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
 stereo-opname	ˈsteᵊreiouɔpnaːmə	irregular	INT pronunciation data (ipa-dict nl.txt)
 stereo-uitzending	ˈsteᵊreiouœytsɛndɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -13442,7 +13442,7 @@ vice-premier	ˈvisəprəmjei	irregular	INT pronunciation data (ipa-dict nl.txt)
 vice-president	ˈvisəpreizidɛnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 vicepresident	ˈvisəpreizidɛnt	lexical_stress	compound of vice and president: the first part keeps its INT stress (ANS §1.6.5.1)
 vicieus	visiˈøys	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-vicieuze	visiˈjøːzə	lexical_stress	inflected form of vicieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
+vicieuze	visiˈøyzə	lexical_stress	inflected form of vicieus, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 videocamera	ˈvideioukaːmeᵊraː	irregular	INT pronunciation data (ipa-dict nl.txt)
 videogame	ˈvideiouɡeim	irregular	INT pronunciation data (ipa-dict nl.txt)
 videogames	ˈvideiouɡeims	irregular	inflected form of videogame, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
@@ -13516,7 +13516,7 @@ vleeshakmachine	ˈvleisɦɑkmɑʃinə	irregular	INT pronunciation data (ipa-dict
 vleeskers	ˈvleiskɛɹs	irregular	INT pronunciation data (ipa-dict nl.txt)
 vleesmachine	ˈvleismɑʃinə	irregular	INT pronunciation data (ipa-dict nl.txt)
 vleespen	ˈvleispɛn	irregular	INT pronunciation data (ipa-dict nl.txt)
-vleessnijmachine	ˈvleisnɛimɑχinə	irregular	INT pronunciation data (ipa-dict nl.txt)
+vleessnijmachine	ˈvleisnɛimɑʃinə	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 vleierijen	vlɛiəˈrɛiən	loanword	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 vleugelverdediger	ˈvløyχəlvəɹdeidəχəɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
 vliegdekschepen	ˈvliχdɛksχəpən	irregular	compound of vliegdek and schepen: the first part keeps its INT stress (ANS §1.6.5.1)
@@ -13902,7 +13902,7 @@ wegversperring	ˈʋɛχfəɹspɛrɪŋ	irregular	INT pronunciation data (ipa-dict
 wegversperringen	ˈʋɛχfəɹspɛrɪŋən	irregular	inflected form of wegversperring, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)
 wegwerkzaamheden	ˈʋɛχʋɛɹksaːmɦeidən	lexical_stress	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
 wegwerptelefoon	ˈʋɛχʋɛɹpteiləfoun	lexical_stress	a word rule of orthography2ipa 11.10, from nl.wiktionary or INT; no entry with this spelling
-weidechampignon	ˈʋɛidəʃɑmpiɔn	irregular	INT pronunciation data (ipa-dict nl.txt)
+weidechampignon	ˈʋɛidəʃɑmpinjɔn	irregular	compound of weide + champignon
 weidegeld	ˈʋɛidəχɛlt	irregular	INT pronunciation data (ipa-dict nl.txt)
 weigeld	ˈʋɛiχɛlt	irregular	INT pronunciation data (ipa-dict nl.txt)
 welaan	ʋɛˈlaːn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -14010,7 +14010,7 @@ wijngeest	ˈʋɛiŋχeist	irregular	INT pronunciation data (ipa-dict nl.txt)
 wijngemeente	ˈʋɛiŋχəmeintə	irregular	INT pronunciation data (ipa-dict nl.txt)
 wijnhevel	ˈʋɛinɦeivəl	irregular	INT pronunciation data (ipa-dict nl.txt)
 wijnimporteur	ˈʋɛinɪmpɔɹtøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-wijnmuseum	ˈʋɛimyseiʏm	irregular	INT pronunciation data (ipa-dict nl.txt)
+wijnmuseum	ˈʋɛinmyseiʏm	irregular	INT pronunciation data has a slip here; the reading follows the INT entries of its parts
 wijnpers	ˈʋɛimpɛɹs	irregular	INT pronunciation data (ipa-dict nl.txt)
 wijnperzik	ˈʋɛimpɛɹzɪk	irregular	INT pronunciation data (ipa-dict nl.txt)
 wijnterminologie	ˈʋɛintɛɹminoulouχi	irregular	INT pronunciation data (ipa-dict nl.txt)
