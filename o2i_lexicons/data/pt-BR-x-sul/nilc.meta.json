@@ -1,7 +1,8 @@
 {
  "build_command": "python scripts/word_rows.py pt-BR-x-sul",
  "citations": {
-  "*": "the reading of the pt-BR word with the sounds of pt-BR-x-sul, by orthography2ipa 11.10"
+  "*": "the reading of the pt-BR word with the sounds of pt-BR-x-sul, by orthography2ipa 11.10",
+  "shotgun": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-BR-x-sul",
  "kind": "exception",
@@ -30,6 +31,7 @@
   "corretas": "irregular",
   "correto": "irregular",
   "corretos": "irregular",
+  "derrete": "irregular",
   "derrota": "irregular",
   "derrotas": "irregular",
   "diarreia": "irregular",
@@ -127,6 +129,7 @@
   "roça": "irregular",
   "serras": "irregular",
   "serrote": "irregular",
+  "shotgun": "irregular",
   "terras": "irregular",
   "terremoto": "irregular",
   "terremotos": "irregular",
@@ -140,7 +143,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 956,
+  "count": 958,
   "input": "sources/pt-BR-x-sul/word_rows.tsv",
   "words": [
    "abarrota",
@@ -285,6 +288,7 @@
    "decorre",
    "decorrem",
    "decorres",
+   "derrete",
    "derretem",
    "derrota",
    "derrotam",
@@ -1062,6 +1066,7 @@
    "serrem",
    "serres",
    "serrote",
+   "shotgun",
    "sobrecarrega",
    "sobrecarregam",
    "sobrecarregas",

@@ -19,6 +19,7 @@
   "aberto": "irregular",
   "abertos": "irregular",
   "aborda": "irregular",
+  "abordo": "irregular",
   "acerta": "irregular",
   "acorda": "irregular",
   "acordam": "irregular",
@@ -338,7 +339,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1410,
+  "count": 1411,
   "input": "sources/pt-BR-x-bahia/word_rows.tsv",
   "words": [
    "aberta",
@@ -352,6 +353,7 @@
    "aborde",
    "abordem",
    "abordes",
+   "abordo",
    "aborta",
    "abortam",
    "abortas",

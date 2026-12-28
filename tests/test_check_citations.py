@@ -29,6 +29,11 @@ REGIONAL = sorted(p.parent.name for p in ROOT.glob("sources/*/word_rows.tsv")
     ("riˈsukːino", "riˈsukkino", "it", True),
     ("ˈpɔsta", "ˈposta", "it", False),
     ("ˈplaːtɦɔl", "ˈplɑtɦɔl", "nl", False),
+    ("ɪˈlɛktɹuːd", "ɪlɛktɹəʊd", "en", False),
+    ("ɪˈlɛktɹəd", "ɪlɛktɹəʊd", "en", False),
+    ("ˈməʊtəkɑːd", "məʊtəkeɪd", "en", False),
+    ("fluːɪdɪˈtiː", "fluːˈɪdətiː", "en", False),
+    ("ˈsæksəfən", "sæksəfəʊn", "en", False),
 ])
 def test_a_source_supports_a_row_with_its_consonants_stressed_vowel_and_stress(row, source, language, supported):
     assert cc.agree(row, source, language) is supported
@@ -53,6 +58,34 @@ def test_the_bases_of_an_english_form(word, bases):
 ])
 def test_a_base_and_its_form_differ_only_in_an_ending(related, word, base, expected):
     assert related(word, base) is expected
+
+
+@pytest.fixture
+def checker(tmp_path, monkeypatch):
+    """A checker of an Italian and an English dictionary with a few words."""
+    def make(code, **files):
+        monkeypatch.setitem(cc.FILES, code, tuple((name, f"{name}.tsv") for name in files))
+        for name, words in files.items():
+            (tmp_path / f"{name}.tsv").write_text("".join(f"{w}\t{r}\n" for w, r in words.items()), encoding="utf-8")
+        return cc.Checker(code, tmp_path, {})
+    return make
+
+
+def test_a_form_keeps_the_sounds_of_the_letters_that_it_shares_with_its_base(checker):
+    clips = checker("it-IT", CLIPS={"autorizzano": "autoˈriddzano"})
+    assert clips.citation("autorizzalo", "awtoˈridːzalo") == "form of autorizzano: CLIPS"
+    assert clips.citation("autorizzalo", "awtoˈritːsalo") is None
+    assert clips.citation("autorizzalo", "awtoˈripːemu") is None
+
+
+def test_a_word_that_a_dictionary_reads_another_way_is_no_compound(checker):
+    words = checker("en-US", CMUdict={"foot": "ˈfʊt", "ball": "ˈbɔl", "football": "ˈfut"})
+    assert words.citation("football", "ˈfʊtbɔl") is None
+
+
+def test_the_citation_says_that_another_dictionary_has_another_stress(checker):
+    words = checker("it-IT", **{"CLIPS": {"battere": "batˈtere"}, "WikiPron, no stress marks": {"battere": "battere"}})
+    assert words.citation("battere", "ˈbatːere") == "WikiPron, no stress marks: battere; CLIPS has another stress"
 
 
 @pytest.mark.parametrize(("code", "word"), [("nl-NL", "regenten"), ("pt-BR", "bordo"), ("pt-BR-x-sul", "externo")])

@@ -1,7 +1,8 @@
 {
  "build_command": "python scripts/word_rows.py pt-PT-x-coimbra",
  "citations": {
-  "*": "the reading of the pt-PT word with the sounds of pt-PT-x-coimbra, by orthography2ipa 11.10"
+  "*": "the reading of the pt-PT word with the sounds of pt-PT-x-coimbra, by orthography2ipa 11.10",
+  "motoqueiro": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-PT-x-coimbra",
  "kind": "exception",
@@ -18,10 +19,11 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1,
+  "count": 2,
   "input": "sources/pt-PT-x-coimbra/word_rows.tsv",
   "words": [
-   "carrosséis"
+   "carrosséis",
+   "motoqueiro"
   ]
  }
 }

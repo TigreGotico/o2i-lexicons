@@ -92,6 +92,7 @@ en-GB	cough	ˈkɒf
 en-GB	cycle	ˈsaɪkəl
 en-GB	cyclone	ˈsaɪkləʊn
 en-GB	danger	ˈdeɪndʒə
+en-GB	darknet	ˈdɑːknɛt
 en-GB	debarred	dɪˈbɑːd
 en-GB	december	dɪˈsɛmbə
 en-GB	delete	dɪˈliːt
@@ -379,6 +380,7 @@ en-US	bancserve	ˈbænksɚv
 en-US	barrage	bɚˈɑʒ
 en-US	barriers	ˈbæɹiɚz
 en-US	baseball	ˈbeɪsbɔl
+en-US	bedfordshire	ˈbɛdfɚdʃɚ
 en-US	beware	bɪˈwɛɹ
 en-US	bicycle	ˈbaɪsɪkəl
 en-US	bicycles	ˈbaɪsɪkəlz
@@ -412,6 +414,7 @@ en-US	cough	ˈkɔf
 en-US	cycle	ˈsaɪkəl
 en-US	cyclone	ˈsaɪkloʊn
 en-US	danger	ˈdeɪndʒɚ
+en-US	darknet	ˈdɑɹknɛt
 en-US	december	dɪˈsɛmbɚ
 en-US	delete	dɪˈlit
 en-US	detach	dɪˈtætʃ
@@ -666,6 +669,7 @@ it-IT	ascorbiche	aˈskɔrbike
 it-IT	ascorbici	aˈskɔrbitʃi
 it-IT	ascorbico	aˈskɔrbiko
 it-IT	assistere	aˈsːistere
+it-IT	aterosclerosi	ateroskleˈrɔzi
 it-IT	attizzare	atːiˈtːsare
 it-IT	aurei	ˈawrej
 it-IT	aureo	ˈawreo
@@ -682,7 +686,9 @@ it-IT	bestia	ˈbɛstja
 it-IT	biasimo	ˈbjazimo
 it-IT	bioingegneria	bioinʲdʒeɲɲeˈria
 it-IT	biologo	biˈɔloɡo
+it-IT	bioma	biˈɔma
 it-IT	biossido	biˈɔsːido
+it-IT	biotico	biˈɔtiko
 it-IT	borghesia	borɡeˈzia
 it-IT	botola	ˈbɔtola
 it-IT	bugia	buˈdʒia
@@ -696,7 +702,9 @@ it-IT	caloria	kaloˈria
 it-IT	calorie	kaloˈrie
 it-IT	canada	ˈkanada
 it-IT	canova	kaˈnɔva
+it-IT	cardiosclerosi	kardjoskleˈrɔzi
 it-IT	carotide	kaˈrɔtide
+it-IT	cartagena	kartaˈdʒɛna
 it-IT	catene	kaˈtene
 it-IT	catetere	kateˈtɛre
 it-IT	celebrano	ˈtʃɛlebrano
@@ -710,6 +718,7 @@ it-IT	chimere	kiˈmɛre
 it-IT	cinema	ˈtʃinema
 it-IT	cinofilo	tʃiˈnɔfilo
 it-IT	cirrosi	tʃiˈrːɔzi
+it-IT	cisteina	tʃisteˈina
 it-IT	cliente	kliˈɛnte
 it-IT	cocaina	kokaˈina
 it-IT	codeina	kodeˈina
@@ -785,8 +794,10 @@ it-IT	editorie	editoˈrie
 it-IT	effetto	eˈfːɛtːo
 it-IT	elettrica	eˈlɛtːrika
 it-IT	elettrico	eˈlɛtːriko
+it-IT	elixir	eliɡˈzir
 it-IT	emergere	eˈmɛrdʒere
 it-IT	endemia	endeˈmia
+it-IT	endosseo	enˈdɔsːeo
 it-IT	epidemia	epideˈmia
 it-IT	epidemie	epideˈmie
 it-IT	epiglottide	epiˈɡlɔtːide
@@ -809,6 +820,7 @@ it-IT	euforie	ewfoˈrie
 it-IT	eureka	ˈɛwreka
 it-IT	europa	ewˈrɔpa
 it-IT	europeo	ewroˈpɛo
+it-IT	everest	ˈɛverest
 it-IT	evito	ˈɛvito
 it-IT	evolvere	eˈvɔlvere
 it-IT	fabbrica	ˈfabːrika
@@ -832,6 +844,7 @@ it-IT	fluente	fluˈɛnte
 it-IT	foruncolo	foˈruŋkolo
 it-IT	forza	ˈfɔrtsa
 it-IT	fosforo	ˈfɔsforo
+it-IT	fragorio	fraɡoˈrio
 it-IT	frastuono	fraˈstwɔno
 it-IT	friggitoria	fridːʒitoˈria
 it-IT	friggitorie	fridːʒitoˈrie
@@ -861,13 +874,17 @@ it-IT	gratuito	ɡraˈtujto
 it-IT	guardami	ˈɡwardami
 it-IT	guerra	ˈɡwɛrːa
 it-IT	guizzare	ɡwiˈtːsare
+it-IT	hacienda	aˈsjɛnda
 it-IT	hotel	oˈtɛl
 it-IT	idiota	iˈdjɔta
 it-IT	idonei	iˈdɔnej
+it-IT	idrocoria	idrokoˈria
 it-IT	iliaco	iˈliako
 it-IT	immola	iˈmːɔla
 it-IT	impersono	imperˈsono
 it-IT	imprenditoria	imprenditoˈria
+it-IT	incisoria	inʲtʃizoˈria
+it-IT	incisorie	inʲtʃizoˈrie
 it-IT	incorporeo	iŋkorˈpɔreo
 it-IT	indirizzare	indiriˈtːsare
 it-IT	indirizzo	indiˈritːso
@@ -878,8 +895,10 @@ it-IT	inguine	ˈiŋɡwine
 it-IT	inguini	ˈiŋɡwini
 it-IT	introiti	inˈtrɔjti
 it-IT	inverno	iɱˈvɛrno
+it-IT	inviagli	iɱˈviaʎʎi
 it-IT	inviami	iɱˈviami
 it-IT	invio	iɱˈvio
+it-IT	inviò	iɱviˈɔ
 it-IT	ipocrisia	ipokriˈzia
 it-IT	ironie	iroˈnie
 it-IT	isonomo	iˈzɔnomo
@@ -934,12 +953,14 @@ it-IT	mezzore	meˈdːzore
 it-IT	miceli	miˈtʃeli
 it-IT	miglioria	miʎʎoˈria
 it-IT	migliorie	miʎʎoˈrie
+it-IT	mineo	miˈnɛo
 it-IT	miosi	miˈɔzi
 it-IT	miseria	miˈzɛrja
 it-IT	miserie	miˈzɛrje
 it-IT	modena	ˈmɔdena
 it-IT	mollica	moˈlːika
 it-IT	molliche	moˈlːike
+it-IT	mongolia	moŋˈɡɔlja
 it-IT	morbido	ˈmɔrbido
 it-IT	mordere	ˈmɔrdere
 it-IT	moria	moˈria
@@ -1011,6 +1032,7 @@ it-IT	periodico	periˈɔdiko
 it-IT	periodo	peˈriodo
 it-IT	pernici	perˈnitʃi
 it-IT	piccioli	piˈtːʃɔli
+it-IT	pituita	piˈtujta
 it-IT	pizzeria	pitːseˈria
 it-IT	pleurico	ˈplɛwriko
 it-IT	poesia	poeˈzia
@@ -1020,6 +1042,7 @@ it-IT	polizia	politˈtsia
 it-IT	polizie	politˈtsie
 it-IT	polizza	ˈpɔlitːsa
 it-IT	porgere	ˈpɔrdʒere
+it-IT	poria	poˈria
 it-IT	porta	ˈpɔrta
 it-IT	poter	poˈter
 it-IT	pranzare	pranˈdzare
@@ -1028,9 +1051,11 @@ it-IT	preciso	preˈtʃizo
 it-IT	premia	ˈprɛmja
 it-IT	prende	ˈprɛnde
 it-IT	prenderlo	ˈprɛnderlo
+it-IT	prendetelo	prenˈdetelo
 it-IT	prendilo	ˈprɛndilo
 it-IT	presero	ˈprezero
 it-IT	presiedere	preˈsjɛdere
+it-IT	prioria	prjoˈria
 it-IT	problema	proˈblɛma
 it-IT	progetto	proˈdʒɛtːo
 it-IT	prognosi	ˈprɔɲɲozi
@@ -1062,9 +1087,11 @@ it-IT	ricevitorie	ritʃevitoˈrie
 it-IT	ricovero	riˈkɔvero
 it-IT	ridicolo	riˈdikolo
 it-IT	rimini	ˈrimini
+it-IT	rinviò	riɱviˈɔ
 it-IT	riscuotere	riˈskwɔtere
 it-IT	risolvere	riˈzɔlvere
 it-IT	risotto	riˈzɔtːo
+it-IT	rispettuoso	rispetːuˈozo
 it-IT	risposero	riˈspozero
 it-IT	risuono	riˈswɔno
 it-IT	rizzare	riˈtːsare
@@ -1097,6 +1124,7 @@ it-IT	segreteria	seɡreteˈria
 it-IT	serie	ˈsɛrje
 it-IT	sfolgorio	sfolɡoˈrio
 it-IT	sforzo	ˈsfɔrtso
+it-IT	show	ˈʃo
 it-IT	sifilide	siˈfilide
 it-IT	significano	siɲˈɲifikano
 it-IT	signoria	siɲɲoˈria
@@ -1104,8 +1132,10 @@ it-IT	signorie	siɲɲoˈrie
 it-IT	simbolo	ˈsimbolo
 it-IT	sinfonia	siɱfoˈnia
 it-IT	sinfonie	siɱfoˈnie
+it-IT	sizza	ˈsitːsa
 it-IT	solletico	soˈlːetiko
 it-IT	sottocutaneo	sotːokuˈtaneo
+it-IT	spiò	spiˈɔ
 it-IT	sporgere	ˈspɔrdʒere
 it-IT	stasera	staˈsera
 it-IT	stefano	ˈstɛfano
@@ -1126,6 +1156,10 @@ it-IT	suocero	ˈswɔtʃero
 it-IT	svegliami	ˈzveʎʎami
 it-IT	svolgere	ˈzvɔldʒere
 it-IT	tabloid	taˈblɔjd
+it-IT	tagica	taˈdʒika
+it-IT	tagiche	taˈdʒike
+it-IT	tagici	taˈdʒitʃi
+it-IT	tagico	taˈdʒiko
 it-IT	tavola	ˈtavola
 it-IT	tavole	ˈtavole
 it-IT	telecamera	teleˈkamera
@@ -1148,6 +1182,7 @@ it-IT	trappola	ˈtrapːola
 it-IT	trascendono	traʃˈʃendono
 it-IT	trasformatosi	trasforˈmatosi
 it-IT	trattoria	tratːoˈria
+it-IT	traviò	traviˈɔ
 it-IT	tredici	ˈtreditʃi
 it-IT	triade	ˈtriade
 it-IT	trionfo	triˈoɱfo
@@ -1164,6 +1199,7 @@ it-IT	vangelo	vanʲˈdʒɛlo
 it-IT	veicolo	veˈikolo
 it-IT	vendesi	ˈvendesi
 it-IT	vendono	ˈvendono
+it-IT	venegono	veneˈɡɔno
 it-IT	venezia	veˈnɛttsja
 it-IT	ventisei	ventiˈsɛj
 it-IT	ventricolo	venˈtrikolo
@@ -1215,6 +1251,7 @@ it-IT-x-marche	impiegali	imˈpjɛɡali
 it-IT-x-marche	impiegalo	imˈpjɛɡalo
 it-IT-x-marche	impiegami	imˈpjɛɡami
 it-IT-x-marche	intero	inˈtɛro
+it-IT-x-marche	inviò	iɱviˈɔ
 it-IT-x-marche	ipocrisia	ipokriˈsia
 it-IT-x-marche	ipocrisie	ipokriˈsie
 it-IT-x-marche	luisa	luˈisa
@@ -1242,6 +1279,7 @@ it-IT-x-marche	remali	ˈrɛmali
 it-IT-x-marche	remalo	ˈrɛmalo
 it-IT-x-marche	remami	ˈrɛmami
 it-IT-x-marche	richiedere	riˈkjɛdere
+it-IT-x-marche	rinviò	riɱviˈɔ
 it-IT-x-marche	sciare	ʃiˈare
 it-IT-x-marche	sedia	ˈsɛdja
 it-IT-x-marche	sfogaci	ˈsfoɡatʃi
@@ -1251,9 +1289,11 @@ it-IT-x-marche	sfogali	ˈsfoɡali
 it-IT-x-marche	sfogalo	ˈsfoɡalo
 it-IT-x-marche	sfogami	ˈsfoɡami
 it-IT-x-marche	sincero	sinʲˈtʃɛro
+it-IT-x-marche	spiò	spiˈɔ
 it-IT-x-marche	stelle	ˈstelːe
 it-IT-x-marche	tavola	ˈtavola
 it-IT-x-marche	tiroide	tiˈrɔjde
+it-IT-x-marche	traviò	traviˈɔ
 it-IT-x-marche	vescica	veˈʃika
 it-IT-x-marche	virtuoso	virtuˈoso
 it-IT-x-roma	Luigi	luˈidʒi
@@ -1281,6 +1321,7 @@ it-IT-x-roma	gazze	ˈɡadːze
 it-IT-x-roma	genesi	ˈdʒɛnesi
 it-IT-x-roma	gregge	ˈɡrɛdːʒe
 it-IT-x-roma	intero	inˈtɛro
+it-IT-x-roma	inviò	iɱviˈɔ
 it-IT-x-roma	ipocrisia	ipokriˈsia
 it-IT-x-roma	ipocrisie	ipokriˈsie
 it-IT-x-roma	luisa	luˈisa
@@ -1308,6 +1349,7 @@ it-IT-x-roma	remali	ˈrɛmali
 it-IT-x-roma	remalo	ˈrɛmalo
 it-IT-x-roma	remami	ˈrɛmami
 it-IT-x-roma	richiedere	riˈkjɛdere
+it-IT-x-roma	rinviò	riɱviˈɔ
 it-IT-x-roma	rivelaci	riˈvelatʃi
 it-IT-x-roma	rivelagli	riˈvelaʎʎi
 it-IT-x-roma	rivelala	riˈvelala
@@ -1323,6 +1365,7 @@ it-IT-x-roma	sfogali	ˈsfoɡali
 it-IT-x-roma	sfogalo	ˈsfoɡalo
 it-IT-x-roma	sfogami	ˈsfoɡami
 it-IT-x-roma	sincero	sinʲˈtʃɛro
+it-IT-x-roma	spiò	spiˈɔ
 it-IT-x-roma	svelaci	ˈzvelatʃi
 it-IT-x-roma	svelagli	ˈzvelaʎʎi
 it-IT-x-roma	svelala	ˈzvelala
@@ -1331,6 +1374,7 @@ it-IT-x-roma	svelalo	ˈzvelalo
 it-IT-x-roma	svelami	ˈzvelami
 it-IT-x-roma	tavola	ˈtavola
 it-IT-x-roma	tiroide	tiˈrɔjde
+it-IT-x-roma	traviò	traviˈɔ
 it-IT-x-roma	vergognalo	verˈɡoɲɲalo
 it-IT-x-roma	vescica	veˈʃika
 it-IT-x-roma	virtuoso	virtuˈoso
@@ -1383,6 +1427,7 @@ it-IT-x-toscana	impostali	imˈpɔstali
 it-IT-x-toscana	impostalo	imˈpɔstalo
 it-IT-x-toscana	impostami	imˈpɔstami
 it-IT-x-toscana	intero	inˈtɛro
+it-IT-x-toscana	inviò	iɱviˈɔ
 it-IT-x-toscana	ipocrisia	ipokriˈsia
 it-IT-x-toscana	ipocrisie	ipokriˈsie
 it-IT-x-toscana	lettera	ˈletːera
@@ -1400,12 +1445,15 @@ it-IT-x-toscana	pranzo	ˈprandzo
 it-IT-x-toscana	prognosi	ˈprɔɲɲosi
 it-IT-x-toscana	prozio	protˈtsio
 it-IT-x-toscana	richiedere	riˈkjɛdere
+it-IT-x-toscana	rinviò	riɱviˈɔ
 it-IT-x-toscana	sciare	ʃiˈare
 it-IT-x-toscana	sedia	ˈsɛdja
 it-IT-x-toscana	sincero	sinʲˈtʃɛro
+it-IT-x-toscana	spiò	spiˈɔ
 it-IT-x-toscana	svelto	ˈzvɛlto
 it-IT-x-toscana	tavola	ˈtavola
 it-IT-x-toscana	tiroide	tiˈrɔjde
+it-IT-x-toscana	traviò	traviˈɔ
 it-IT-x-toscana	verdognolo	verˈdoɲɲolo
 it-IT-x-toscana	vescica	veˈʃika
 it-IT-x-toscana	virtuoso	virtuˈoso
@@ -1443,6 +1491,7 @@ it-IT-x-umbria	impostali	imˈpɔstali
 it-IT-x-umbria	impostalo	imˈpɔstalo
 it-IT-x-umbria	impostami	imˈpɔstami
 it-IT-x-umbria	intero	inˈtɛro
+it-IT-x-umbria	inviò	iɱviˈɔ
 it-IT-x-umbria	inzuppare	indzuˈpːare
 it-IT-x-umbria	ipocrisia	ipokriˈsia
 it-IT-x-umbria	ipocrisie	ipokriˈsie
@@ -1466,12 +1515,15 @@ it-IT-x-umbria	poesia	poeˈsia
 it-IT-x-umbria	poesie	poeˈsie
 it-IT-x-umbria	prognosi	ˈprɔɲɲosi
 it-IT-x-umbria	richiedere	riˈkjɛdere
+it-IT-x-umbria	rinviò	riɱviˈɔ
 it-IT-x-umbria	sciare	ʃiˈare
 it-IT-x-umbria	sedia	ˈsɛdja
 it-IT-x-umbria	sincero	sinʲˈtʃɛro
 it-IT-x-umbria	spenzolo	ˈspɛndzolo
+it-IT-x-umbria	spiò	spiˈɔ
 it-IT-x-umbria	tavola	ˈtavola
 it-IT-x-umbria	tiroide	tiˈrɔjde
+it-IT-x-umbria	traviò	traviˈɔ
 it-IT-x-umbria	vescica	veˈʃika
 it-IT-x-umbria	virtuoso	virtuˈoso
 it-IT-x-umbria	volga	ˈvɔlɡa
@@ -1608,6 +1660,7 @@ nl-NL	gevoelsmatig	χəvulˈsmaːtəχ
 nl-NL	goedkoopheid	χutˈkoupɦɛit
 nl-NL	gordijn	χɔɹˈdɛin
 nl-NL	gospel	ˈɡɔspəl
+nl-NL	gospelachtige	ˈɡɔspəlɑχtəχə
 nl-NL	gospelgroep	ˈɡɔspəlχrup
 nl-NL	gospelkoor	ˈɡɔspəlkoᵊɹ
 nl-NL	handdouche	ˈɦɑnduʃ
@@ -1657,6 +1710,7 @@ nl-NL	maquillage	maːkiˈaːʒə
 nl-NL	marechaussee	maːrəʃouˈsei
 nl-NL	massage	mɑˈsaːʒə
 nl-NL	maïs	ˈmɑis
+nl-NL	maïskolf	ˈmɑiskɔlf
 nl-NL	meehelpen	ˈmeiɦɛlpən
 nl-NL	milieu	miˈljøː
 nl-NL	milkshake	ˈmɪlkʃeik
@@ -1715,6 +1769,7 @@ nl-NL	polyhistors	pouliˈɦɪstɔɹs
 nl-NL	problemen	prouˈbleimən
 nl-NL	procedures	prousəˈdyːrəs
 nl-NL	promillage	proumiˈlaːʒə
+nl-NL	psychocoach	ˈpsiχoukoutʃ
 nl-NL	queue	ˈkøy
 nl-NL	quotiënt	kʋouˈʃɛnt
 nl-NL	raket	raːˈkɛt
@@ -1753,6 +1808,7 @@ nl-NL	station	stɑˈtʃɔn
 nl-NL	stationschef	stɑˈtʃɔnʃɛf
 nl-NL	stereo	ˈsteᵊreiou
 nl-NL	stoethaspel	ˈstutɦɑspəl
+nl-NL	superchampion	ˈsypəɹʃɑmpiɔn
 nl-NL	taxi's	ˈtɑksis
 nl-NL	teenager	ˈtineidʒəɹ
 nl-NL	telefoondraad	teiləˈfoundraːt
@@ -2359,6 +2415,7 @@ pt-PT	lasers	ˈlejzɐɾʃ
 pt-PT	limpezinha	lĩpɨˈziɲɐ
 pt-PT	lorto	ˈloɾtu
 pt-PT	líderes	ˈlidɛɾɨʃ
+pt-PT	major	mɐˈʒɔɾ
 pt-PT	metacarpiano	mɛtɐkɐɾˈpjɐnu
 pt-PT	mexo	ˈmeʃu
 pt-PT	microfone	mikɾɔˈfɔnɨ
@@ -2391,6 +2448,7 @@ pt-PT	rapazinho	ʁɐpɐˈziɲu
 pt-PT	rapidamente	ˌʁapidɐˈmẽtɨ
 pt-PT	record	ˈʁɛkɔɾd
 pt-PT	remorto	ʁɨˈmoɾtu
+pt-PT	repórteres	ʁɨˈpɔɾtɛɾɨʃ
 pt-PT	retorto	ʁɨˈtoɾtu
 pt-PT	revólveres	ʁɨˈvɔɫvɛɾɨʃ
 pt-PT	rezinha	ʁɨˈziɲɐ
@@ -2443,6 +2501,8 @@ pt-PT-x-porto	outlets	owˈtljɛtʃ
 pt-PT-x-porto	poliéster	pɔˈljɛʃtɛɾ
 pt-PT-x-porto	workshop	wuɾkˈʃwɔp
 pt-PT-x-porto	workshops	wuɾkˈʃwɔpʃ
+pt-PT-x-sao-miguel	heroicamente	iˌɾøkɐˈmẽtɨ
+pt-PT-x-sao-miguel	heroicidade	iɾøsiˈdadɨ
 pt-PT-x-sao-miguel	heroico	iˈɾøku
 pt-ST	famoso	fɐˈmosu
 pt-TL	desporto	desˈporto

@@ -30,6 +30,7 @@
   "corretas": "irregular",
   "correto": "irregular",
   "corretos": "irregular",
+  "derrete": "irregular",
   "derrota": "irregular",
   "derrotas": "irregular",
   "diarreia": "irregular",
@@ -139,7 +140,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 954,
+  "count": 955,
   "input": "sources/pt-BR-x-sp/word_rows.tsv",
   "words": [
    "abarrota",
@@ -284,6 +285,7 @@
    "decorre",
    "decorrem",
    "decorres",
+   "derrete",
    "derretem",
    "derrota",
    "derrotam",

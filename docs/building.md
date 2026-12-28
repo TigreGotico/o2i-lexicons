@@ -151,7 +151,17 @@ A row replaces the entry that the build gives the same word. The script stops wh
 python scripts/check_citations.py nl-NL <folder>
 ```
 
-A row passes when a dictionary entry of the word agrees with it, when it is an ending on a dictionary word, or when it is a compound of two dictionary words. A reading agrees when its consonants, its stressed vowel and its stressed syllable are those of the dictionary. Vowels without stress can differ in English and Dutch. WikiPron marks no stress, so a row that cites it has a source for its sounds only. The script exits 1 when a row has no support. With `--drop` it writes the citation that supports each row, and removes the other rows. Run it after each change of these files. A word that no dictionary supports has no row, also when the spelling rules read it wrong.
+A row passes when a dictionary entry of the word agrees with it. When no dictionary has the word, a row also passes when it is an ending on a dictionary word, or a compound of two dictionary words. A reading agrees when these are those of the dictionary:
+
+- the consonants, the stressed vowel and the stressed syllable;
+- in English, each full vowel, so a schwa does not agree with a full vowel;
+- in Italian, each vowel, but the height of ⟨e o⟩ without stress is free.
+
+In Dutch, a vowel without stress is free. WikiPron marks no stress, so a row that cites it has a source for its sounds only. When a dictionary with stress marks stresses another syllable, the citation says so.
+
+Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. Replace such a row when a dictionary gives the word.
+
+The script exits 1 when a row has no support and does not say so. With `--drop` it writes the citation that supports each row, and removes the rows that fail. Run it after each change of these files.
 
 ## Build the English lexicons
 

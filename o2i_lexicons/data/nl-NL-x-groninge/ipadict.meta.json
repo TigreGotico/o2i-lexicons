@@ -1,7 +1,9 @@
 {
  "build_command": "python scripts/word_rows.py nl-NL-x-groninge",
  "citations": {
-  "*": "the reading of the nl-NL word with the sounds of nl-NL-x-groninge, by orthography2ipa 11.10"
+  "*": "the reading of the nl-NL word with the sounds of nl-NL-x-groninge, by orthography2ipa 11.10",
+  "omzwermen": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "opteren": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "nl-NL-x-groninge",
  "kind": "exception",
@@ -346,9 +348,11 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 719,
+  "count": 722,
   "input": "sources/nl-NL-x-groninge/word_rows.tsv",
   "words": [
+   "omzwermen",
+   "opteren",
    "vaandrig",
    "vaangordel",
    "vaarroute",
@@ -817,6 +821,7 @@
    "vleierij",
    "vleierijen",
    "vleugelverdediger",
+   "vliegdekschepen",
    "vliegdekschip",
    "vliegenierster",
    "vliegles",

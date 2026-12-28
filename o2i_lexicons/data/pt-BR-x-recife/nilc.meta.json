@@ -1,7 +1,8 @@
 {
  "build_command": "python scripts/word_rows.py pt-BR-x-recife",
  "citations": {
-  "*": "the reading of the pt-BR word with the sounds of pt-BR-x-recife, by orthography2ipa 11.10"
+  "*": "the reading of the pt-BR word with the sounds of pt-BR-x-recife, by orthography2ipa 11.10",
+  "sexy": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-BR-x-recife",
  "kind": "exception",
@@ -18,7 +19,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1459,
+  "count": 1465,
   "input": "sources/pt-BR-x-recife/word_rows.tsv",
   "words": [
    "aberta",
@@ -29,6 +30,7 @@
    "abobrinha",
    "abobrinhas",
    "aborda",
+   "abordo",
    "acelera",
    "acelere",
    "acerta",
@@ -414,6 +416,7 @@
    "depressa",
    "deque",
    "deques",
+   "derrete",
    "derrota",
    "derrotas",
    "ders",
@@ -1037,6 +1040,7 @@
    "perto",
    "perverso",
    "perversos",
+   "pesa",
    "pesca",
    "pescoços",
    "peste",
@@ -1086,6 +1090,7 @@
    "posta",
    "postas",
    "poste",
+   "postes",
    "pote",
    "potes",
    "poça",
@@ -1267,6 +1272,7 @@
    "severas",
    "severo",
    "severos",
+   "sexy",
    "sexys",
    "shopping",
    "shoppings",
@@ -1457,6 +1463,7 @@
    "volta",
    "voltas",
    "volte",
+   "voltes",
    "voltinha",
    "voltinhas",
    "volto",

@@ -1,7 +1,8 @@
 {
  "build_command": "python scripts/word_rows.py pt-UY",
  "citations": {
-  "*": "the reading of the pt-BR word with the sounds of pt-UY, by orthography2ipa 11.10"
+  "*": "the reading of the pt-BR word with the sounds of pt-UY, by orthography2ipa 11.10",
+  "basquetebol": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-UY",
  "kind": "exception",
@@ -18,7 +19,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 116,
+  "count": 117,
   "input": "sources/pt-UY/word_rows.tsv",
   "words": [
    "abobrinha",
@@ -29,6 +30,7 @@
    "analfabetos",
    "austero",
    "austeros",
+   "basquetebol",
    "bolinha",
    "bolinhas",
    "bonequinha",

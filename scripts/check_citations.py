@@ -2,15 +2,16 @@
 
     python scripts/check_citations.py <code> <dictionary folder> [--drop]
 
-The folder holds the files that ``FILES`` names. A row passes when the first
-dictionary that has the word agrees with its reading, when the word is an
-inflected form of a dictionary word and keeps its sounds, or when it is a
-compound of two dictionary words. ``--drop`` rewrites ``word_rows.tsv``: each
-row that passes gets the citation that supports it, and the other rows leave.
+The folder holds the files that ``FILES`` names. A row passes when a
+dictionary has the word and agrees with its reading. When no dictionary has the
+word, it passes when it is an inflected form of a dictionary word and keeps its
+sounds, or when it is a compound of two dictionary words. A row with the
+citation ``UNSUPPORTED`` claims no source and also passes. ``--drop`` rewrites
+``word_rows.tsv``: each row that passes gets its citation, and the others leave.
 
 Two readings agree when their consonants are equal, their stressed vowels are
-of one class and their stress is on one syllable. The vowel of an unstressed
-syllable is free, because dictionaries write it in different ways.
+of one class and their stress is on one syllable. English compares each full
+vowel too, and Italian each vowel without the height of an unstressed e or o.
 """
 from __future__ import annotations
 
@@ -120,7 +121,8 @@ def fold(ipa: str, language: str) -> str:
         text = text.replace("ɐ", "ʌ").replace("ɚ", "əɹ").replace("ɝ", "ɜːɹ").replace("oʊ", "əʊ").replace("ʌɪ", "aɪ").replace("ɛː", "ɛə")
         text = text.replace("iːɹ", "ɪɹ").replace("dj", "dʒ").replace("tj", "tʃ")
         text = re.sub("ɹ(?=ˈ?[^aeiouæɑɒɔəɛɜɪʊʌˈ]|$)", "", re.sub("a(?![ɪʊ])", "æ", text))
-        text = re.sub("ɛ?ɪ̯", "ɪ", text)
+        text = re.sub("ɛ?ɪ̯", "ɪ", text).replace("ɫ", "l").replace("ᵻ", "ɪ").replace("əː", "ɜː")
+        text = re.sub("iʊ(?=z?$)|ɪəʊ", "iəʊ", text)
         return re.sub("[̃̆̈̚ʔʰᵻ]", "", text)
     if language == "it":
         text = re.sub("ˈ([^aeɛioɔujw]*[jw])", r"\1ˈ", re.sub("[ːʲ͈̯̪]", "", text)).replace("j", "i").replace("w", "u").replace("ŋ", "n").replace("ɱ", "n")
@@ -161,20 +163,36 @@ def same_vowel(a: str, b: str, language: str) -> bool:
     return a == b or any(a in c.split() and b in c.split() for c in CLASSES[language])
 
 
+#: The citation of a reading that no dictionary supports. Such a row keeps a reading that an earlier
+#: release gave, so that the word does not change without a source.
+UNSUPPORTED = "no dictionary supports this; the reading of orthography2ipa 11.12"
 #: The start of a citation that explains its own reading; these rows are read by hand.
 BY_HAND = ("DìPIn", "INT pronunciation data has a slip", "the stem of architect", "the letter names of",
-           "Britfone has a slip", "CMUdict writes", "CLIPS writes")
+           "Britfone has a slip", "CMUdict has a slip", "CMUdict writes", "CLIPS writes")
 
 
-def agree(row: str, source: str, language: str, prefix: bool = False) -> bool:
-    """Whether *source* supports *row*. With *prefix*, only up to the stressed vowel of the row."""
+#: Unstressed vowels that English dictionaries write for one weak syllable.
+WEAK = {"ə", "ɪ", "i", "iː", "ʊ", "u", "uː"}
+
+
+def agree(row: str, source: str, language: str, ending: int | None = None) -> bool:
+    """Whether *source* supports *row*. With *ending*, the last *ending* sounds of the row are free after the stressed vowel."""
     a, x = syllables(fold(row, language), language)
     b, y = syllables(fold(source, language), language)
-    free = {"en": ("ə", "j", "ɪ"), "it": (), "nl": ("ə", "t", "n", "j")}[language]
+    free = {"en": ("j",), "it": (), "nl": ("ə", "t", "n", "j")}[language]
     nuclei = [i for i, s in enumerate(a) if is_vowel(s, language)]
     x = x[0] if x else nuclei[0] if len(nuclei) == 1 else -1
+    prefix = ending is not None
     if prefix:
-        a = a[:x + 1]
+        # A final Dutch [t] is [d] before an ending: ongekend, ongekende.
+        a = a[:max(x + 1, len(a) - ending - (language == "nl"))]
+
+    def loose(segments, i):
+        """A sound that one dictionary writes and another leaves out."""
+        # A syllabic consonant, or the glide to a schwa: [bɒtl̩] and [bɒtəl], [faɪə] and [faɪ].
+        weak = language == "en" and segments[i] == "ə" and (
+            i + 1 < len(segments) and segments[i + 1] in ("l", "m", "n", "ɹ") or i and is_vowel(segments[i - 1], "en"))
+        return weak or segments[i] in free
 
     @lru_cache(maxsize=None)
     def match(i: int, j: int) -> bool:
@@ -185,13 +203,19 @@ def agree(row: str, source: str, language: str, prefix: bool = False) -> bool:
             vowels = is_vowel(p, language), is_vowel(q, language)
             if all(vowels):
                 stress = not y or (j in y if i == x else j not in y or len(y) > 1)
-                same = same_vowel(p, q, language) if i == x else language != "it" or p.translate(EO) == q.translate(EO)
+                if i == x or language == "nl":
+                    same = i != x or same_vowel(p, q, language)
+                elif language == "it":
+                    same = p.translate(EO) == q.translate(EO)
+                else:
+                    same = (same_vowel(p, q, language) and "ə" not in (p, q) or p == q or {p, q} <= WEAK
+                            or {p, q} in ({"ɪ", "ɛ"}, {"ʌ", "ə"}, {"ɜː", "ə"}) or i < x and {p, q} == {"ə", "əʊ"})
                 if stress and same and match(i + 1, j + 1):
                     return True
             elif not any(vowels) and p == q and match(i + 1, j + 1):
                 return True
-        return (i < len(a) and i != x and a[i] in free and match(i + 1, j)
-                or j < len(b) and j not in y and b[j] in free and match(i, j + 1))
+        return (i < len(a) and i != x and loose(a, i) and match(i + 1, j)
+                or j < len(b) and j not in y and loose(b, j) and match(i, j + 1))
 
     return match(0, 0)
 
@@ -268,7 +292,7 @@ class Checker:
                 self.by_stem[word[:3]].append((name, word, words))
 
     def direct(self, word: str, ipa: str) -> tuple[bool, str | None]:
-        """Whether a dictionary has *word*, and the citation when the first one that has it agrees."""
+        """Whether a dictionary has *word*, and the citation of the first one that agrees."""
         listed = False
         if self.language == "nl" and not any(word in words for _, words in self.dictionaries):
             # INT writes no accent on a loan: communique.
@@ -277,12 +301,29 @@ class Checker:
             if word not in words or listed and name in OTHER_ACCENT:
                 continue
             if any(agree(ipa, r, self.language) for r in words[word]):
-                return True, f"{name}: {word}"
+                return True, f"{name}: {word}" + self.other_stress(word, ipa, name)
             listed = listed or name not in OTHER_ACCENT
         return listed, None
 
+    def other_stress(self, word: str, ipa: str, source: str) -> str:
+        """A note when *source* marks no stress and a dictionary that does stresses another syllable."""
+        def after(reading):
+            segments, stressed = syllables(fold(reading, self.language), self.language)
+            return {sum(is_vowel(s, self.language) for s in part) for i in stressed for part in (segments[:i], segments[i:])}
+        if "no stress marks" in source:
+            for name, words in self.dictionaries:
+                marked = [r for r in words.get(word, ()) if "ˈ" in r and "no stress marks" not in name]
+                if marked and after(ipa) and not any(after(ipa) & after(r) for r in marked):
+                    return f"; {name.split(',')[0]} has another stress"
+        return ""
+
     def readings(self, word: str) -> tuple[str, list[str]]:
         return next(((name, words[word]) for name, words in self.dictionaries if word in words), ("", []))
+
+    def ending(self, word: str, base: str) -> int:
+        """The number of sounds that *word* has after the letters that it shares with *base*."""
+        rest = word[shared_letters(word, base):]
+        return len(re.sub("gl(?=i)|gn|ch|gh|sc(?=[ei])", "-", rest) if self.language == "it" else rest)
 
     def form(self, word: str, ipa: str) -> str | None:
         if self.language == "en":
@@ -301,7 +342,7 @@ class Checker:
         for name, base, words in self.by_stem.get(word[:3], ()):
             if name == "this lexicon" or not related(word, base):
                 continue
-            if any("ˈ" in r and agree(ipa, r, self.language, prefix=True) for r in words[base]):
+            if any("ˈ" in r and agree(ipa, r, self.language, ending=self.ending(word, base)) for r in words[base]):
                 found.append((abs(len(word) - len(base)), base, name))
         return "form of {1}: {2}".format(*min(found)) if found else None
 
@@ -333,10 +374,11 @@ class Checker:
         return None
 
     def citation(self, word: str, ipa: str) -> str | None:
+        """The citation of a dictionary that supports the reading, or None."""
         if word in self.sources:
             return self.sources[word]
         listed, source = self.direct(word, ipa)
-        if source or listed and self.language != "en":
+        if listed:
             return source
         if self.language == "en" and (american := american_spelling(word)) != word:
             source = self.direct(american, ipa)[1] or self.form(american, ipa)
@@ -355,13 +397,14 @@ def main(argv=None) -> int:
     rows = wr.read_rows(path)
     checker = Checker(args.code, args.folder, rows)
     cited = {word: checker.citation(word, ipa) for word, (ipa, _, _) in rows.items()}
-    failed = [word for word, source in cited.items() if source is None]
+    failed = [word for word, source in cited.items() if source is None and rows[word][2] != UNSUPPORTED]
     for word in failed:
         print(word, *rows[word], sep="\t")
     print(len(rows), "rows,", len(failed), "without support;",
-          dict(Counter(re.sub(":.*|(form|compound) of .*?: .*", r"\1", s) for s in cited.values() if s)), file=sys.stderr)
+          dict(Counter(re.sub(":.*|(form|compound) of .*?: .*", r"\1", s) for s in cited.values() if s)),
+          sum(source is None for source in cited.values()) - len(failed), "marked as unsupported", file=sys.stderr)
     if args.drop:
-        kept = {w: (ipa, reason, cited[w]) for w, (ipa, reason, _) in rows.items() if cited[w]}
+        kept = {w: (ipa, reason, cited[w] or UNSUPPORTED) for w, (ipa, reason, _) in rows.items() if w not in failed}
         path.write_text("\t".join(wr.HEADER) + "\n" + "".join(
             "\t".join((w, *kept[w])) + "\n" for w in sorted(kept)), encoding="utf-8")
     return 1 if failed and not args.drop else 0

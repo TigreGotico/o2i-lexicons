@@ -1,7 +1,10 @@
 {
  "build_command": "python scripts/word_rows.py pt-PT-x-lisbon",
  "citations": {
-  "*": "the reading of the pt-PT word with the sounds of pt-PT-x-lisbon, by orthography2ipa 11.10"
+  "*": "the reading of the pt-PT word with the sounds of pt-PT-x-lisbon, by orthography2ipa 11.10",
+  "excerto": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "motoqueiro": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "neomudéjar": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-PT-x-lisbon",
  "kind": "exception",
@@ -65,7 +68,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 291,
+  "count": 299,
   "input": "sources/pt-PT-x-lisbon/word_rows.tsv",
   "words": [
    "abelha-carpinteira-violeta",
@@ -156,6 +159,7 @@
    "cheireta",
    "cheiretas",
    "cheiro-verde",
+   "chequei",
    "cigarra-verde-do-alentejo",
    "co-herdeiro",
    "comboio-correio",
@@ -229,7 +233,9 @@
    "excecionalmente",
    "excederes",
    "exceleres",
+   "excerto",
    "exceção",
+   "exceções",
    "excresceres",
    "exogéneo",
    "exoma",
@@ -273,7 +279,10 @@
    "groselha-negra",
    "groselheira-negra",
    "herdei",
+   "herdeira",
+   "herdeiras",
    "herdeiro",
+   "herdeiros",
    "hesitarei",
    "hesitei",
    "hipertexto",
@@ -299,10 +308,12 @@
    "moreia-verde",
    "moreiredos",
    "mostardeira-preta",
+   "motoqueiro",
    "motoqueiros",
    "narciso-das-areias",
    "neoexpressionismo",
    "neoexpressionista",
+   "neomudéjar",
    "neuroengenheiro",
    "nogueira-preta",
    "ocanheira",
