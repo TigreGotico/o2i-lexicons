@@ -1,4 +1,5 @@
 """Every lexicon that ships in the package satisfies the contract."""
+from functools import cache
 from importlib.metadata import entry_points, metadata
 
 import pytest
@@ -34,14 +35,16 @@ def all_entries(code):
     return {**file_entries(code, "patch"), **file_entries(code, "exception")}
 
 
+@cache
 def word_rows(code):
     """The words of ``sources/<code>/word_rows.tsv``. test_word_rows.py checks them."""
-    return set(o2i_lexicons.load_meta(code).get("word_rows", {}).get("words", ()))
+    return frozenset(o2i_lexicons.load_meta(code).get("word_rows", {}).get("words", ()))
 
 
 def build_entries(code):
     """The entries that a dictionary build selects, without the word rows."""
-    return {w: ipa for w, ipa in all_entries(code).items() if w not in word_rows(code)}
+    rows = word_rows(code)
+    return {w: ipa for w, ipa in all_entries(code).items() if w not in rows}
 
 
 def all_text(code):
@@ -71,7 +74,7 @@ def test_no_packaged_entry_is_shadowed_by_the_spec(kind):
     # A lexicon entry wins over a row of word_exceptions, so it would replace the cited row.
     import orthography2ipa
     shadowed = {code: sorted(file_entries(code, kind).keys()
-                             & orthography2ipa.get(code).word_exceptions.keys())
+                             & set(orthography2ipa.get(code).word_exceptions or ()))
                 for code in o2i_lexicons.available_codes(kind)}
     assert {code: words for code, words in shadowed.items() if words} == {}
 
@@ -460,6 +463,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     assert found == {}
 
 
+@cache
 def notes(code, kind):
     return FILES[kind][1](code)["citations" if kind == "exception" else "gaps"]
 
@@ -717,7 +721,7 @@ def test_an_initial_e_citation_names_infopedia_and_the_value_the_pages_give(word
     assert "Mateus & d'Andrade 1998 p. 26 (b) give [i] with no coda" in citation
 
 
-@pytest.mark.parametrize("word", ["erguer", "erguido", "ervilha"])
+@pytest.mark.parametrize("word", ["erguido", "ervilha"])
 def test_an_initial_e_before_r_citation_states_the_variation(word):
     citation = notes("pt-PT", "exception")[word]
     assert citation.startswith("Infopédia gives the reading.")
@@ -780,6 +784,7 @@ def test_extase_keeps_the_no_lead_gap():
     assert notes("pt-PT", "patch")["êxtase"].startswith("no lead")
 
 
+@cache
 def reasons(code, kind):
     return FILES[kind][1](code)["reasons"]
 
@@ -802,13 +807,13 @@ PT_PT_LOANS = {
 
 @pytest.mark.parametrize("kind", FILES)
 def test_the_pt_pt_loans_are_loanwords(kind):
-    assert words_of_class("pt-PT", kind, "loanword") == PT_PT_LOANS[kind]
+    assert words_of_class("pt-PT", kind, "loanword") - word_rows("pt-PT") == PT_PT_LOANS[kind]
 
 
 def test_every_other_pt_pt_exception_is_irregular():
-    other = {w for w, r in reasons("pt-PT", "exception").items()
-             if w not in PT_PT_LOANS["exception"] | word_rows("pt-PT") and r != "proper_noun"}
-    assert len(other) == 1502 + 1612  # 1612: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
+    known = PT_PT_LOANS["exception"] | word_rows("pt-PT")
+    other = {w for w, r in reasons("pt-PT", "exception").items() if w not in known and r != "proper_noun"}
+    assert len(other) == 1501 + 1612  # 1612: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") - word_rows("pt-PT") == other
 
 

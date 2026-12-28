@@ -119,11 +119,11 @@ def test_variants_in_a_weak_vowel_are_one_reading():
 
 
 def test_the_other_word_of_a_spelling_does_not_hide_an_error(monkeypatch):
-    monkeypatch.setattr(build, "NOT_BY_SENSE", frozenset({"lever"}))
-    # CMUdict: L EH1 V ER0 and then L IY1 V ER0. The rules read the second one.
-    dictionary = build.cmudict_dictionary("lever L EH1 V ER0\nlever(2) L IY1 V ER0\n")
-    entries, _ = build.select("en-US", dictionary, frozenset({"lever"}), BENCH, {})
-    assert entries == {"lever": "ˈlɛvɚ"}
+    monkeypatch.setattr(build, "NOT_BY_SENSE", frozenset({"wound"}))
+    # CMUdict: W AW1 N D and then W UW1 N D. The rules read the second one.
+    dictionary = build.cmudict_dictionary("wound W AW1 N D\nwound(2) W UW1 N D\n")
+    entries, _ = build.select("en-US", dictionary, frozenset({"wound"}), BENCH, {})
+    assert entries == {"wound": "ˈwaʊnd"}
 
 
 def test_the_build_writes_the_same_bytes_from_any_order(tmp_path):

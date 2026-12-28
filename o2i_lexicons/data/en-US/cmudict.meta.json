@@ -863,7 +863,6 @@
   "hothead": "compound of hot + head",
   "hotheaded": "compound of hot + headed",
   "hottenstein": "CMUdict: hottenstein",
-  "houses": "CMUdict: houses",
   "hydrochloric": "compound of hydro + chloric",
   "hyperspace": "a word row of orthography2ipa 11.10; CMUdict has another variant",
   "hyperventilating": "compound of hyper + ventilating",
@@ -2026,7 +2025,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 2173,
+  "count": 2172,
   "input": "sources/en-US/word_rows.tsv",
   "words": [
    "a-all",
@@ -3016,7 +3015,6 @@
    "hotheaded",
    "hottenstein",
    "hounslow",
-   "houses",
    "huddersfield",
    "hydrangeas",
    "hydrochloric",

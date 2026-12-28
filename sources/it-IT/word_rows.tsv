@@ -46,8 +46,11 @@ abbracciala	aˈbːratːʃala	lexical_stress	form of abbraccia, which CLIPS reads
 abbracciali	aˈbːratːʃali	lexical_stress	form of abbraccia, which CLIPS reads with this stem
 abbraccialo	aˈbːratːʃalo	lexical_stress	form of abbraccia, which CLIPS reads with this stem
 abbronzata	abːronˈdzata	irregular	CLIPS
+abbronzate	abːronˈdzate	irregular	plural of abbronzata, which CLIPS reads with this consonant
+abbronzati	abːronˈdzati	irregular	plural of abbronzato, which CLIPS reads with this consonant
 abbronzato	abːronˈdzato	irregular	CLIPS
 abbronzatura	abːrondzaˈtura	irregular	CLIPS
+abbronzature	abːrondzaˈture	irregular	plural of abbronzatura, which CLIPS reads with this consonant
 abdichi	ˈabdiki	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 abele	aˈbɛle	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 aberro	aˈbɛrːo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -343,6 +346,7 @@ agami	ˈaɡami	lexical_stress	form of aere, which CLIPS reads with this stem
 agareno	aɡaˈrɛno	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 agata	aˈɡata	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
 agatha	ˈaɡata	lexical_stress	form of aere, which CLIPS reads with this stem
+agazzini	aɡaˈdːzini	irregular	plural of agazzino, which CLIPS reads with this consonant
 agazzino	aɡaˈdːzino	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 agganciaci	aˈɡːanʲtʃatʃi	lexical_stress	form of aggancia, which CLIPS reads with this stem
 agganciagli	aˈɡːanʲtʃaʎʎi	lexical_stress	form of aggancia, which CLIPS reads with this stem
@@ -390,6 +394,7 @@ agoreta	aɡoˈrɛta	irregular	a word rule of orthography2ipa 11.10; CLIPS and Wi
 agrigento	aɡriˈdʒɛnto	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 agrimonia	aɡriˈmɔnja	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 agriotto	aˈɡrjɔtːo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+aguzzine	aɡuˈdːzine	irregular	plural of aguzzina, which CLIPS reads with this consonant
 aida	aˈida	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 aiea	aˈjɛa	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 aiutagli	aˈjutaʎʎi	lexical_stress	form of aiuta, which CLIPS reads with this stem
@@ -800,6 +805,8 @@ arrabbiala	aˈrːabːjala	lexical_stress	form of arrabbia, which CLIPS reads wit
 arrabbiali	aˈrːabːjali	lexical_stress	form of arrabbia, which CLIPS reads with this stem
 arrabbialo	aˈrːabːjalo	lexical_stress	form of arrabbia, which CLIPS reads with this stem
 arrabbiami	aˈrːabːjami	lexical_stress	form of arrabbia, which CLIPS reads with this stem
+arrazzati	arːaˈdːzati	irregular	plural of arrazzato, which CLIPS reads with this consonant
+arrazzi	aˈrːadːzi	irregular	plural of arrazzo, which CLIPS reads with this consonant
 arrendici	aˈrːɛnditʃi	irregular	form of arrendi, which CLIPS reads with this stem
 arrendigli	aˈrːɛndiʎʎi	irregular	form of arrendi, which CLIPS reads with this stem
 arrendila	aˈrːɛndila	irregular	form of arrendi, which CLIPS reads with this stem
@@ -1068,9 +1075,14 @@ azoici	adˈdzɔjtʃi	irregular	a word rule of orthography2ipa 11.10; CLIPS and W
 azoico	adˈdzɔjko	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 azzardata	adːzarˈdata	irregular	CLIPS
 azzardate	adːzarˈdate	irregular	CLIPS
+azzardati	adːzarˈdati	irregular	plural of azzardato, which CLIPS reads with this consonant
 azzardi	aˈdːzardi	irregular	CLIPS
+azzardosi	adːzarˈdozi	irregular	plural of azzardoso, which CLIPS reads with this consonant
 azzeccata	adːzeˈkːata	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+azzeccate	adːzeˈkːate	irregular	plural of azzeccata, which CLIPS reads with this consonant
+azzeccati	adːzeˈkːati	irregular	plural of azzeccato, which CLIPS reads with this consonant
 azzeccato	adːzeˈkːato	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+azzeramenti	adːzeraˈmenti	irregular	plural of azzeramento, which CLIPS reads with this consonant
 azzimata	adːziˈmata	irregular	CLIPS
 azzimate	adːziˈmate	irregular	CLIPS
 azzimati	adːziˈmati	irregular	CLIPS
@@ -1220,6 +1232,7 @@ benin	beˈnin	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and Wik
 benson	ˈbɛnson	irregular	form of bene, which CLIPS reads with this stem
 benthos	ˈbɛntos	irregular	form of bene, which CLIPS reads with this stem
 benza	ˈbɛndza	irregular	form of bene, which CLIPS reads with this stem
+benzine	benˈdzine	irregular	plural of benzina, which CLIPS reads with this consonant
 benzoe	benˈdzoe	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 benzoica	benˈdzɔjka	irregular	CLIPS
 benzoiche	benˈdzɔjke	irregular	CLIPS
@@ -1325,6 +1338,7 @@ bizzarre	biˈdːzarːe	irregular	CLIPS
 bizzarri	biˈdːzarːi	irregular	CLIPS
 bizze	ˈbidːze	irregular	CLIPS
 bizzeffe	biˈdːzɛfːe	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+bizzosi	biˈdːzozi	irregular	plural of bizzoso, which CLIPS reads with this consonant
 bjorn	ˈbjɔrn	irregular	form of bare, which CLIPS reads with this stem
 blasfemia	blasfeˈmia	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 blastocele	blastoˈtʃɛle	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -1404,6 +1418,7 @@ brachipnea	brakiˈpnɛa	irregular	a word rule of orthography2ipa 11.10; CLIPS an
 brachipneo	brakiˈpnɛo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 brahmanesimo	bramaˈnezimo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 brandy	ˈbrɛndi	irregular	form of brando, which CLIPS reads with this stem
+branzini	branˈdzini	irregular	plural of branzino, which CLIPS reads with this consonant
 branzino	branˈdzino	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 break	ˈbrɛak	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 breakfast	ˈbrɛakfast	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -1415,6 +1430,7 @@ brentine	ˈbrɛntine	irregular	form of brenta, which CLIPS reads with this stem
 brentolo	ˈbrɛntolo	irregular	form of brenta, which CLIPS reads with this stem
 brevio	ˈbrɛvjo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 brezza	ˈbretːsa	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+brezzi	ˈbredːzi	irregular	plural of brezzo, which CLIPS reads with this consonant
 brezzo	ˈbredːzo	irregular	form of bare, which CLIPS reads with this stem
 bridge	ˈbridʒ	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 brillaci	ˈbrilːatʃi	lexical_stress	form of brilla, which CLIPS reads with this stem
@@ -1443,6 +1459,7 @@ brontolami	ˈbrontolami	lexical_stress	form of brontola, which CLIPS reads with 
 bronx	ˈbrɔŋks	irregular	form of bare, which CLIPS reads with this stem
 bronzei	ˈbrondzej	irregular	form of bronzo, which CLIPS reads with this stem
 bronzeo	ˈbrondzeo	irregular	form of bronzo, which CLIPS reads with this stem
+bronzi	ˈbrondzi	irregular	plural of bronzo, which CLIPS reads with this consonant
 brucea	bruˈtʃɛa	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 bruciaci	ˈbrutʃatʃi	lexical_stress	form of brucia, which CLIPS reads with this stem
 bruciagli	ˈbrutʃaʎʎi	lexical_stress	form of brucia, which CLIPS reads with this stem
@@ -1479,6 +1496,8 @@ bustrofedo	bustroˈfɛdo	irregular	a word rule of orthography2ipa 11.10; CLIPS a
 buttaci	ˈbutːatʃi	lexical_stress	form of butta, which CLIPS reads with this stem
 buttagli	ˈbutːaʎʎi	lexical_stress	form of butta, which CLIPS reads with this stem
 buttami	ˈbutːami	lexical_stress	form of butta, which CLIPS reads with this stem
+buzzi	ˈbudːzi	irregular	plural of buzzo, which CLIPS reads with this consonant
+buzzurri	buˈdːzurːi	irregular	plural of buzzurro, which CLIPS reads with this consonant
 bébé	beˈbe	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 caban	kaˈban	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 cabaret	kabaˈrɛt	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -2852,6 +2871,7 @@ dirigila	diˈridʒila	lexical_stress	form of dirigi, which CLIPS reads with this
 dirigili	diˈridʒili	lexical_stress	form of dirigi, which CLIPS reads with this stem
 dirigilo	diˈridʒilo	lexical_stress	form of dirigi, which CLIPS reads with this stem
 dirigimi	diˈridʒimi	lexical_stress	form of dirigi, which CLIPS reads with this stem
+dirozzamenti	dirodːzaˈmenti	irregular	plural of dirozzamento, which CLIPS reads with this consonant
 disabilitaci	dizaˈbilitatʃi	lexical_stress	form of disabilita, which CLIPS reads with this stem
 disabilitagli	dizaˈbilitaʎʎi	lexical_stress	form of disabilita, which CLIPS reads with this stem
 disabilitala	dizaˈbilitala	lexical_stress	form of disabilita, which CLIPS reads with this stem
@@ -2995,6 +3015,7 @@ donovan	ˈdɔnovan	irregular	form of dono, which CLIPS reads with this stem
 dont	ˈdɔnt	irregular	form of dono, which CLIPS reads with this stem
 doping	ˈdɔpiŋɡ	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 dopodiche	dopodiˈke	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+dopopranzi	dopoˈprandzi	irregular	plural of dopopranzo, which CLIPS reads with this consonant
 doppler	ˈdɔpːler	irregular	form of dopo, which CLIPS reads with this stem
 doride	ˈdɔride	irregular	form of dori, which CLIPS reads with this stem
 doris	ˈdɔris	irregular	form of dori, which CLIPS reads with this stem
@@ -3185,6 +3206,7 @@ elsa	ˈɛlsa	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron 
 elton	ˈɛlton	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 elvezio	elˈvɛttsjo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 elvis	ˈɛlvis	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+elzeviri	eldzeˈviri	irregular	plural of elzeviro, which CLIPS reads with this consonant
 emanuele	emanuˈɛle	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ematocrito	emaˈtɔkrito	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 embarcadero	embarkaˈdɛro	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -3814,6 +3836,7 @@ frizzio	ˈfridːzjo	irregular	a word rule of orthography2ipa 11.10; CLIPS and Wi
 frizzo	ˈfritːso	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 frocio	ˈfrɔtʃo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 fronzoli	ˈfrondzoli	irregular	CLIPS
+fronzuti	fronˈdzuti	irregular	plural of fronzuto, which CLIPS reads with this consonant
 frugaci	ˈfruɡatʃi	lexical_stress	form of fruga, which CLIPS reads with this stem
 frugagli	ˈfruɡaʎʎi	lexical_stress	form of fruga, which CLIPS reads with this stem
 frugalo	ˈfruɡalo	lexical_stress	form of fruga, which CLIPS reads with this stem
@@ -3885,15 +3908,19 @@ garamond	ˈɡaramond	lexical_stress	form of gara, which CLIPS reads with this st
 garni	ɡarˈni	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 garze	ˈɡardze	irregular	CLIPS
 garzia	ɡarˈtsia	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+garzonati	ɡardzoˈnati	irregular	plural of garzonato, which CLIPS reads with this consonant
 gasteromiceti	ɡasteromiˈtʃɛti	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 gasthaus	ɡaˈstaws	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 gaultheria	ɡawlˈtɛrja	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 gavocciolo	ɡaˈvɔtːʃolo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 gay	ˈɡɛj	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+gazebi	ɡadˈdzɛbi	irregular	plural of gazebo, which CLIPS reads with this consonant
 gazebo	ɡadˈdzɛbo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 gazze	ˈɡadːze	irregular	CLIPS
 gazzette	ɡaˈdːzetːe	irregular	CLIPS
+gazzi	ˈɡadːzi	irregular	plural of gazzo, which CLIPS reads with this consonant
 gazzosa	ɡaˈdːzoza	irregular	CLIPS
+gazzose	ɡaˈdːzoze	irregular	plural of gazzosa, which CLIPS reads with this consonant
 gebel	ˈdʒɛbel	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 geisha	ˈdʒɛjsa	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 gel	ˈdʒɛl	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -4439,6 +4466,7 @@ indecisa	indeˈtʃiza	irregular	CLIPS
 indecisi	indeˈtʃizi	irregular	CLIPS
 indecisione	indetʃiˈzjone	irregular	CLIPS and en.wiktionary, by WikiPron
 indeciso	indeˈtʃizo	irregular	CLIPS and en.wiktionary, by WikiPron
+indennizzi	indeˈnːidːzi	irregular	plural of indennizzo, which CLIPS reads with this consonant
 indicaci	inˈdikatʃi	lexical_stress	form of indica, which CLIPS reads with this stem
 indicagli	inˈdikaʎʎi	lexical_stress	form of indica, which CLIPS reads with this stem
 indicala	inˈdikala	lexical_stress	form of indica, which CLIPS reads with this stem
@@ -4727,6 +4755,7 @@ invocalo	iɱˈvɔkalo	irregular	form of invoca, which CLIPS reads with this stem
 invocami	iɱˈvɔkami	irregular	form of invoca, which CLIPS reads with this stem
 involtolo	iɱˈvɔltolo	irregular	form of involto, which CLIPS reads with this stem
 inzuppare	indzuˈpːare	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+inzuppati	indzuˈpːati	irregular	plural of inzuppato, which CLIPS reads with this consonant
 inzuppato	indzuˈpːato	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 iocroma	joˈkrɔma	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 iod	ˈjɔd	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -5004,6 +5033,7 @@ lavala	ˈlavala	lexical_stress	form of lava, which CLIPS reads with this stem
 lavali	ˈlavali	lexical_stress	form of lava, which CLIPS reads with this stem
 lavalo	ˈlavalo	lexical_stress	form of lava, which CLIPS reads with this stem
 lavami	ˈlavami	lexical_stress	form of lava, which CLIPS reads with this stem
+lavezzi	laˈvedːzi	irregular	plural of lavezzo, which CLIPS reads with this consonant
 lavezzo	laˈvedːzo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 lavico	ˈlaviko	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
 lavoragli	laˈvoraʎʎi	lexical_stress	form of lavora, which CLIPS reads with this stem
@@ -5090,6 +5120,7 @@ levalo	ˈlɛvalo	irregular	form of leva, which CLIPS reads with this stem
 leviathan	levjaˈtan	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 levinson	ˈlɛvinson	irregular	form of levi, which CLIPS reads with this stem
 lexus	ˈlɛksus	irregular	form of lire, which CLIPS reads with this stem
+lezzi	ˈledːzi	irregular	plural of lezzo, which CLIPS reads with this consonant
 liamone	ljaˈmone	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 libano	liˈbano	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 liberagli	ˈliberaʎʎi	lexical_stress	form of libera, which CLIPS reads with this stem
@@ -5347,6 +5378,7 @@ marcialo	ˈmartʃalo	lexical_stress	form of marcia, which CLIPS reads with this 
 marciami	ˈmartʃami	lexical_stress	form of marcia, which CLIPS reads with this stem
 marcido	ˈmartʃido	lexical_stress	form of marci, which CLIPS reads with this stem
 marettimo	maˈrɛtːimo	irregular	form of marea, which CLIPS reads with this stem
+marezzi	maˈredːzi	irregular	plural of marezzo, which CLIPS reads with this consonant
 marezzo	maˈredːzo	irregular	CLIPS
 maria	maˈria	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 mariano	maˈrjano	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -5544,9 +5576,11 @@ mezzadria	medːzaˈdria	irregular	CLIPS
 mezzaluna	medːzaˈluna	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 mezzana	meˈdːzana	irregular	CLIPS
 mezzani	meˈdːzani	irregular	CLIPS
+mezzanini	medːzaˈnini	irregular	plural of mezzanino, which CLIPS reads with this consonant
 mezzanotte	medːzaˈnɔtːe	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 mezze	ˈmɛdːze	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 mezzo	ˈmɛdːzo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+mezzogiorni	medːzoˈdʒorni	irregular	plural of mezzogiorno, which CLIPS reads with this consonant
 mezzore	meˈdːzore	irregular	CLIPS
 mezzosangue	medːzoˈzaŋɡwe	irregular	CLIPS
 micciade	ˈmitːʃade	lexical_stress	form of miccia, which CLIPS reads with this stem
@@ -6015,6 +6049,7 @@ oklahoma	oklaˈɔma	irregular	a word rule of orthography2ipa 11.10; CLIPS and Wi
 ola	ˈɔla	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 olbia	ˈɔlbja	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 oleacei	oleˈatʃej	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+olezzi	oˈledːzi	irregular	plural of olezzo, which CLIPS reads with this consonant
 olga	ˈɔlɡa	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 olibano	oˈlibano	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 oliver	ˈɔliver	irregular	form of olio, which CLIPS reads with this stem
@@ -6103,6 +6138,7 @@ oremus	oˈrɛmus	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiP
 oreo	oˈrɛo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 oreotrago	oreˈɔtraɡo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 oreste	oˈrɛste	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+orezzi	oˈredːzi	irregular	plural of orezzo, which CLIPS reads with this consonant
 orezzo	oˈredːzo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 orfanotrofio	orfanoˈtrɔfjo	irregular	CLIPS
 orfeo	orˈfɛo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -6133,6 +6169,8 @@ ortiz	ˈɔrtits	irregular	form of orto, which CLIPS reads with this stem
 ortologico	ortoˈlɔdʒiko	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ortotono	orˈtɔtono	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 orzata	orˈdzata	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+orzate	orˈdzate	irregular	plural of orzata, which CLIPS reads with this consonant
+orzi	ˈɔrdzi	irregular	plural of orzo, which CLIPS reads with this consonant
 oscar	ˈɔskar	irregular	form of osco, which CLIPS reads with this stem
 oscillaci	oʃˈʃilːatʃi	lexical_stress	form of oscilla, which CLIPS reads with this stem
 oscillagli	oʃˈʃilːaʎʎi	lexical_stress	form of oscilla, which CLIPS reads with this stem
@@ -6515,6 +6553,7 @@ picchiaci	ˈpikːjatʃi	lexical_stress	form of picchia, which CLIPS reads with t
 picchiagli	ˈpikːjaʎi	lexical_stress	form of picchia, which CLIPS reads with this stem
 picchiala	ˈpikːjala	lexical_stress	form of picchia, which CLIPS reads with this stem
 picchiali	ˈpikːjali	lexical_stress	form of picchia, which CLIPS reads with this stem
+piccioli	piˈtːʃɔli	irregular	DìPIn (Canepari 2026): piccioli
 piccono	piˈkːono	lexical_stress	form of piccone, which CLIPS reads with this stem
 picei	ˈpitʃej	lexical_stress	form of pare, which CLIPS reads with this stem
 piceno	piˈtʃɛno	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -6737,6 +6776,8 @@ pranzali	ˈprandzali	irregular	form of pranza, which CLIPS reads with this stem
 pranzalo	ˈprandzalo	irregular	form of pranza, which CLIPS reads with this stem
 pranzami	ˈprandzami	irregular	form of pranza, which CLIPS reads with this stem
 pranzando	pranˈdzando	irregular	CLIPS
+pranzati	pranˈdzati	irregular	plural of pranzato, which CLIPS reads with this consonant
+pranzetti	pranˈdzetːi	irregular	plural of pranzetto, which CLIPS reads with this consonant
 praticaci	ˈpratikatʃi	lexical_stress	form of pratica, which CLIPS reads with this stem
 praticagli	ˈpratikaʎʎi	lexical_stress	form of pratica, which CLIPS reads with this stem
 praticala	ˈpratikala	lexical_stress	form of pratica, which CLIPS reads with this stem
@@ -7191,6 +7232,7 @@ rallentalo	raˈlːɛntalo	irregular	form of rallenta, which CLIPS reads with thi
 rallentami	raˈlːɛntami	irregular	form of rallenta, which CLIPS reads with this stem
 ramadan	ramaˈdan	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ramanzina	ramanˈdzina	irregular	CLIPS
+ramanzine	ramanˈdzine	irregular	plural of ramanzina, which CLIPS reads with this consonant
 rambutan	rambuˈtan	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 rammendo	raˈmːendo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 ramon	raˈmɔn	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -7394,6 +7436,7 @@ resuscitato	resuʃʃiˈtato	irregular	a word rule of orthography2ipa 11.10; CLIP
 resuscito	reˈsuʃʃito	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 retinolo	retiˈnɔlo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 retrofit	ˈrɛtrofit	irregular	form of retro, which CLIPS reads with this stem
+retrorazzi	retroˈradːzi	irregular	plural of retrorazzo, which CLIPS reads with this consonant
 return	reˈturn	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 revocaci	ˈrɛvokatʃi	irregular	form of revoca, which CLIPS reads with this stem
 revocagli	ˈrɛvokaʎʎi	irregular	form of revoca, which CLIPS reads with this stem
@@ -7404,6 +7447,7 @@ revocami	ˈrɛvokami	irregular	form of revoca, which CLIPS reads with this stem
 revolver	reˈvɔlver	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 rex	ˈrɛks	irregular	form of rare, which CLIPS reads with this stem
 reynolds	ˈrɛinolds	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+rezzi	ˈredːzi	irregular	plural of rezzo, which CLIPS reads with this consonant
 rezzo	ˈredːzo	irregular	CLIPS
 rezzola	reˈtːsɔla	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 rho	ˈrɔ	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -7430,9 +7474,11 @@ ribaltala	riˈbaltala	lexical_stress	form of ribalta, which CLIPS reads with thi
 ribaltali	riˈbaltali	lexical_stress	form of ribalta, which CLIPS reads with this stem
 ribaltalo	riˈbaltalo	lexical_stress	form of ribalta, which CLIPS reads with this stem
 ribaltami	riˈbaltami	lexical_stress	form of ribalta, which CLIPS reads with this stem
+ribattezzi	ribaˈtːedːzi	irregular	plural of ribattezzo, which CLIPS reads with this consonant
 ribosio	riˈbɔzjo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ribosoma	riboˈsɔma	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ribosomi	riboˈsɔmi	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+ribrezzi	riˈbredːzi	irregular	plural of ribrezzo, which CLIPS reads with this consonant
 ricamatosi	rikaˈmatosi	irregular	form of ricamato, which CLIPS reads with this stem
 ricambiaci	riˈkambjatʃi	lexical_stress	form of ricambia, which CLIPS reads with this stem
 ricambiagli	riˈkambjaʎi	lexical_stress	form of ricambia, which CLIPS reads with this stem
@@ -7668,6 +7714,7 @@ rilevala	riˈlɛvala	irregular	form of rileva, which CLIPS reads with this stem
 rilevali	riˈlɛvali	irregular	form of rileva, which CLIPS reads with this stem
 rilevalo	riˈlɛvalo	irregular	form of rileva, which CLIPS reads with this stem
 rilevami	riˈlɛvami	irregular	form of rileva, which CLIPS reads with this stem
+rimalmezzi	rimalˈmɛdːzi	irregular	plural of rimalmezzo, which CLIPS reads with this consonant
 rimandaci	riˈmandatʃi	lexical_stress	form of rimanda, which CLIPS reads with this stem
 rimandagli	riˈmandaʎʎi	lexical_stress	form of rimanda, which CLIPS reads with this stem
 rimandala	riˈmandala	lexical_stress	form of rimanda, which CLIPS reads with this stem
@@ -7930,6 +7977,7 @@ ritrovali	riˈtrɔvali	irregular	form of ritrova, which CLIPS reads with this st
 ritrovalo	riˈtrɔvalo	irregular	form of ritrova, which CLIPS reads with this stem
 ritrovami	riˈtrɔvami	irregular	form of ritrova, which CLIPS reads with this stem
 rituali	riˈtwali	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+riutilizzi	riutiˈlidːzi	irregular	plural of riutilizzo, which CLIPS reads with this consonant
 rivedici	riˈveditʃi	lexical_stress	form of rivedi, which CLIPS reads with this stem
 rivedigli	riˈvediʎʎi	lexical_stress	form of rivedi, which CLIPS reads with this stem
 rivedila	riˈvedila	lexical_stress	form of rivedi, which CLIPS reads with this stem
@@ -8019,6 +8067,7 @@ ronne	ˈrɔnːe	irregular	form of rare, which CLIPS reads with this stem
 ronza	ˈrondza	irregular	CLIPS
 ronzando	ronˈdzando	irregular	CLIPS
 ronzano	ˈrondzano	irregular	CLIPS
+ronzi	ˈrondzi	irregular	plural of ronzo, which CLIPS reads with this consonant
 ronzio	ronˈdzio	irregular	CLIPS
 ronzo	ˈrondzo	irregular	CLIPS
 rosalia	rozaˈlia	irregular	CLIPS
@@ -8087,6 +8136,7 @@ russalo	ˈrusːalo	lexical_stress	form of russa, which CLIPS reads with this ste
 russami	ˈrusːami	lexical_stress	form of russa, which CLIPS reads with this stem
 ruttino	ruˈtːino	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
 ruzzano	ruˈdːzano	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
+ruzzati	ruˈdːzati	irregular	plural of ruzzato, which CLIPS reads with this consonant
 rétro	reˈtro	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 sabaoth	ˈsabaot	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 saboto	saˈbɔto	irregular	CLIPS
@@ -9999,6 +10049,7 @@ uscimi	ˈuʃʃimi	lexical_stress	form of usci, which CLIPS reads with this stem
 usero	ˈuzero	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 ustascia	ˈustaʃʃa	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
 utility	uˈtiliti	lexical_stress	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+utilizzabili	utiliˈdːzabili	irregular	plural of utilizzabile, which CLIPS reads with this consonant
 utilizzaci	utiˈlitːsatʃi	lexical_stress	form of utilizza, which CLIPS reads with this stem
 utilizzagli	utiˈlitːsaʎʎi	lexical_stress	form of utilizza, which CLIPS reads with this stem
 utilizzala	utiˈlitːsala	lexical_stress	form of utilizza, which CLIPS reads with this stem
@@ -10176,6 +10227,8 @@ versagli	ˈvɛrsaʎʎi	irregular	form of versa, which CLIPS reads with this stem
 versalo	ˈvɛrsalo	irregular	form of versa, which CLIPS reads with this stem
 versatile	versaˈtile	lexical_stress	en.wiktionary, by WikiPron (ita_latn_broad)
 versus	ˈvɛrsus	irregular	form of verso, which CLIPS reads with this stem
+verzellini	verdzeˈlːini	irregular	plural of verzellino, which CLIPS reads with this consonant
+verzure	verˈdzure	irregular	plural of verzura, which CLIPS reads with this consonant
 ves	ˈvɛs	irregular	form of vere, which CLIPS reads with this stem
 vescica	veˈʃika	irregular	CLIPS and en.wiktionary, by WikiPron
 vesciche	veˈʃike	irregular	CLIPS
@@ -10430,6 +10483,7 @@ zenzero	ˈdzɛndzero	irregular	DìPIn (Canepari 2026): zenzero, p. 985
 zeppa	ˈdzepːa	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zeppelin	ˈdzɛpːelin	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 zeppo	ˈdzepːo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+zetti	ˈdzɛtːi	irregular	plural of zetto, which CLIPS reads with this consonant
 zetto	ˈdzɛtːo	irregular	form of zeta, which CLIPS reads with this stem
 zia	ˈdzia	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zigena	dziˈdʒɛna	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
@@ -10461,6 +10515,7 @@ zoe	ˈdzɔe	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron h
 zola	ˈdzɔla	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 zolfo	ˈdzolfo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zombie	ˈdzombi	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+zonzi	ˈdzondzi	irregular	plural of zonzo, which CLIPS reads with this consonant
 zonzo	ˈdzondzo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zoocoria	dzookoˈria	irregular	CLIPS
 zopolo	ˈdzɔpolo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
@@ -10473,8 +10528,10 @@ zoppicalo	ˈdzɔpːikalo	irregular	a word rule of orthography2ipa 11.10; CLIPS a
 zoppicami	ˈdzɔpːikami	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 zoppicare	dzopːiˈkare	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zoppo	ˈdzɔpːo	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
+zorri	ˈdzɔrːi	irregular	plural of zorro, which CLIPS reads with this consonant
 zorro	ˈdzɔrːo	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
 zoster	ˈdzɔster	irregular	a word rule of orthography2ipa 11.10; CLIPS and WikiPron have no entry with this reading
+zuavi	dzuˈavi	irregular	plural of zuavo, which CLIPS reads with this consonant
 zucca	ˈdzukːa	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zucche	ˈdzukːe	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
 zuccherato	dzukːeˈrato	irregular	en.wiktionary, by WikiPron (ita_latn_broad)
