@@ -80,3 +80,9 @@ def test_a_bad_row_file_is_refused(tmp_path, line):
     path.write_text("\t".join(wr.HEADER) + "\n" + line + "\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         wr.read_rows(path)
+
+
+def test_a_word_that_is_also_a_field_name_leaves_the_field():
+    meta = {"reasons": {"licence": "irregular"}, "wikipron_rows": {"licence": "CC-BY-SA-4.0", "words": ["licence"]}}
+    wr.forget(meta, "licence")
+    assert meta == {"reasons": {}, "wikipron_rows": {"licence": "CC-BY-SA-4.0", "words": []}}

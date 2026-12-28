@@ -93,7 +93,6 @@
   "alvoredo": "lexical_stress",
   "alvoredos": "lexical_stress",
   "alvíxaras": "lexical_stress",
-  "alzheimer": "lexical_stress",
   "amadureceres": "lexical_stress",
   "amanheceres": "lexical_stress",
   "amareleceres": "lexical_stress",
@@ -1452,7 +1451,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 4849,
+  "count": 4848,
   "input": "sources/pt-PT-x-alfena/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -1714,7 +1713,6 @@
    "alvoredos",
    "alvéola-preta-e-branca",
    "alvíxaras",
-   "alzheimer",
    "além",
    "além-fronteiras",
    "além-mar",

@@ -182,7 +182,6 @@
   "recetibilidade": "lexical_stress",
   "reunião": "lexical_stress",
   "reuniões": "lexical_stress",
-  "roadster": "lexical_stress",
   "saxões": "lexical_stress",
   "sinfonieta": "lexical_stress",
   "sinfonietas": "lexical_stress",
@@ -207,7 +206,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 897,
+  "count": 896,
   "input": "sources/pt-PT-x-madeira/word_rows.tsv",
   "words": [
    "abelharuco-verde-africano",
@@ -1038,7 +1037,6 @@
    "ressurrecional",
    "reunião",
    "reuniões",
-   "roadster",
    "rodoviária",
    "rodoviário",
    "romeu-e-julieta",

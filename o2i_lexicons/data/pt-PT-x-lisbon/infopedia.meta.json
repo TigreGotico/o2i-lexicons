@@ -14,7 +14,6 @@
  "reasons": {
   "*": "irregular",
   "alfrecha": "lexical_stress",
-  "alzheimer": "lexical_stress",
   "amixorreia": "lexical_stress",
   "asneiredo": "lexical_stress",
   "asneiredos": "lexical_stress",
@@ -87,7 +86,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 324,
+  "count": 321,
   "input": "sources/pt-PT-x-lisbon/word_rows.tsv",
   "words": [
    "abelha-carpinteira-violeta",
@@ -105,7 +104,6 @@
    "alfrecha",
    "alfrocheiro-preto",
    "algarobeira-preta",
-   "alzheimer",
    "além-fronteiras",
    "amieiro-negro",
    "amixorreia",
@@ -164,7 +162,6 @@
    "bicheira-do-novo-mundo",
    "biodireito",
    "bioengenheiro",
-   "bioextrator",
    "biotêxtil",
    "bobinadeira",
    "borboleta-caveira",
@@ -378,7 +375,6 @@
    "procurei-o",
    "procurei-te",
    "proteinoterapia",
-   "protoevangelho",
    "reineta",
    "reinetas",
    "reixelo",

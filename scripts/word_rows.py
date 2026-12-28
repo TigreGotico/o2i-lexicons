@@ -51,13 +51,17 @@ def read_entries(tsv: Path) -> dict[str, str]:
     return dict(line.split("\t") for line in tsv.read_text(encoding="utf-8").splitlines())
 
 
+#: The maps of a sidecar that have a key for each word.
+PER_WORD = ("reasons", "citations", "gaps", "lexical_classes", "confirmation")
+
+
 def forget(meta: dict, word: str) -> None:
-    """Remove *word* from each per-word map of the sidecar."""
-    for value in meta.values():
-        if isinstance(value, dict):
+    """Remove *word* from each per-word map and each word list of the sidecar."""
+    for key, value in meta.items():
+        if key in PER_WORD:
             value.pop(word, None)
-            if word in value.get("words", ()):
-                value["words"].remove(word)
+        elif isinstance(value, dict) and word in value.get("words", ()):
+            value["words"].remove(word)
 
 
 def remove(entries: dict[str, str], meta: dict) -> None:

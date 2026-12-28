@@ -52087,7 +52087,11 @@
  "tier": "machine-generated",
  "wiktionary_rows": {
   "count": 2,
-  "licence": "CC-BY-SA-4.0"
+  "licence": "CC-BY-SA-4.0",
+  "scope": {
+   "fraîche": "the second, stressed word of the Dutch noun crème fraîche, the only Dutch use of fraîche in the cited sources",
+   "jørgen": "the Danish given name, read as in Danish; the Technische Handleiding (Taalunie 2016, §12.5) gives no rule for foreign names, and no opened source gives a Dutch adaptation"
+  }
  },
  "word_rows": {
   "count": 17156,
