@@ -8,19 +8,17 @@
  "licence": "CC-BY-NC-SA-4.0",
  "o2i_version": "11.10.0a2",
  "reason_basis": {
-  "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
-  "lexical_stress": "The spelling does not show the stressed syllable of the word; the source of the row gives it."
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
  "reasons": {
-  "*": "irregular",
-  "pró-atividade": "lexical_stress"
+  "*": "irregular"
  },
  "source": "infopedia",
  "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 890,
+  "count": 882,
   "input": "sources/pt-MZ/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -401,7 +399,6 @@
    "esparguete",
    "esparguete-do-mar",
    "esparguetes",
-   "esteve",
    "estratosfera",
    "estratosferas",
    "evadido",
@@ -769,7 +766,6 @@
    "ponto-aquém",
    "porta-paletes",
    "provavelmente",
-   "pró-atividade",
    "pró-ativo",
    "quatrocentos",
    "quimiorrecetor",
@@ -855,9 +851,6 @@
    "sari",
    "saris",
    "semimorto",
-   "serem",
-   "seres",
-   "sermos",
    "simpatizante",
    "simpatizantes",
    "sociocracia",
@@ -885,9 +878,6 @@
    "taxista",
    "taxistas",
    "tensioativo",
-   "terem",
-   "teres",
-   "teve",
    "torto",
    "transação",
    "transações",

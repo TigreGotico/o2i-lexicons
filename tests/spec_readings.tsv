@@ -311,7 +311,7 @@ en-GB	uninvited	ˌʌnɪnˈvaɪtɪd
 en-GB	unknown	ʌnˈnəʊn
 en-GB	unpunished	ʌnˈpʌnɪʃt
 en-GB	unsure	ʌnˈʃɔː
-en-GB	unusual	ʌnˈjuːʒuəl
+en-GB	unusual	ʌˈnjuːʒuəl
 en-GB	vaccines	ˈvæksiːnz
 en-GB	vase	ˈvɑːz
 en-GB	violin	vaɪəˈlɪn
@@ -511,7 +511,7 @@ en-US	oven	ˈʌvən
 en-US	overwhelming	oʊvɚˈwɛlmɪŋ
 en-US	pageant	ˈpædʒənt
 en-US	parole	pəˈɹoʊl
-en-US	password	ˈpæswɝd
+en-US	password	ˈpæswɚd
 en-US	people	ˈpipəl
 en-US	perpetuating	pɚˈpɛtʃəweɪtɪŋ
 en-US	personnel	pɚsəˈnɛl
@@ -1230,9 +1230,9 @@ it-IT-x-marche	Luigi	luˈidʒi
 it-IT-x-marche	analisi	aˈnalisi
 it-IT-x-marche	anatomia	anatoˈmia
 it-IT-x-marche	bestia	ˈbɛstja
-it-IT-x-marche	bosco	ˈbosko
-it-IT-x-marche	chiesto	ˈkjesto
-it-IT-x-marche	cieca	ˈtʃeka
+it-IT-x-marche	bosco	ˈbɔsko
+it-IT-x-marche	chiesto	ˈkjɛsto
+it-IT-x-marche	cieca	ˈtʃɛka
 it-IT-x-marche	crosta	ˈkrɔsta
 it-IT-x-marche	diagnosi	diˈaɲɲosi
 it-IT-x-marche	dialisi	diˈalisi
@@ -1240,13 +1240,13 @@ it-IT-x-marche	dopopranzo	dopoˈprandzo
 it-IT-x-marche	enorme	eˈnɔrme
 it-IT-x-marche	eresia	ereˈsia
 it-IT-x-marche	eresie	ereˈsie
-it-IT-x-marche	esempio	eˈsempjo
+it-IT-x-marche	esempio	eˈsɛmpjo
 it-IT-x-marche	fantasia	fantaˈsia
 it-IT-x-marche	fantasie	fantaˈsie
 it-IT-x-marche	farmacia	farmaˈtʃia
 it-IT-x-marche	gazze	ˈɡadːze
 it-IT-x-marche	genesi	ˈdʒɛnesi
-it-IT-x-marche	gregge	ˈɡredːʒe
+it-IT-x-marche	gregge	ˈɡrɛdːʒe
 it-IT-x-marche	impiega	imˈpjeɡa
 it-IT-x-marche	impiegaci	imˈpjeɡatʃi
 it-IT-x-marche	impiegagli	imˈpjeɡaʎʎi
@@ -1293,7 +1293,7 @@ it-IT-x-marche	sfogala	ˈsfɔɡala
 it-IT-x-marche	sfogali	ˈsfɔɡali
 it-IT-x-marche	sfogalo	ˈsfɔɡalo
 it-IT-x-marche	sfogami	ˈsfɔɡami
-it-IT-x-marche	sincero	sinʲˈtʃero
+it-IT-x-marche	sincero	sinʲˈtʃɛro
 it-IT-x-marche	spiò	spiˈɔ
 it-IT-x-marche	stelle	ˈstelːe
 it-IT-x-marche	tavola	ˈtavola
@@ -1318,7 +1318,7 @@ it-IT-x-roma	dopopranzo	dopoˈprandzo
 it-IT-x-roma	enorme	eˈnɔrme
 it-IT-x-roma	eresia	ereˈsia
 it-IT-x-roma	eresie	ereˈsie
-it-IT-x-roma	esempio	eˈsempjo
+it-IT-x-roma	esempio	eˈsɛmpjo
 it-IT-x-roma	fantasia	fantaˈsia
 it-IT-x-roma	fantasie	fantaˈsie
 it-IT-x-roma	farmacia	farmaˈtʃia
@@ -1339,7 +1339,7 @@ it-IT-x-roma	mescolala	ˈmɛskolala
 it-IT-x-roma	mescolali	ˈmɛskolali
 it-IT-x-roma	mescolalo	ˈmɛskolalo
 it-IT-x-roma	mescolami	ˈmɛskolami
-it-IT-x-roma	orco	ˈorko
+it-IT-x-roma	orco	ˈɔrko
 it-IT-x-roma	paralisi	paˈralisi
 it-IT-x-roma	patogeno	paˈtɔdʒeno
 it-IT-x-roma	paura	paˈura
@@ -1363,7 +1363,7 @@ it-IT-x-roma	rivelali	riˈvɛlali
 it-IT-x-roma	rivelalo	riˈvɛlalo
 it-IT-x-roma	rivelami	riˈvɛlami
 it-IT-x-roma	sciare	ʃiˈare
-it-IT-x-roma	sedia	ˈsedja
+it-IT-x-roma	sedia	ˈsɛdja
 it-IT-x-roma	sfoga	ˈsfɔɡa
 it-IT-x-roma	sfogaci	ˈsfɔɡatʃi
 it-IT-x-roma	sfogagli	ˈsfɔɡaʎʎi
@@ -1404,7 +1404,7 @@ it-IT-x-roma	voltami	ˈvɔltami
 it-IT-x-toscana	Luigi	luˈidʒi
 it-IT-x-toscana	analisi	aˈnalisi
 it-IT-x-toscana	anatomia	anatoˈmia
-it-IT-x-toscana	bestia	ˈbestja
+it-IT-x-toscana	bestia	ˈbɛstja
 it-IT-x-toscana	bosco	ˈbɔsko
 it-IT-x-toscana	bronzi	ˈbrondzi
 it-IT-x-toscana	chiesto	ˈkjɛsto
@@ -1413,7 +1413,7 @@ it-IT-x-toscana	crosta	ˈkrɔsta
 it-IT-x-toscana	diagnosi	diˈaɲɲosi
 it-IT-x-toscana	dialisi	diˈalisi
 it-IT-x-toscana	ebbi	ˈɛbːi
-it-IT-x-toscana	enorme	eˈnorme
+it-IT-x-toscana	enorme	eˈnɔrme
 it-IT-x-toscana	eresia	ereˈsia
 it-IT-x-toscana	eresie	ereˈsie
 it-IT-x-toscana	esempio	eˈsɛmpjo
@@ -1436,7 +1436,7 @@ it-IT-x-toscana	impostala	imˈpɔstala
 it-IT-x-toscana	impostali	imˈpɔstali
 it-IT-x-toscana	impostalo	imˈpɔstalo
 it-IT-x-toscana	impostami	imˈpɔstami
-it-IT-x-toscana	intero	inˈtero
+it-IT-x-toscana	intero	inˈtɛro
 it-IT-x-toscana	inviò	iɱviˈɔ
 it-IT-x-toscana	ipocrisia	ipokriˈsia
 it-IT-x-toscana	ipocrisie	ipokriˈsie
@@ -1471,17 +1471,17 @@ it-IT-x-umbria	Luigi	luˈidʒi
 it-IT-x-umbria	analisi	aˈnalisi
 it-IT-x-umbria	anatomia	anatoˈmia
 it-IT-x-umbria	bestia	ˈbɛstja
-it-IT-x-umbria	bosco	ˈbosko
-it-IT-x-umbria	chiesto	ˈkjesto
+it-IT-x-umbria	bosco	ˈbɔsko
+it-IT-x-umbria	chiesto	ˈkjɛsto
 it-IT-x-umbria	cieca	ˈtʃɛka
-it-IT-x-umbria	crosta	ˈkrosta
+it-IT-x-umbria	crosta	ˈkrɔsta
 it-IT-x-umbria	diagnosi	diˈaɲɲosi
 it-IT-x-umbria	dialisi	diˈalisi
 it-IT-x-umbria	dopopranzo	dopoˈprandzo
 it-IT-x-umbria	enorme	eˈnɔrme
 it-IT-x-umbria	eresia	ereˈsia
 it-IT-x-umbria	eresie	ereˈsie
-it-IT-x-umbria	esempio	eˈsempjo
+it-IT-x-umbria	esempio	eˈsɛmpjo
 it-IT-x-umbria	fantasia	fantaˈsia
 it-IT-x-umbria	fantasie	fantaˈsie
 it-IT-x-umbria	farmacia	farmaˈtʃia
@@ -1517,7 +1517,7 @@ it-IT-x-umbria	mescolala	ˈmɛskolala
 it-IT-x-umbria	mescolali	ˈmɛskolali
 it-IT-x-umbria	mescolalo	ˈmɛskolalo
 it-IT-x-umbria	mescolami	ˈmɛskolami
-it-IT-x-umbria	orco	ˈorko
+it-IT-x-umbria	orco	ˈɔrko
 it-IT-x-umbria	paralisi	paˈralisi
 it-IT-x-umbria	patogeno	paˈtɔdʒeno
 it-IT-x-umbria	paura	paˈura
@@ -1667,7 +1667,7 @@ nl-NL	garage	χaːˈraːʒə
 nl-NL	gecoacht	χəˈkoutʃt
 nl-NL	gecorrigeerd	χəkɔriˈʒeᵊɹt
 nl-NL	genezingspercentage	χəˈneizɪŋspɛɹsɛntaːʒə
-nl-NL	gevoelsmatig	χəvulsˈmaːtəχ
+nl-NL	gevoelsmatig	χəvulˈsmaːtəχ
 nl-NL	goedkoopheid	χutˈkoupɦɛit
 nl-NL	gordijn	χɔɹˈdɛin
 nl-NL	gospel	ˈɡɔspəl
@@ -1747,7 +1747,7 @@ nl-NL	onderzoeksresultaatje	ˈɔndəɹzuksreisʏltaːtjə
 nl-NL	onevenwicht	ˈɔneivənʋɪχt
 nl-NL	ongekleed	ɔŋχəˈkleit
 nl-NL	onnozelaars	ɔˈnouzəlaːɹs
-nl-NL	ontwijfelbaar	ɔnˈtʋɛifəlbaːɹ
+nl-NL	ontwijfelbaar	ɔntˈʋɛifəlbaːɹ
 nl-NL	onverlaat	ˈɔnvəɹlaːt
 nl-NL	onverstand	ˈɔnvəɹstɑnt
 nl-NL	oorlogsmuseum	ˈoᵊɹlɔχsmyseiʏm
@@ -1963,7 +1963,7 @@ pt-BR	tomazinho	tomaˈzĩɲu
 pt-BR	três	ˈtɾes
 pt-BR	vespa	ˈvespɐ
 pt-BR	vovozinha	voˌvɔˈzĩɲɐ
-pt-BR-x-bahia	adverso	ad͡ʒiˈvehsu
+pt-BR-x-bahia	adverso	ad͡ʒiˈvɛhsu
 pt-BR-x-bahia	apto	ˈapitu
 pt-BR-x-bahia	buffalo	buˈfalu
 pt-BR-x-bahia	buffar	buˈfa
@@ -1987,7 +1987,7 @@ pt-BR-x-bahia	openoffice	openoˈfisi
 pt-BR-x-bahia	opção	opiˈsɐ̃w̃
 pt-BR-x-bahia	pacto	ˈpakitu
 pt-BR-x-bahia	tiffany	t͡ʃiˈfɐ̃i
-pt-BR-x-caipira	adverso	ad͡ʒiˈveɻsu
+pt-BR-x-caipira	adverso	ad͡ʒiˈvɛɻsu
 pt-BR-x-caipira	apto	ˈapitu
 pt-BR-x-caipira	buffalo	buˈfalu
 pt-BR-x-caipira	buffar	buˈfaɻ
@@ -2012,7 +2012,7 @@ pt-BR-x-caipira	opção	opiˈsɐ̃w̃
 pt-BR-x-caipira	pacto	ˈpakitu
 pt-BR-x-caipira	porta	ˈpɔɻtɐ
 pt-BR-x-caipira	tiffany	t͡ʃiˈfɐ̃i
-pt-BR-x-ce	adverso	ad͡ʒiˈvehsu
+pt-BR-x-ce	adverso	ad͡ʒiˈvɛhsu
 pt-BR-x-ce	apto	ˈapitu
 pt-BR-x-ce	buffalo	buˈfalu
 pt-BR-x-ce	buffar	buˈfa
@@ -2089,7 +2089,7 @@ pt-BR-x-floripa	opção	opiˈsɐ̃w̃
 pt-BR-x-floripa	pacto	ˈpaktu
 pt-BR-x-floripa	sexta	ˈseʃtɐ
 pt-BR-x-floripa	tiffany	tiˈfɐ̃i
-pt-BR-x-fluminen	adverso	ad͡ʒiˈvehsu
+pt-BR-x-fluminen	adverso	ad͡ʒiˈvɛhsu
 pt-BR-x-fluminen	apto	ˈapitu
 pt-BR-x-fluminen	buffalo	buˈfalu
 pt-BR-x-fluminen	buffar	buˈfah
@@ -2114,7 +2114,7 @@ pt-BR-x-fluminen	opção	opiˈsɐ̃w̃
 pt-BR-x-fluminen	pacto	ˈpakitu
 pt-BR-x-fluminen	porta	ˈpɔhtɐ
 pt-BR-x-fluminen	tiffany	t͡ʃiˈfɐ̃i
-pt-BR-x-mg	adverso	ad͡ʒiˈvehsu
+pt-BR-x-mg	adverso	ad͡ʒiˈvɛhsu
 pt-BR-x-mg	apto	ˈapitu
 pt-BR-x-mg	buffalo	buˈfalu
 pt-BR-x-mg	buffar	buˈfah
@@ -2165,7 +2165,7 @@ pt-BR-x-norte	opção	opiˈsɐ̃w̃
 pt-BR-x-norte	pacto	ˈpakitu
 pt-BR-x-norte	sexta	ˈseʃtɐ
 pt-BR-x-norte	tiffany	t͡ʃiˈfɐ̃i
-pt-BR-x-paraiba	adverso	adiˈvehsu
+pt-BR-x-paraiba	adverso	adiˈvɛhsu
 pt-BR-x-paraiba	apto	ˈapitu
 pt-BR-x-paraiba	buffalo	buˈfalu
 pt-BR-x-paraiba	buffar	buˈfa
@@ -2190,7 +2190,7 @@ pt-BR-x-paraiba	openoffice	openoˈfisi
 pt-BR-x-paraiba	opção	opiˈsɐ̃w̃
 pt-BR-x-paraiba	pacto	ˈpakitu
 pt-BR-x-paraiba	tiffany	tiˈfɐ̃i
-pt-BR-x-pr	adverso	adiˈveɾsu
+pt-BR-x-pr	adverso	adiˈvɛɾsu
 pt-BR-x-pr	apto	ˈaptu
 pt-BR-x-pr	buffalo	buˈfalu
 pt-BR-x-pr	buffar	buˈfaɾ
@@ -2464,7 +2464,7 @@ pt-PT	retorto	ʁɨˈtoɾtu
 pt-PT	revólveres	ʁɨˈvɔɫvɛɾɨʃ
 pt-PT	rezinha	ʁɨˈziɲɐ
 pt-PT	rosto	ˈʁoʃtu
-pt-PT	scanner	ˈskɐ̃nɛɾ
+pt-PT	scanner	ˈskɐnɐɾ
 pt-PT	seleciona	sɨlɛˈsjɔnɐ
 pt-PT	semimorto	sɨmiˈmoɾtu
 pt-PT	senhora	sɨˈɲoɾɐ

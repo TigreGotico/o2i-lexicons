@@ -8,24 +8,17 @@
  "licence": "CC-BY-NC-SA-4.0",
  "o2i_version": "11.10.0a2",
  "reason_basis": {
-  "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
-  "lexical_stress": "The spelling does not show the stressed syllable of the word; the source of the row gives it."
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
  "reasons": {
-  "*": "irregular",
-  "anti-hidrofóbico": "lexical_stress",
-  "dinamometamórfico": "lexical_stress",
-  "odontoscópio": "lexical_stress",
-  "pró-atividade": "lexical_stress",
-  "teorba": "lexical_stress",
-  "tomara-que-caia": "lexical_stress"
+  "*": "irregular"
  },
  "source": "infopedia",
  "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7629,
+  "count": 7623,
   "input": "sources/pt-PT-x-alentejo/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -651,7 +644,6 @@
    "anteriormente",
    "anti-hemofílico",
    "anti-herói",
-   "anti-hidrofóbico",
    "anti-hipertensivo",
    "anti-hipertensor",
    "antiaborto",
@@ -2721,7 +2713,6 @@
    "dinamogenia",
    "dinamogénico",
    "dinamometamorfismo",
-   "dinamometamórfico",
    "dinamometria",
    "dinamométrico",
    "dinamoscopia",
@@ -6067,7 +6058,6 @@
    "occipitoparietal",
    "odin",
    "odontoscopia",
-   "odontoscópio",
    "odontossecção",
    "odontotecnia",
    "odontotécnico",
@@ -6734,7 +6724,6 @@
    "pré-apocalítico",
    "pré-conceção",
    "pré-helénico",
-   "pró-atividade",
    "pró-ativo",
    "psamoterapia",
    "pseudoapendicite",
@@ -7330,7 +7319,6 @@
    "teofania",
    "teofilina",
    "teofânico",
-   "teorba",
    "terdes",
    "termas",
    "termobomba",
@@ -7392,7 +7380,6 @@
    "toledo",
    "tolos",
    "tomara",
-   "tomara-que-caia",
    "tomossíntese",
    "tomotocia",
    "tor",

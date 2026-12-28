@@ -20,13 +20,11 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6,
+  "count": 4,
   "input": "sources/en-AU/word_rows.tsv",
   "words": [
    "austere",
-   "falconers",
    "persevere",
-   "provost",
    "revere",
    "salvation"
   ]
