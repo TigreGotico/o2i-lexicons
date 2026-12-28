@@ -209,4 +209,4 @@ A full pt-PT build with these inputs does not reproduce the packaged files (Tigr
 The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file, and the en-US sidecars that of the CMUdict file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
-[← nl-NL](languages/nl-NL.md) · [Home](index.md) · [Rule leads →](leads.md)
+[← Regional varieties](languages/regional.md) · [Home](index.md) · [Rule leads →](leads.md)

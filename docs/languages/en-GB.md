@@ -67,5 +67,9 @@ An exception is a name or an acronym, because no spelling rule gives the reading
 - The lexicon does not hold the words that only CMUdict has.
 - A patch leaves the package only when an o2i rule change reads its word right.
 
+## Word rows
+
+`sources/en-GB/word_rows.tsv` holds words that Britfone and WikiPron lack or that a screen refuses: derived forms, names, and the usual reading of a homograph over the limit of the spec (`homograph_default`). The source of a row is a printed dictionary, or the entry of the base word. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py en-GB` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
+
 ---
 [← Data format](../data-format.md) · [Home](../index.md) · [en-US →](en-US.md)

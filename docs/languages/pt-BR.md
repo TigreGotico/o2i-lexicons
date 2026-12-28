@@ -254,5 +254,9 @@ A lexicon on `pt-BR` does not reach a child lect such as `pt-BR-x-sp`.
 
 The files are CC BY-SA 4.0, except the [Infopédia assumed rows](#infopédia-assumed-rows) of the exception file. The height of the stressed vowel in those rows comes from Infopédia alone, so they have the label CC BY-NC-SA 4.0. `LICENSE.infopedia` beside the file gives the source and the label. No row copies a Michaelis transcription. The files hold readings from pt.wiktionary and en.wiktionary beside the NILC readings. `LICENSE.wiktionary` beside each file gives the source and the license. The NILC readings are BSD 3-Clause, Copyright (c) 2014, Gustavo Mendonça, and `LICENSE.nilc` beside each file holds that notice.
 
+## Word rows
+
+`sources/pt-BR/word_rows.tsv` holds words with an open or a close vowel that the spelling does not show (reza, morna), verb forms, and loans. The source of a row is Michaelis, Infopédia or WikiPron. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py pt-BR` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
+
 ---
 [← en-US](en-US.md) · [Home](../index.md) · [pt-PT →](pt-PT.md)

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_lexicon as bl  # noqa: E402
 import lexicon_build as lb  # noqa: E402
 import pt_br_verb_forms as pvf  # noqa: E402
+import word_rows  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-BR"
@@ -33,12 +34,14 @@ OPENED = {
     "sugerem": "suˈʒɛɾẽj̃", "divergem": "d͡ʒiˈvɛɾʒẽj̃", "ingere": "ĩˈʒɛɾi", "sofrem": "ˈsɔfɾẽj̃",
     "fortalece": "foɾtaˈlɛsi", "enfraquecem": "ĩfɾaˈkɛsẽj̃", "levam": "ˈlɛvɐ̃w̃", "levo": "ˈlɛvu",
     "foge": "ˈfɔʒi", "fogem": "ˈfɔʒẽj̃", "sacode": "saˈkɔd͡ʒi", "cospe": "ˈkɔspi", "acodem": "aˈkɔdẽj̃",
+    "choca": "ˈʃɔkɐ",
 }
 #: The words of the lists above that the rules alone read open, so the file holds no row of them.
-RULES_READ = ("reza toca move pede esquece molha informe levam levo fogem cospe").split()
+RULES_READ = ["pede"]
+#: A word of the defect list with no verb-form row, whose reading a word row gives.
+WORD_ROWS = {"pesa": "ˈpɛzɐ"}
 #: A word of the defect list with no row, and why.
 NO_ROW = {
-    "pesa": "a pt-PT headword of the unified lexicon reads it close",
     "olha": "a pt-PT headword of the unified lexicon reads it close",
     "solta": "a pt-PT headword of the unified lexicon reads it close",
 }
@@ -85,9 +88,16 @@ def test_the_rules_alone_read_the_defect_words_close(word):
 
 
 def test_the_words_that_the_rules_read_have_no_row():
-    opened = {w: OPENED[w] for w in RULES_READ} | {"choca": "ˈʃɔkɐ"}
+    opened = {w: OPENED[w] for w in RULES_READ}
     assert {w: RULES.transcribe(w) for w in opened} == opened
     assert [w for w in opened if FORMS_OF(w)] == []
+
+
+def test_a_defect_word_with_a_word_row_reads_open():
+    rows = word_rows.read_rows(INPUT.with_name("word_rows.tsv"))
+    assert {w: rows[w][0] for w in WORD_ROWS} == WORD_ROWS
+    assert {w: read(w) for w in WORD_ROWS} == WORD_ROWS
+    assert [w for w in WORD_ROWS if FORMS_OF(w)] == []
 
 
 @pytest.mark.parametrize("word, reason", NO_ROW.items())

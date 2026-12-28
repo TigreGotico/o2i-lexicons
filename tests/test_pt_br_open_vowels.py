@@ -281,7 +281,10 @@ def test_the_form_rows_are_the_output_of_the_script():
                               infinitives, held, shipped)
     assert made == [(w, rows[w][0], rows[w][1]) for w in sorted(rows) if pof.is_generated(rows[w][1])]
     assert len(made) == len(generated(bl.OPEN_VOWEL_PLURAL)) + len(generated(bl.OPEN_VOWEL_FEMININE))
-    assert {w for ws in left.values() for w in ws} >= {"arquitetas"}
+    assert {w for ws in left.values() for w in ws} >= {"vogas"}
+    # the plural of a verb form is a verb-form row, not an open-vowel row
+    assert "arquitetas" in pof.held_words() and "arquitetas" not in rows
+    assert reads(["arquitetas"]) == {"arquitetas": "aɾkiˈtɛtɐs"}
 
 
 FORM_ROWS = {
@@ -329,8 +332,8 @@ AULETE = Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Portu
 def test_excetos_has_its_row_because_aulete_gives_exceto_as_an_adjective_and_a_noun():
     assert patched().get("excetos") == "eˈsɛtus"
     assert o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={})).transcribe("excetos") == "eˈsetus"
-    rows = bl.read_open_vowels(INPUT)
-    assert rows["excetos"] == ("eˈsɛtus", "regular plural of exceto")
+    assert word_rows.read_rows(INPUT.with_name("word_rows.tsv"))["excetos"][0] == "eˈsɛtus"
+    assert "excetos" not in bl.read_open_vowels(INPUT)
     override = pof.orows.read_rows(pof.OVERRIDES)
     assert override == [
         ["diego", "-", "en.wiktionary revision 94588628, entry Diego: «Proper noun»; a proper name has no plural row"],
@@ -486,24 +489,27 @@ def test_merge_refuses_a_word_that_the_patch_file_holds():
         bl.merge_open_vowels(build_rows(), {"citations": {}, "reasons": {}}, INPUT, frozenset({"carioca"}))
 
 
-#: word: (rules reading, packaged reading). Aulete Digital or WikiPron pt-BR gives the open stressed vowel.
+#: word: packaged reading. Aulete Digital or WikiPron pt-BR gives the open stressed vowel.
 OPEN_BY_BRAZILIAN_DICTIONARY = {
-    "morna": ("ˈmɔɾnɐ", "ˈmɔɾnɐ"),
-    "mornos": ("ˈmoɾnus", "ˈmɔɾnus"),
-    "mornas": ("ˈmoɾnɐs", "ˈmɔɾnɐs"),
-    "enquete": ("ĩˈkɛt͡ʃi", "ĩˈkɛt͡ʃi"),
-    "enquetes": ("ĩˈket͡ʃis", "ĩˈkɛt͡ʃis"),
-    "Diego": ("d͡ʒiˈɛɡu", "d͡ʒiˈɛɡu"),
+    "morna": "ˈmɔɾnɐ",
+    "mornos": "ˈmɔɾnus",
+    "mornas": "ˈmɔɾnɐs",
+    "enquete": "ĩˈkɛt͡ʃi",
+    "enquetes": "ĩˈkɛt͡ʃis",
+    "Diego": "d͡ʒiˈɛɡu",
 }
 
 
 @pytest.mark.parametrize("word", OPEN_BY_BRAZILIAN_DICTIONARY)
 def test_morna_mornos_mornas_enquete_enquetes_and_diego_read_open(word):
-    rules, packaged = OPEN_BY_BRAZILIAN_DICTIONARY[word]
+    packaged = OPEN_BY_BRAZILIAN_DICTIONARY[word]
     rules_only = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     engine = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon=patched()))
-    assert rules_only.transcribe(word) == rules
+    # the rules alone give the same reading with the stressed vowel close
+    assert rules_only.transcribe(word) == packaged.replace("ɛ", "e").replace("ɔ", "o")
     assert engine.transcribe(word) == packaged
+    own = word_rows.read_rows(INPUT.with_name("word_rows.tsv")) | bl.read_open_vowels(INPUT)
+    assert own[word.lower()][0] == packaged
 
 
 def test_morno_stays_close():

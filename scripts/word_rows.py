@@ -24,6 +24,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 
 import lexicon_build as lb  # noqa: E402
 import o2i_lexicons  # noqa: E402
+from o2i_lexicons.schema import EVERY_WORD  # noqa: E402
 
 HEADER = ["word", "ipa", "reason", "source"]
 BASIS = {
@@ -64,6 +65,12 @@ def remove(entries: dict[str, str], meta: dict) -> None:
         forget(meta, word)
 
 
+def with_default(values: dict[str, str]) -> dict[str, str]:
+    """*values* with the most frequent value under ``*``, which holds for each word that has no key."""
+    usual = Counter(values.values()).most_common(1)[0][0]
+    return {EVERY_WORD: usual, **{word: value for word, value in values.items() if value != usual}}
+
+
 def add(entries: dict[str, str], meta: dict, code: str, rows: dict[str, tuple[str, str, str]]) -> None:
     refused = sorted(w for w in rows if w in lb.HOMOGRAPHS.get(code, ()))
     if refused:
@@ -79,6 +86,9 @@ def add(entries: dict[str, str], meta: dict, code: str, rows: dict[str, tuple[st
         meta["reason_basis"].setdefault(reason, BASIS[reason])
     if rows and "confirmation" in meta:
         meta["confirmation_basis"]["word_row"] = "the citation of the word names its source"
+    if len(rows) == len(entries):
+        for key in ("reasons", "citations"):
+            meta[key] = with_default(meta[key])
     meta["word_rows"] = {"count": len(rows), "input": f"sources/{code}/word_rows.tsv", "words": sorted(rows)}
 
 
