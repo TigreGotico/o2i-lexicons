@@ -6653,6 +6653,7 @@
   "hymne": "INT pronunciation data (ipa-dict nl.txt)",
   "hymnen": "inflected form of hymne, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)",
   "hymnes": "inflected form of hymne, which INT stresses on this syllable (ANS §1.6.2: inflection does not move the stress)",
+  "hypallage": "INT pronunciation data (ipa-dict nl.txt)",
   "hyperbool": "INT pronunciation data (ipa-dict nl.txt)",
   "hypermodern": "INT pronunciation data (ipa-dict nl.txt)",
   "hypernerveus": "INT pronunciation data (ipa-dict nl.txt)",
@@ -24005,6 +24006,7 @@
   "hymne": "word_row",
   "hymnen": "word_row",
   "hymnes": "word_row",
+  "hypallage": "word_row",
   "hyperbool": "word_row",
   "hypermodern": "word_row",
   "hypernerveus": "word_row",
@@ -41372,6 +41374,7 @@
   "hymne": "irregular",
   "hymnen": "irregular",
   "hymnes": "irregular",
+  "hypallage": "irregular",
   "hyperbool": "lexical_stress",
   "hypermodern": "lexical_stress",
   "hypernerveus": "lexical_stress",
@@ -52094,7 +52097,7 @@
   }
  },
  "word_rows": {
-  "count": 17156,
+  "count": 17157,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "aalbes",
@@ -58640,6 +58643,7 @@
    "hymne",
    "hymnen",
    "hymnes",
+   "hypallage",
    "hyperbool",
    "hypermodern",
    "hypernerveus",

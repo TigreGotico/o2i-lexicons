@@ -14456,6 +14456,7 @@
   "reminisced": "CMUdict: reminisced",
   "reminisces": "CMUdict: reminisces",
   "reminiscing": "CMUdict: reminiscing",
+  "remixed": "form of remix, which WikiPron has",
   "remodel": "CMUdict: remodel",
   "remodeled": "CMUdict: remodeled",
   "remodeling": "CMUdict: remodeling",
@@ -19007,7 +19008,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 18454,
+  "count": 18455,
   "input": "sources/en-US/word_rows.tsv",
   "words": [
    "a-all",
@@ -33619,6 +33620,7 @@
    "reminisced",
    "reminisces",
    "reminiscing",
+   "remixed",
    "remodel",
    "remodeled",
    "remodeling",
