@@ -159,7 +159,7 @@ A row passes when a dictionary entry of the word agrees with it. When no diction
 
 In Dutch, a vowel without stress is free. WikiPron marks no stress, so a row that cites it has a source for its sounds only. When a dictionary with stress marks stresses another syllable, the citation says so.
 
-Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. Replace such a row when a dictionary gives the word.
+Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. The citation "no dictionary supports this; changed from the reading of orthography2ipa 11.12" marks a corrected reading. "No dictionary supports this" is about the reading: a dictionary can have the word with another reading. Replace such a row when a dictionary gives the reading of the accent.
 
 The script exits 1 when a row has no support and does not say so. With `--drop` it writes the citation that supports each row, and removes the rows that fail. Run it after each change of these files.
 

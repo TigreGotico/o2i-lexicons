@@ -3,6 +3,8 @@
  "citations": {
   "*": "the reading of the nl-NL word with the sounds of nl-NL-x-limburg, by orthography2ipa 11.10",
   "chevalier": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "kerkgebruik": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "kerkgebruiken": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "omzwermen": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "opteren": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "ruinen": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -144,7 +146,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 10290,
+  "count": 10292,
   "input": "sources/nl-NL-x-limburg/word_rows.tsv",
   "words": [
    "aalbes",
@@ -4838,6 +4840,8 @@
    "kentekenbewijs",
    "kentekenplaat",
    "kentekenplaten",
+   "kerkgebruik",
+   "kerkgebruiken",
    "kerkhervorming",
    "kerkschender",
    "kermisattractie",

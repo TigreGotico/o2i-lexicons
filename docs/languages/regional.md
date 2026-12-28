@@ -25,7 +25,9 @@ g2p = G2P("nl-BE", pipeline=Pipeline(lexicon=packaged_lexicon("nl-BE"),
 
 When the inherited reading of a word is right for the variety, the regional file has no row for the word.
 
-A row of a regional lexicon is the reading of the parent word with the sounds of the variety. orthography2ipa made it from the cited reading of the parent, and no speaker of the variety checked it. A row keeps the stressed syllable of the parent entry, and it differs only by the regular sounds of the variety. So the tier is `machine-generated`, and a cited regional reading replaces such a row. A row with the citation "no dictionary supports this; the reading of orthography2ipa 11.12" keeps the reading of that release for a word that the rules of the variety read wrong.
+A row of a regional lexicon is the reading of the parent word with the sounds of the variety. orthography2ipa made it from the cited reading of the parent, and no speaker of the variety checked it. A row keeps the stressed syllable of the parent entry, and it differs only by the regular sounds of the variety. So the tier is `machine-generated`, and a cited regional reading replaces such a row. A row with the citation "no dictionary supports this; the reading of orthography2ipa 11.12" keeps the reading of that release for a word that the rules of the variety read wrong. A row whose citation starts with "no dictionary supports this; changed" has a corrected reading.
+
+The lexicons of Roma, Toscana, Umbria and Marche also have words with the open or close e and o of the region. The source is DìPIn (Canepari 2026), which marks the vowel of each region, and the citation gives the page. When DìPIn gives two vowels for a region, the row has the first one.
 
 The rows are in `sources/<code>/word_rows.tsv`, and `python scripts/word_rows.py <code>` merges them. The package has no patches for a regional code.
 

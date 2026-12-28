@@ -6,7 +6,7 @@ The folder holds the files that ``FILES`` names. A row passes when a
 dictionary has the word and agrees with its reading. When no dictionary has the
 word, it passes when it is an inflected form of a dictionary word and keeps its
 sounds, or when it is a compound of two dictionary words. A row with the
-citation ``UNSUPPORTED`` claims no source and also passes. ``--drop`` rewrites
+citation ``UNSUPPORTED`` or ``CHANGED`` claims no source and also passes. ``--drop`` rewrites
 ``word_rows.tsv``: each row that passes gets its citation, and the others leave.
 
 Two readings agree when their consonants are equal, their stressed vowels are
@@ -166,6 +166,8 @@ def same_vowel(a: str, b: str, language: str) -> bool:
 #: The citation of a reading that no dictionary supports. Such a row keeps a reading that an earlier
 #: release gave, so that the word does not change without a source.
 UNSUPPORTED = "no dictionary supports this; the reading of orthography2ipa 11.12"
+#: The same, for a corrected reading.
+CHANGED = "no dictionary supports this; changed from the reading of orthography2ipa 11.12"
 #: The start of a citation that explains its own reading; these rows are read by hand.
 BY_HAND = ("DìPIn", "INT pronunciation data has a slip", "the stem of architect", "the letter names of",
            "Britfone has a slip", "CMUdict has a slip", "CMUdict writes", "CLIPS writes")
@@ -397,14 +399,14 @@ def main(argv=None) -> int:
     rows = wr.read_rows(path)
     checker = Checker(args.code, args.folder, rows)
     cited = {word: checker.citation(word, ipa) for word, (ipa, _, _) in rows.items()}
-    failed = [word for word, source in cited.items() if source is None and rows[word][2] != UNSUPPORTED]
+    failed = [word for word, source in cited.items() if source is None and rows[word][2] not in (UNSUPPORTED, CHANGED)]
     for word in failed:
         print(word, *rows[word], sep="\t")
     print(len(rows), "rows,", len(failed), "without support;",
           dict(Counter(re.sub(":.*|(form|compound) of .*?: .*", r"\1", s) for s in cited.values() if s)),
           sum(source is None for source in cited.values()) - len(failed), "marked as unsupported", file=sys.stderr)
     if args.drop:
-        kept = {w: (ipa, reason, cited[w] or UNSUPPORTED) for w, (ipa, reason, _) in rows.items() if w not in failed}
+        kept = {w: (ipa, reason, cited[w] or old) for w, (ipa, reason, old) in rows.items() if w not in failed}
         path.write_text("\t".join(wr.HEADER) + "\n" + "".join(
             "\t".join((w, *kept[w])) + "\n" for w in sorted(kept)), encoding="utf-8")
     return 1 if failed and not args.drop else 0
