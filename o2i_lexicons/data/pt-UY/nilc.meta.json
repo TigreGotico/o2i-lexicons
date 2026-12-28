@@ -18,7 +18,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 117,
+  "count": 116,
   "input": "sources/pt-UY/word_rows.tsv",
   "words": [
    "abobrinha",
@@ -29,7 +29,6 @@
    "analfabetos",
    "austero",
    "austeros",
-   "basquetebol",
    "bolinha",
    "bolinhas",
    "bonequinha",

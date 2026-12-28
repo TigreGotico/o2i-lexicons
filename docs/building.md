@@ -135,7 +135,7 @@ The o2i engine caches its compiled rules on disk. After a change to the installe
 
 ## Merge the word rows
 
-A dictionary build does not give every word that the spelling rules read wrong. A dictionary can lack an inflected form, a compound or a name, and a screen can refuse a reading. `sources/<code>/word_rows.tsv` holds these words. Its columns are `word`, `ipa`, `reason` (a reason class of [the data format](data-format.md)) and `source`. The source names the dictionary, the base form, the verb or the parts of the compound that give the reading. When no dictionary has the word, the source says so.
+A dictionary build does not give every word that the spelling rules read wrong. A dictionary can lack an inflected form, a compound or a name, and a screen can refuse a reading. `sources/<code>/word_rows.tsv` holds these words. Its columns are `word`, `ipa`, `reason` (a reason class of [the data format](data-format.md)) and `source`. The source names the dictionary, the base form or the parts of the compound that give the reading.
 
 Run the merge after the build of the language:
 
@@ -143,7 +143,15 @@ Run the merge after the build of the language:
 python scripts/word_rows.py nl-NL
 ```
 
-A row replaces the entry that the build gives the same word. The script stops when a row is a word of `lexicon_build.HOMOGRAPHS`. The field `word_rows` of the sidecar lists the words, so a second run gives the same files, and a row that leaves the input also leaves the package.
+A row replaces the entry that the build gives the same word. The script stops when a row is a word of a homograph list of the repository. The field `word_rows` of the sidecar lists the words, so a second run gives the same files, and a row that leaves the input also leaves the package.
+
+`scripts/check_citations.py` compares each row of en-GB, en-US, it-IT and nl-NL with the dictionaries. The second argument is a folder with the dictionary files that `FILES` names:
+
+```bash
+python scripts/check_citations.py nl-NL <folder>
+```
+
+A row passes when a dictionary entry of the word agrees with it, when it is an ending on a dictionary word, or when it is a compound of two dictionary words. A reading agrees when its consonants, its stressed vowel and its stressed syllable are those of the dictionary. Vowels without stress can differ in English and Dutch. WikiPron marks no stress, so a row that cites it has a source for its sounds only. The script exits 1 when a row has no support. With `--drop` it writes the citation that supports each row, and removes the other rows. Run it after each change of these files. A word that no dictionary supports has no row, also when the spelling rules read it wrong.
 
 ## Build the English lexicons
 

@@ -31,7 +31,7 @@ def test_each_row_is_packaged_with_its_source(code):
 @pytest.mark.parametrize("code, word, ipa", [
     ("en-GB", "olivia", "əˈlɪviə"),
     ("it-IT", "america", "aˈmɛrika"),
-    ("nl-NL", "minister-president", "ˈminɪstəɹpreizidɛnt"),
+    ("nl-NL", "politieverslag", "pouˈlitsivəɹslɑχ"),
     ("pt-PT", "procuro", "pɾɔˈkuɾu"),
 ])
 def test_a_reading_that_no_dictionary_build_gives(code, word, ipa):

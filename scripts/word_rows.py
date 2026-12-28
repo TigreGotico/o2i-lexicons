@@ -73,12 +73,33 @@ def remove(entries: dict[str, str], meta: dict) -> None:
 
 def with_default(values: dict[str, str]) -> dict[str, str]:
     """*values* with the most frequent value under ``*``, which holds for each word that has no key."""
+    values = {word: value for word, value in values.items() if word != EVERY_WORD}
     usual = Counter(values.values()).most_common(1)[0][0]
     return {EVERY_WORD: usual, **{word: value for word, value in values.items() if value != usual}}
 
 
+#: Words of ``verb_form_homographs.tsv`` whose second reading is of Portugal only.
+ONE_READING = {"pesa", "derrete", "voltes", "abordo", "postes"}
+
+
+def homographs(code: str) -> set[str]:
+    """Each word that a homograph list of the repository names for the language of *code*."""
+    language, listed = code[:2], set(lb.HOMOGRAPHS.get(code, ()))
+    if language == "nl":
+        from build_nl_int_residual import HOMOGRAPH_WORDS
+        return listed | HOMOGRAPH_WORDS
+    files = {"pt": ["bifonia_homographs.txt"]}.get(language, [])
+    if code.startswith("pt-BR"):
+        files += [f"pt-BR/{name}" for name in ("verb_form_homographs.tsv", "form_homographs.tsv",
+                                               "strong_preterite_homographs.tsv", "verb_form_withheld.txt")]
+    for name in files:
+        lines = (ROOT / "sources" / name).read_text(encoding="utf-8").splitlines()
+        listed.update(line.split("\t")[0] for line in lines if line and line[0] != "#")
+    return listed - ONE_READING
+
+
 def add(entries: dict[str, str], meta: dict, code: str, rows: dict[str, tuple[str, str, str]]) -> None:
-    refused = sorted(w for w in rows if w in lb.HOMOGRAPHS.get(code, ()))
+    refused = sorted(rows.keys() & homographs(code))
     if refused:
         raise SystemExit(f"{code}: {len(refused)} rows are homographs: {refused[:20]}")
     for word, (ipa, reason, source) in rows.items():

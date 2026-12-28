@@ -25,7 +25,7 @@ g2p = G2P("nl-BE", pipeline=Pipeline(lexicon=packaged_lexicon("nl-BE"),
 
 When the inherited reading of a word is right for the variety, the regional file has no row for the word.
 
-A row of a regional lexicon is the reading of the parent word with the sounds of the variety. orthography2ipa made it from the cited reading of the parent, and no speaker of the variety checked it. So the tier is `machine-generated`, and a cited regional reading replaces such a row.
+A row of a regional lexicon is the reading of the parent word with the sounds of the variety. orthography2ipa made it from the cited reading of the parent, and no speaker of the variety checked it. A row keeps the stressed syllable of the parent entry, and it differs only by the regular sounds of the variety. So the tier is `machine-generated`, and a cited regional reading replaces such a row.
 
 The rows are in `sources/<code>/word_rows.tsv`, and `python scripts/word_rows.py <code>` merges them. The package has no patches for a regional code.
 
