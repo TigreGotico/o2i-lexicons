@@ -56,7 +56,7 @@ NOTATION = {"en-US": (("ɝ", "ɚ"), ("əɹ", "ɚ"))}
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 
 from orthography2ipa import G2P, Pipeline, get as get_spec  # noqa: E402
-from orthography2ipa.lexicon import parse_lexicon_text  # noqa: E402
+from orthography2ipa.lexicon import packaged_lexicon, parse_lexicon_text  # noqa: E402
 from orthography2ipa.version import VERSION_STR  # noqa: E402
 
 import lexicon_build as lb  # noqa: E402
@@ -99,6 +99,19 @@ def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> lis
         if stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False)):
             stale.append(word)
     return sorted(stale)
+
+
+def inherited_words(code: str) -> set[str]:
+    """The words that *code* takes from the lexicon of its ``lexicon_base``.
+
+    An own row of such a word stays although the rules read the word right, because
+    without it the engine takes the reading of the base.
+    """
+    base = get_spec(code).lexicon_base
+    try:
+        return set(packaged_lexicon(base, patches=True)) if base else set()
+    except LookupError:
+        return set()
 
 
 def written_problems(tsv: Path, meta_file: Path, code: str, kind: str) -> list[str]:
@@ -181,7 +194,8 @@ def main(argv=None) -> int:
             tsv = tsv_of(code)
             entries = parse_lexicon_text(tsv.read_text(encoding="utf-8"))
             meta = json.loads(meta_of(code).read_text(encoding="utf-8"))
-            stale = stale_entries(code, entries, bench, meta["stress"])
+            inherited = inherited_words(code)
+            stale = [w for w in stale_entries(code, entries, bench, meta["stress"]) if w not in inherited]
             shadowed = shadowed_entries(code, entries)
             report["codes"].setdefault(code, {})[kind] = {"entries": len(entries),
                                                           "stale": stale, "shadowed": shadowed}

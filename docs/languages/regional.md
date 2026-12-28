@@ -8,10 +8,13 @@ verify: python -m pytest -q tests/test_fragments.py tests/test_word_rows.py
 see: `docs/data-format.md`, `docs/building.md`
 -->
 
-A regional o2i spec, such as `nl-BE` or `it-IT-x-roma`, inherits the rules of its parent spec. It does not inherit the lexicon of the parent, because a lexicon entry holds the sounds of one variety. Two files give a regional spec its words:
+A regional o2i spec, such as `nl-BE` or `it-IT-x-roma`, inherits the rules of its parent spec. Three sources give it its words:
 
 - The [fragment](../data-format.md#fragments) of the language gives the stress of words and the parts of compounds. The regional rules then give the sounds.
-- A regional lexicon, `o2i_lexicons/data/<code>/`, gives the words that the fragment does not repair: loans, names and words with a vowel that the spelling does not show.
+- The lexicon of the parent. `packaged_lexicon()` reads the parent rows for each spec with a `lexicon_base`, which is the `graphemes_base` by default.
+- A regional lexicon, `o2i_lexicons/data/<code>/`. Its rows win over the rows of the parent.
+
+A lexicon row holds the finished sounds of one variety, and no rule changes it. So a spec inherits the parent rows only when most of them are right for the variety. When the sounds differ too much, the spec sets `"lexicon_base": false`. `nl-BE` does this, because its ⟨ee oo⟩ are long vowels and those of `nl-NL` are diphthongs. Its regional lexicon then holds each word that the rules and the fragment do not read right.
 
 ```python
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon

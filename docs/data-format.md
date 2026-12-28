@@ -117,7 +117,7 @@ The package declares one entry point per code in three groups. o2i reads them on
 | `orthography2ipa.lexicon_patches` | `o2i_lexicons:patch_tsv_path` | `packaged_lexicon(code, patches=True)` |
 | `orthography2ipa.fragments` | `o2i_lexicons:fragment_path` | `packaged_fragments(code)` |
 
-o2i calls the loaded function with the name of the entry point, and the function returns the path of the TSV file. `packaged_lexicon` resolves the code first, so `pt` reaches `pt-PT`, and `pt-br` reaches `pt-BR`. A sub-lect such as `pt-PT-x-lisbon` has no file, and `packaged_lexicon` raises `LookupError` for it.
+o2i calls the loaded function with the name of the entry point, and the function returns the path of the TSV file. `packaged_lexicon` resolves the code first, so `pt` reaches `pt-PT`, and `pt-br` reaches `pt-BR`. A regional code inherits the lexicon of its parent, unless its spec sets `lexicon_base` to `false`. [Regional varieties](languages/regional.md) describes the files of the regional codes.
 
 ## Python API
 
