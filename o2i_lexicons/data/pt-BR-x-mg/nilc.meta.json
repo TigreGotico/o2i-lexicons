@@ -221,6 +221,7 @@
   "mulher": "irregular",
   "mulher-objeto": "irregular",
   "mulherzinha": "irregular",
+  "mulherzinhas": "irregular",
   "má-sorte": "irregular",
   "mão-aberta": "irregular",
   "natureza-morta": "irregular",
@@ -358,7 +359,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1723,
+  "count": 1724,
   "input": "sources/pt-BR-x-mg/word_rows.tsv",
   "words": [
    "aberta",
@@ -1517,6 +1518,7 @@
    "mulher",
    "mulher-objeto",
    "mulherzinha",
+   "mulherzinhas",
    "má-sorte",
    "mão-aberta",
    "natureza-morta",

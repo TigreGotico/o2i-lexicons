@@ -1,4 +1,5 @@
 en-CA	aunty	ˈænti
+en-CA	benchmarking	ˈbɛntʃmɑːɹkɪŋ
 en-CA	brunettes	bɹuːˈnɛts
 en-CA	cassettes	kəˈsɛts
 en-CA	depots	ˈdiːpəʊz
@@ -344,6 +345,7 @@ en-IE	aunty	ˈænti
 en-IE	beware	bɪˈwɛəɹ
 en-IE	brunettes	bɹuːˈnɛts
 en-IE	cassettes	kəˈsɛts
+en-IE	cedarwood	ˈsiːdəɹwʊd
 en-IE	directing	dəˈɹɛktɪŋ
 en-IE	george	ˈdʒɔːɹdʒ
 en-IE	hereby	hɪəɹˈbaɪ
@@ -1024,6 +1026,7 @@ it-IT	parlino	ˈparlino
 it-IT	patrono	paˈtrɔno
 it-IT	paura	paˈura
 it-IT	pellizzari	pelːiˈtːsari
+it-IT	pendetti	penˈdetːi
 it-IT	pendio	penˈdio
 it-IT	perdi	ˈpɛrdi
 it-IT	pericolo	peˈrikolo
@@ -1077,6 +1080,7 @@ it-IT	puzzle	ˈpazel
 it-IT	quadricipite	kwadriˈtʃipite
 it-IT	quadrilatero	kwadriˈlatero
 it-IT	quadrupede	kwaˈdrupede
+it-IT	rasiere	raˈzjɛre
 it-IT	rebus	ˈrɛbus
 it-IT	regola	ˈrɛɡola
 it-IT	resistere	reˈzistere
@@ -1563,6 +1567,7 @@ it-IT-x-umbria	volgami	ˈvɔlɡami
 nl-BE	aquarel	aːkwaːˈrɛl
 nl-BE	brochure	brɔˈʃyːrə
 nl-BE	calqueren	kɑlˈkeːrən
+nl-BE	champagnefles	ʃɑmˈpɑnjəflɛs
 nl-BE	chauffeur	ʃoːˈføːr̥
 nl-BE	communiké	kɔmyniˈkeː
 nl-BE	communiqué	kɔmyniˈkeː
@@ -1636,6 +1641,7 @@ nl-NL	champagnewijn	ʃɑmˈpɑnjəʋɛin
 nl-NL	charmeren	ʃɑɹˈmeᵊrən
 nl-NL	chauffeur	ʃouˈføᵊɹ
 nl-NL	cheque	ˈʃɛk
+nl-NL	chevaux	ʃeiˈvou
 nl-NL	chinchilla	tʃɪnˈtʃɪlaː
 nl-NL	choco	ˈʃoukou
 nl-NL	clicheren	kliˈʃeᵊrən
@@ -1879,6 +1885,7 @@ nl-NL-x-groninge	frequent	freiˈkʋɛnt
 nl-NL-x-groninge	kotiënt	koutiˈɛnt
 nl-NL-x-groninge	quotiënt	kʋouˈʃɛnt
 nl-NL-x-limburg	calqueren	kɑlˈkeᵊrən
+nl-NL-x-limburg	champagnefles	ʃɑmˈpɑnjəflɛs
 nl-NL-x-limburg	communiké	kɔmyniˈkei
 nl-NL-x-limburg	communiqué	kɔmyniˈkei
 nl-NL-x-limburg	croket	ˈkroukɛt
@@ -1887,6 +1894,7 @@ nl-NL-x-limburg	equator	eiˈkʋaːtɔr
 nl-NL-x-limburg	etikette	eitiˈkɛtə
 nl-NL-x-limburg	etiquette	eitiˈkɛtə
 nl-NL-x-limburg	frequent	freiˈkʋɛnt
+nl-NL-x-limburg	haspel	ˈɦɑspəl
 nl-NL-x-limburg	kotiënt	koutiˈɛnt
 nl-NL-x-limburg	quotiënt	kʋouˈʃɛnt
 nl-NL-x-limburg	regent	rəˈxɛnt
@@ -2270,6 +2278,7 @@ pt-BR-x-rj	buffett	ˈbufet
 pt-BR-x-rj	carta	ˈkaxtɐ
 pt-BR-x-rj	chiffon	ˈʃifõ
 pt-BR-x-rj	compacta	kõˈpakitɐ
+pt-BR-x-rj	cosmo	ˈkɔʒmu
 pt-BR-x-rj	debuffar	debuˈfah
 pt-BR-x-rj	eiffel	ejˈfɛw
 pt-BR-x-rj	festa	ˈfɛʃtɐ
@@ -2361,6 +2370,7 @@ pt-PT	ator	aˈtoɾ
 pt-PT	atrozinho	ɐtɾuˈziɲu
 pt-PT	autoaborto	awtɔɐˈboɾtu
 pt-PT	autocarro	awtɔˈkaʁu
+pt-PT	autodenominar	awtɔdɨnumiˈnaɾ
 pt-PT	autoimune	awtɔiˈmunɨ
 pt-PT	autorrádio	awtɔˈʁadju
 pt-PT	avozinha	ɐˌvɔˈziɲɐ
@@ -2521,10 +2531,14 @@ pt-PT	óptico	ˈɔtiku
 pt-PT-x-alentejo	desporto	dɨʃˈpoɾt
 pt-PT-x-alentejo	morto	ˈmoɾt
 pt-PT-x-alentejo	poliéster	pɔˈljɛʃtɛɾ
+pt-PT-x-algarve	ativadas	atiˈvadɐʒ
 pt-PT-x-algarve	desporto	dɨʃˈpoɾtu
 pt-PT-x-algarve	morto	ˈmoɾtu
+pt-PT-x-aveiro	ativadas	atiˈβadɐʃ
 pt-PT-x-lisbon	baú	baˈu
 pt-PT-x-lisbon	telex	tɛˈlɛks
+pt-PT-x-madeira	ativações	ativɐˈsõns
+pt-PT-x-minho	aguardentar	aɡwɐɾdɨ̃ˈtaɾ
 pt-PT-x-porto	desktop	dɨʃkˈtwɔp
 pt-PT-x-porto	desktops	dɨʃkˈtwɔpʃ
 pt-PT-x-porto	outlet	owˈtljɛt
@@ -2532,12 +2546,16 @@ pt-PT-x-porto	outlets	owˈtljɛtʃ
 pt-PT-x-porto	poliéster	pɔˈljɛʃtɛɾ
 pt-PT-x-porto	workshop	wuɾkˈʃwɔp
 pt-PT-x-porto	workshops	wuɾkˈʃwɔpʃ
+pt-PT-x-sao-miguel	dezoito	dɨˈzøtu
 pt-PT-x-sao-miguel	heroicamente	iˌɾøkɐˈmẽtɨ
 pt-PT-x-sao-miguel	heroicidade	iɾøsiˈdadɨ
 pt-PT-x-sao-miguel	heroico	iˈɾøku
+pt-PT-x-terceira	calor	kɐˈloɾ
 pt-PT-x-terceira	heroicamente	iˌɾɔjkɐˈmẽtɨ
 pt-PT-x-terceira	heroicidade	iɾɔjsiˈdadɨ
 pt-PT-x-terceira	heroico	iˈɾɔjku
+pt-PT-x-tras-os-montes	adotadas	ɐdɔˈtadɐs̺
+pt-PT-x-viana	aguardentar	aɡwɐɾdɨ̃ˈtaɾ
 pt-ST	famoso	fɐˈmosu
 pt-TL	desporto	desˈporto
 pt-TL	famoso	faˈmozo

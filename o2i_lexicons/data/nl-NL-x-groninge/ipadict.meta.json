@@ -348,7 +348,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 722,
+  "count": 723,
   "input": "sources/nl-NL-x-groninge/word_rows.tsv",
   "words": [
    "omzwermen",
@@ -363,6 +363,7 @@
    "vaatwasmachine",
    "vacatiegeld",
    "vaccinatiebewijs",
+   "vaccinatiecampagne",
    "vaccinatieplicht",
    "vaccinatieprogramma",
    "vacuole",

@@ -20,7 +20,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1467,
+  "count": 1470,
   "input": "sources/pt-BR-x-floripa/word_rows.tsv",
   "words": [
    "aberta",
@@ -919,6 +919,7 @@
    "mulher-objeto",
    "mulheres",
    "mulherzinha",
+   "mulherzinhas",
    "multitarefa",
    "má-sorte",
    "mão-aberta",
@@ -952,6 +953,7 @@
    "nova",
    "novamente",
    "novas",
+   "novecentas",
    "novecentos",
    "noves",
    "novos",
@@ -1267,6 +1269,7 @@
    "set",
    "seta",
    "setas",
+   "setecentas",
    "setecentos",
    "setes",
    "sets",

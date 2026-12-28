@@ -243,6 +243,7 @@
   "mulher": "irregular",
   "mulher-objeto": "irregular",
   "mulherzinha": "irregular",
+  "mulherzinhas": "irregular",
   "má-sorte": "irregular",
   "mão-aberta": "irregular",
   "natureza-morta": "irregular",
@@ -439,7 +440,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2125,
+  "count": 2126,
   "input": "sources/pt-BR-x-fluminen/word_rows.tsv",
   "words": [
    "abarrota",
@@ -1597,6 +1598,7 @@
    "mulher",
    "mulher-objeto",
    "mulherzinha",
+   "mulherzinhas",
    "má-sorte",
    "mão-aberta",
    "natureza-morta",

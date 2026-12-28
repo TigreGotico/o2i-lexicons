@@ -1,8 +1,8 @@
 {
  "build_command": "python scripts/word_rows.py pt-PT-x-coimbra",
  "citations": {
-  "*": "the reading of the pt-PT word with the sounds of pt-PT-x-coimbra, by orthography2ipa 11.10",
-  "motoqueiro": "no dictionary supports this; the reading of orthography2ipa 11.12"
+  "*": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "carrosséis": "the reading of the pt-PT word with the sounds of pt-PT-x-coimbra, by orthography2ipa 11.10"
  },
  "code": "pt-PT-x-coimbra",
  "kind": "exception",
@@ -19,11 +19,48 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2,
+  "count": 39,
   "input": "sources/pt-PT-x-coimbra/word_rows.tsv",
   "words": [
+   "autoadministrar",
+   "autocensurar",
+   "autodenominar",
+   "autodestruir",
+   "autodiagnosticar",
+   "autodisciplinar",
+   "autoflagelar",
+   "autogovernar",
+   "automedicar",
+   "automotivar",
+   "autoproclamar",
+   "autorregenerar",
+   "autorregular",
+   "autossugestionar",
+   "autossustentar",
+   "autovigiar",
+   "capturá",
    "carrosséis",
-   "motoqueiro"
+   "esquecemo",
+   "esquecê",
+   "helenista",
+   "hemato",
+   "hematosar",
+   "hemoterapia",
+   "hierarca",
+   "hipertensivo",
+   "hipertensor",
+   "hipofisiário",
+   "hipofisário",
+   "isocianato",
+   "lactoglobulina",
+   "motoqueiro",
+   "neozelandesa",
+   "normando",
+   "preocupamo",
+   "procurá",
+   "psicoterapeuta",
+   "recoletor",
+   "saeliana"
   ]
  }
 }

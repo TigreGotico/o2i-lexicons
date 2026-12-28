@@ -254,6 +254,7 @@
   "mulher-objeto": "irregular",
   "mulheres": "irregular",
   "mulherzinha": "irregular",
+  "mulherzinhas": "irregular",
   "multitarefa": "irregular",
   "má-sorte": "irregular",
   "mão-aberta": "irregular",
@@ -476,7 +477,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2006,
+  "count": 2007,
   "input": "sources/pt-BR-x-caipira/word_rows.tsv",
   "words": [
    "aberta",
@@ -1505,6 +1506,7 @@
    "mulher-objeto",
    "mulheres",
    "mulherzinha",
+   "mulherzinhas",
    "multitarefa",
    "má-sorte",
    "mão-aberta",

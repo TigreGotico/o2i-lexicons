@@ -20,10 +20,11 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 4,
+  "count": 5,
   "input": "sources/en-AU/word_rows.tsv",
   "words": [
    "austere",
+   "passengers'",
    "persevere",
    "revere",
    "salvation"

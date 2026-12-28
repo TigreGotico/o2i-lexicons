@@ -399,6 +399,7 @@
   "mulher": "irregular",
   "mulher-objeto": "irregular",
   "mulherzinha": "irregular",
+  "mulherzinhas": "irregular",
   "multitarefa": "irregular",
   "má-sorte": "irregular",
   "mão-aberta": "irregular",
@@ -642,7 +643,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2534,
+  "count": 2535,
   "input": "sources/pt-BR-x-paraiba/word_rows.tsv",
   "words": [
    "abarrote",
@@ -2380,6 +2381,7 @@
    "mulher",
    "mulher-objeto",
    "mulherzinha",
+   "mulherzinhas",
    "multitarefa",
    "má-sorte",
    "mão-aberta",

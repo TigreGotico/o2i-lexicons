@@ -19,7 +19,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1465,
+  "count": 1468,
   "input": "sources/pt-BR-x-recife/word_rows.tsv",
   "words": [
    "aberta",
@@ -917,6 +917,7 @@
    "mulher-objeto",
    "mulheres",
    "mulherzinha",
+   "mulherzinhas",
    "multitarefa",
    "má-sorte",
    "mão-aberta",
@@ -950,6 +951,7 @@
    "nova",
    "novamente",
    "novas",
+   "novecentas",
    "novecentos",
    "noves",
    "novos",
@@ -1264,6 +1266,7 @@
    "set",
    "seta",
    "setas",
+   "setecentas",
    "setecentos",
    "setes",
    "sets",
