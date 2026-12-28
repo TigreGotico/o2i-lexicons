@@ -1570,7 +1570,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 4883,
+  "count": 4884,
   "input": "sources/pt-PT-x-aveiro/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2702,6 +2702,7 @@
    "carpogénese",
    "carregável",
    "carrossel",
+   "carrosséis",
    "cartaxo-de-cabeça-preta",
    "casa-modelo",
    "casamata",

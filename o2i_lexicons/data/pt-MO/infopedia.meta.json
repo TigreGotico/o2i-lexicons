@@ -26,7 +26,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6338,
+  "count": 6339,
   "input": "sources/pt-MO/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -1803,6 +1803,7 @@
    "carpogénese",
    "carpogónio",
    "carrossel",
+   "carrosséis",
    "casamata",
    "cassete",
    "cassetes",

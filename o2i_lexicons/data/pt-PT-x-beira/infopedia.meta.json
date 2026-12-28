@@ -1609,7 +1609,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5050,
+  "count": 5051,
   "input": "sources/pt-PT-x-beira/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2782,6 +2782,7 @@
    "carpogénese",
    "carregável",
    "carrossel",
+   "carrosséis",
    "cartaxo-de-cabeça-preta",
    "casa-modelo",
    "casamata",

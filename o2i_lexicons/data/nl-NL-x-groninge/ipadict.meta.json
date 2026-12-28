@@ -372,7 +372,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 764,
+  "count": 767,
   "input": "sources/nl-NL-x-groninge/word_rows.tsv",
   "words": [
    "cederen",
@@ -551,6 +551,9 @@
    "veiligheidssignaal",
    "veiligheidsspeld",
    "veiligheidssysteem",
+   "veldartillerie",
+   "veldhockey",
+   "veldtenue",
    "velerlei",
    "velgrem",
    "velo",

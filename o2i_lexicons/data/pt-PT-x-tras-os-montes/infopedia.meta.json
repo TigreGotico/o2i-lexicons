@@ -2284,7 +2284,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5023,
+  "count": 5024,
   "input": "sources/pt-PT-x-tras-os-montes/word_rows.tsv",
   "words": [
    "abafaretes",
@@ -3421,6 +3421,7 @@
    "carregável",
    "carretos",
    "carrossel",
+   "carrosséis",
    "casa-modelo",
    "casamata",
    "casaredo",

@@ -128,7 +128,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 365,
+  "count": 366,
   "input": "sources/pt-PT-x-lisbon/word_rows.tsv",
   "words": [
    "abelha-carpinteira-violeta",
@@ -235,6 +235,7 @@
    "capeiretes",
    "capturei",
    "caranguejo-verde",
+   "carrosséis",
    "cheireta",
    "cheiretas",
    "cheiro-verde",

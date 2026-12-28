@@ -20,7 +20,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2562,
+  "count": 2561,
   "input": "sources/nl-BE-x-antwerp/word_rows.tsv",
   "words": [
    "aandrentelen",
@@ -1542,7 +1542,6 @@
    "piketteren",
    "pikettering",
    "pipetteren",
-   "pitchpine",
    "pithouder",
    "plaatgrendel",
    "plaatwerkerij",

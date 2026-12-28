@@ -18,10 +18,11 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2,
+  "count": 3,
   "input": "sources/pt-PT-x-coimbra/word_rows.tsv",
   "words": [
    "acerca",
+   "carrosséis",
    "motoqueiro"
   ]
  }

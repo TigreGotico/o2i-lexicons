@@ -2325,7 +2325,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5259,
+  "count": 5260,
   "input": "sources/pt-PT-x-viana/word_rows.tsv",
   "words": [
    "abafaretes",
@@ -3541,6 +3541,7 @@
    "carregável",
    "carretos",
    "carrossel",
+   "carrosséis",
    "casa-modelo",
    "casamata",
    "casaredo",

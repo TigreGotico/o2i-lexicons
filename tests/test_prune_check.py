@@ -216,26 +216,26 @@ def test_an_exception_whose_stress_the_rules_miss_is_not_stale(packaged):
 
 
 def test_an_entry_that_the_spec_holds_is_shadowed():
-    # The en-GB spec lists quay in word_exceptions, so no entry may replace that row.
-    entries = {"mainwaring": "mænəɹɪŋ", "quay": "kiː"}
-    assert prune_check.shadowed_entries("en-GB", entries) == ["quay"]
+    # The en-GB spec lists drawer in word_exceptions, so no entry may replace that row.
+    entries = {"mainwaring": "mænəɹɪŋ", "drawer": "ˈdɹɔː"}
+    assert prune_check.shadowed_entries("en-GB", entries) == ["drawer"]
 
 
 def test_write_removes_a_shadowed_patch(packaged):
-    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"mainwaring": "mænəɹɪŋ", "quay": "kweɪ"})
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"mainwaring": "mænəɹɪŋ", "drawer": "ˈdɹɔːə"})
     report = root / "report.json"
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write", "--report", str(report)]) == 0
     patches = root / "patches" / "en-GB"
     assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     assert json.loads(report.read_text(encoding="utf-8"))["codes"]["en-GB"]["patch"] == {
-        "entries": 2, "stale": [], "shadowed": ["quay"]}
+        "entries": 2, "stale": [], "shadowed": ["drawer"]}
 
 
 def test_a_shadowed_exception_fails_and_stays(packaged):
-    root = packaged({"quay": "kiː"}, {})
+    root = packaged({"drawer": "ˈdɹɔː"}, {})
     assert prune_check.main(["--cache", str(root), "--write"]) == 1
-    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "quay\tkiː\n"
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "drawer\tˈdɹɔː\n"
 
 
 WAITING = "value of x: Infopédia; rule pending in orthography2ipa"

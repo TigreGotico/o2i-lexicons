@@ -1594,7 +1594,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5002,
+  "count": 5003,
   "input": "sources/pt-PT-x-alfena/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2763,6 +2763,7 @@
    "carpogénese",
    "carregável",
    "carrossel",
+   "carrosséis",
    "cartaxo-de-cabeça-preta",
    "casa-modelo",
    "casamata",

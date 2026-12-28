@@ -290,6 +290,7 @@
   "caretas": "irregular",
   "cariofiláceas": "irregular",
   "carpocraciano": "irregular",
+  "carrosséis": "irregular",
   "cassetes": "irregular",
   "caça-torpedos": "irregular",
   "cebola-das-gaivotas": "irregular",
@@ -1318,7 +1319,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3100,
+  "count": 3101,
   "input": "sources/pt-PT-x-algarve/word_rows.tsv",
   "words": [
    "abafaretes",
@@ -2046,6 +2047,7 @@
    "carrapetos",
    "carregos",
    "carretos",
+   "carrosséis",
    "casaredos",
    "casquetas",
    "casquetes",

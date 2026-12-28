@@ -243,7 +243,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 937,
+  "count": 938,
   "input": "sources/pt-PT-x-madeira/word_rows.tsv",
   "words": [
    "abana-moscas",
@@ -507,6 +507,7 @@
    "cariofilínico",
    "carpocraciano",
    "carpofilo",
+   "carrosséis",
    "chefões",
    "chilete",
    "chiletes",

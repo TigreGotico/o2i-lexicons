@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
 import lexicon_build as lb  # noqa: E402
+import word_rows  # noqa: E402
 
 
 def naive_align(a, b):
@@ -1146,18 +1147,18 @@ def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
-    # The en-GB spec lists prove in word_exceptions, and an entry would replace
-    # that row, so the build gives prove no entry. WikiPron and Britfone both
-    # read it [pɹuːv]; the rules read [ˈpɹuːv] from the spec.
+    # The en-GB spec lists drawer in word_exceptions, and an entry would replace
+    # that row, so the build gives drawer no entry. WikiPron and Britfone both
+    # read it [dɹɔː].
     from types import SimpleNamespace
 
     import orthography2ipa
 
-    assert "prove" in orthography2ipa.get("en-GB").word_exceptions
+    assert "drawer" in orthography2ipa.get("en-GB").word_exceptions
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("prove", "p ɹ uː v"), ("coxswain", "k ɒ k s ə n")],
+        load_wikipron=lambda code, limit: [("drawer", "d ɹ ɔː"), ("coxswain", "k ɒ k s ə n")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1169,15 +1170,15 @@ def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
     monkeypatch.setattr(bl.o2i_harness, "harness_sha256", lambda cache: "0" * 64)
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     monkeypatch.setattr(bl.orthography2ipa.G2P, "transcribe_word",
-                        lambda self, word: {"prove": "ˈpɹɒv", "coxswain": "ˈkɒksweɪn"}[word])
+                        lambda self, word: {"drawer": "ˈdɹɔːə", "coxswain": "ˈkɒksweɪn"}[word])
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("PROVE, p ɹ ˈuː v\nCOXSWAIN, k ˈɒ k s ə n\n", encoding="utf-8")
+    britfone.write_text("DRAWER, d ɹ ˈɔː\nCOXSWAIN, k ˈɒ k s ə n\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     excluded = tmp_path / "excluded.tsv"
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                       excluded_file=excluded, inputs={"britfone": britfone})
     assert report["excluded"]["the spec's word_exceptions hold the word"] == 1
-    assert "prove\tthe spec's word_exceptions hold the word" in excluded.read_text(encoding="utf-8")
+    assert "drawer\tthe spec's word_exceptions hold the word" in excluded.read_text(encoding="utf-8")
     patches = tmp_path / "out" / "patches" / "en-GB"
     assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "coxswain\tkɒksən\n"
 
@@ -1245,7 +1246,8 @@ def test_the_packaged_reason_basis_is_the_build_text(code):
     import o2i_lexicons
     for meta in (o2i_lexicons.load_meta(code), o2i_lexicons.load_patch_meta(code)):
         used = set(meta["reasons"].values()) - {"unclassified"}
-        assert meta["reason_basis"] == {r: lb.reason_basis(code, r) for r in used}
+        build_text = {**word_rows.BASIS, **lb.REASON_BASIS, **lb.REASON_BASIS_BY_CODE[code]}
+        assert meta["reason_basis"] == {r: build_text[r] for r in used}
 
 
 def test_the_en_gb_reason_basis_is_the_shared_text():

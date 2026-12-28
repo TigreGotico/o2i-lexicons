@@ -25,7 +25,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7628,
+  "count": 7629,
   "input": "sources/pt-PT-x-alentejo/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2056,6 +2056,7 @@
    "carpogénese",
    "carpogónio",
    "carrossel",
+   "carrosséis",
    "cartaxo-de-cabeça-preta",
    "casamata",
    "cassete",
