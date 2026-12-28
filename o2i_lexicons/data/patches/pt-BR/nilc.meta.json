@@ -96,11 +96,7 @@
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
  "loanword_rows": {
-  "count": 92,
-  "pruned": [
-   "show",
-   "shows"
-  ],
+  "count": 90,
   "rows": {
    "app": {
     "printed": "/ˈɛ.pi/, /ˌaˌpeˈpe/",
@@ -436,16 +432,6 @@
     "printed": "/ˈsɛw.fi/ [ˈsɛʊ̯.fi]",
     "source": "regular plural of selfie",
     "url": "https://en.wiktionary.org/w/index.php?title=selfie&oldid=95632139"
-   },
-   "shopping": {
-    "printed": "/ˈʃɔ.pĩ/",
-    "source": "en.wiktionary revision 95994933",
-    "url": "https://en.wiktionary.org/w/index.php?title=shopping&oldid=95994933"
-   },
-   "shoppings": {
-    "printed": "/ˈʃɔ.pĩ/",
-    "source": "regular plural of shopping",
-    "url": "https://en.wiktionary.org/w/index.php?title=shopping&oldid=95994933"
    },
    "site": {
     "printed": "/ˈsaj.t͡ʃi/ [ˈsaɪ̯.t͡ʃi]",

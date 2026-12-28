@@ -23,7 +23,7 @@ CLASSES = SOURCES / "infopedia_assumed_classes.tsv"
 SAMPLE = SOURCES / "infopedia_assumed_sample.tsv"
 SOURCE = "Infopédia pt-PT reading, assumed for pt-BR"
 #: The rows of the run that left the file because the rules read them.
-N_READ_BY_RULES = 16
+N_READ_BY_RULES = 191
 USER_SENTENCE = ("if only find a citation to a pt lect, it may still be reasonable to assume it for the others "
                  "unless something contradicts it")
 # The rows that the review of the first version asked to remove, and the single rows named with them.
@@ -48,7 +48,7 @@ def tsv(path):
 def test_a_row_is_the_rules_reading_with_the_vowel_open_and_the_source_of_the_class():
     rules = o2i.G2P("pt-BR", expose_ambiguous_endings=False, pipeline=o2i.Pipeline(lexicon={}))
     found = rows()
-    assert len(found) > 300
+    assert len(found) == 153
     unmarked = lambda ipa: ipa.replace("ɛ", "e").replace("ɔ", "o").replace("ˈ", "")
     bad = [w for w, ipa in found.items()
            if unmarked(ipa) != unmarked(rules.transcribe(w)) or ipa == rules.transcribe(w)]
@@ -134,10 +134,11 @@ def test_every_row_belongs_to_a_shipped_class_and_the_sample_is_a_seeded_draw_of
     pooled = lambda word: pia.rime_class(word) if pia.rime_class(word) in table else "other"
     found = rows()
     assert {pooled(w) for w in found} <= shipped
-    assert Counter(pooled(w) for w in found).keys() == shipped
+    # the rules read every word in ⟨-oide⟩, so that class has no row
+    assert Counter(pooled(w) for w in found).keys() == shipped - {"oide"}
     sample = tsv(SAMPLE)
-    assert len(sample) == pia.SAMPLE_SIZE and {r[0] for r in sample} <= set(found)
-    assert all(found[w] == ipa and pia.rime_class(w) == cls for w, ipa, cls in sample)
+    assert len(sample) == pia.SAMPLE_SIZE and {r[0] for r in sample if r[2] != "oide"} <= set(found)
+    assert all(found.get(w, ipa) == ipa and pia.rime_class(w) == cls for w, ipa, cls in sample)
     wikipron = pia.read_wikipron(Path.home() / ".cache" / "orthography2ipa" / "benchmark" / "por_latn_bz_broad.tsv") \
         if (Path.home() / ".cache" / "orthography2ipa" / "benchmark" / "por_latn_bz_broad.tsv").exists() else None
     if wikipron is not None:
@@ -265,9 +266,8 @@ def test_a_sister_word_that_is_a_conflict_or_reads_close_removes_the_row():
 
 
 def test_a_regional_row_with_another_height_or_another_stress_removes_the_row():
-    open_row = {"aeroide": ["aeɾɔˈidʒi"]}
-    found, conflict, _ = words({"aeroide": ["ɐɛˈrɔjdə"]}, regional=open_row)
-    assert found == [] and conflict == [("aeroide", "regional row", "aeɾɔˈidʒi")]
+    found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, regional={"cachola": ["kaʃɔˈla"]})
+    assert found == [] and conflict == [("cachola", "regional row", "kaʃɔˈla")]
     found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, regional={"cachola": ["kaˈʃolɐ"]})
     assert found == [] and conflict[0][:2] == ("cachola", "regional row")
     found, conflict, _ = words({"cachola": ["kɐˈʃɔlɐ"]}, regional={"cachola": ["kaˈʃɔla"]})

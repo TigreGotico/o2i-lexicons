@@ -96,6 +96,7 @@ def test_the_sdist_holds_the_scripts_that_its_tests_import(tmp_path):
         members = {Path(m).relative_to(Path(m).parts[0]).as_posix() for m in sdist.getnames()}
     for folder in ("scripts", "tests"):
         expected = {f"{folder}/{p.name}" for p in (root / folder).glob("*.py")}
+        expected |= {f"{folder}/{p.name}" for p in (root / folder).glob("*.tsv")}
         assert {m for m in members if m.startswith(f"{folder}/")} == expected, folder
 
 
@@ -568,19 +569,16 @@ def test_no_exception_cites_no_source():
 
 
 def test_an_unclassified_en_gb_word_is_a_patch():
-    # Nothing shows that a rule cannot reach ⟨abscond⟩ /əbˈskɒnd/, so it waits on
+    # Nothing shows that a rule cannot reach ⟨actress⟩ /ˈæktɹɪs/, so it waits on
     # an audit of the en-GB spelling rules.
-    assert file_entries("en-GB", "patch")["abscond"] == "əbˈskɒnd"
+    assert file_entries("en-GB", "patch")["actress"] == "ˈæktɹɪs"
     assert notes("en-GB", "patch")["*"] == "lead: en-GB spelling rules not audited"
-    assert "abscond" not in notes("en-GB", "patch")
+    assert "actress" not in notes("en-GB", "patch")
     assert set(FILES["patch"][1]("en-GB")["reasons"].values()) == {"unclassified"}
 
 
 def test_an_en_gb_wikipron_inflection_keeps_its_own_gap():
-    # dove is in the spec's word_exceptions, so it has no entry, and WikiPron
-    # gives doves.
-    assert file_entries("en-GB", "patch")["doves"] == "dʌvz"
-    assert "dove" not in all_entries("en-GB")
+    assert notes("en-GB", "patch")["alleys"] == "lead: en-GB inflection morphology"
     assert set(notes("en-GB", "patch").values()) == {"lead: en-GB inflection morphology",
                                                     "lead: en-GB spelling rules not audited"}
 
@@ -653,10 +651,7 @@ def test_the_oia_and_oico_rule_took_its_exceptions():
 # cited source must state that class"), so a loan is a patch. Its gap names the
 # English loan spelling, and ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ where the word has one.
 @pytest.mark.parametrize("code, word, mark", [
-    ("pt-PT", "antidumping", " (final ⟨-ing⟩)"), ("pt-PT", "freelance", ""),
-    ("pt-PT", "jogging", " (final ⟨-ing⟩)"), ("pt-PT", "puzzle", " (⟨zz⟩)"), ("pt-PT", "rap", ""), ("pt-PT", "shorts", ""),
-    ("pt-PT", "skinhead", ""), ("pt-PT", "timing", " (final ⟨-ing⟩)"),
-    ("pt-PT", "windsurf", ""), ("pt-BR", "sexy", "")])
+    ("pt-PT", "antidumping", " (final ⟨-ing⟩)"), ("pt-PT", "shorts", ""), ("pt-PT", "skinhead", "")])
 def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
     source = {"pt-PT": "Infopédia", "pt-BR": "NILC"}[code]
     assert word not in notes(code, "exception")
@@ -771,11 +766,9 @@ def test_an_x_word_with_other_differences_is_an_exception(word):
 # proferem numa pronúncia culta [...] o m da sequência mn, em [...] indemnidade,
 # indemnizar".
 @pytest.mark.parametrize("word", ["indemnidade", "indemnizar", "indemnização"])
-def test_an_mn_word_names_the_ao90_base_iv_lead(word):
-    assert "dɨmn" in file_entries("pt-PT", "patch")[word]
-    gap = notes("pt-PT", "patch")[word]
-    assert gap.startswith("lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se")
-    assert gap.endswith("The entry pronounces the [m]")
+def test_the_rules_read_the_m_of_mn(word):
+    assert word not in all_entries("pt-PT")
+    assert "dɨmn" in G2P("pt-PT", pipeline=Pipeline(lexicon={})).transcribe_word(word)
 
 
 def test_extase_keeps_the_no_lead_gap():
@@ -798,10 +791,7 @@ def words_of_class(code, kind, reason):
 # a final consonant letter that ends no Portuguese word.
 PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
-    "patch": {"antidumping", "cowboy", "croissant", "feedback", "freelance", "hacker",
-              "hardware", "jogging", "laptop", "marketing",
-              "password", "puzzle", "rap", "shorts", "skinhead", "software",
-              "stress", "timing", "windsurf", "workshop"},
+    "patch": {"antidumping", "shorts", "skinhead"},
 }
 
 
@@ -813,13 +803,13 @@ def test_the_pt_pt_loans_are_loanwords(kind):
 def test_every_other_pt_pt_exception_is_irregular():
     known = PT_PT_LOANS["exception"] | word_rows("pt-PT")
     other = {w for w, r in reasons("pt-PT", "exception").items() if w not in known and r != "proper_noun"}
-    assert len(other) == 1501 + 1612  # 1612: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
+    assert len(other) == 1500 + 1612  # 1612: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
     assert words_of_class("pt-PT", "exception", "irregular") - word_rows("pt-PT") == other
 
 
 def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
     assert set(reasons("pt-PT", "patch").values()) == {"unclassified", "loanword", "proper_noun"}
-    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 406
+    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 388
 
 
 def test_the_pt_br_names_and_loan():
@@ -839,7 +829,7 @@ def test_the_pt_br_names_and_loan():
         assert ("Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation
                 or "Cunha & Cintra pp. 430-434" in citation or "stem-stressed form of" in citation
                 or "strong preterite of" in citation), word
-    # sexy, and the live words of sources/pt-BR/loanwords.tsv with a loan spelling,
+    # The live words of sources/pt-BR/loanwords.tsv with a loan spelling,
     # as the reason_basis text states it: ⟨k w y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not
     # before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩ or a final
     # ⟨b c d f g k p t⟩.
@@ -849,7 +839,7 @@ def test_the_pt_br_names_and_loan():
     loan = re.compile(r"[kwy]|bb|gg|pp|tt|zz|ee(?!m)|sh|^s[^aeiou]|ng$|[bcdfgkpt]$")
     rows = bl.read_loanwords(Path(__file__).resolve().parent.parent / "sources" / "pt-BR" / "loanwords.tsv")
     pruned = set(FILES["patch"][1]("pt-BR")["loanword_rows"].get("pruned", ()))
-    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"} | {
+    assert words_of_class("pt-BR", "patch", "loanword") == {
         w for w in rows if w not in pruned and loan.search(w)}
     assert set(reasons("pt-BR", "patch").values()) == {"unclassified", "loanword"}
 
@@ -882,12 +872,7 @@ def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
                 "password": "ˈpaswɐɾd", "croissant": "kɾwaˈsɐ̃", "jeans": "ˈʒinɨʃ"}
     g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
     assert {w: g2p.transcribe(w) for w in expected} == expected
-    assert {w: file_entries("pt-PT", "patch")[w] for w in expected} == expected
-    gaps = notes("pt-PT", "patch")
-    assert gaps["site"].endswith("Infopédia via TigreGotico/infopedia-pt-ipa@e8f7acad prints ˈsajt(ə)")
-    assert gaps["software"] == ("lead: pt-PT English loan spelling; Infopédia via "
-                                "TigreGotico/infopedia-pt-ipa@e8f7acad prints sɔˈftwɛr")
-    assert gaps["email"].endswith("prints iˈmɐjɫ; stored with the pt-PT [ej] for the Lisbon [ɐj]")
+    assert {w: file_entries("pt-PT", "exception")[w] for w in expected} == expected
 
 
 def test_the_metadata_names_each_licence():

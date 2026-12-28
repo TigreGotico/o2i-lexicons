@@ -3339,6 +3339,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "wikipron_rows": {
+  "licence": "CC-BY-SA-4.0",
   "second_source": "none: Britfone does not hold these words",
   "source_sha256": "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d",
   "source_url": "https://raw.githubusercontent.com/CUNY-CL/wikipron/d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_uk_broad.tsv",

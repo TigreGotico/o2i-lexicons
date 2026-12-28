@@ -8404,7 +8404,6 @@
   "housekeeper": "CMUdict: housekeeper",
   "housekeepers": "CMUdict: housekeepers",
   "housekeeping": "CMUdict: housekeeping",
-  "houses": "CMUdict: houses",
   "housewares": "CMUdict: housewares",
   "housewarming": "CMUdict: housewarming",
   "housewife": "CMUdict: housewife",
@@ -19008,7 +19007,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 18455,
+  "count": 18454,
   "input": "sources/en-US/word_rows.tsv",
   "words": [
    "a-all",
@@ -27509,7 +27508,6 @@
    "housekeeper",
    "housekeepers",
    "housekeeping",
-   "houses",
    "housewares",
    "housewarming",
    "housewife",

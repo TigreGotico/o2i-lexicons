@@ -367,7 +367,7 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
     word_rows.remove(entries, meta)
     bl.without_pt_pt_rows(entries, meta)
-    assert len(entries) == 1514
+    assert len(entries) == 1513
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
