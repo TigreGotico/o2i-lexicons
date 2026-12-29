@@ -41180,6 +41180,339 @@
 "citation_status": "cited",
 "notes": "⟨t⟩ and ⟨h⟩ belong to two morphemes: grootheid ˈɣroːt.hɛit, eethuis ˈeːt.hœys, sporthal, wethouder. The list is the letter strings of the second parts of such compounds (heid, huis, hout, handel, haven, hoofd). The INT pronunciation data (2023) prints [t.h] in each of its headwords with one of these strings, 606 words, and [t] in no headword outside them that has the digraph (apotheek, methode, thuis). The names, English loans and Greek stems of word_contains_grapheme_not have one ⟨th⟩ and no [h] (Arthur, smoothie, methamfetamine).",
 "before": "NL_T_H_UIT"
+},
+{
+"id": "NL_STEM_EN",
+"phonemes": [
+"n"
+],
+"surface": "n",
+"grapheme": [
+"n"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"baken",
+"bekken",
+"christen",
+"degens",
+"diaken",
+"eenhoren",
+"effen",
+"endertig",
+"evenb",
+"evenm",
+"evenr",
+"evenv",
+"evenw",
+"evenz",
+"examen",
+"garen",
+"gegeven",
+"gulden",
+"haven",
+"hoogoven",
+"horenb",
+"horend",
+"horenv",
+"keuken",
+"koren",
+"kussen",
+"laken",
+"lantaren",
+"leugen",
+"litteken",
+"molen",
+"negen",
+"neushoren",
+"neven",
+"oefen",
+"ovend",
+"ovenh",
+"ovenp",
+"ovens",
+"ovenw",
+"regen",
+"reken",
+"rontgen",
+"samen",
+"teken",
+"toren",
+"vasten",
+"wagen",
+"wapen",
+"zeven"
+],
+"before": "NL_LINKING_EN",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT prints the [n] of a simple stem in -en before a second part: regenjas, keukenmeester, havenstad. ANS §1.5.2.7: the [n] is dropped less in such words."
+},
+{
+"id": "NL_STEM_EN_K",
+"phonemes": [
+"ŋk"
+],
+"surface": "ŋk",
+"grapheme": [
+"nk"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"baken",
+"bekken",
+"christen",
+"degens",
+"diaken",
+"eenhoren",
+"effen",
+"evenb",
+"evenm",
+"evenr",
+"evenv",
+"evenw",
+"evenz",
+"examen",
+"garen",
+"gegeven",
+"gulden",
+"haven",
+"hoogoven",
+"horenb",
+"horend",
+"horenv",
+"keuken",
+"koren",
+"kussen",
+"laken",
+"lantaren",
+"leugen",
+"litteken",
+"molen",
+"negen",
+"neushoren",
+"neven",
+"oefen",
+"ovend",
+"ovenh",
+"ovenp",
+"ovens",
+"ovenw",
+"regen",
+"reken",
+"rontgen",
+"samen",
+"teken",
+"toren",
+"vasten",
+"wagen",
+"wapen",
+"zeven"
+],
+"before": "NL_LINKING_EN_K",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "As NL_STEM_EN, before ⟨k⟩: havenkosten."
+},
+{
+"id": "NL_STEM_EN_G",
+"phonemes": [
+"ŋ"
+],
+"surface": "ŋχ",
+"grapheme": [
+"ng"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"christeng",
+"haveng",
+"keukeng",
+"regeng",
+"sameng",
+"wapeng"
+],
+"before": "NL_EN_G_BOUNDARY",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-polder"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "As NL_STEM_EN, before ⟨g⟩: samengaan ˈsaː.məŋ.ɣaːn, wapengekletter."
+},
+{
+"id": "NL_STEM_EN_G_VELAR",
+"phonemes": [
+"ŋ"
+],
+"surface": "ŋx",
+"grapheme": [
+"ng"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"christeng",
+"haveng",
+"keukeng",
+"regeng",
+"sameng",
+"wapeng"
+],
+"before": "NL_EN_G_BOUNDARY",
+"langs": [
+"nl-NL-x-limburg"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "As NL_STEM_EN, before ⟨g⟩: samengaan ˈsaː.məŋ.ɣaːn, wapengekletter."
+},
+{
+"id": "NL_PART_EN_VOWEL",
+"phonemes": [
+"n"
+],
+"surface": "",
+"grapheme": [
+"n"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"binnendoo",
+"binneni",
+"bovena",
+"boveno",
+"buiteno",
+"goedena",
+"goedeno",
+"middeni",
+"morgena",
+"morgeno",
+"tegena",
+"tegeni",
+"tegeno",
+"tussendoo"
+],
+"before": "NL_LINKING_EN",
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT drops the [n] of -en before a second part that begins with a vowel or ⟨d⟩: tegenover teː.ɣə.ˈoː.vər, goedenavond, morgenochtend, bovenop, tussendoor.",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"id": "NL_LINKING_EN_TR",
+"phonemes": [
+"n"
+],
+"surface": "",
+"grapheme": [
+"n"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"preceded_by_phoneme": [
+"ə"
+],
+"followed_by_grapheme": [
+"t"
+],
+"followed_by_grapheme_2": [
+"r",
+"ij"
+],
+"word_contains_grapheme_not": [
+"argent",
+"cement",
+"centr",
+"clement",
+"florent",
+"valent"
+],
+"before": "NL_N_LABIAL_ASSIMILATION",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT: bandietentroep, strepentrekker, aardbeientijd. The words with centrum and the names in -entijn keep the [n]."
+},
+{
+"id": "NL_LINKING_EN_KE",
+"phonemes": [
+"ŋk"
+],
+"surface": "k",
+"grapheme": [
+"nk"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"preceded_by_phoneme": [
+"ə"
+],
+"followed_by_grapheme": [
+"e"
+],
+"word_contains_grapheme_not": [
+"bedenk",
+"denken",
+"denker",
+"denking",
+"gedenk",
+"krenk",
+"schenk",
+"wenk"
+],
+"before": "NL_N_LABIAL_ASSIMILATION",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT: boekenkennis, kolenkelder. The stems in -enk keep [ŋk]."
 }
 ],
 "composition": {
