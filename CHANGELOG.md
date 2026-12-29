@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.15.1a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.0a1...0.15.1a1)
+
+**Merged pull requests:**
+
+- fix: fragments hold the sound rules and the first parts that name stems [\#173](https://github.com/TigreGotico/o2i-lexicons/pull/173) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.15.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.15.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.14.0a1...0.15.0a1)
@@ -389,10 +397,6 @@
 ## [0.7.8a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.8a1...0.7.8a2)
-
-**Merged pull requests:**
-
-- docs: name the private dataset that holds the Michaelis snapshot [\#62](https://github.com/TigreGotico/o2i-lexicons/pull/62) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a1) (2026-11-10)
 
