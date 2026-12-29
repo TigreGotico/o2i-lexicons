@@ -20,14 +20,14 @@ INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
-N_HEIGHT = 96
-N_PLURAL = 1602
-N_X = 66
-N_X_WITH_VOWEL = 53
+N_HEIGHT = 76
+N_PLURAL = 1479
+N_X = 62
+N_X_WITH_VOWEL = 49
 N_X_PHONES_ONLY = 13
 # The rules read an initial ex before a vowel in most words, so the file holds only exumador.
 N_INITIAL_EX = 1
-N_CLOSE_O = 8
+N_CLOSE_O = 0
 N_ROWS = N_HEIGHT + N_PLURAL + N_X + N_INITIAL_EX + N_CLOSE_O
 
 HEIGHT_SOURCE = bl.lb.PT_PT_HEIGHT_SOURCE
@@ -245,8 +245,11 @@ def test_a_plural_row_takes_the_height_of_the_stressed_vowel_of_its_singular():
 def test_a_close_o_row_is_a_listed_noun_or_its_plural_with_the_rules_reading_and_a_close_stressed_o():
     rows = rows_of(lambda s: s == bl.lb.PT_PT_CLOSE_O_SOURCE)
     assert len(rows) == N_CLOSE_O
-    assert rows["colmos"] == "ˈkoɫmuʃ" and rows["rosto"] == "ˈʁoʃtu" and rows["subornos"] == "suˈboɾnuʃ"
-    assert rows.keys().isdisjoint({"lobo", "lobos", "molho", "molhos", "suborno"})
+    # the rules read the listed nouns close, so the file holds no row of them
+    close = {"colmos": "ˈkoɫmuʃ", "rosto": "ˈʁoʃtu", "subornos": "suˈboɾnuʃ"}
+    assert {w: rules_of(w) for w in close} == close
+    assert not close.keys() & read_rows().keys()
+    assert {"lobo", "lobos", "molho", "molhos", "suborno"}.isdisjoint(rows)
     assert len(bl.lb.PT_PT_CLOSE_O_NOUNS) == 36
     for word, ipa in rows.items():
         assert {word, word[:-1]} & bl.lb.PT_PT_CLOSE_O_NOUNS, word
@@ -334,8 +337,7 @@ def test_the_rows_are_exceptions_with_the_class_in_the_sidecar():
     rows = meta["infopedia_rows"]
     assert rows["count"] == N_ROWS
     assert rows["classes"] == {"stressed mid vowel": N_HEIGHT, "regular plural": N_PLURAL,
-                               "value of x": N_X, "initial ex": N_INITIAL_EX,
-                                   "close stressed o": N_CLOSE_O}
+                               "value of x": N_X, "initial ex": N_INITIAL_EX}
     assert rows["rows"]["abioto"] == HEIGHT_SOURCE
     assert rows["rows"]["abafaretes"] == "regular plural of abafarete: Infopédia; rule pending in orthography2ipa"
     assert meta["reasons"]["abioto"] == "irregular"
@@ -356,7 +358,7 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     rows = read_rows()
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
     bl.without_pt_pt_rows(entries, meta)
-    assert len(entries) == 1806
+    assert len(entries) == 1515
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
@@ -432,7 +434,7 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
 def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_reading_but_for_the_height():
     rows = read_rows()
     cited = {m.group(1) for _, source, _ in rows.values() if (m := bl.lb.PT_PT_PLURAL.fullmatch(source))}
-    assert len(SINGULARS) == 1547
+    assert len(SINGULARS) == 1432
     assert SINGULARS.keys() & rows.keys() == set()
     assert SINGULARS.keys() <= cited
     assert {w: p for w, ipa in SINGULARS.items()

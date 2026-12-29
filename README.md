@@ -40,7 +40,8 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 | Code | Source | Page |
 | :--- | :--- | :--- |
-| `en-GB` | [WikiPron](https://github.com/CUNY-CL/wikipron), from Wiktionary, checked against [Britfone](https://github.com/JoseLlarena/Britfone) 3.0.1 | [docs/languages/en-GB.md](docs/languages/en-GB.md) |
+| `en-GB` | [Britfone](https://github.com/JoseLlarena/Britfone) 3.0.1, and [WikiPron](https://github.com/CUNY-CL/wikipron), from Wiktionary, for the words that Britfone lacks | [docs/languages/en-GB.md](docs/languages/en-GB.md) |
+| `en-US` | the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | [docs/languages/en-US.md](docs/languages/en-US.md) |
 | `pt-BR` | the NILC Aeiouadô training file | [docs/languages/pt-BR.md](docs/languages/pt-BR.md) |
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
 | `nl-NL` | the INT pronunciations of ipa-dict, checked against WikiPron | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
@@ -51,4 +52,4 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 
 ## License
 
-The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The data files are CC BY-SA 4.0, except the nl-NL patch file, which is CC BY 4.0. The pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. The pt-PT readings, some pt-BR rows and some files under `sources/` come from [Infopédia](https://www.infopedia.pt/), the dictionary of Porto Editora. `CREDITS.infopedia` beside the files gives the credit. `LICENSE.int` beside the nl-NL files names the Instituut voor de Nederlandse Taal, the source of those readings. A `LICENSE.wiktionary` file stands beside the readings that come from Wiktionary.
+The code is Apache-2.0. Each data file keeps the license of its source, which its `.meta.json` sidecar names. The data files are CC BY-SA 4.0, except the en-US files, which are BSD 2-Clause, from CMUdict, and the nl-NL patch file, which is CC BY 4.0. The en-GB files hold MIT readings from Britfone and CC BY-SA 4.0 readings from Wiktionary, and take CC BY-SA 4.0. The pt-BR files also keep the BSD notice of the NILC data in `LICENSE.nilc`. The pt-PT readings, some pt-BR rows and some files under `sources/` come from [Infopédia](https://www.infopedia.pt/), the dictionary of Porto Editora. `CREDITS.infopedia` beside the files gives the credit. `LICENSE.int` beside the nl-NL files names the Instituut voor de Nederlandse Taal, the source of those readings. A `LICENSE.wiktionary` file stands beside the readings that come from Wiktionary.

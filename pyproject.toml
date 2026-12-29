@@ -8,12 +8,13 @@ dynamic = ["version"]
 description = "Pronunciation lexicons for orthography2ipa: exceptions that no spelling rule reaches, and opt-in patches for words that the rules still miss"
 readme = "README.md"
 # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-SA-4.0: the
-# other lexicon files. CC-BY-4.0: the INT readings of nl-NL.
-license = "Apache-2.0 AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-SA-4.0"
+# other lexicon files. CC-BY-4.0: the INT readings of nl-NL. BSD-2-Clause: the CMUdict
+# readings. MIT: the Britfone readings.
+license = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-SA-4.0 AND MIT"
 license-files = ["LICENSE", "o2i_lexicons/data/**/LICENSE.*"]
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
-dependencies = ["orthography2ipa>=9.1.14a6"]
+dependencies = ["orthography2ipa>=11.6.0a2"]
 keywords = ["ipa", "lexicon", "g2p", "phonetics", "orthography2ipa"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,12 +38,14 @@ Repository = "https://github.com/TigreGotico/o2i-lexicons"
 # patch_tsv_path.
 [project.entry-points."orthography2ipa.lexicons"]
 "en-GB" = "o2i_lexicons:tsv_path"
+"en-US" = "o2i_lexicons:tsv_path"
 "pt-PT" = "o2i_lexicons:tsv_path"
 "pt-BR" = "o2i_lexicons:tsv_path"
 "nl-NL" = "o2i_lexicons:tsv_path"
 
 [project.entry-points."orthography2ipa.lexicon_patches"]
 "en-GB" = "o2i_lexicons:patch_tsv_path"
+"en-US" = "o2i_lexicons:patch_tsv_path"
 "pt-PT" = "o2i_lexicons:patch_tsv_path"
 "pt-BR" = "o2i_lexicons:patch_tsv_path"
 "nl-NL" = "o2i_lexicons:patch_tsv_path"

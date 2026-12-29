@@ -34,6 +34,8 @@ OPENED = {
     "fortalece": "foɾtaˈlɛsi", "enfraquecem": "ĩfɾaˈkɛsẽj̃", "levam": "ˈlɛvɐ̃w̃", "levo": "ˈlɛvu",
     "foge": "ˈfɔʒi", "fogem": "ˈfɔʒẽj̃", "sacode": "saˈkɔd͡ʒi", "cospe": "ˈkɔspi", "acodem": "aˈkɔdẽj̃",
 }
+#: The words of the lists above that the rules alone read open, so the file holds no row of them.
+RULES_READ = ("reza toca move pede esquece molha informe levam levo fogem cospe").split()
 #: A word of the defect list with no row, and why.
 NO_ROW = {
     "pesa": "a pt-PT headword of the unified lexicon reads it close",
@@ -48,7 +50,7 @@ HOMOGRAPH_CONTROLS = ("gosto peso seca secas cerca gelo troco jogo almoço come�
                       "assessora assessoras monitora monitoras "
                       "espessa espessas lesa lesas enferma enfermas transbordo desforro").split()
 #: The feminine of an adjective whose row in the lexicon is open keeps its row (choco, choca).
-FEMININE_ROWS = "choca chocas externa externas".split()
+FEMININE_ROWS = "chocas externa externas".split()
 
 RULES = pvf.rules_engine()
 FORMS_OF = lambda word: [r for r in INPUT.read_text(encoding="utf-8").splitlines()[1:] if r.startswith(word + "\t")]  # noqa: E731
@@ -77,9 +79,15 @@ def test_the_defect_words_read_open():
     assert {w: read(w) for w in OPENED} == OPENED
 
 
-@pytest.mark.parametrize("word", OPENED)
+@pytest.mark.parametrize("word", [w for w in OPENED if w not in RULES_READ])
 def test_the_rules_alone_read_the_defect_words_close(word):
     assert RULES.transcribe(word) != OPENED[word]
+
+
+def test_the_words_that_the_rules_read_have_no_row():
+    opened = {w: OPENED[w] for w in RULES_READ} | {"choca": "ˈʃɔkɐ"}
+    assert {w: RULES.transcribe(w) for w in opened} == opened
+    assert [w for w in opened if FORMS_OF(w)] == []
 
 
 @pytest.mark.parametrize("word, reason", NO_ROW.items())
@@ -267,11 +275,11 @@ def test_the_reader_refuses_a_word_twice(tmp_path):
 
 
 def test_the_merge_refuses_a_word_that_the_build_emits(tmp_path):
-    row = f"leva\tˈlɛvɐ\t{SOURCE.format('levar', '430-432')}\tlevar"
+    row = f"abarrota\tabaˈʁɔtɐ\t{SOURCE.format('abarrotar', '430-432')}\tabarrotar"
     with pytest.raises(SystemExit, match="already emits 1"):
-        bl.merge_verb_forms({"leva": "ˈlɛvɐ"}, {"citations": {}, "reasons": {}}, write(tmp_path, row))
+        bl.merge_verb_forms({"abarrota": "abaˈʁɔtɐ"}, {"citations": {}, "reasons": {}}, write(tmp_path, row))
     with pytest.raises(SystemExit, match="already emits 1"):
-        bl.merge_verb_forms({}, {"citations": {}, "reasons": {}}, write(tmp_path, row), frozenset({"leva"}))
+        bl.merge_verb_forms({}, {"citations": {}, "reasons": {}}, write(tmp_path, row), frozenset({"abarrota"}))
 
 
 def test_merge_only_drops_a_row_that_left_the_input(tmp_path):
@@ -296,38 +304,27 @@ GRAMMAR = (Path.home() / "Vault" / "TigreGotico" / "Papers" / "Languages" / "Por
            / "cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt")
 
 #: The forms of medir, pedir, despedir and impedir that Cunha & Cintra p. 434, exception a), give with [ɛ]:
-#: the rules reading with only the stressed vowel open, and whether the form had a row before the exception.
+#: the rules reading with only the stressed vowel open.
 P434_FORMS = {
-    "meço": ("ˈmɛsu", False), "medes": ("ˈmɛd͡ʒis", True), "mede": ("ˈmɛd͡ʒi", True), "medem": ("ˈmɛdẽj̃", True),
-    "meça": ("ˈmɛsɐ", False), "meças": ("ˈmɛsɐs", False), "meçam": ("ˈmɛsɐ̃w̃", False),
-    "peço": ("ˈpɛsu", False), "pedes": ("ˈpɛd͡ʒis", True), "pede": ("ˈpɛd͡ʒi", True), "pedem": ("ˈpɛdẽj̃", True),
-    "peça": ("ˈpɛsɐ", True), "peças": ("ˈpɛsɐs", True), "peçam": ("ˈpɛsɐ̃w̃", False),
-    "despeço": ("desˈpɛsu", False), "despedes": ("desˈpɛd͡ʒis", True), "despede": ("desˈpɛd͡ʒi", True),
-    "despedem": ("desˈpɛdẽj̃", True), "despeça": ("desˈpɛsɐ", False), "despeças": ("desˈpɛsɐs", False),
-    "despeçam": ("desˈpɛsɐ̃w̃", False),
-    "impeço": ("ĩˈpɛsu", False), "impedes": ("ĩˈpɛd͡ʒis", True), "impede": ("ĩˈpɛd͡ʒi", True),
-    "impedem": ("ĩˈpɛdẽj̃", True), "impeça": ("ĩˈpɛsɐ", False), "impeças": ("ĩˈpɛsɐs", False),
-    "impeçam": ("ĩˈpɛsɐ̃w̃", False),
+    "meço": "ˈmɛsu", "medes": "ˈmɛd͡ʒis", "mede": "ˈmɛd͡ʒi", "medem": "ˈmɛdẽj̃",
+    "meça": "ˈmɛsɐ", "meças": "ˈmɛsɐs", "meçam": "ˈmɛsɐ̃w̃",
+    "peço": "ˈpɛsu", "pedes": "ˈpɛd͡ʒis", "pede": "ˈpɛd͡ʒi", "pedem": "ˈpɛdẽj̃",
+    "peça": "ˈpɛsɐ", "peças": "ˈpɛsɐs", "peçam": "ˈpɛsɐ̃w̃",
+    "despeço": "desˈpɛsu", "despedes": "desˈpɛd͡ʒis", "despede": "desˈpɛd͡ʒi",
+    "despedem": "desˈpɛdẽj̃", "despeça": "desˈpɛsɐ", "despeças": "desˈpɛsɐs",
+    "despeçam": "desˈpɛsɐ̃w̃",
+    "impeço": "ĩˈpɛsu", "impedes": "ĩˈpɛd͡ʒis", "impede": "ĩˈpɛd͡ʒi",
+    "impedem": "ĩˈpɛdẽj̃", "impeça": "ĩˈpɛsɐ", "impeças": "ĩˈpɛsɐs",
+    "impeçam": "ĩˈpɛsɐ̃w̃",
 }
-#: peça and peças have a row of open_vowels.tsv, the noun with the same vowel.
-P434_HELD = {"peça", "peças"}
-
-
 def test_the_28_forms_of_p434_read_open_with_the_packaged_lexicon():
     assert len(P434_FORMS) == 28
-    assert {w: read(w) for w in P434_FORMS} == {w: ipa for w, (ipa, _) in P434_FORMS.items()}
+    assert {w: read(w) for w in P434_FORMS} == P434_FORMS
 
 
-@pytest.mark.parametrize("word", P434_FORMS)
-def test_the_rules_alone_read_a_form_of_p434_close(word):
-    assert RULES.transcribe(word) == P434_FORMS[word][0].replace("ɛ", "e")
-
-
-def test_the_14_new_rows_of_p434_are_in_the_input_and_the_old_ones_are_not_new():
-    new = {w for w, (_, had) in P434_FORMS.items() if not had}
-    assert len(new) == 14
-    assert {w for w in P434_FORMS if FORMS_OF(w)} == set(P434_FORMS) - P434_HELD
-    assert all("Cunha & Cintra p. 434;" in FORMS_OF(w)[0] for w in new)
+def test_the_rules_alone_read_the_forms_of_p434_open_so_they_have_no_row():
+    assert {w: RULES.transcribe(w) for w in P434_FORMS} == P434_FORMS
+    assert [w for w in P434_FORMS if FORMS_OF(w)] == []
 
 
 #: The forms of the four verbs that p. 452 conjugates by medir and pedir: the rules reading with only

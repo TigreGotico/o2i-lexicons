@@ -98,9 +98,6 @@ HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "
 HOMOGRAPH_VERBS = ("voorkomen", "overkomen", "ondergaan", "doorlopen")
 SEPARABLE = re.compile("(aan|door|mis|om|onder|over|voor|weer)")
 
-#: Words that the screens of a single reading do not apply to.
-REVIEWED = frozenset({"congregatie", "mysterieus"})
-
 #: Spellings and sounds of a loan, where one INT reading is not enough: an
 #: English word there has an unreliable reading.
 LOAN_SPELLING = re.compile("[qxyéèêàçñ]|w[^aeiouyr]|c(?![h])|ch(?=[aou]$)|oo$|ee(?=[^a-z]|$)|sh|ck|ph|th")
@@ -302,7 +299,7 @@ def build(args: argparse.Namespace, command: str) -> dict:
                 continue
             confirmation[word] = "second_source"
         else:
-            reason = None if word in REVIEWED else single_reading_screen(word, plain, rules)
+            reason = single_reading_screen(word, plain, rules)
             if reason:
                 exclude(word, reason)
                 continue

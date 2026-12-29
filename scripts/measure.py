@@ -65,12 +65,18 @@ def score(bench, pairs, tag: str, lexicon: dict[str, str]) -> tuple[int, float]:
     return len(pers), sum(pers) / len(pers) if pers else 1.0
 
 
+#: The other board datasets that hold the readings of a dictionary source: the
+#: en-GB files keep WikiPron rows beside Britfone, and ipa-dict en_US is made
+#: from CMUdict.
+DERIVED_GOLDS = {"britfone": ("wikipron",), "cmudict": ("ipadict",)}
+
+
 def supplying_datasets(source: str) -> set[str]:
     """The board datasets that the build of *source* read: the source itself,
     the board dataset it is read from, its second sources, and each of those
     with its corrections."""
     board = SOURCES[source][2] if source in SOURCES else source
-    read = {board, *SECOND_SOURCES.get(source, ())}
+    read = {board, *SECOND_SOURCES.get(source, ()), *DERIVED_GOLDS.get(source, ())}
     return {source, *read, *(f"{d}_corrected" for d in read)}
 
 
