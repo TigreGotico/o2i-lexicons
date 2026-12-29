@@ -2687,7 +2687,6 @@
   "collega's": "form of collega: INT pronunciation data (ipa-dict nl.txt)",
   "college": "Gussenhoven 1992 (JIPA 22), p. 46: [ʒ] (jury) is a marginal sound; Taalunie 2016, Technische Handleiding §3.4: a loan keeps the spelling of the source language",
   "collegegeld": "Gussenhoven 1992 (JIPA 22), p. 46: [ʒ] (jury) is a marginal sound; Taalunie 2016, Technische Handleiding §3.4: a loan keeps the spelling of the source language",
-  "colleges": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "collegezaal": "INT pronunciation data (ipa-dict nl.txt): collegezaal",
   "collegiaal": "INT pronunciation data (ipa-dict nl.txt): collegiaal",
   "collegialiteit": "INT pronunciation data (ipa-dict nl.txt): collegialiteit",
@@ -19805,7 +19804,6 @@
   "collega's": "word_row",
   "college": "second_source",
   "collegegeld": "second_source",
-  "colleges": "word_row",
   "collegezaal": "word_row",
   "collegiaal": "word_row",
   "collegialiteit": "word_row",
@@ -36936,7 +36934,6 @@
   "collega's": "irregular",
   "college": "loanword",
   "collegegeld": "loanword",
-  "colleges": "lexical_stress",
   "collegezaal": "lexical_stress",
   "collegiaal": "irregular",
   "collegialiteit": "loanword",
@@ -51389,7 +51386,7 @@
   }
  },
  "word_rows": {
-  "count": 16921,
+  "count": 16920,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "aalbes",
@@ -54000,7 +53997,6 @@
    "collector",
    "collega",
    "collega's",
-   "colleges",
    "collegezaal",
    "collegiaal",
    "collegialiteit",
