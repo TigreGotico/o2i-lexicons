@@ -3136,7 +3136,6 @@
   "ceratoscópio": "Infopédia: ceratoscópio",
   "ceratotomia": "Infopédia: ceratotomia",
   "ceraunoscopia": "Infopédia: ceraunoscopia",
-  "cerca-lourenço": "Infopédia: cerca-lourenço",
   "cerceta": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "cercetas": "regular plural of cerceta: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/cerceta)",
   "cerda": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
@@ -22477,7 +22476,6 @@
   "ceratoscópio": "irregular",
   "ceratotomia": "irregular",
   "ceraunoscopia": "irregular",
-  "cerca-lourenço": "irregular",
   "cerceta": "irregular",
   "cercetas": "irregular",
   "cerda": "irregular",
@@ -31007,7 +31005,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 8530,
+  "count": 8529,
   "input": "sources/pt-PT/word_rows.tsv",
   "words": [
    "a-historicamente",
@@ -33352,7 +33350,6 @@
    "ceratoscópio",
    "ceratotomia",
    "ceraunoscopia",
-   "cerca-lourenço",
    "cerebropata",
    "cerebropatia",
    "cerezinho",

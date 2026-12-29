@@ -4,7 +4,8 @@
     python scripts/prune_check.py --write    # remove stale patches in place
 
 Each entry is transcribed by an engine with an empty lexicon, so the check sees
-the rules alone, and compared with the entry's IPA under the board's broad,
+the rules alone, once without and once with the packaged fragments. An entry is
+stale only when both readings are right. Each is compared with the entry's IPA under the board's broad,
 stress-free normalisation. In a file whose sidecar gives ``"stress": "source"``,
 the entry's stress is part of its reading, so the rules must also stress the
 same vowel; an entry of such a file with no stress mark is compared by its
@@ -56,7 +57,7 @@ NOTATION = {"en-US": (("ɝ", "ɚ"), ("əɹ", "ɚ"))}
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 
 from orthography2ipa import G2P, Pipeline, get as get_spec  # noqa: E402
-from orthography2ipa.lexicon import packaged_lexicon, parse_lexicon_text  # noqa: E402
+from orthography2ipa.lexicon import packaged_fragments, packaged_lexicon, parse_lexicon_text  # noqa: E402
 from orthography2ipa.version import VERSION_STR  # noqa: E402
 
 import lexicon_build as lb  # noqa: E402
@@ -79,26 +80,36 @@ def normaliser(code: str, bench):
     return norm
 
 
+def rules_engines(code: str) -> list[G2P]:
+    """The engines of *code* with no lexicon: without fragments, and with those of the package."""
+    pipelines = [Pipeline(lexicon={})]
+    try:
+        pipelines.append(Pipeline(lexicon={}, fragments=packaged_fragments(code)))
+    except LookupError:
+        pass
+    return [G2P(code, expose_ambiguous_endings=False, pipeline=pipeline) for pipeline in pipelines]
+
+
 def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> list[str]:
-    """The words of *entries* that the rules alone now transcribe right.
+    """The words of *entries* that the rules alone now transcribe right, with the fragments and without them.
 
     *stress* is the ``stress`` field of the file's sidecar.
     """
-    engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+    engines = rules_engines(code)
     norm = normaliser(code, bench)
-    stale = []
-    for word, ipa in entries.items():
+
+    def right(engine: G2P, word: str, ipa: str) -> bool:
         try:
             rules = engine.transcribe_word(word)
         except Exception:
-            continue
+            return False
         hyp = norm(rules)
         if not hyp or hyp != norm(ipa):
-            continue
+            return False
         # An entry with no stress mark leaves the stress to the rules.
-        if stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False)):
-            stale.append(word)
-    return sorted(stale)
+        return stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False))
+
+    return sorted(word for word, ipa in entries.items() if all(right(engine, word, ipa) for engine in engines))
 
 
 def inherited_words(code: str) -> set[str]:

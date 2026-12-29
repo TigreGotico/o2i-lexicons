@@ -159,7 +159,6 @@
   "preserverebbero": "ending of preserverebbero: DìPIn (Canepari 2026), p. 109: -erebbero",
   "proposto": "DìPIn (Canepari 2026), p. 777: proposto",
   "quattordici": "DìPIn (Canepari 2026), p. 787: quattordici",
-  "rasiere": "form of rasiera: DìPIn (Canepari 2026), p. 796: rasiera",
   "rateizzerebbe": "ending of rateizzerebbe: DìPIn (Canepari 2026), p. 109: -erebbe",
   "rateizzerebbero": "ending of rateizzerebbero: DìPIn (Canepari 2026), p. 109: -erebbero",
   "redini": "DìPIn (Canepari 2026), p. 799: redini",
@@ -1098,7 +1097,6 @@
   "rappresentami": "irregular",
   "rappresentano": "irregular",
   "rappresento": "irregular",
-  "rasiere": "irregular",
   "rateizzerebbe": "irregular",
   "rateizzerebbero": "irregular",
   "redini": "irregular",
@@ -1426,7 +1424,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3245,
+  "count": 3244,
   "input": "sources/it-IT-x-roma/word_rows.tsv",
   "words": [
    "abasia",
@@ -3738,7 +3736,6 @@
    "rasentino",
    "rasento",
    "rasierano",
-   "rasiere",
    "rasierino",
    "rasile",
    "rasino",

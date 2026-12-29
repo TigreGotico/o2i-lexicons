@@ -1094,7 +1094,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3275,
+  "count": 3273,
   "input": "sources/en-GB-x-scotland/word_rows.tsv",
   "words": [
    "aargh",
@@ -1534,7 +1534,6 @@
    "burque",
    "burqueño",
    "burstein",
-   "butterball",
    "butterflies",
    "butterfly",
    "buzzword",
@@ -2283,7 +2282,6 @@
    "figures",
    "filmmaker",
    "firearms",
-   "fireball",
    "fireflies",
    "firefly",
    "firefox",

@@ -315,3 +315,9 @@ def test_a_pruned_verb_form_stays_in_the_input_of_the_other_lect(packaged, monke
     assert prune_check.main(["--cache", str(root), "--write"]) == 0
     assert verb_forms.read_text(encoding="utf-8") == "word\tipa\tsource\tverbs\n"
     assert other.read_text(encoding="utf-8") == before
+
+
+def test_an_entry_that_only_the_fragments_make_wrong_stays():
+    # ⟨haspel⟩ is not a compound of ⟨spel⟩ "game", which the Dutch fragments list with a full vowel.
+    entries = {"haspel": "ˈɦɑspəl", "tafel": "ˈtaːfəl"}
+    assert prune_check.stale_entries("nl-NL", entries, BENCH, "source") == ["tafel"]

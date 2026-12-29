@@ -50,7 +50,6 @@
   "membro": "DìPIn (Canepari 2026), p. 648: membro",
   "menomo": "DìPIn (Canepari 2026), p. 650: menomo",
   "nerognolo": "DìPIn (Canepari 2026), p. 687: nerognolo",
-  "rasiere": "form of rasiera: DìPIn (Canepari 2026), p. 796: rasiera",
   "ricovero": "DìPIn (Canepari 2026), p. 806: ricovero",
   "scommetterci": "form of scommettere: DìPIn (Canepari 2026), p. 845: scommettere",
   "seppero": "DìPIn (Canepari 2026), p. 854: seppero",
@@ -794,7 +793,6 @@
   "rappresentami": "irregular",
   "rappresentano": "irregular",
   "rappresento": "irregular",
-  "rasiere": "irregular",
   "reseda": "irregular",
   "reseni": "irregular",
   "resort": "irregular",
@@ -1022,7 +1020,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3054,
+  "count": 3053,
   "input": "sources/it-IT-x-toscana/word_rows.tsv",
   "words": [
    "abasia",
@@ -3235,7 +3233,6 @@
    "rasentino",
    "rasento",
    "rasierano",
-   "rasiere",
    "rasierino",
    "rasile",
    "rasino",

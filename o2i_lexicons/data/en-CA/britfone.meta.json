@@ -1169,7 +1169,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3330,
+  "count": 3328,
   "input": "sources/en-CA/word_rows.tsv",
   "words": [
    "aargh",
@@ -1616,7 +1616,6 @@
    "burque",
    "burqueño",
    "burstein",
-   "butterball",
    "butterflies",
    "butterfly",
    "buzzword",
@@ -2374,7 +2373,6 @@
    "figures",
    "filmmaker",
    "firearms",
-   "fireball",
    "fireflies",
    "firefly",
    "firefox",

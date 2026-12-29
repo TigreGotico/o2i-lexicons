@@ -23,7 +23,6 @@
   "homana": "the pt-PT entry, without the change that the rules of pt-PT-x-terceira make",
   "jackpot": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "jackpots": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "jor-el": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "mobile": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "moços": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "namoros": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -38,8 +37,7 @@
  "licence": "CC-BY-SA-4.0",
  "o2i_version": "11.12.0a2",
  "reason_basis": {
-  "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
-  "lexical_stress": "The spelling does not show the stressed syllable of the word; the source of the row gives it."
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
  "reasons": {
   "*": "irregular",
@@ -64,7 +62,6 @@
   "homana": "irregular",
   "jackpot": "irregular",
   "jackpots": "irregular",
-  "jor-el": "lexical_stress",
   "mobile": "irregular",
   "moços": "irregular",
   "namoros": "irregular",
@@ -79,7 +76,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 30,
+  "count": 29,
   "input": "sources/pt-PT-x-terceira/word_rows.tsv",
   "words": [
    "acordos",
@@ -103,7 +100,6 @@
    "homana",
    "jackpot",
    "jackpots",
-   "jor-el",
    "mobile",
    "moços",
    "namoros",
