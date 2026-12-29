@@ -3043,7 +3043,7 @@ convex	kɔnˈvɛks	lexical_stress	INT pronunciation data (ipa-dict nl.txt): conv
 convocatiebiljet	kɔnvouˈkaːtsibɪljɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): convocatiebiljet
 convocatiebriefje	kɔnvouˈkaːtsibrifjə	irregular	INT pronunciation data (ipa-dict nl.txt): convocatiebriefje
 cookie	ˈkuki	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
-cookiebeleid	ˈkukibəlɛit	loanword	form of cookie: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
+cookiebeleid	ˈkukibəlɛit	loanword	compound of cookie + beleid: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
 cookies	ˈkukis	loanword	form of cookie: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
 cooperatie	kououpəˈraːtsi	loanword	INT pronunciation data (ipa-dict nl.txt): cooperatie
 cooperatiewijn	kouʋoupəˈraːtsiʋɛin	irregular	INT pronunciation data (ipa-dict nl.txt): cooperatiewijn
@@ -3351,7 +3351,7 @@ dauphin	douˈfɛː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): daup
 dauwnetel	ˈdɑuneitəl	irregular	INT pronunciation data (ipa-dict nl.txt): dauwnetel
 davidster	ˈdaːvɪtstɛɹ	irregular	INT pronunciation data (ipa-dict nl.txt): davidster
 deadline	ˈdɛdlɑjn	irregular	INT pronunciation data (ipa-dict nl.txt): deadline
-deadlines	ˈdɛdlɑins	loanword	nl.wiktionary: deadlines
+deadlines	ˈdɛdlɑjns	irregular	form of deadline: INT pronunciation data (ipa-dict nl.txt): deadline
 deal	ˈdil	irregular	INT pronunciation data (ipa-dict nl.txt): deal
 dealen	ˈdilən	irregular	INT pronunciation data (ipa-dict nl.txt): dealen
 dealer	ˈdiləɹ	irregular	INT pronunciation data (ipa-dict nl.txt): dealer
@@ -3609,7 +3609,6 @@ dierenbescherming	ˈdiːrənbəsχɛɹmɪŋ	irregular	INT pronunciation data (ip
 dierenepos	ˈdiːrəneipɔs	irregular	INT pronunciation data (ipa-dict nl.txt): dierenepos
 dierenkerkhof	ˈdiːrəŋkɛɹkɦɔf	irregular	INT pronunciation data (ipa-dict nl.txt): dierenkerkhof
 dierenkliniek	ˈdiːrəŋklinik	lexical_stress	INT pronunciation data (ipa-dict nl.txt): dierenkliniek
-dierenspeciaalzaak	ˈdiːrənspeisiaːlzaːk	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
 dierevel	ˈdiːrəvɛl	irregular	INT pronunciation data (ipa-dict nl.txt): dierevel
 dierkundeles	ˈdiːɹkʏndəlɛs	irregular	INT pronunciation data (ipa-dict nl.txt): dierkundeles
 dievegge	diˈvɛχə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): dievegge
@@ -5212,6 +5211,7 @@ gegeneerd	χəʒəˈneᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt):
 geglazuurd	χəχlaːˈzyːɹt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): geglazuurd
 gegniffel	χəˈχnɪfəl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegniffel
 gegoogeld	χəˈɡuɡəlt	loanword	en.wiktionary, Dutch: gegoogeld
+gegoogelde	χəˈɡuɡəldə	loanword	form of gegoogeld: en.wiktionary, Dutch: gegoogeld
 gegooi	χəˈχoːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegooi
 gegraai	χəˈχraːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegraai
 gegrilld	χəˈɡrɪlt	irregular	INT pronunciation data (ipa-dict nl.txt): gegrilld
@@ -5563,7 +5563,9 @@ goochelarij	χouχəlaːˈrɛi	lexical_stress	INT pronunciation data (ipa-dict n
 goocheltruc	ˈχouχəltryk	irregular	INT pronunciation data (ipa-dict nl.txt): goocheltruc
 goocheltrucjes	ˈχouχəltrykjəs	irregular	form of goocheltruc: INT pronunciation data (ipa-dict nl.txt)
 goocheltrucs	ˈχouχəltryks	irregular	form of goocheltruc: INT pronunciation data (ipa-dict nl.txt)
-googelde	ˈɡuɡəldə	loanword	form of googelt: en.wiktionary, Dutch: googelt
+googel	ˈɡuɡəl	loanword	form of googelen: nl.wiktionary: googelen
+googelde	ˈɡuɡəldə	loanword	form of googelen: nl.wiktionary: googelen
+googelden	ˈɡuɡəldən	loanword	form of googelen: nl.wiktionary: googelen
 googelen	ˈɡuɡələn	loanword	nl.wiktionary: googelen
 googelt	ˈɡuɡəlt	loanword	en.wiktionary, Dutch: googelt
 gooimeer	χoːiˈmeᵊɹ	lexical_stress	compound of gooi + meer: INT pronunciation data (ipa-dict nl.txt)
@@ -11973,7 +11975,6 @@ postelein	pɔstəˈlɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 postiche	pɔsˈtiʃ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postiche
 posticheur	pɔstiˈʃøᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): posticheur
 postiljon	pɔstilˈjɔn	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postiljon
-postindustrieel	ˈpɔstɪndʏstriəl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postindustrieel
 postkandidaats	ˈpɔstkɑndidaːts	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postkandidaats
 postscriptum	pɔstsˈkrɪptʏm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postscriptum
 postulant	pɔstyˈlɑnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): postulant
@@ -11995,7 +11996,7 @@ potas	ˈpɔtɑs	irregular	INT pronunciation data (ipa-dict nl.txt): potas
 potentaat	poutɛnˈtaːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): potentaat
 potentiaaleenheid	poutɛnˈʃaːleinɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt): potentiaaleenheid
 potentiaalsprong	poutɛnˈʃaːlsprɔŋ	irregular	INT pronunciation data (ipa-dict nl.txt): potentiaalsprong
-potentialis	ˈpoutɛntiaːlɪs	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
+potentialis	poutɛnˈʃaːlɪs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): potentialis
 potentieprobleem	pouˈtɛnsiproubleim	irregular	INT pronunciation data (ipa-dict nl.txt): potentieprobleem
 potentiestoornis	pouˈtɛnsistoᵊɹnɪs	irregular	INT pronunciation data (ipa-dict nl.txt): potentiestoornis
 potentiometer	ˈpoutɛnʃoumeitəɹ	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
@@ -15541,7 +15542,7 @@ ultrasoon	ʏltraːˈsoun	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 umlaut	ˈumlɑut	irregular	INT pronunciation data (ipa-dict nl.txt): umlaut
 umpire	ˈʏmpɑjəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): umpire
 unciaal	ʏnsiˈaːl	irregular	INT pronunciation data (ipa-dict nl.txt): unciaal
-unciaalletter	ʏnsiˈaːlɛtəɹ	irregular	form of unciaal: INT pronunciation data (ipa-dict nl.txt): unciaal
+unciaalletter	ʏnsiˈaːlɛtəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): unciaalletter
 undercoveragent	ˈʏndəɹkouvəraːχɛnt	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): undercoveragent
 undercoveragenten	ˈʏndəɹkouvəraːχəntən	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): undercoveragenten
 underdog	ˈʏndəɹdɔk	irregular	INT pronunciation data (ipa-dict nl.txt): underdog

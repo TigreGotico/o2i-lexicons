@@ -116,7 +116,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2540,
+  "count": 2539,
   "input": "sources/nl-BE-x-antwerp/word_rows.tsv",
   "words": [
    "aandrentelen",
@@ -659,7 +659,6 @@
    "dienstmededeling",
    "dienstpersoneel",
    "dierenepos",
-   "dierenspeciaalzaak",
    "dierevel",
    "dievenbende",
    "differentiatiemogelijkheid",
