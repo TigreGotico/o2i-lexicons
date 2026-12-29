@@ -49,9 +49,9 @@ INPUT_ROWS = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 VERB_FORM_ROWS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
 
 #: code -> spellings of one sound that the comparison folds, applied in order.
-#: The en-US spec writes the r-coloured schwa [ɚ]; its rules also write an
-#: unstressed [ɝ] or [əɹ] for it. The stress mark tells [ɝ] from [ɚ].
-NOTATION = {"en-US": (("ɝ", "ɚ"), ("əɹ", "ɚ"))}
+#: The en-US spec writes the r-coloured schwa [ɚ]; its rules also write [əɹ] for it.
+#: [ɝ] is another sound: CMUdict has ER1 or ER2 for it, and ER0 for [ɚ].
+NOTATION = {"en-US": (("əɹ", "ɚ"),)}
 # The checkout goes on the path before any import of o2i_lexicons, which
 # lexicon_build makes, so an installed copy cannot take its place.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]

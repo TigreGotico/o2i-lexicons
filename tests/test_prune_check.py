@@ -321,3 +321,8 @@ def test_an_entry_that_only_the_fragments_make_wrong_stays():
     # ⟨haspel⟩ is not a compound of ⟨spel⟩ "game", which the Dutch fragments list with a full vowel.
     entries = {"haspel": "ˈɦɑspəl", "tafel": "ˈtaːfəl"}
     assert prune_check.stale_entries("nl-NL", entries, BENCH, "source") == ["tafel"]
+
+
+def test_the_full_and_the_weak_r_coloured_vowel_are_two_sounds():
+    # CMUdict: password P AE1 S W ER2 D, with secondary stress; the rules read [ɚ], the vowel of ER0.
+    assert prune_check.stale_entries("en-US", {"password": "ˈpæswɝd"}, BENCH, "source") == []
