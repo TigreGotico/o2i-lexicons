@@ -30,10 +30,19 @@
 "millén",
 "millés",
 "millim",
+"milligr",
+"millil",
+"millib",
+"milliv",
+"milliamp",
+"millis",
+"millef",
+"millep",
 "tranquill"
 ],
 "word_contains_grapheme_not": [
 "chevill",
+"fourmill",
 "quevill"
 ],
 "source_id": "martinon1913",
@@ -104,7 +113,7 @@
 "sculpt"
 ],
 "word_contains_grapheme_not": [
-"exempti",
+"exemption",
 "imprompt",
 "prompteu"
 ],

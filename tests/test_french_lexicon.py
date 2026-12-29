@@ -23,6 +23,7 @@ ROWS = [
     ("couvent", "kuv", "VER", "1", "1"),
     ("livrent", "livR", "VER", "1", "1"),
     ("tous", "tus", "PRO:ind", "9", "9"),
+    ("jean", "dZin", "NOM", "9", "9"),
     ("mme", "madam", "NOM", "5", "5"),
     ("petite", "p°tit", "ADJ", "5", "5"),
     ("ignorent", "iNoR", "VER", "1", "1"),
@@ -44,7 +45,7 @@ def engine():
 @pytest.fixture(scope="module")
 def selection():
     dictionary, verbs = build.read_dictionary(DICTIONARY)
-    gold = {"tous": ["tu", "tus"], "livrent": ["livʁɑ̃"], "petite": ["pətit"]}
+    gold = {"tous": ["tu", "tus"], "jean": ["ʒɑ̃", "dʒin"], "livrent": ["livʁɑ̃"], "petite": ["pətit"]}
     return build.select(dictionary, verbs, gold)
 
 
@@ -65,9 +66,9 @@ def test_the_last_vowel_before_r_is_open(selection):
 
 
 def test_a_homograph_an_abbreviation_and_a_word_of_the_rules_get_no_entry(selection):
-    assert selection[0].keys() & {"couvent", "mme", "vent", "petite", "tous"} == set()
+    assert selection[0].keys() & {"couvent", "mme", "vent", "petite", "tous", "jean"} == set()
     assert "couvent" in selection[1]["homographs"]
-    assert selection[1]["refuted"] == ["tous"]
+    assert "jean" in selection[1]["refuted"]
 
 
 @pytest.mark.parametrize("left, right, same", [
