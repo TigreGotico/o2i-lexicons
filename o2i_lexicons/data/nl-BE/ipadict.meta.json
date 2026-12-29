@@ -47,7 +47,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5201,
+  "count": 5200,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -3353,7 +3353,6 @@
    "participatieonderwijs",
    "participatieproces",
    "participatiestelsel",
-   "partieel",
    "partij-insigne",
    "partijchef",
    "partijpers",
