@@ -159,6 +159,18 @@ A row passes when a dictionary entry of the word agrees with it. When no diction
 
 In Dutch, a vowel without stress is free. WikiPron marks no stress, so a row that cites it has a source for its sounds only. When a dictionary with stress marks stresses another syllable, the citation says so.
 
+## Compare the regional varieties
+
+A regional variety has its own word rows, and it can take the lexicon of the national variety. So a change of a rule or of a national row can move a reading of a region that nobody looked at. `scripts/region_readings.py` reads every lexicon word in every variety, before and after a change:
+
+```bash
+python scripts/region_readings.py read before   # with the published orthography2ipa and o2i_lexicons
+python scripts/region_readings.py read after    # with the changed ones
+python scripts/region_readings.py compare before after > moved.tsv
+```
+
+`compare` lists each word that moved and has no row of its own in the variety. A line with `rules` is a word that had an entry and that the spelling rules read after the change. Give it a row. A line with `inherited` takes the national entry. Give it a row when that entry hides a sound of the variety.
+
 Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. The citation "no dictionary supports this; changed from the reading of orthography2ipa 11.12" marks a corrected reading. "No dictionary supports this" is about the reading: a dictionary can have the word with another reading. Replace such a row when a dictionary gives the reading of the accent.
 
 The script exits 1 when a row has no support and does not say so. With `--drop` it writes the citation that supports each row, and removes the rows that fail. Run it after each change of these files.

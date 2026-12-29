@@ -19,7 +19,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 120,
+  "count": 123,
   "input": "sources/pt-UY/word_rows.tsv",
   "words": [
    "abobrinha",
@@ -28,6 +28,8 @@
    "analfabetas",
    "analfabeto",
    "analfabetos",
+   "austera",
+   "austeras",
    "austero",
    "austeros",
    "basquetebol",
@@ -78,6 +80,7 @@
    "incompletos",
    "incorreta",
    "incorretamente",
+   "incorretas",
    "incorreto",
    "incorretos",
    "indireta",

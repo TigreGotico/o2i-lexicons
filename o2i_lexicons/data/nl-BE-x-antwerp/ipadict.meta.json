@@ -115,7 +115,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2537,
+  "count": 2539,
   "input": "sources/nl-BE-x-antwerp/word_rows.tsv",
   "words": [
    "aandrentelen",
@@ -763,6 +763,7 @@
    "energiecentrum",
    "energieconsumptie",
    "energiecrisis",
+   "energiegebruik",
    "energiek",
    "energieke",
    "energieleverancier",
@@ -1738,6 +1739,7 @@
    "prestatiebeloning",
    "prestatiecurve",
    "prestatiedrang",
+   "prestatiedruk",
    "prestatiedwang",
    "prestatieloon",
    "prestatieloop",

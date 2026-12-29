@@ -47,6 +47,7 @@
   "hemorroidas": "irregular",
   "incorreta": "irregular",
   "incorretamente": "irregular",
+  "incorretas": "irregular",
   "incorreto": "irregular",
   "incorretos": "irregular",
   "inglaterra": "irregular",
@@ -140,7 +141,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 955,
+  "count": 956,
   "input": "sources/pt-BR-x-sp/word_rows.tsv",
   "words": [
    "abarrota",
@@ -437,6 +438,7 @@
    "incorres",
    "incorreta",
    "incorretamente",
+   "incorretas",
    "incorreto",
    "incorretos",
    "inglaterra",

@@ -348,7 +348,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 723,
+  "count": 726,
   "input": "sources/nl-NL-x-groninge/word_rows.tsv",
   "words": [
    "omzwermen",
@@ -468,6 +468,7 @@
    "vapeur",
    "varenbed",
    "variatiebreedte",
+   "variatiecoefficient",
    "variatiemogelijkheid",
    "varieren",
    "variola",
@@ -763,6 +764,8 @@
    "vijfendertig",
    "vijfendertigste",
    "vijfenzestig",
+   "vijfenzestigplus",
+   "vijfenzestigplusser",
    "vijfjarenplan",
    "villapark",
    "villawijk",

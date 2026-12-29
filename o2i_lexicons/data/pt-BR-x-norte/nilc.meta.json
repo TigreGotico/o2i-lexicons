@@ -19,7 +19,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1470,
+  "count": 1473,
   "input": "sources/pt-BR-x-norte/word_rows.tsv",
   "words": [
    "aberta",
@@ -104,6 +104,8 @@
    "atravessa",
    "atroz",
    "aurora",
+   "austera",
+   "austeras",
    "austero",
    "austeros",
    "azul-celeste",
@@ -736,6 +738,7 @@
    "incompletos",
    "incorreta",
    "incorretamente",
+   "incorretas",
    "incorreto",
    "incorretos",
    "indireta",

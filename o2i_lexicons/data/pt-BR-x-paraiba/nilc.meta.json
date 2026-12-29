@@ -49,6 +49,8 @@
   "arquiteto": "irregular",
   "arquitetos": "irregular",
   "atmosfera": "irregular",
+  "austera": "irregular",
+  "austeras": "irregular",
   "austero": "irregular",
   "austeros": "irregular",
   "azul-celeste": "irregular",
@@ -643,7 +645,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2535,
+  "count": 2537,
   "input": "sources/pt-BR-x-paraiba/word_rows.tsv",
   "words": [
    "abarrote",
@@ -889,6 +891,8 @@
    "ativestes",
    "atmosfera",
    "atmosferas",
+   "austera",
+   "austeras",
    "austero",
    "austeros",
    "azede",

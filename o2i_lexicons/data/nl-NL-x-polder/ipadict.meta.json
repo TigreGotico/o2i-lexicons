@@ -1158,7 +1158,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2427,
+  "count": 2428,
   "input": "sources/nl-NL-x-polder/word_rows.tsv",
   "words": [
    "aandachttrekkerij",
@@ -2210,6 +2210,7 @@
    "kruidkers",
    "kruinschering",
    "kruipbrem",
+   "kruirad",
    "kruiriem",
    "kruisbes",
    "kruisingsmethode",

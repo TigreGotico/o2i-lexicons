@@ -196,6 +196,7 @@
   "incertos": "irregular",
   "incorreta": "irregular",
   "incorretamente": "irregular",
+  "incorretas": "irregular",
   "incorreto": "irregular",
   "incorretos": "irregular",
   "inerte": "irregular",
@@ -440,7 +441,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2126,
+  "count": 2127,
   "input": "sources/pt-BR-x-fluminen/word_rows.tsv",
   "words": [
    "abarrota",
@@ -1430,6 +1431,7 @@
    "incorres",
    "incorreta",
    "incorretamente",
+   "incorretas",
    "incorreto",
    "incorretos",
    "indispuser",

@@ -39,7 +39,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 916,
+  "count": 918,
   "input": "sources/pt-MZ/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -275,6 +275,7 @@
    "capturaram",
    "capturei",
    "capturou",
+   "capturá",
    "capturá-lo",
    "capturámos",
    "capturável",
@@ -840,6 +841,7 @@
    "radiografias",
    "radiograma",
    "radiomaníaco",
+   "radiomensagem",
    "radiométrico",
    "radionovela",
    "radioscópio",

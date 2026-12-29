@@ -33,7 +33,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 920,
+  "count": 921,
   "input": "sources/pt-GW/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -271,6 +271,7 @@
    "capturaram",
    "capturei",
    "capturou",
+   "capturá",
    "capturá-lo",
    "capturámos",
    "capturável",

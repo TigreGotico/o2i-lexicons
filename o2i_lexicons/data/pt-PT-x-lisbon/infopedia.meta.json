@@ -101,7 +101,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 335,
+  "count": 337,
   "input": "sources/pt-PT-x-lisbon/word_rows.tsv",
   "words": [
    "abelha-carpinteira-violeta",
@@ -388,6 +388,8 @@
    "ostreiforme",
    "ostreira",
    "ostreiro",
+   "pager",
+   "pagers",
    "peixe-espada-preto",
    "peixe-verde",
    "peixe-zorro",
