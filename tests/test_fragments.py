@@ -78,6 +78,54 @@ def test_a_compound_that_no_lexicon_lists_keeps_the_sounds_of_its_parts(engine, 
     assert sound in engine(code).transcribe_word(word)
 
 
+# The stress of the first part in INT: machine mɑ.ˈʃiː.nə, communicatie -ˈkaː.tsiː, garage xaː.ˈraː.ʒə, college
+# kɔ.ˈleː.ʒə, manege maː.ˈneː.ʒə. A derivation has its own: ANS §1.6.4.2 gives -eren the stress (kanonneren INT
+# kaː.nɔ.ˈneː.rə), and an inflected form has the stress of its base: INT interesseren, effectief, diplomatiek.
+@pytest.mark.parametrize("word, reading", [
+    ("machinebouw", "mɑˈʃinəbɑu"),
+    ("communicatieplan", "kɔmyniˈkaːtsiplɑn"),
+    ("garagebouw", "χaːˈraːʒəbɑu"),
+    ("collegebanken", "kɔˈleiʒəbɑŋkən"),
+    ("collegejaren", "kɔˈleiʒəjaːrən"),
+    ("collegegelden", "kɔˈleiʒəχɛldən"),
+    ("manegegebouw", "maːˈneiʒəχəbɑu"),
+    ("kanonneren", "kaːnɔˈneᵊrən"),
+    ("interesseert", "ɪntərɛˈseᵊɹt"),
+    ("accepteer", "ɑksɛpˈteᵊɹ"),
+    ("controleerde", "kɔntrouˈleᵊɹdə"),
+    ("effectieve", "ɛfɛkˈtivə"),
+    ("diplomatieke", "diploumaːˈtikə"),
+    ("secundaire", "seikʏnˈdɛːrə"),
+    ("natuurkundige", "naːtyːɹˈkʏndəχə"),
+    ("familieleden", "faːˈmilileidən"),
+    ("conventionele", "kɔnvɛnʃouˈneilə"),
+    ("gestandaardiseerd", "χəstɑndaːɹdiˈzeᵊɹt"),
+    ("assistent-manager", "ɑsistɛntˈmaːnaːχəɹ"),
+])
+def test_a_dutch_compound_has_the_stress_of_its_first_part(engine, word, reading):
+    assert engine("nl-NL").transcribe_word(word) == reading
+
+
+# INT: procureur-generaal /proː.kyː.ˈrøːr.ɣeː.nə.ˈraːl/, executeur-testamentair /…tɛs.taː.mɛn.ˈtɛːr/, Romeins-katholiek /…kɑ.toː.ˈliːk/.
+@pytest.mark.parametrize("code, word, ending", [
+    ("nl-NL", "procureur-generaal", "χeinəˈraːl"),
+    ("nl-NL", "procureurs-generaal", "χeinəˈraːl"),
+    ("nl-NL", "secretarissen-generaal", "χeinəˈraːl"),
+    ("nl-NL", "thesaurier-generaal", "χeinəˈraːl"),
+    ("nl-BE", "procureur-generaal", "ɣeːnəˈraːl"),
+    ("nl-NL", "executeur-testamentair", "taːmɛnˈtɛːɹ"),
+    ("nl-NL", "romeins-katholiek", "kaːtouˈlik"),
+])
+def test_a_title_keeps_the_stress_and_the_vowels_of_its_last_part(engine, code, word, ending):
+    reading = engine(code).transcribe_word(word)
+    assert reading.endswith(ending) and reading.count("ˈ") == 1
+
+
+def test_an_unlisted_compound_of_computer_has_its_vowel(engine):
+    """INT computer kɔm.ˈpjuː.tər."""
+    assert "ˈjutəɹtaːl" in engine("nl-NL").transcribe_word("computertaal")  # orthography2ipa#3494: the mark stands after the p
+
+
 # Britfone: haven't [hˈævənt]. CMUdict: amicable [AE1 M IH0], colander [K AA1 L], photometer [T AA1 M].
 @pytest.mark.parametrize("code, word, sound", [
     ("en-GB", "haven't", "ˈhæv"),

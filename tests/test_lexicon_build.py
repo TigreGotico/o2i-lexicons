@@ -520,6 +520,10 @@ def test_notation_is_no_stress_difference(left, right):
     assert lb.same_stress(right, left)
 
 
+def test_the_front_rounded_vowel_can_have_the_stress():
+    assert not lb.same_stress("ˈtʏɹkɛiə", "tʏɹˈkɛiə")   # Turkije
+
+
 @pytest.mark.parametrize("left, right", [
     ("saˈidɐ", "ˈsajdɐ"),            # saída
     ("paˈpa", "ˈpapa"),

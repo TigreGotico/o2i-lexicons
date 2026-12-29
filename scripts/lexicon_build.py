@@ -1432,7 +1432,7 @@ def full_form_first(readings: list[str]) -> list[str]:
 
 #: The vowel letters of the readings, each a syllable nucleus unless a
 #: non-syllabic mark follows it.
-VOWELS = frozenset("aɐeɛəɨioɔuʊɪæyøœɑɒʌɜɘɯɚɝ")
+VOWELS = frozenset("aɐeɛəɨioɔuʊɪæyʏøœɑɒʌɜɘɯɚɝ")
 GLIDES = frozenset("jwɥ")
 
 
