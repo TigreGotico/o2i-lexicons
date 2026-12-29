@@ -14,13 +14,13 @@
  "entries": {
   "allophony": 44,
   "composition": 1337,
-  "compound_first_parts": 25263,
+  "compound_first_parts": 25260,
   "compound_links": 6,
   "compound_parts": 1797,
-  "derivation_endings": 207,
+  "derivation_endings": 219,
   "neutral_endings": 809,
   "penult_stress_endings": 542,
   "second_stress_beginnings": 57,
-  "stress_words": 8141
+  "stress_words": 8157
  }
 }

@@ -7,6 +7,8 @@
   "chiffonniere": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "chimere": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "coalitieregering": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
+  "computer": "INT pronunciation data: computer kɔm.ˈpjuː.tər, with the sounds of nl-BE",
+  "computers": "INT pronunciation data: computer kɔm.ˈpjuː.tər, with the sounds of nl-BE",
   "concurrentiepositie": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "enquête": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "gospelachtig": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -32,17 +34,20 @@
  "licence": "CC-BY-SA-4.0",
  "o2i_version": "11.10.0a2",
  "reason_basis": {
-  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
+  "loanword": "The word keeps a foreign spelling; the source of the row gives the reading."
  },
  "reasons": {
-  "*": "irregular"
+  "*": "irregular",
+  "computer": "loanword",
+  "computers": "loanword"
  },
  "source": "ipadict",
  "source_url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5199,
+  "count": 5201,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -1028,8 +1033,10 @@
    "compositiefoto",
    "compositietechniek",
    "compositietekening",
+   "computer",
    "computerdeskundige",
    "computerresearch",
+   "computers",
    "concentratiekamp",
    "concentratiekampen",
    "concentratiekampgevangene",

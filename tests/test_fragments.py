@@ -98,6 +98,9 @@ def test_a_compound_that_no_lexicon_lists_keeps_the_sounds_of_its_parts(engine, 
     ("secundaire", "seikʏnˈdɛːrə"),
     ("natuurkundige", "naːtyːɹˈkʏndəχə"),
     ("familieleden", "faːˈmilileidən"),
+    ("conventionele", "kɔnvɛnʃouˈneilə"),
+    ("gestandaardiseerd", "χəstɑndaːɹdiˈzeᵊɹt"),
+    ("assistent-manager", "ɑsistɛntˈmaːnaːχəɹ"),
 ])
 def test_a_dutch_compound_has_the_stress_of_its_first_part(engine, word, reading):
     assert engine("nl-NL").transcribe_word(word) == reading
