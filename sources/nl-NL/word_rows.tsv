@@ -142,6 +142,7 @@ absurde	ɑpˈsʏɹdə	lexical_stress	form of absurd: INT pronunciation data (ipa
 abuis	aːˈbœys	lexical_stress	INT pronunciation data (ipa-dict nl.txt): abuis
 abusievelijk	aːbyˈzivələk	lexical_stress	INT pronunciation data (ipa-dict nl.txt): abusievelijk
 acacia	aːˈkaːsiaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): acacia
+acacialaan	aːˈkaːsiaːlaːn	irregular	INT pronunciation data (ipa-dict nl.txt): acacialaan
 academicus	aːkaːˈdeimikʏs	irregular	INT pronunciation data (ipa-dict nl.txt): academicus
 acanthus	aːˈkɑntʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): acanthus
 acceleratiepomp	ɑksələˈraːtsipɔmp	irregular	INT pronunciation data (ipa-dict nl.txt): acceleratiepomp
@@ -839,11 +840,14 @@ appelbeignet	ˈɑpəlbənjei	irregular	INT pronunciation data (ipa-dict nl.txt):
 appelbeignets	ˈɑpəlbənjeis	irregular	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): appelbeignets
 appellant	ɑpəˈlɑnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): appellant
 appelsien	ɑpəlˈsin	lexical_stress	INT pronunciation data (ipa-dict nl.txt): appelsien
+appen	ˈɛpən	loanword	nl.wiktionary: appen
 appendage	ɑpənˈdaːʒə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): appendage
 appendicitis	ɑpɛndiˈsitɪs	irregular	INT pronunciation data (ipa-dict nl.txt): appendicitis
 appendix	ɑˈpɛndɪks	irregular	INT pronunciation data (ipa-dict nl.txt): appendix
 appetijt	ɑpəˈtɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): appetijt
 appingedam	ɑpɪŋəˈdɑm	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): appingedam
+appje	ˈɛpjə	loanword	nl.wiktionary: appje
+appjes	ˈɛpjəs	loanword	form of appje: nl.wiktionary: appje
 applaudisseren	ɑplɑudiˈseᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): applaudisseren
 applaus	ɑˈplɑus	lexical_stress	INT pronunciation data (ipa-dict nl.txt): applaus
 applausje	ɑˈplɑuʃə	lexical_stress	form of applaus: INT pronunciation data (ipa-dict nl.txt)
@@ -854,6 +858,8 @@ appreciatie	ɑpreiˈʃaːtsi	lexical_stress	INT pronunciation data (ipa-dict nl.
 apprecieren	ɑpreiˈʃeᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): apprecieren
 approach	əˈproutʃ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): approach
 apps	ˈɛps	loanword	form of app: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: app
+appt	ˈɛpt	loanword	form of appen: nl.wiktionary: appen
+appte	ˈɛptə	loanword	form of appen: nl.wiktionary: appen
 apraxie	aːprɑkˈsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): apraxie
 april	ɑˈprɪl	irregular	INT pronunciation data (ipa-dict nl.txt): april
 apropos	aːprouˈpou	lexical_stress	INT pronunciation data (ipa-dict nl.txt): apropos
@@ -2315,11 +2321,14 @@ chassinet	ʃɑsiˈnɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): 
 chassis	ʃɑˈsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chassis
 chassisnummer	ʃɑˈsɪsnʏməɹ	lexical_stress	no dictionary supports this; the reading of orthography2ipa 11.12
 chat	ˈtʃɛt	loanword	en.wiktionary, Dutch: chat
+chatbot	ˈtʃɛdbɔt	loanword	nl.wiktionary: chatbot
+chatbots	ˈtʃɛdbɔts	loanword	form of chatbot: nl.wiktionary: chatbot
 chateau	ˈʃaːtou	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): chateau
 chateaubriand	ʃaːtoubriˈɑn	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chateaubriand
 chatroom	ˈtʃɛtrum	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): chatroom
 chatrooms	ˈtʃaːtroums	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
 chats	ˈtʃɛts	loanword	form of chat: en.wiktionary, Dutch: chat
+chatte	ˈtʃɛtə	loanword	form of chatten: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: chatten
 chatten	ˈtʃɛtən	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): chatten
 chaufferen	ʃouˈfeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chaufferen
 chauffeurs	ʃouˈføᵊɹs	irregular	form of chauffeur: INT pronunciation data (ipa-dict nl.txt)
@@ -3047,6 +3056,7 @@ convex	kɔnˈvɛks	lexical_stress	INT pronunciation data (ipa-dict nl.txt): conv
 convocatiebiljet	kɔnvouˈkaːtsibɪljɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): convocatiebiljet
 convocatiebriefje	kɔnvouˈkaːtsibrifjə	irregular	INT pronunciation data (ipa-dict nl.txt): convocatiebriefje
 cookie	ˈkuki	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
+cookiebeleid	ˈkukibəlɛit	loanword	form of cookie: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
 cookies	ˈkukis	loanword	form of cookie: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: cookie
 cooperatie	kououpəˈraːtsi	loanword	INT pronunciation data (ipa-dict nl.txt): cooperatie
 cooperatiewijn	kouʋoupəˈraːtsiʋɛin	irregular	INT pronunciation data (ipa-dict nl.txt): cooperatiewijn
@@ -3355,6 +3365,7 @@ dauphin	douˈfɛː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): daup
 dauwnetel	ˈdɑuneitəl	irregular	INT pronunciation data (ipa-dict nl.txt): dauwnetel
 davidster	ˈdaːvɪtstɛɹ	irregular	INT pronunciation data (ipa-dict nl.txt): davidster
 deadline	ˈdɛdlɑjn	irregular	INT pronunciation data (ipa-dict nl.txt): deadline
+deadlines	ˈdɛdlɑins	loanword	nl.wiktionary: deadlines
 deal	ˈdil	irregular	INT pronunciation data (ipa-dict nl.txt): deal
 dealen	ˈdilən	irregular	INT pronunciation data (ipa-dict nl.txt): dealen
 dealer	ˈdiləɹ	irregular	INT pronunciation data (ipa-dict nl.txt): dealer
@@ -3883,8 +3894,11 @@ douchte	ˈduʃtə	irregular	form of douchen: INT pronunciation data (ipa-dict nl
 dovenetel	ˈdouvəneitəl	irregular	INT pronunciation data (ipa-dict nl.txt): dovenetel
 down	ˈdɑun	irregular	INT pronunciation data (ipa-dict nl.txt): down
 download	ˈdɑunlout	loanword	en.wiktionary, Dutch: download
+downloadde	ˈdɑunloudə	loanword	form of downloaden: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: downloaden
+downloadden	ˈdɑunloudən	loanword	form of downloaden: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: downloaden
 downloaden	ˈdɑunloudən	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: downloaden
 downloads	ˈdɑunlouts	loanword	form of download: en.wiktionary, Dutch: download
+downloadt	ˈdɑunlout	loanword	form of downloaden: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: downloaden
 downs	ˈdɑuns	irregular	INT pronunciation data (ipa-dict nl.txt): downs
 dozijn	douˈzɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt): dozijn
 draaistel	ˈdraːistɛl	irregular	INT pronunciation data (ipa-dict nl.txt): draaistel
@@ -4000,8 +4014,12 @@ dyspepsie	dɪspɛpˈsi	irregular	INT pronunciation data (ipa-dict nl.txt): dyspe
 dysplasie	dɪsplaːˈzi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): dysplasie
 dystrofie	dɪstrouˈfi	irregular	INT pronunciation data (ipa-dict nl.txt): dystrofie
 e-mail	ˈimeil	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
+e-mailadres	ˈimeilaːdrɛs	loanword	nl.wiktionary: e-mailadres
+e-mailadressen	ˈimeilaːdrɛsən	loanword	form of e-mailadres: nl.wiktionary: e-mailadres
+e-mailde	ˈimeildə	loanword	form of e-mailen: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mailen
 e-mailen	ˈimeilən	loanword	form of e-mail: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
 e-mails	ˈimeils	loanword	form of e-mail: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
+e-mailt	ˈimeilt	loanword	form of e-mailen: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mailen
 eau-de-colognefles	oudəˈklɔnjəflɛs	irregular	INT pronunciation data (ipa-dict nl.txt): eau-de-colognefles
 ebaucheren	eibouˈʃeᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): ebaucheren
 echange	eiˈʃɑnʒə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): echange
@@ -4588,6 +4606,7 @@ fabuleus	faːbyˈløys	lexical_stress	INT pronunciation data (ipa-dict nl.txt): 
 face	ˈfɑs	irregular	INT pronunciation data (ipa-dict nl.txt): face
 face-lift	ˈfeislɪft	irregular	INT pronunciation data (ipa-dict nl.txt): face-lift
 facebook	ˈfeizbuk	loanword	nl.wiktionary: facebook
+facebooken	ˈfeizbukən	loanword	nl.wiktionary: facebooken
 facet	faːˈsɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): facet
 facetten	faːˈsɛtən	lexical_stress	form of facet: INT pronunciation data (ipa-dict nl.txt)
 facsimile	fɑkˈsimilei	lexical_stress	INT pronunciation data (ipa-dict nl.txt): facsimile
@@ -5121,10 +5140,12 @@ gay	ˈɡei	irregular	INT pronunciation data (ipa-dict nl.txt): gay
 gazelle	χaːˈzɛlə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gazelle
 gazet	χaːˈzɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gazet
 gazeuse	χaːˈzøyzə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gazeuse
+ge-e-maild	χəˈimeilt	loanword	nl.wiktionary: ge-e-maild
 geaccrediteerd	χəɑkreidiˈteᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): geaccrediteerd
 geaccrediteerde	χəɑkreidiˈteᵊɹdə	irregular	form of geaccrediteerd: INT pronunciation data (ipa-dict nl.txt)
 geallieerde	χəɑliˈeᵊɹdə	irregular	INT pronunciation data (ipa-dict nl.txt): geallieerde
 geallieerden	χəɑliˈeᵊɹdən	irregular	form of geallieerde: INT pronunciation data (ipa-dict nl.txt)
+geappt	χəˈɛpt	loanword	form of appen: nl.wiktionary: appen
 gearing	ˈɡiːrɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gearing
 geassocieerde	χəɑsouˈʃeᵊɹdə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): geassocieerde
 geautoriseerd	χəɑutoᵊriˈzeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): geautoriseerd
@@ -5140,6 +5161,7 @@ gebrouilleerd	χəbruˈjeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.tx
 gebruikersinterface	χəˈbrœykəɹsɪntəɹfeis	irregular	INT pronunciation data (ipa-dict nl.txt): gebruikersinterface
 gebruiksklaar	χəbrœykˈsklaːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gebruiksklaar
 gecharmeerd	χəʃɑɹˈmeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): gecharmeerd
+gechat	χəˈtʃɛt	loanword	form of chatten: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: chatten
 gecheckt	χəˈtʃɛkt	loanword	participle with ge-, form of checken: INT pronunciation data (ipa-dict nl.txt)
 gechicaneer	χəʃikaːˈneᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): gechicaneer
 gechoqueerd	χəʃouˈkʋeᵊɹt	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
@@ -5185,6 +5207,8 @@ gedistilleerd	χədɪstiˈleᵊɹt	irregular	INT pronunciation data (ipa-dict nl
 gedistilleerde	χədɪstiˈleᵊɹdə	irregular	form of gedistilleerd: INT pronunciation data (ipa-dict nl.txt)
 gedoe	χəˈdu	irregular	INT pronunciation data (ipa-dict nl.txt): gedoe
 gedoucht	χəˈduʃt	loanword	participle with ge-, en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): doucht
+gedownload	χəˈdɑunlout	loanword	nl.wiktionary: gedownload
+gedownloade	χəˈdɑunloudə	loanword	form of gedownload: nl.wiktionary: gedownload
 gedraai	χəˈdraːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gedraai
 gedragsdeskundige	χəˈdrɑχzdɛskʏndəχə	irregular	INT pronunciation data (ipa-dict nl.txt): gedragsdeskundige
 gedragsmodificatie	χəˈdrɑχsmoudifikaːtsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gedragsmodificatie
@@ -5209,6 +5233,7 @@ gegageerd	χəχaːˈʒeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt
 gegeneerd	χəʒəˈneᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): gegeneerd
 geglazuurd	χəχlaːˈzyːɹt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): geglazuurd
 gegniffel	χəˈχnɪfəl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegniffel
+gegoogeld	χəˈɡuɡəlt	loanword	en.wiktionary, Dutch: gegoogeld
 gegooi	χəˈχoːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegooi
 gegraai	χəˈχraːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gegraai
 gegrilld	χəˈɡrɪlt	irregular	INT pronunciation data (ipa-dict nl.txt): gegrilld
@@ -5268,6 +5293,7 @@ gelijksoortig	χəlɛikˈsoᵊɹtəχ	lexical_stress	INT pronunciation data (ipa
 gelijkspel	χəlɛikˈspɛl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gelijkspel
 gelijktijdig	χəlɛikˈtɛidəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gelijktijdig
 gelijkvloers	χəlɛikˈfluɹs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gelijkvloers
+geliket	χəˈlɑikt	loanword	nl.wiktionary: geliket
 gelinieerd	χəliniˈeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): gelinieerd
 geloei	χəˈlui	lexical_stress	INT pronunciation data (ipa-dict nl.txt): geloei
 geluidmontage	χəˈlœydmɔntaːʒə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): geluidmontage
@@ -5280,6 +5306,8 @@ gelukstelegram	χəˈlʏksteiləχrɑm	irregular	INT pronunciation data (ipa-dic
 gelukwens	χəˈlʏkʋɛns	irregular	INT pronunciation data (ipa-dict nl.txt): gelukwens
 gelukwensen	χəˈlʏkʋɛnsən	irregular	INT pronunciation data (ipa-dict nl.txt): gelukwensen
 geluncht	χəˈlʏnʃt	loanword	participle with ge-, form of lunch: INT pronunciation data (ipa-dict nl.txt)
+gemaild	χəˈmeilt	irregular	form of mailen: INT pronunciation data (ipa-dict nl.txt): mailen
+gemailde	χəˈmeildə	irregular	form of mailen: INT pronunciation data (ipa-dict nl.txt): mailen
 gemalin	χəmaːˈlɪn	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gemalin
 gemanierd	χəmaːˈniːɹt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gemanierd
 gemarcheer	χəmɑɹˈʃeᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gemarcheer
@@ -5392,6 +5420,8 @@ gesteriliseerde	χəsteᵊriliˈzeᵊɹdə	irregular	form of gesteriliseerd: INT
 gesteunden	χəˈstøyndɛn	irregular	INT pronunciation data (ipa-dict nl.txt): gesteunden
 gesticuleren	χɛstikyˈleᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): gesticuleren
 gestoei	χəˈstui	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gestoei
+gestreamd	χəˈstrimt	loanword	form of streamen: en.wiktionary, Dutch: streamen
+gestreamde	χəˈstrimdə	loanword	form of streamen: en.wiktionary, Dutch: streamen
 getailleerd	χətɑˈjeᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): getailleerd
 getalsterkte	χəˈtɑlstɛɹktə	irregular	INT pronunciation data (ipa-dict nl.txt): getalsterkte
 getalvers	χəˈtɑlvɛɹs	irregular	INT pronunciation data (ipa-dict nl.txt): getalvers
@@ -5455,7 +5485,11 @@ gezinstherapie	χəˈzɪnsteᵊraːpi	lexical_stress	INT pronunciation data (ipa
 gezondheidsfreak	χəˈzɔntɦɛitsfrik	irregular	INT pronunciation data (ipa-dict nl.txt): gezondheidsfreak
 gezondheidsfreaks	χəˈzɔntɦɛitsfriks	irregular	form of gezondheidsfreak: INT pronunciation data (ipa-dict nl.txt)
 gezwaai	χəˈzʋaːi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gezwaai
+geüpdate	χəˈʏbdeitə	loanword	form of geüpdatet: nl.wiktionary: geüpdatet
 geüpdatet	χəˈʏbdeit	loanword	form of update: nl.wiktionary: update
+geüpdatete	χəˈʏbdeitə	loanword	form of geüpdatet: nl.wiktionary: geüpdatet
+geüpload	χəˈʏplout	loanword	nl.wiktionary: geüpload
+geüploade	χəˈʏploudə	loanword	form of geüpload: nl.wiktionary: geüpload
 gierigaard	ˈχiːrəχaːɹt	irregular	INT pronunciation data (ipa-dict nl.txt): gierigaard
 gierigaards	ˈχiːrəχaːɹts	irregular	form of gierigaard: INT pronunciation data (ipa-dict nl.txt)
 giessendam	χisənˈdɑm	lexical_stress	compound of giessen + dam: en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), INT pronunciation data (ipa-dict nl.txt)
@@ -5556,6 +5590,9 @@ goochelarij	χouχəlaːˈrɛi	lexical_stress	INT pronunciation data (ipa-dict n
 goocheltruc	ˈχouχəltryk	irregular	INT pronunciation data (ipa-dict nl.txt): goocheltruc
 goocheltrucjes	ˈχouχəltrykjəs	irregular	form of goocheltruc: INT pronunciation data (ipa-dict nl.txt)
 goocheltrucs	ˈχouχəltryks	irregular	form of goocheltruc: INT pronunciation data (ipa-dict nl.txt)
+googelde	ˈɡuɡəldə	loanword	form of googelt: en.wiktionary, Dutch: googelt
+googelen	ˈɡuɡələn	loanword	nl.wiktionary: googelen
+googelt	ˈɡuɡəlt	loanword	en.wiktionary, Dutch: googelt
 gooimeer	χoːiˈmeᵊɹ	lexical_stress	compound of gooi + meer: INT pronunciation data (ipa-dict nl.txt)
 gordelwervel	ˈχɔɹdəlʋɛɹvəl	irregular	INT pronunciation data (ipa-dict nl.txt): gordelwervel
 gordijn	χɔɹˈdɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt): gordijn
@@ -5858,6 +5895,7 @@ hardnekkig	ɦɑɹdˈnɛkəχ	lexical_stress	INT pronunciation data (ipa-dict nl.
 hardop	ɦɑɹˈdɔp	lexical_stress	INT pronunciation data (ipa-dict nl.txt): hardop
 hardstenen	ˈɦɑɹtsteinən	irregular	INT pronunciation data (ipa-dict nl.txt): hardstenen
 hardvochtig	ɦɑɹtˈfɔχtəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): hardvochtig
+hardware	ˈɦɑɹtʋɛːɹ	loanword	nl.wiktionary: hardware
 harem	ˈɦaːrɛm	irregular	INT pronunciation data (ipa-dict nl.txt): harem
 harenthalve	ˈɦaːrəntɦɑlvə	irregular	INT pronunciation data (ipa-dict nl.txt): harenthalve
 harkkeerder	ˈɦɑɹkeᵊɹdəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): harkkeerder
@@ -6739,6 +6777,8 @@ inflatiepercentage	ɪnˈflaːtsipɛɹsɛntaːʒə	irregular	INT pronunciation da
 inflatieproces	ɪnˈflaːtsiprousɛs	irregular	INT pronunciation data (ipa-dict nl.txt): inflatieproces
 inflatiespiraal	ɪnˈflaːtsispiːraːl	irregular	INT pronunciation data (ipa-dict nl.txt): inflatiespiraal
 inflatietempo	ɪnˈflaːtsitɛmpou	irregular	INT pronunciation data (ipa-dict nl.txt): inflatietempo
+influencer	ˈɪnfluɛnsəɹ	loanword	en.wiktionary, Dutch: influencer
+influencers	ˈɪnfluɛnsəɹs	loanword	form of influencer: en.wiktionary, Dutch: influencer
 influenza	ɪnflyˈɛnzaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): influenza
 info's	ˈɪnfous	irregular	form of info: INT pronunciation data (ipa-dict nl.txt); free vowel before the apostrophe: Taalunie, Technische Handleiding (2016), §11.1, p. 115
 informatica	ɪnfɔɹˈmaːtikaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): informatica
@@ -6989,6 +7029,7 @@ interneren	ɪntɛɹˈneᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt
 internering	ɪntɛɹˈneᵊrɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): internering
 interneringskamp	ɪntɛɹˈneᵊrɪŋskɑmp	lexical_stress	INT pronunciation data (ipa-dict nl.txt): interneringskamp
 interneringskampen	ɪntɛɹˈneᵊrɪŋskɑmpən	lexical_stress	form of interneringskamp: INT pronunciation data (ipa-dict nl.txt)
+internetbrowser	ˈɪntəɹnɛtbrɑuzəɹ	loanword	en.wiktionary, Dutch: internetbrowser
 interplanetair	ˈɪntəɹplaːnətɛːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): interplanetair
 interpretatiekader	ɪntəɹprəˈtaːtsikaːdəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): interpretatiekader
 interpretatiekunst	ɪntəɹprəˈtaːtsikʏnst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): interpretatiekunst
@@ -8218,6 +8259,7 @@ lijncliche	ˈlɛiŋkliʃə	irregular	INT pronunciation data (ipa-dict nl.txt): l
 lijngravure	ˈlɛiŋχraːvyːrə	irregular	INT pronunciation data (ipa-dict nl.txt): lijngravure
 lijnsignaal	ˈlɛinsɪnjaːl	irregular	INT pronunciation data (ipa-dict nl.txt): lijnsignaal
 lijsterbes	ˈlɛistəɹbɛs	irregular	INT pronunciation data (ipa-dict nl.txt): lijsterbes
+liken	ˈlɑikən	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: liken
 likeur	liˈkøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): likeur
 limerick	ˈlɪmərɪk	irregular	INT pronunciation data (ipa-dict nl.txt): limerick
 limericks	ˈlɪmərɪks	irregular	form of limerick: INT pronunciation data (ipa-dict nl.txt)
@@ -8500,10 +8542,16 @@ mahdi	ˈmaːdi	irregular	INT pronunciation data (ipa-dict nl.txt): mahdi
 mahjong	maːˈjɔŋ	irregular	INT pronunciation data (ipa-dict nl.txt): mahjong
 maiden-speech	ˈmeidənspitʃ	irregular	INT pronunciation data (ipa-dict nl.txt): maiden-speech
 mail	ˈmeil	irregular	INT pronunciation data (ipa-dict nl.txt): mail
+mailadres	ˈmeilaːdrɛs	loanword	nl.wiktionary: mailadres
+mailadressen	ˈmeilaːdrɛsən	loanword	form of mailadres: nl.wiktionary: mailadres
+mailde	ˈmeildə	irregular	form of mailen: INT pronunciation data (ipa-dict nl.txt): mailen
+mailden	ˈmeildən	irregular	form of mailen: INT pronunciation data (ipa-dict nl.txt): mailen
 mailen	ˈmeilən	irregular	INT pronunciation data (ipa-dict nl.txt): mailen
 mailing	ˈmeilɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): mailing
 maillot	mɑˈjou	irregular	INT pronunciation data (ipa-dict nl.txt): maillot
 maillots	mɑˈjous	lexical_stress	form of maillot: INT pronunciation data (ipa-dict nl.txt)
+mails	ˈmeils	irregular	form of mail: INT pronunciation data (ipa-dict nl.txt): mail
+mailt	ˈmeilt	irregular	form of mailen: INT pronunciation data (ipa-dict nl.txt): mailen
 mais	ˈmɑjs	irregular	INT pronunciation data (ipa-dict nl.txt): mais
 maiskolf	ˈmɑjskɔlf	irregular	INT pronunciation data (ipa-dict nl.txt): maiskolf
 maiskolven	ˈmɑjskɔlvən	irregular	form of maiskolf: INT pronunciation data (ipa-dict nl.txt)
@@ -8539,6 +8587,7 @@ mamma's	ˈmɑmaːs	irregular	form of mamma: INT pronunciation data (ipa-dict nl.
 management	ˈmɛnədʒmənt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): management
 managementteam	ˈmɛnədʒməntim	irregular	INT pronunciation data (ipa-dict nl.txt): managementteam
 managen	ˈmɛnədʒən	irregular	INT pronunciation data (ipa-dict nl.txt): managen
+managers	ˈmɛnədʒəɹs	loanword	nl.wiktionary: managers
 managersfunctie	ˈmɛnədʒəɹsfʏŋksi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): managersfunctie
 manche	ˈmɑnʃə	irregular	INT pronunciation data (ipa-dict nl.txt): manche
 manchester	mɛnˈʃɛstəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): manchester
@@ -8796,6 +8845,8 @@ meervoudig	meᵊɹˈvɑudəχ	lexical_stress	INT pronunciation data (ipa-dict nl
 meervoudige	meᵊɹˈvɑudəχə	lexical_stress	form of meervoudig: INT pronunciation data (ipa-dict nl.txt)
 meeslepend	meiˈsleipənt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): meeslepend
 meetflens	ˈmeitflɛns	irregular	INT pronunciation data (ipa-dict nl.txt): meetflens
+meeting	ˈmitɪŋ	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: meeting
+meetings	ˈmitɪŋs	loanword	form of meeting: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: meeting
 meetsignaal	ˈmeitsɪnjaːl	irregular	INT pronunciation data (ipa-dict nl.txt): meetsignaal
 meewarig	meːˈʋaːrəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): meewarig
 meewarige	meːˈʋaːrəχə	lexical_stress	form of meewarig: INT pronunciation data (ipa-dict nl.txt)
@@ -13973,6 +14024,7 @@ socialiste	souʃaːˈlɪstə	irregular	INT pronunciation data (ipa-dict nl.txt):
 socialisten	souʃaːˈlɪstən	irregular	form of socialiste: INT pronunciation data (ipa-dict nl.txt)
 socialistisch	souʃaːˈlɪstis	irregular	INT pronunciation data (ipa-dict nl.txt): socialistisch
 socialistische	souʃaːˈlɪstisə	irregular	form of socialistisch: INT pronunciation data (ipa-dict nl.txt)
+sociatrie	sousiaːˈtri	irregular	INT pronunciation data (ipa-dict nl.txt): sociatrie
 societeit	sousiəˈtɛit	loanword	INT pronunciation data (ipa-dict nl.txt): societeit
 society	souˈsɑjəti	lexical_stress	INT pronunciation data (ipa-dict nl.txt): society
 societynieuws	souˈsɑjətinius	lexical_stress	INT pronunciation data (ipa-dict nl.txt): societynieuws
@@ -14465,8 +14517,11 @@ strategieën	straːteiˈχiən	lexical_stress	form of strategie: INT pronunciati
 stratosfeer	straːtɔsˈfeᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): stratosfeer
 streaken	ˈstrikən	irregular	INT pronunciation data (ipa-dict nl.txt): streaken
 stream	ˈstrim	loanword	en.wiktionary, Dutch: stream
+streamde	ˈstrimdə	loanword	form of streamen: en.wiktionary, Dutch: streamen
 streamen	ˈstrimən	loanword	form of stream: en.wiktionary, Dutch: stream
+streaming	ˈstrimɪŋ	loanword	nl.wiktionary: streaming
 streams	ˈstrims	loanword	form of stream: en.wiktionary, Dutch: stream
+streamt	ˈstrimt	loanword	form of streamen: en.wiktionary, Dutch: streamen
 streekmuseum	ˈstreikmyseiʏm	irregular	INT pronunciation data (ipa-dict nl.txt): streekmuseum
 streptococcus	strɛptouˈkɔkʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): streptococcus
 streptokok	strɛptouˈkɔk	lexical_stress	INT pronunciation data (ipa-dict nl.txt): streptokok
@@ -15566,6 +15621,8 @@ ultrasone	ʏltraːˈsounə	lexical_stress	form of ultrasoon: INT pronunciation d
 ultrasoon	ʏltraːˈsoun	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ultrasoon
 umlaut	ˈumlɑut	irregular	INT pronunciation data (ipa-dict nl.txt): umlaut
 umpire	ˈʏmpɑjəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): umpire
+unciaal	ʏnsiˈaːl	irregular	INT pronunciation data (ipa-dict nl.txt): unciaal
+unciaalletter	ʏnsiˈaːlɛtəɹ	irregular	form of unciaal: INT pronunciation data (ipa-dict nl.txt): unciaal
 undercoveragent	ˈʏndəɹkouvəraːχɛnt	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): undercoveragent
 undercoveragenten	ˈʏndəɹkouvəraːχəntən	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): undercoveragenten
 underdog	ˈʏndəɹdɔk	irregular	INT pronunciation data (ipa-dict nl.txt): underdog
@@ -15588,10 +15645,12 @@ universums	yniˈvɛɹsʏms	lexical_stress	form of universum: INT pronunciation d
 update	ˈʏbdeit	loanword	nl.wiktionary: update
 updaten	ˈʏbdeitən	irregular	INT pronunciation data (ipa-dict nl.txt): updaten
 updates	ˈʏbdeits	loanword	form of update: nl.wiktionary: update
+updatet	ˈʏbdeit	loanword	form of update: nl.wiktionary: update
 upgrading	ˈʏpɡreidɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): upgrading
 upload	ˈʏplout	loanword	en.wiktionary, Dutch: upload
 uploaden	ˈʏploudən	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: uploaden
 uploads	ˈʏplouts	loanword	form of upload: en.wiktionary, Dutch: upload
+uploadt	ˈʏplout	loanword	form of uploaden: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: uploaden
 uraniumerts	yˈraːniʏmɛɹts	lexical_stress	INT pronunciation data (ipa-dict nl.txt): uraniumerts
 urbanisatiegraad	ʏɹbaːniˈzaːtsiχraːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): urbanisatiegraad
 urbanisatieproces	ʏɹbaːniˈzaːtsiprousɛs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): urbanisatieproces
@@ -16821,6 +16880,8 @@ yoga's	ˈjouχaːs	irregular	form of yoga: INT pronunciation data (ipa-dict nl.t
 yoghurt	ˈjɔχəɹt	irregular	INT pronunciation data (ipa-dict nl.txt): yoghurt
 yogi	ˈjouχi	irregular	INT pronunciation data (ipa-dict nl.txt): yogi
 youtube	ˈjutup	loanword	nl.wiktionary: YouTube
+youtuber	ˈjutʃubəɹ	loanword	nl.wiktionary: youtuber
+youtubers	ˈjutʃubəɹs	loanword	form of youtuber: nl.wiktionary: youtuber
 ypsilon	ˈɪpsilɔn	irregular	INT pronunciation data (ipa-dict nl.txt): ypsilon
 yquem	iˈkʋɛm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): yquem
 ytterbium	iˈtɛɹbiʏm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ytterbium
