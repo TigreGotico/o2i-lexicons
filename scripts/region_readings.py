@@ -5,20 +5,22 @@
 
 ``read`` reads the words of the national lexicon and of every regional
 ``word_rows.tsv`` of the language with the installed orthography2ipa and
-o2i_lexicons, and writes one ``<code>.json`` for each variety. Run it once with
-the published packages and once with the changed ones, with the same ``sources/``.
+o2i_lexicons, and writes one ``<code>.json`` for each variety. Run it once in an
+environment that holds only the published packages, and once with the changed ones,
+with the same ``sources/``.
 
-``compare`` prints each word that reads differently and has no row of its own
-in the variety. Its reading is the national entry (``inherited``) or comes from
-the rules (``rules``). The rules give a word less than the entry that it had,
-so the exit code is 1 when there is a ``rules`` word. An ``inherited`` word is
-usually a gain; look for a sound of the variety that the national entry hides.
+``compare`` prints each word that reads differently, with the origin of the new
+reading: an entry of the variety (``own``), the national entry (``inherited``) or
+the rules (``rules``). The rules give a word less than the entry that it had, so
+the exit code is 1 when there is a ``rules`` word. In the other two groups, look
+for a sound of the variety that is gone.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -84,21 +86,21 @@ def read(code: str, listed: list[str], out: Path) -> tuple[str, int]:
 
 
 def compare(old: Path, new: Path) -> int:
-    """Print the words with no row that differ, and return the count of those that the rules read."""
+    """Print the words that differ, and return the count of those that the rules read."""
     found = 0
     for path in sorted(new.glob("*.json")):
         code = path.stem
         before, after = json.loads((old / path.name).read_text()), json.loads(path.read_text())
         if before.keys() != after.keys():
             raise SystemExit(f"{code}: the two runs did not read the same words")
-        own = row_words(code)
-        moved = [w for w in after if after[w] != before[w] and w not in own]
-        inherited = inherited_words(code).intersection(moved)
-        found += len(moved) - len(inherited)
-        print(f"{code}: {len(after)} words, {len(inherited)} inherited, {len(moved) - len(inherited)} by the rules",
-              file=sys.stderr)
-        for word in moved:
-            print(code, "inherited" if word in inherited else "rules", word, before[word], after[word], sep="\t")
+        own, inherited = entries(code), inherited_words(code)
+        origins = {w: "own" if w in own else "inherited" if w in inherited else "rules"
+                   for w in after if after[w] != before[w]}
+        counts = Counter(origins.values())
+        found += counts["rules"]
+        print(f"{code}: {len(after)} words, {dict(counts)}", file=sys.stderr)
+        for word, origin in origins.items():
+            print(code, origin, word, before[word], after[word], sep="\t")
     return found
 
 

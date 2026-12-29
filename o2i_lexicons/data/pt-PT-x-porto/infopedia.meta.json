@@ -73,6 +73,7 @@
   "saeliana": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "snowboard": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "sobrevivem": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "teorbas": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "tireoidoterapia": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "weber": "no dictionary supports this; changed from the reading of orthography2ipa 11.12"
  },
@@ -91,7 +92,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6596,
+  "count": 6597,
   "input": "sources/pt-PT-x-porto/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -6485,6 +6486,7 @@
    "teofilina",
    "teofânico",
    "teorba",
+   "teorbas",
    "termobomba",
    "termograma",
    "termogénico",

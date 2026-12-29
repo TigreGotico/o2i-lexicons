@@ -139,6 +139,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("code")
     args = ap.parse_args(argv)
+    if "build_regional" in (command := o2i_lexicons.load_meta(args.code)["build_command"]):
+        raise SystemExit(f"{args.code} is a computed variety: run {command}")
     print(json.dumps(merge(args.code, read_rows(ROOT / "sources" / args.code / "word_rows.tsv"))))
     return 0
 

@@ -11139,6 +11139,7 @@
   "teofilina": "Infopédia: teofilina",
   "teofânico": "Infopédia: teofânico",
   "teorba": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "teorbas": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "teoricamente": "adverb of teórico: the adjective keeps its vowels under secondary stress",
   "tercelete": "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩",
   "terceletes": "regular plural of tercelete: Infopédia; rule pending in orthography2ipa (https://www.infopedia.pt/dicionarios/lingua-portuguesa/tercelete)",
@@ -30479,6 +30480,7 @@
   "teofilina": "irregular",
   "teofânico": "irregular",
   "teorba": "irregular",
+  "teorbas": "irregular",
   "teoricamente": "irregular",
   "tercelete": "irregular",
   "terceletes": "irregular",
@@ -31005,7 +31007,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 8529,
+  "count": 8530,
   "input": "sources/pt-PT/word_rows.tsv",
   "words": [
    "a-historicamente",
@@ -39152,6 +39154,7 @@
    "teofilina",
    "teofânico",
    "teorba",
+   "teorbas",
    "teoricamente",
    "terdes",
    "termas",

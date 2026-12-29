@@ -30,6 +30,7 @@
   "autorregular": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "autovigiar": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "bimembranofone": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "biossensor": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "bordeaux": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "capturá": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "carrossel": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -70,6 +71,7 @@
   "motocross": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "motoqueiro": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "motosserra": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "nanossensor": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "neném": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "neoexpressionismo": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "neoexpressionista": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -86,6 +88,7 @@
   "saeliana": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "snowboard": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "sobrevivem": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "teorbas": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "tireoidoterapia": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "ventiloconvetor": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "weber": "no dictionary supports this; changed from the reading of orthography2ipa 11.12"
@@ -105,7 +108,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6583,
+  "count": 6584,
   "input": "sources/pt-PT-x-braga/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -6486,6 +6489,7 @@
    "teofilina",
    "teofânico",
    "teorba",
+   "teorbas",
    "termobomba",
    "termograma",
    "termogénico",

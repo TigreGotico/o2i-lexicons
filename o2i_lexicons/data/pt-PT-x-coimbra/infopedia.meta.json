@@ -1,13 +1,12 @@
 {
- "build_command": "python scripts/word_rows.py pt-PT-x-coimbra",
+ "build_command": "python scripts/build_regional.py pt-PT-x-coimbra",
  "citations": {
-  "*": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "carrosséis": "the reading of the pt-PT word with the sounds of pt-PT-x-coimbra, by orthography2ipa 11.10"
+  "*": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-PT-x-coimbra",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "11.10.0a2",
+ "o2i_version": "11.12.0a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
@@ -19,7 +18,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 39,
+  "count": 36,
   "input": "sources/pt-PT-x-coimbra/word_rows.tsv",
   "words": [
    "autoadministrar",
@@ -39,7 +38,6 @@
    "autossustentar",
    "autovigiar",
    "capturá",
-   "carrosséis",
    "esquecemo",
    "esquecê",
    "helenista",
@@ -52,8 +50,6 @@
    "hipofisiário",
    "hipofisário",
    "isocianato",
-   "lactoglobulina",
-   "motoqueiro",
    "neozelandesa",
    "normando",
    "preocupamo",

@@ -27,15 +27,15 @@ def test_a_word_that_falls_back_to_the_rules_is_counted(runs, capsys):
 
 
 def test_a_word_of_the_national_lexicon_is_listed_as_inherited(runs, capsys):
-    word = sorted(region_readings.entries("pt-PT") - region_readings.row_words("pt-PT-x-coimbra"))[0]
+    word = sorted(region_readings.entries("pt-PT") - region_readings.entries("pt-PT-x-coimbra"))[0]
     assert region_readings.compare(*runs("pt-PT-x-coimbra", {word: "a"}, {word: "b"})) == 0
     assert f"inherited\t{word}\ta\tb" in capsys.readouterr().out
 
 
-def test_a_word_with_a_row_and_an_equal_reading_are_not_listed(runs, capsys):
-    row = sorted(region_readings.row_words("pt-PT-x-braga"))[0]
-    assert region_readings.compare(*runs("pt-PT-x-braga", {row: "a", "zzz": "a"}, {row: "b", "zzz": "a"})) == 0
-    assert capsys.readouterr().out == ""
+def test_a_word_with_an_entry_of_the_variety_is_listed_and_an_equal_reading_is_not(runs, capsys):
+    word = sorted(region_readings.entries("pt-PT-x-braga"))[0]
+    assert region_readings.compare(*runs("pt-PT-x-braga", {word: "a", "zzz": "a"}, {word: "b", "zzz": "a"})) == 0
+    assert capsys.readouterr().out == f"pt-PT-x-braga\town\t{word}\ta\tb\n"
 
 
 def test_two_runs_with_other_words_are_refused(runs):

@@ -260,6 +260,7 @@
   "teleponto": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "telessaúde": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "teorba": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "teorbas": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "tie-break": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "toxicodependente": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "vereamento": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -282,7 +283,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7409,
+  "count": 7410,
   "input": "sources/pt-PT-x-alentejo/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -7428,6 +7429,7 @@
    "teofilina",
    "teofânico",
    "teorba",
+   "teorbas",
    "terdes",
    "termas",
    "termobomba",

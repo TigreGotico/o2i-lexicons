@@ -14,7 +14,7 @@
   "anemopluviógrafo": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "antioriental": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "antropobiólogo": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "apocalypse": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "apocalypse": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "apocrisiário": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "autoaprovisionamento": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "autoavaliar": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -67,7 +67,6 @@
   "camião-reboque": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "carpocraciano": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "cicloviário": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "cinomolgo": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "citodiérese": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "cocos": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "coorientador": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -231,7 +230,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5549,
+  "count": 5548,
   "input": "sources/pt-CV/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -1993,7 +1992,6 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
-   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",
