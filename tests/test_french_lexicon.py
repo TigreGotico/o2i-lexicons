@@ -26,6 +26,7 @@ ROWS = [
     ("mme", "madam", "NOM", "5", "5"),
     ("petite", "p°tit", "ADJ", "5", "5"),
     ("ignorent", "iNoR", "VER", "1", "1"),
+    ("village", "vilaZ", "NOM", "1", "1"),
 ]
 DICTIONARY = "\n".join("\t".join(row) for row in [COLUMNS, *ROWS])
 
@@ -53,6 +54,10 @@ def test_a_verb_form_with_a_mute_ending_gets_an_entry(selection):
 
 def test_wikipron_does_not_refute_a_verb_form(selection):
     assert selection[0]["livrent"] == "livʁ"
+
+
+def test_a_word_that_only_the_fragment_reads_right_keeps_its_entry(selection):
+    assert selection[0]["village"] == "vilaʒ"
 
 
 def test_the_last_vowel_before_r_is_open(selection):

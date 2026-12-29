@@ -20,7 +20,7 @@ Read the pages in this order:
 6. [pt-PT](languages/pt-PT.md): the Infopédia data and the map to the `pt-PT` norm.
 7. [nl-NL](languages/nl-NL.md): the INT data, the WikiPron check and the map to the `nl-NL` spec notation.
 8. [it-IT](languages/it-IT.md): the CLIPS data for the vowel height and the stress that Italian spelling does not show.
-9. [fr-FR](languages/fr-FR.md): the Lexique data for the mute verb ending ⟨-ent⟩, and the cited words with a letter that the rules read wrong.
+9. [fr-FR](languages/fr-FR.md): the Lexique data for the mute verb ending ⟨-ent⟩, the cited words with a letter that the rules read wrong, and the stems with a sound of their own.
 10. [Regional varieties](languages/regional.md): the fragments and lexicons of the regional specs.
 11. [Building and pruning](building.md): the build, measure and prune scripts, their inputs, and the CI jobs.
 12. [Rule leads](leads.md): the spelling patterns that the patch gaps name, with their evidence, and the leads that wait for a source.

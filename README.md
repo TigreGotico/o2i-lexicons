@@ -32,7 +32,7 @@ print(g2p.transcribe("colocam"))  # koˈlɔkɐ̃w̃
 
 The rules alone give `aˈfetu` for `afeto`.
 
-Dutch, Italian, English and Portuguese also have a fragment: the stress of words, the parts of compounds and the sounds of listed stems, which the rules use for words that no lexicon lists. It serves the regional specs too:
+Dutch, Italian, English, Portuguese and French also have a fragment: the stress of words, the parts of compounds and the sounds of listed stems, which the rules use for words that no lexicon lists. The French one holds stems only. A fragment serves the regional specs too:
 
 ```python
 from orthography2ipa import packaged_fragments

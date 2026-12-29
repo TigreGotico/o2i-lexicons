@@ -1,0 +1,5 @@
+STEMS (allophony): Philippe Martinon, Comment on prononce le français (Larousse, Paris, 1913), read in the scan at https://archive.org/details/commentonprononc00martuoft. Each row of the fragment gives the page. Martinon names a word and says that its family has the same sound (baptême et tous les mots de la famille; les dérivés de ville, tranquille et mille), so a row holds the stem and not the words.
+
+CHECK: each stem was compared with every word of Lexique 3.83 that contains it. The words that Lexique reads another way are agrovilles, novilleros, damned, prompteur and téléprompteur. prompteur is excluded in the row. The other three are loans or rare, and stay wrong. dompter is no stem here: Martinon says that the ⟨p⟩ is mute by tradition, and Lexique has it sounded.
+
+VARIETIES: the regional French specs take the rows as they are. No source for a variety was read for these stems.

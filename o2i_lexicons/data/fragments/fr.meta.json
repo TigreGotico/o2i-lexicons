@@ -1,0 +1,17 @@
+{
+ "kind": "fragment",
+ "langs": [
+  "fr-BE",
+  "fr-CA",
+  "fr-CH",
+  "fr-CI",
+  "fr-FR",
+  "fr-FR-x-midi"
+ ],
+ "licence": "CC-BY-SA-4.0",
+ "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83",
+ "source_notes": "sources/fr-FR/stem_sources.txt",
+ "entries": {
+  "allophony": 7
+ }
+}

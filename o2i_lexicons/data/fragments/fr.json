@@ -1,0 +1,190 @@
+{
+"ir_version": 1,
+"langs": [
+"fr-BE",
+"fr-CA",
+"fr-CH",
+"fr-CI",
+"fr-FR",
+"fr-FR-x-midi"
+],
+"stress": {},
+"allophony": [
+{
+"id": "FR_ILL_L_STEM",
+"phonemes": [
+"ij"
+],
+"surface": "il",
+"grapheme": [
+"ill"
+],
+"word_contains_grapheme": [
+"ville",
+"villa",
+"villég",
+"million",
+"milliar",
+"millier",
+"milliè",
+"millén",
+"millés",
+"millim",
+"tranquill"
+],
+"word_contains_grapheme_not": [
+"chevill",
+"quevill"
+],
+"source_id": "martinon1913",
+"locator": "p. 265 note 3, p. 266 note, p. 269",
+"citation_status": "cited",
+"notes": "⟨ill⟩ is [il] in the families of ville, mille and tranquille: village, villa, Deauville, million, milliard, tranquillité. Martinon (1913, p. 265 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie; p. 266 note: le son mouillé s'est maintenu dans cheville et recroqueville; p. 269: les dérivés de ville, tranquille et mille. The other proper names in -ville follow from the first of these notes.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_DAMN_ORAL_A",
+"phonemes": [
+"a"
+],
+"surface": "a",
+"grapheme": [
+"a"
+],
+"followed_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"damn"
+],
+"source_id": "martinon1913",
+"locator": "p. 275",
+"citation_status": "cited",
+"notes": "The vowel of damner and condamner is oral, because the ⟨m⟩ is mute and the ⟨n⟩ begins the next syllable: condamner [kɔ̃dane]. Martinon (1913, p. 275): l'm s'est amuï dans damner et ses dérivés.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_DAMN_M_MUTE",
+"phonemes": [
+"m"
+],
+"surface": "",
+"grapheme": [
+"m"
+],
+"followed_by_grapheme": [
+"n"
+],
+"word_contains_grapheme": [
+"damn"
+],
+"source_id": "martinon1913",
+"locator": "p. 275",
+"citation_status": "cited",
+"notes": "The ⟨m⟩ of damner, condamner and their derivatives is mute. Martinon (1913, p. 275): l'm s'est amuï dans damner et ses dérivés.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_P_MUTE_STEM",
+"phonemes": [
+"p"
+],
+"surface": "",
+"grapheme": [
+"p"
+],
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"bapt",
+"septième",
+"exempt",
+"prompt",
+"sculpt"
+],
+"word_contains_grapheme_not": [
+"exempti",
+"imprompt",
+"prompteu"
+],
+"source_id": "martinon1913",
+"locator": "p. 283",
+"citation_status": "cited",
+"notes": "The ⟨p⟩ before ⟨t⟩ is mute in the families of baptême, prompt and sculpter, in septième and in exempter, but not in exemption, impromptu and the English loan prompteur. Martinon (1913, p. 283): baptême et tous les mots de la famille; sept, septième, septièmement, mais non les autres dérivés; exempter, mais non exemption; compte et tous ses dérivés, avec ceux de prompt; sculpter et sa famille.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_GUI_GLIDE_STEM",
+"phonemes": [
+"ɡ"
+],
+"surface": "ɡɥ",
+"grapheme": [
+"gu"
+],
+"followed_by_grapheme": [
+"i",
+"ill"
+],
+"word_contains_grapheme": [
+"aiguill",
+"linguist"
+],
+"source_id": "martinon1913",
+"locator": "pp. 239, 242",
+"citation_status": "cited",
+"notes": "The ⟨u⟩ of ⟨gui⟩ is pronounced in the families of aiguille and linguiste: aiguille [ɛɡɥij], linguistique. Martinon (1913, pp. 239, 242).",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_E_A_STEM",
+"phonemes": [
+"ə"
+],
+"surface": "a",
+"grapheme": [
+"e"
+],
+"followed_by_grapheme": [
+"nn",
+"mm"
+],
+"word_contains_grapheme": [
+"solenn",
+"femmel"
+],
+"source_id": "martinon1913",
+"locator": "p. 74",
+"citation_status": "cited",
+"notes": "The ⟨e⟩ before a doubled nasal is [a] in solennel, solennité and femmelette. Martinon (1913, p. 74): l'e de femme se prononçait a; il en est de même de celui de solennel ou solennité.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_T_SIBILANT_INITIER",
+"phonemes": [
+"t"
+],
+"surface": "s",
+"grapheme": [
+"t"
+],
+"preceded_by_grapheme": [
+"i"
+],
+"followed_by_grapheme": [
+"i"
+],
+"word_contains_grapheme": [
+"initia",
+"initie",
+"initié"
+],
+"source_id": "martinon1913",
+"locator": "pp. 333-334, p. 336 note 1",
+"citation_status": "cited",
+"notes": "The ⟨t⟩ of initier is [s] in every form and in its derivatives: initié, initiative, initiation. Martinon (1913, pp. 333-334): la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+}
+]
+}

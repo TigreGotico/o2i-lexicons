@@ -159,6 +159,9 @@ def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
            gold: dict[str, list[str]]) -> tuple[dict[str, str], dict]:
     """The entries that *dictionary* gives, and the report of the selection.
 
+    A word that the rules read right only with the fragment, or only without
+    it, keeps its entry, as in ``prune_check.py``.
+
     *gold* refutes no verb form in ⟨-ent⟩ or ⟨-ions⟩: WikiPron reads some of
     them as nouns (*livrent* [livʁɑ̃], *sentions* [sɑ̃sjɔ̃]).
     """
@@ -183,7 +186,7 @@ def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
     rules = rules_readings(list(pending))
     entries = {}
     for word, ipa in pending.items():
-        if any(alike(ipa, r) for r in rules[word]):
+        if all(alike(ipa, r) for r in rules[word]):
             counts["the rules give the dictionary reading"] += 1
         elif not (word in verbs and word.endswith(("ent", "ions"))) and word in gold \
                 and all(any(alike(r, g) for g in gold[word]) for r in rules[word]):

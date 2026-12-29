@@ -1,8 +1,8 @@
 # fr-FR
 
 <!-- agent-hint
-covers: how the fr-FR lexicon is built from Lexique 3.83, and its cited word rows
-source: `scripts/build_french_lexicon.py`, `sources/fr-FR/word_rows.tsv`, `o2i_lexicons/data/patches/fr-FR/lexique.meta.json`
+covers: how the fr-FR lexicon is built from Lexique 3.83, its cited word rows, and the French fragment
+source: `scripts/build_french_lexicon.py`, `sources/fr-FR/word_rows.tsv`, `o2i_lexicons/data/fragments/fr.json`, `o2i_lexicons/data/patches/fr-FR/lexique.meta.json`
 generated: no
 verify: python -m pytest -q tests/test_french_lexicon.py tests/test_packaged.py
 see: `docs/kinds.md`, `docs/building.md`
@@ -34,7 +34,7 @@ Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why
 
 ## Words with no entry
 
-- A word that the rules read right.
+- A word that the rules read right, both with the French fragment and without it.
 - A word of the spec's `word_exceptions`.
 - A homograph, a word with two different readings in Lexique, such as couvent and excellent.
 - A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
@@ -43,7 +43,7 @@ Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why
 
 ## The word rows
 
-`sources/fr-FR/word_rows.tsv` holds frequent words with a letter that the spelling rules read wrong. Examples are a mute final consonant (fusil), a hard ⟨ch⟩ (orchestre), a sounded ⟨qu⟩ (équateur) and a loan (week-end). [Merge the word rows](../building.md#merge-the-word-rows) describes the file.
+`sources/fr-FR/word_rows.tsv` holds frequent words with a letter that the spelling rules read wrong. Examples are a mute final consonant (fusil), a hard ⟨ch⟩ (orchestre), a sounded ⟨r⟩ (univers), a sounded ⟨qu⟩ (équateur) and a loan (week-end). [Merge the word rows](../building.md#merge-the-word-rows) describes the file.
 
 Each row cites one of these sources, and the citation quotes the reading of the dictionary:
 
@@ -54,6 +54,29 @@ Each row cites one of these sources, and the citation quotes the reading of the 
 | WikiPron | the names of products, and recent loans |
 
 A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that some speakers drop. The row has the symbols of the spec, with no length and with [a]. When the TLFi puts a sound in parentheses, the row has the reading of Lexique.
+
+## The stems
+
+`o2i_lexicons/data/fragments/fr.json` is the French [fragment](../data-format.md#fragments). It holds the sounds that belong to a stem, so it also reads the derived words that no lexicon lists. An o2i spec holds no list of stems.
+
+| Stems | Sound | Example |
+| :--- | :--- | :--- |
+| ville, mille, tranquille | ⟨ill⟩ is [il] | village, million, but cheville [j] |
+| damner | the ⟨m⟩ is mute and the vowel is oral | condamner [kɔ̃dane] |
+| baptême, septième, exempter, prompt, sculpter | the ⟨p⟩ is mute | baptiser, but exemption [p] |
+| aiguille, linguiste | the ⟨u⟩ is [ɥ] | linguistique |
+| solennel, femmelette | the ⟨e⟩ is [a] | solennité |
+| initier | the ⟨t⟩ is [s] | initiative |
+
+The source is Martinon (1913), and each row gives the page. `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
+
+```python
+from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
+
+g2p = G2P("fr-FR", pipeline=Pipeline(lexicon=packaged_lexicon("fr-FR", patches=True),
+                                     fragments=packaged_fragments("fr-FR")))
+g2p.transcribe("un village")  # œ̃ vilaʒ
+```
 
 ## Build
 

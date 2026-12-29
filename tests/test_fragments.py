@@ -92,6 +92,35 @@ def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, wo
     assert sound in engine(code).transcribe(word)
 
 
+# Martinon (1913), Comment on prononce le français: p. 269 village, million; p. 266 cheville; p. 275 damner;
+# p. 283 baptême, sculpter, exemption; pp. 239, 242 aiguille, linguiste; p. 74 solennel; p. 336 initier.
+# cheville, famille, septembre and anguille only look like a stem.
+@pytest.mark.parametrize("code, word, reading", [
+    ("fr-FR", "village", "vilaʒ"),
+    ("fr-FR", "bidonvilles", "bidɔ̃vil"),
+    ("fr-FR", "million", "miljɔ̃"),
+    ("fr-FR", "tranquillité", "tʁɑ̃kilite"),
+    ("fr-FR", "cheville", "ʃəvij"),
+    ("fr-FR", "famille", "famij"),
+    ("fr-FR", "condamner", "kɔ̃dane"),
+    ("fr-FR", "baptiser", "batize"),
+    ("fr-FR", "sculpture", "skyltyʁ"),
+    ("fr-FR", "exempter", "ɛɡzɑ̃te"),
+    ("fr-FR", "septième", "sɛtjɛm"),
+    ("fr-FR", "septembre", "sɛptɑ̃bʁ"),
+    ("fr-FR", "aiguille", "ɛɡɥij"),
+    ("fr-FR", "linguistique", "lɛ̃ɡɥistik"),
+    ("fr-FR", "anguille", "ɑ̃ɡij"),
+    ("fr-FR", "solennité", "sɔlanite"),
+    ("fr-FR", "initiative", "inisjativ"),
+    ("fr-BE", "village", "vilaʒ"),
+    ("fr-FR-x-midi", "village", "vilaʒə"),
+])
+def test_a_french_stem_keeps_its_sound(code, word, reading):
+    # The fragment alone: the lexicon already lists some of the words.
+    assert G2P(code, pipeline=Pipeline(fragments=packaged_fragments(code))).transcribe_word(word) == reading
+
+
 @pytest.mark.parametrize("sidecar", SIDECARS, ids=lambda p: p.name)
 def test_each_sound_rule_and_first_part_has_a_source_or_says_that_it_has_none(sidecar):
     fragment = json.loads(sidecar.with_name(sidecar.name.replace(".meta", "")).read_text(encoding="utf-8"))
