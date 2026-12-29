@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.17.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.16.0a1...0.17.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): inflected English loans, and fewer rows after the new Dutch rules [\#180](https://github.com/TigreGotico/o2i-lexicons/pull/180) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.16.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.16.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.1a1...0.16.0a1)
@@ -389,10 +397,6 @@
 ## [0.7.8a4](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a4) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.8a3...0.7.8a4)
-
-**Merged pull requests:**
-
-- docs\(scripts\): state why the build compares readings without stress [\#65](https://github.com/TigreGotico/o2i-lexicons/pull/65) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.8a3](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a3) (2026-11-10)
 
