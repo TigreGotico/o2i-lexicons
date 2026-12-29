@@ -78,6 +78,22 @@ def test_a_compound_that_no_lexicon_lists_keeps_the_sounds_of_its_parts(engine, 
     assert sound in engine(code).transcribe_word(word)
 
 
+# The stress of the first part in INT: machine mɑ.ˈʃiː.nə, communicatie -ˈkaː.tsiː, garage xaː.ˈraː.ʒə, college
+# kɔ.ˈleː.ʒə, manege maː.ˈneː.ʒə. A derivation has its own: ANS §1.6.4.2 gives -eren the stress (kanonneren INT kaː.nɔ.ˈneː.rə).
+@pytest.mark.parametrize("word, reading", [
+    ("machinebouw", "mɑˈʃinəbɑu"),
+    ("communicatieplan", "kɔmyniˈkaːtsiplɑn"),
+    ("garagebouw", "χaːˈraːʒəbɑu"),
+    ("collegebanken", "kɔˈleiʒəbɑŋkən"),
+    ("collegejaren", "kɔˈleiʒəjaːrən"),
+    ("collegegelden", "kɔˈleiʒəχɛldən"),
+    ("manegegebouw", "maːˈneiʒəχəbɑu"),
+    ("kanonneren", "kaːnɔˈneᵊrən"),
+])
+def test_a_dutch_compound_has_the_stress_of_its_first_part(engine, word, reading):
+    assert engine("nl-NL").transcribe_word(word) == reading
+
+
 # Britfone: haven't [hˈævənt]. CMUdict: amicable [AE1 M IH0], colander [K AA1 L], photometer [T AA1 M].
 @pytest.mark.parametrize("code, word, sound", [
     ("en-GB", "haven't", "ˈhæv"),

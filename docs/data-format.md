@@ -108,6 +108,8 @@ The `stress` part has these keys:
 | :--- | :--- |
 | `stress_words` | the stressed syllable of a word, which its inflected forms keep |
 | `compound_parts`, `compound_links` | the parts of Dutch compounds, and the letters that link them |
+| `compound_first_parts` | the words that begin a compound and give it their stress: the number of the stressed syllable, from the start of the word |
+| `derivation_endings` | the endings after such a word that make a derivation, not a compound |
 | `second_stress_beginnings` | the beginnings of the words with the stress on the second syllable |
 | the lists of endings | the endings that place the stress, and the endings that leave it in its place |
 
