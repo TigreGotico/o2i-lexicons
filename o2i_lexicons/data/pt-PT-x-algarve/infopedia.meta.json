@@ -68,7 +68,7 @@
  },
  "code": "pt-PT-x-algarve",
  "kind": "exception",
- "licence": "CC-BY-NC-SA-4.0",
+ "licence": "CC-BY-SA-4.0",
  "o2i_version": "11.10.0a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",

@@ -10,7 +10,7 @@ see: `docs/kinds.md`, `docs/building.md`
 
 Each language code has two directories under `o2i_lexicons/data/`. The exceptions are in `<code>/`, and the patches are in `patches/<code>/`. Each directory holds one `<source>.tsv` file and its `<source>.meta.json` sidecar. `<source>` names the dataset that supplied the readings, such as `wikipron`, `infopedia` or `nilc`.
 
-A directory can also hold `LICENSE.<name>` files, which give the source and the license of the readings. The `license-files` field of `pyproject.toml` puts each one in the wheel metadata. When a new source brings a new license, add its SPDX id to the `license` field too.
+A directory can also hold `LICENSE.<name>` files, which give the source and the license of the readings. The `license-files` field of `pyproject.toml` puts each one in the wheel metadata. When a new source brings a new license, add its SPDX id to the `license` field too. A `CREDITS.<name>` file names the source where no license text applies. It ships through `package-data` only.
 
 `o2i_lexicons/schema.py` states the contract, and `tests/test_packaged.py` applies it to every packaged file.
 

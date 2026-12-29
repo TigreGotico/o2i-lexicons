@@ -12,7 +12,7 @@ The `pt-PT` lexicon serves the o2i `pt-PT` spec. Its file is `infopedia.tsv` in 
 
 ## Source
 
-The readings come from the [portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset. The build reads only its Infopédia rows: the rows whose source is Infopédia, the Porto Editora dictionary, alone or shared with Wiktionary. The tier is `lexicon-derived`. The label of the files is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the label that the dataset card states for the Infopédia rows. Porto Editora holds the rights to the dictionary and gave no license for this copy, and the label gives no permission from Porto Editora. `LICENSE.infopedia` beside each file holds the notice.
+The readings come from the [portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset. The build reads only its Infopédia rows: the rows whose source is Infopédia, the Porto Editora dictionary, alone or shared with Wiktionary. The tier is `lexicon-derived`. The files are CC BY-SA 4.0, and `CREDITS.infopedia` beside each file gives the credit.
 
 ## From the Infopédia notation to the pt-PT norm
 
