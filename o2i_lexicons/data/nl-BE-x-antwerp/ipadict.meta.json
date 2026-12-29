@@ -41,6 +41,7 @@
   "handcreme": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "haspeltje": "the nl-NL entry, without the change that the rules of nl-BE-x-antwerp make",
   "haspeltjes": "the nl-NL entry, without the change that the rules of nl-BE-x-antwerp make",
+  "herenenkelspel": "the reading of the nl-NL word with the sounds of nl-BE-x-antwerp, by orthography2ipa 12.0",
   "hoofdagent-rechercheur": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "huidcreme": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "huisvredebreuk": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -115,7 +116,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 2539,
+  "count": 2540,
   "input": "sources/nl-BE-x-antwerp/word_rows.tsv",
   "words": [
    "aandrentelen",
@@ -1037,6 +1038,7 @@
    "havenpolitie",
    "heibrem",
    "herenen",
+   "herenenkelspel",
    "herkenbare",
    "hersenchirurg",
    "hoedepen",

@@ -10,7 +10,7 @@ see: `docs/data-format.md`, `docs/building.md`
 
 A regional o2i spec, such as `nl-BE` or `it-IT-x-roma`, inherits the rules of its parent spec. Three sources give it its words:
 
-- The [fragment](../data-format.md#fragments) of the language gives the stress of words and the parts of compounds. The regional rules then give the sounds.
+- The [fragment](../data-format.md#fragments) of the language gives the stress of words, the parts of compounds and the sounds of listed stems. The regional rules then give the other sounds. When a stem has another sound in a variety, the sound rule has one row for each group of codes (`langs`).
 - The lexicon of the parent. `packaged_lexicon()` reads the parent rows for each spec with a `lexicon_base`, which is the `graphemes_base` by default.
 - A regional lexicon, `o2i_lexicons/data/<code>/`. Its rows win over the rows of the parent.
 

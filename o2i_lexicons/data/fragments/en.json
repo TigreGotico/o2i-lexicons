@@ -3476,5 +3476,8612 @@
 "zapata": 2,
 "zucchini": 2
 }
+},
+"allophony": [
+{
+"id": "EN_GB_COMPOUND_E_C",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by": "consonant",
+"followed_by_grapheme": [
+"w",
+"l",
+"t",
+"b",
+"p",
+"h",
+"m",
+"g",
+"f",
+"c",
+"k",
+"r",
+"sh",
+"wh",
+"ch",
+"sc",
+"v",
+"ow"
+],
+"word_contains_grapheme": [
+"salesman",
+"salesmen",
+"salesw",
+"racetrack",
+"racehorse",
+"skateboard",
+"gateway",
+"gatekeep",
+"tasteless",
+"pacemak",
+"stateside",
+"stalemate",
+"framework",
+"safekeep",
+"trademark",
+"wasteland",
+"wasteful",
+"scapegoat",
+"baseline",
+"grapevine",
+"stagecoach",
+"lakeside",
+"makeshift",
+"spadework",
+"namesake",
+"wavelength",
+"shakedown",
+"brakeman",
+"safehouse",
+"bravehe",
+"lifelong",
+"lifeline",
+"lifelike",
+"lifeless",
+"lifespan",
+"lifesav",
+"livestock",
+"guideline",
+"sideline",
+"sidekick",
+"sideshow",
+"sidecar",
+"widespread",
+"limelight",
+"bridesmaid",
+"bridegroom",
+"minefield",
+"spiteful",
+"iceman",
+"icebox",
+"vineland",
+"whitehead",
+"whitehall",
+"whitewash",
+"whiteboard",
+"firewood",
+"homestead",
+"homeworld",
+"homecoming",
+"homeroom",
+"homeowner",
+"nosebleed",
+"rosewood",
+"rosebud",
+"stonehenge",
+"stonewall",
+"smokescreen",
+"lonelin",
+"lonelie",
+"hopeless",
+"hopeful",
+"horseman",
+"horsemen",
+"horsepower",
+"horseshoe",
+"horseshit",
+"horseplay",
+"housework",
+"housewarm",
+"houseboat",
+"housewi",
+"househusb",
+"cheeseburger",
+"cheesecake",
+"cheesecloth",
+"peacekeep",
+"peacetime",
+"lovemaking",
+"lovebird",
+"eavesdrop",
+"henceforth",
+"jukebox",
+"likelihood",
+"livelihood",
+"passageway",
+"warehouse"
+],
+"grapheme": [
+"e"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_E for more words: the mute ⟨e⟩ at the end of the first element stays silent: lifelong, gateway, horseman.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_E_S",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by": "consonant",
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"salesman",
+"salesmen",
+"salesw",
+"racetrack",
+"racehorse",
+"skateboard",
+"gateway",
+"gatekeep",
+"tasteless",
+"pacemak",
+"stateside",
+"stalemate",
+"framework",
+"safekeep",
+"trademark",
+"wasteland",
+"wasteful",
+"scapegoat",
+"baseline",
+"grapevine",
+"stagecoach",
+"lakeside",
+"makeshift",
+"spadework",
+"namesake",
+"wavelength",
+"shakedown",
+"brakeman",
+"safehouse",
+"bravehe",
+"lifelong",
+"lifeline",
+"lifelike",
+"lifeless",
+"lifespan",
+"lifesav",
+"livestock",
+"guideline",
+"sideline",
+"sidekick",
+"sideshow",
+"sidecar",
+"widespread",
+"limelight",
+"bridesmaid",
+"bridegroom",
+"minefield",
+"spiteful",
+"iceman",
+"icebox",
+"vineland",
+"whitehead",
+"whitehall",
+"whitewash",
+"whiteboard",
+"firewood",
+"homestead",
+"homeworld",
+"homecoming",
+"homeroom",
+"homeowner",
+"nosebleed",
+"rosewood",
+"rosebud",
+"stonehenge",
+"stonewall",
+"smokescreen",
+"lonelin",
+"lonelie",
+"hopeless",
+"hopeful",
+"horseman",
+"horsemen",
+"horsepower",
+"horseshoe",
+"horseshit",
+"horseplay",
+"housework",
+"housewarm",
+"houseboat",
+"housewi",
+"househusb",
+"cheeseburger",
+"cheesecake",
+"cheesecloth",
+"peacekeep",
+"peacetime",
+"lovemaking",
+"lovebird",
+"eavesdrop",
+"henceforth",
+"jukebox",
+"likelihood",
+"livelihood",
+"passageway",
+"warehouse"
+],
+"grapheme": [
+"e"
+],
+"followed_by_grapheme_2": [
+"t",
+"p",
+"m",
+"w",
+"d",
+"k"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_E_C before ⟨s⟩ and a consonant: livestock, sidestep, eavesdrop.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_E_S_FINAL",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by": "consonant",
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"lifesav",
+"lakeside",
+"stateside"
+],
+"grapheme": [
+"e"
+],
+"followed_by_grapheme_2": [
+"i",
+"a"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_E_C before the ⟨s⟩ of lifesaver, lakeside and stateside.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_E_D",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by": "consonant",
+"followed_by_grapheme": [
+"d"
+],
+"word_contains_grapheme": [
+"shakedown"
+],
+"grapheme": [
+"e"
+],
+"followed_by_grapheme_2": [
+"ow"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_E_C before a ⟨d⟩ and a vowel: shakedown.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_A_2",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"salesman",
+"salesmen",
+"salesw",
+"racetrack",
+"racehorse",
+"skateboard",
+"gateway",
+"gatekeep",
+"tasteless",
+"pacemak",
+"stateside",
+"stalemate",
+"framework",
+"safekeep",
+"trademark",
+"wasteland",
+"wasteful",
+"scapegoat",
+"baseline",
+"grapevine",
+"stagecoach",
+"lakeside",
+"makeshift",
+"spadework",
+"namesake",
+"wavelength",
+"shakedown",
+"brakeman",
+"safehouse",
+"bravehe"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a_e⟩, /eɪ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_A for more words: gateway, baseline, skateboard.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_I_2",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "aɪ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"lifelong",
+"lifeline",
+"lifelike",
+"lifeless",
+"lifespan",
+"lifesav",
+"livestock",
+"guideline",
+"sideline",
+"sidekick",
+"sideshow",
+"sidecar",
+"widespread",
+"limelight",
+"bridesmaid",
+"bridegroom",
+"minefield",
+"spiteful",
+"iceman",
+"icebox",
+"vineland",
+"whitehead",
+"whitehall",
+"whitewash",
+"whiteboard",
+"firewood",
+"likelihood",
+"livelihood"
+],
+"word_contains_grapheme_not": [
+"policem",
+"servicem",
+"justicem"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i_e⟩, /aɪ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_I for more words: lifelong, livestock, sideline.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_COMPOUND_O_2",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "əʊ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"homestead",
+"homeworld",
+"homecoming",
+"homeroom",
+"homeowner",
+"nosebleed",
+"rosewood",
+"rosebud",
+"stonehenge",
+"stonewall",
+"smokescreen",
+"lonelin",
+"lonelie",
+"hopeless",
+"hopeful"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_O for more words: homestead, rosebud, stonewall.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_COMPOUND_O_2",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "oʊ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"homestead",
+"homeworld",
+"homecoming",
+"homeroom",
+"homeowner",
+"nosebleed",
+"rosewood",
+"rosebud",
+"stonehenge",
+"stonewall",
+"smokescreen",
+"lonelin",
+"lonelie",
+"hopeless",
+"hopeful"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_O for more words: homestead, rosebud, stonewall.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_EW_IS_W_2",
+"phonemes": [
+"juː",
+"uː"
+],
+"surface": "w",
+"word_contains_grapheme": [
+"framework",
+"gateway",
+"wavewo",
+"homeworld",
+"rosewood",
+"housework",
+"housewarm",
+"passageway",
+"firewood",
+"stonewall",
+"whitewash",
+"spadework",
+"housewiv",
+"eyewit"
+],
+"grapheme": [
+"ew"
+],
+"source_id": "britfone301",
+"locator": "entries FRAMEWORK, GATEWAY",
+"citation_status": "cited",
+"notes": "EN_GB_EW_IS_W for more words: the ⟨e⟩ is mute and the ⟨w⟩ starts the second element: framework, gateway.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_EYE",
+"phonemes": [
+"iː",
+"eɪ",
+"i"
+],
+"surface": "aɪ",
+"word_contains_grapheme": [
+"eyeball",
+"eyelid",
+"eyelash",
+"eyesight",
+"eyewitness",
+"eyeliner",
+"eyesore",
+"eyeglass",
+"eyepiece",
+"eyeful",
+"eyewear",
+"eyeless"
+],
+"grapheme": [
+"ey"
+],
+"source_id": "britfone301",
+"locator": "entry EYE",
+"citation_status": "cited",
+"notes": "⟨ey⟩ is [aɪ] in the compounds of eye: eyeball, eyelid.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_EYE_E",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by_grapheme": [
+"ey"
+],
+"word_contains_grapheme": [
+"eyeball",
+"eyelid",
+"eyelash",
+"eyesight",
+"eyewitness",
+"eyeliner",
+"eyesore",
+"eyeglass",
+"eyepiece",
+"eyeful",
+"eyewear",
+"eyeless"
+],
+"grapheme": [
+"e"
+],
+"surface": "",
+"source_id": "britfone301",
+"locator": "entry EYE",
+"citation_status": "cited",
+"notes": "The final ⟨e⟩ of eye is silent in its compounds: eyeball, eyelid.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_S",
+"phonemes": [
+"z",
+"s"
+],
+"surface": "s",
+"word_final": false,
+"word_contains_grapheme": [
+"housewif",
+"lakeside",
+"stateside",
+"namesake",
+"lifesav",
+"eyesight",
+"eyesore",
+"housework",
+"housewarm"
+],
+"word_contains_grapheme_not": [
+"housewives"
+],
+"grapheme": [
+"s"
+],
+"source_id": "britfone301",
+"locator": "entries SIDE, SAKE, SAVE, SIGHT, HOUSEHOLD",
+"citation_status": "cited",
+"notes": "The ⟨s⟩ at the start of a second element, and the ⟨s⟩ of house, are voiceless: lakeside, namesake, lifesaver, eyesight, housework.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_FIRST_S_VOICED",
+"phonemes": [
+"s",
+"z"
+],
+"surface": "z",
+"followed_by_grapheme": [
+"d",
+"m"
+],
+"word_contains_grapheme": [
+"eavesdrop",
+"bridesmaid"
+],
+"grapheme": [
+"s"
+],
+"source_id": "britfone301",
+"locator": "entry EAVESDROP",
+"citation_status": "cited",
+"notes": "The ⟨s⟩ of the first element is voiced before a voiced consonant: eavesdrop, bridesmaid.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_A",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "æ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eyelash",
+"lifespan",
+"racetrack"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry EYELASH",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eyelash, lifespan, racetrack.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_A_E",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"k",
+"v"
+],
+"word_contains_grapheme": [
+"cheesecake",
+"namesake",
+"pacemak",
+"lovemak",
+"lifesav"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry PACEMAKER",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: cheesecake, namesake.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_ALL",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɔː",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eyeball",
+"whitehall",
+"stonewall"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry FOOTBALL",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eyeball, whitehall, stonewall.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_ASH",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɒ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"whitewash"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry WASH",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: whitewash.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "ɒ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eavesdrop",
+"icebox",
+"jukebox"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entry LIVESTOCK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eavesdrop, icebox, jukebox.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_ONG",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "ɒ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"lifelong"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entry LONG",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: lifelong.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_ALL",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɔ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eyeball",
+"whitehall",
+"stonewall"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry FOOTBALL",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eyeball, whitehall, stonewall.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_ASH",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɑ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"whitewash"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entry WASH",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: whitewash.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "ɑ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eavesdrop",
+"icebox",
+"jukebox"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entry LIVESTOCK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eavesdrop, icebox, jukebox.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_ONG",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ə",
+"ʌ",
+"ɔː",
+"ɑ",
+"oʊ"
+],
+"surface": "ɔ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"lifelong"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entry LONG",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: lifelong.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_U",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə"
+],
+"surface": "ʌ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"rosebud"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entry BUD",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: rosebud.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_E",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"surface": "ɛ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"ng",
+"n"
+],
+"word_contains_grapheme": [
+"wavelength",
+"stonehenge"
+],
+"grapheme": [
+"e"
+],
+"source_id": "britfone301",
+"locator": "entry LENGTH",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: wavelength, stonehenge.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_I",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "aɪ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"eyeliner"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entry LINER",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: eyeliner.",
+"before": "EN_GB_RE_FINAL"
+},
+{
+"id": "EN_GB_SECOND_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"racehorse",
+"henceforth"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry HORSE",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: racehorse, henceforth.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_WORK",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɜː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"framework",
+"housework",
+"spadework",
+"homeworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry FRAMEWORK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: framework, housework, spadework, homeworld.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_AR",
+"phonemes": [
+"ɑːɹ",
+"əɹ",
+"ɔːɹ"
+],
+"surface": "ɑː",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"trademark"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entry TRADEMARK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: trademark.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_ORED",
+"phonemes": [
+"ɔːɹ",
+"ɔːr",
+"əɹ"
+],
+"surface": "ə",
+"followed_by_2": "word_boundary",
+"followed_by_grapheme": [
+"d"
+],
+"word_contains_grapheme": [
+"onored",
+"colored",
+"armored",
+"sponsored",
+"monitored",
+"rumored",
+"anchored",
+"doctored",
+"tailored",
+"majored",
+"censored",
+"mirrored",
+"tutored",
+"mentored",
+"favored",
+"flavored",
+"humored",
+"labored",
+"harbored",
+"savored",
+"authored",
+"pastored",
+"factored",
+"tenored"
+],
+"grapheme": [
+"ore"
+],
+"source_id": "britfone301",
+"locator": "entries SPONSORED, MONITORED",
+"citation_status": "cited",
+"notes": "The unstressed ⟨-or⟩ of a stem stays weak before ⟨-ed⟩: honored, sponsored, monitored.",
+"before": "EN_GB_MEASUR_S",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_SECOND_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"racehorse",
+"henceforth"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry HORSE",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: racehorse, henceforth.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_SECOND_WORK",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɜːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"framework",
+"housework",
+"spadework",
+"homeworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry FRAMEWORK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: framework, housework, spadework, homeworld.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_SECOND_AR",
+"phonemes": [
+"ɑːɹ",
+"əɹ",
+"ɔːɹ"
+],
+"surface": "ɑːɹ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"trademark"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entry TRADEMARK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: trademark.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_ORED",
+"phonemes": [
+"ɔːɹ",
+"ɔːr",
+"əɹ"
+],
+"surface": "əɹ",
+"followed_by_2": "word_boundary",
+"followed_by_grapheme": [
+"d"
+],
+"word_contains_grapheme": [
+"onored",
+"colored",
+"armored",
+"sponsored",
+"monitored",
+"rumored",
+"anchored",
+"doctored",
+"tailored",
+"majored",
+"censored",
+"mirrored",
+"tutored",
+"mentored",
+"favored",
+"flavored",
+"humored",
+"labored",
+"harbored",
+"savored",
+"authored",
+"pastored",
+"factored",
+"tenored"
+],
+"grapheme": [
+"ore"
+],
+"source_id": "britfone301",
+"locator": "entries SPONSORED, MONITORED",
+"citation_status": "cited",
+"notes": "The unstressed ⟨-or⟩ of a stem stays weak before ⟨-ed⟩: honored, sponsored, monitored.",
+"before": "EN_GB_MEASUR_S",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_SECOND_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"racehorse",
+"henceforth"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry HORSE",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: racehorse, henceforth.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_WORK",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɝ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"framework",
+"housework",
+"spadework",
+"homeworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entry FRAMEWORK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: framework, housework, spadework, homeworld.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SECOND_AR",
+"phonemes": [
+"ɑːɹ",
+"əɹ",
+"ɔːɹ"
+],
+"surface": "ɑɹ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"trademark"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entry TRADEMARK",
+"citation_status": "cited",
+"notes": "The second element of a compound keeps its full vowel: trademark.",
+"before": "EN_GB_RE_FINAL",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_ORED",
+"phonemes": [
+"ɔːɹ",
+"ɔːr",
+"əɹ"
+],
+"surface": "ɚ",
+"followed_by_2": "word_boundary",
+"followed_by_grapheme": [
+"d"
+],
+"word_contains_grapheme": [
+"onored",
+"colored",
+"armored",
+"sponsored",
+"monitored",
+"rumored",
+"anchored",
+"doctored",
+"tailored",
+"majored",
+"censored",
+"mirrored",
+"tutored",
+"mentored",
+"favored",
+"flavored",
+"humored",
+"labored",
+"harbored",
+"savored",
+"authored",
+"pastored",
+"factored",
+"tenored"
+],
+"grapheme": [
+"ore"
+],
+"source_id": "britfone301",
+"locator": "entries SPONSORED, MONITORED",
+"citation_status": "cited",
+"notes": "The unstressed ⟨-or⟩ of a stem stays weak before ⟨-ed⟩: honored, sponsored, monitored.",
+"before": "EN_GB_MEASUR_S",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_S_US_ES",
+"phonemes": [
+"s",
+"z"
+],
+"surface": "s",
+"followed_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"buses",
+"gases",
+"geniuses",
+"viruses",
+"bonuses",
+"aliases",
+"canvases",
+"sinuses",
+"calluses",
+"circuses",
+"campuses",
+"choruses",
+"censuses",
+"statuses",
+"doses",
+"overdoses",
+"surpluses",
+"focuses"
+],
+"grapheme": [
+"s"
+],
+"source_id": "britfone301",
+"locator": "entries GASES, VIRUSES",
+"citation_status": "cited",
+"notes": "A final [s] of the stem stays voiceless before ⟨-es⟩: buses, viruses, circuses, doses.",
+"before": "EN_GB_MEASUR_S"
+},
+{
+"id": "EN_GB_IER_RS",
+"phonemes": [
+"ɹ"
+],
+"surface": "ə",
+"followed_by_2": "word_boundary",
+"preceded_by_grapheme": [
+"ie"
+],
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"barriers",
+"carriers",
+"couriers",
+"glaciers",
+"courtiers",
+"terriers",
+"warriers",
+"clothiers",
+"copiers",
+"occupiers",
+"suppliers"
+],
+"grapheme": [
+"r"
+],
+"source_id": "britfone301",
+"locator": "entries BARRIERS, CARRIERS",
+"citation_status": "cited",
+"notes": "⟨-ier⟩ of a noun is [iə] before the plural ⟨s⟩ too: barriers, carriers.",
+"before": "EN_GB_EI_FACE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_IER_RS",
+"phonemes": [
+"ɹ"
+],
+"surface": "əɹ",
+"followed_by_2": "word_boundary",
+"preceded_by_grapheme": [
+"ie"
+],
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"barriers",
+"carriers",
+"couriers",
+"glaciers",
+"courtiers",
+"terriers",
+"warriers",
+"clothiers",
+"copiers",
+"occupiers",
+"suppliers"
+],
+"grapheme": [
+"r"
+],
+"source_id": "britfone301",
+"locator": "entries BARRIERS, CARRIERS",
+"citation_status": "cited",
+"notes": "⟨-ier⟩ of a noun is [iə] before the plural ⟨s⟩ too: barriers, carriers.",
+"before": "EN_GB_EI_FACE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_IER_RS",
+"phonemes": [
+"ɹ"
+],
+"surface": "ɚ",
+"followed_by_2": "word_boundary",
+"preceded_by_grapheme": [
+"ie"
+],
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"barriers",
+"carriers",
+"couriers",
+"glaciers",
+"courtiers",
+"terriers",
+"warriers",
+"clothiers",
+"copiers",
+"occupiers",
+"suppliers"
+],
+"grapheme": [
+"r"
+],
+"source_id": "britfone301",
+"locator": "entries BARRIERS, CARRIERS",
+"citation_status": "cited",
+"notes": "⟨-ier⟩ of a noun is [iə] before the plural ⟨s⟩ too: barriers, carriers.",
+"before": "EN_GB_EI_FACE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_SMOOTHLY",
+"phonemes": [
+"ð",
+"θ"
+],
+"surface": "ð",
+"word_contains_grapheme": [
+"smoothly",
+"smoothness"
+],
+"grapheme": [
+"th"
+],
+"source_id": "britfone301",
+"locator": "entries SMOOTHLY",
+"citation_status": "cited",
+"notes": "The [ð] of smooth stays before ⟨-ly⟩: smoothly.",
+"before": "EN_GB_EI_FACE"
+},
+{
+"id": "EN_GB_VEYOR",
+"phonemes": [
+"iː",
+"eɪ",
+"i"
+],
+"surface": "eɪ",
+"word_contains_grapheme": [
+"veyor"
+],
+"grapheme": [
+"ey"
+],
+"source_id": "britfone301",
+"locator": "entries SURVEYOR, CONVEYOR",
+"citation_status": "cited",
+"notes": "⟨ey⟩ has the vowel of the verb before ⟨-or⟩: surveyor, conveyor.",
+"before": "EN_GB_EI_FACE"
+},
+{
+"id": "EN_GB_Y_PRICE_STEMS",
+"phonemes": [
+"ɪ",
+"aɪ",
+"i",
+"iː",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"ch",
+"th",
+"ph",
+"r",
+"s"
+],
+"word_contains_grapheme": [
+"cycle",
+"cycli",
+"cyclo",
+"hydr",
+"hyper",
+"hypothe",
+"hypoth",
+"dynam",
+"typing",
+"typo",
+"typis",
+"cyber",
+"nylon",
+"pylon",
+"tyrant",
+"asylum",
+"thyroid",
+"tycoon",
+"python",
+"hygien",
+"cyan",
+"bypass",
+"byron",
+"wyatt",
+"bryan",
+"syphon",
+"xylo"
+],
+"word_contains_grapheme_not": [
+"cyclical",
+"bicycl",
+"tricycl",
+"typogr"
+],
+"grapheme": [
+"y"
+],
+"source_id": "britfone301",
+"locator": "entries PSYCHO, MOTORCYCLE, RECYCLING, ENCYCLOPEDIA, HYDROGEN, HYPERBOLE, HYPOTHESIS, DYNAMITE",
+"citation_status": "cited",
+"notes": "⟨y⟩ is [aɪ] in stems of Greek origin and in the ⟨y⟩ + consonant + vowel spelling: psychology, cycle, hydrogen, dynamic, typing. Britfone has no entry with ⟨byron⟩, ⟨cyan⟩, ⟨syphon⟩, ⟨tycoon⟩, ⟨typis⟩, ⟨tyrant⟩, ⟨wyatt⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_C",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"c"
+],
+"word_contains_grapheme": [
+"spicy",
+"nicest"
+],
+"word_contains_grapheme_not": [
+"omicron"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries MICROPHONE, SPICY",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨c⟩ has its open-syllable value in these stems, with the stress or without it: micro-. Britfone has no entry with ⟨nicest⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_D",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"d"
+],
+"word_contains_grapheme": [
+"ideal",
+"ideolog",
+"tidy"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries IDEAL, IDEOLOGY, TIDY",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨d⟩ has its open-syllable value in these stems, with the stress or without it: ideal-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_S",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"isolat",
+"supervis",
+"advis",
+"advertis",
+"likewis",
+"bisex"
+],
+"word_contains_grapheme_not": [
+"supervision"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries ISOLATED, SUPERVISOR, ADVISE, ADVERTISING, LIKEWISE, BISEXUAL",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨s⟩ has its open-syllable value in these stems, with the stress or without it: isolat-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_Z",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"z"
+],
+"word_contains_grapheme": [
+"horizon"
+],
+"word_contains_grapheme_not": [
+"horizont"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries HORIZON",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨z⟩ has its open-syllable value in these stems, with the stress or without it: horizon-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_N",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"n"
+],
+"word_contains_grapheme": [
+"financ",
+"ninth",
+"shiny"
+],
+"word_contains_grapheme_not": [
+"financier"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries FINANCIAL, NINTH, SHINY",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨n⟩ has its open-syllable value in these stems, with the stress or without it: financ-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_G",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"g",
+"gn"
+],
+"word_contains_grapheme": [
+"nigel",
+"signing"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries NIGEL, SIGNING",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨g⟩ has its open-syllable value in these stems, with the stress or without it: nigel-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_B",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"b"
+],
+"word_contains_grapheme": [
+"tribal",
+"vibrat",
+"hibern"
+],
+"word_contains_grapheme_not": [
+"vibrato"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries TRIBAL",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨b⟩ has its open-syllable value in these stems, with the stress or without it: tribal-. Britfone has no entry with ⟨hibern⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_V",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"v"
+],
+"word_contains_grapheme": [
+"survivor",
+"surviving",
+"knives",
+"wives"
+],
+"word_contains_grapheme_not": [
+"midwives"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries SURVIVORS, SURVIVING, KNIVES, WIVES",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨v⟩ has its open-syllable value in these stems, with the stress or without it: survivor-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_L",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"l"
+],
+"word_contains_grapheme": [
+"bilingu",
+"twilight"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries BILINGUAL",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨l⟩ has its open-syllable value in these stems, with the stress or without it: bilingu-. Britfone has no entry with ⟨twilight⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_K",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"k"
+],
+"word_contains_grapheme": [
+"likewis"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries LIKEWISE",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨k⟩ has its open-syllable value in these stems, with the stress or without it: likewis-.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_PRICE_T",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"handwriting"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries WRITING",
+"citation_status": "cited",
+"notes": "⟨i⟩ before ⟨t⟩ has its open-syllable value in these stems, with the stress or without it: handwriting-. Britfone has no entry with ⟨handwriting⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_I_HIATUS_STEMS",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "aɪ",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"biolog",
+"biograph",
+"biops",
+"antibio",
+"diagn",
+"diabet",
+"diamet",
+"diabol",
+"dialys",
+"dioxid",
+"diaper",
+"violat",
+"viagra",
+"niagara",
+"psychiat",
+"reliab",
+"reliant",
+"liable",
+"liabil",
+"allianc",
+"applianc",
+"complian",
+"defian",
+"triang",
+"lionel"
+],
+"word_contains_grapheme_not": [
+"dallianc"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries BIOLOGICAL, BIOGRAPHY, BIOPSY, ANTIBIOTICS, DIAGNOSIS, DIABETES, DIAMETER, DIOXIDE",
+"citation_status": "cited",
+"notes": "⟨i⟩ before a vowel is [aɪ] in these stems, with the stress or without it: biological, diagnosis, violation, reliable. Britfone has no entry with ⟨defian⟩, ⟨diabol⟩, ⟨dialys⟩, ⟨diaper⟩, ⟨lionel⟩, ⟨reliant⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_A_FULL_PRETONIC",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "æ",
+"stress": "unstressed",
+"followed_by_2": "consonant",
+"followed_by_grapheme": [
+"n",
+"m",
+"g",
+"gn",
+"l",
+"c",
+"th",
+"p"
+],
+"word_contains_grapheme": [
+"bacteri",
+"ancestr",
+"antig",
+"accessor",
+"trans",
+"ambit",
+"ambass",
+"antar",
+"antenn",
+"antiq",
+"antag",
+"magnet",
+"shampo",
+"cantee",
+"athlet",
+"francis",
+"vancouv",
+"campaign",
+"cambod",
+"algeri",
+"andrea",
+"fantast"
+],
+"word_contains_grapheme_not": [
+"vantag",
+"ually",
+"uals",
+"icans",
+"icall",
+"tically",
+"erians"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries TRANSFER, AMBITION, AMBASSADOR, ANTARCTICA, ANTENNA, ANTIQUE, MAGNETIC, SHAMPOO",
+"citation_status": "cited",
+"notes": "⟨a⟩ before two consonant letters keeps its full vowel before the stress: translate, ambition, antique, magnetic.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_AR_FULL_PRETONIC",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"artiller",
+"armeni",
+"artistic",
+"articul",
+"arthrit",
+"particip",
+"narcot",
+"cartoon",
+"bartend",
+"carbox",
+"harmoni",
+"sardin",
+"marsup"
+],
+"word_contains_grapheme_not": [
+"particul"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+"citation_status": "cited",
+"notes": "⟨ar⟩ before a consonant keeps its full vowel before the stress: artistic, participate, cartoon. Britfone has no entry with ⟨artiller⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨marsup⟩, ⟨narcot⟩, ⟨sardin⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_AR_FULL",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑː",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"backyard",
+"courtyard",
+"graveyard",
+"junkyard",
+"shipyard",
+"schoolyard",
+"barnyard",
+"farmyard",
+"bodyguard",
+"lifeguard",
+"postcard",
+"scorecard",
+"discard",
+"supermarket",
+"kindergarten",
+"superstar",
+"rockstar",
+"denmark",
+"landmark",
+"benchmark",
+"bookmark",
+"birthmark",
+"discharg",
+"seminar",
+"guitar",
+"boulevard",
+"avatar",
+"caviar",
+"handlebar",
+"crowbar"
+],
+"word_contains_grapheme_not": [
+"guitarist",
+"seminara",
+"seminary",
+"seminari"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+"citation_status": "cited",
+"notes": "⟨ar⟩ keeps its full vowel without the main stress in the second element of a compound and in some endings: supermarket, bodyguard, postcard, seminar. Britfone has no entry with ⟨backyard⟩, ⟨barnyard⟩, ⟨birthmark⟩, ⟨bodyguard⟩, ⟨caviar⟩, ⟨crowbar⟩, ⟨farmyard⟩, ⟨graveyard⟩, ⟨handlebar⟩, ⟨junkyard⟩, ⟨landmark⟩, ⟨lifeguard⟩, ⟨rockstar⟩, ⟨schoolyard⟩, ⟨scorecard⟩, ⟨shipyard⟩, ⟨superstar⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OR_FULL_PRETONIC",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"portray",
+"cornel",
+"cordel",
+"portug",
+"formation",
+"organic",
+"orchestral",
+"mortal",
+"normal",
+"formal",
+"torped",
+"tornad",
+"portfol",
+"northeast",
+"northwest",
+"orlando",
+"orthod",
+"corpor"
+],
+"word_contains_grapheme_not": [
+"information",
+"transformation",
+"reformation",
+"deformation",
+"conformation",
+"corporal",
+"corporat",
+"abnormal",
+"incorpor"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+"citation_status": "cited",
+"notes": "⟨or⟩ before a consonant keeps its full vowel before the stress: formation, organic, tornado. Britfone has no entry with ⟨cordel⟩, ⟨cornel⟩, ⟨orchestral⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_WORD_NURSE",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɜː",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"password",
+"crossword",
+"keyword",
+"buzzword",
+"catchword",
+"underworld",
+"netherworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+"citation_status": "cited",
+"notes": "⟨wor⟩ keeps the vowel of word and world in a compound: password, underworld. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨netherworld⟩, ⟨underworld⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_BATH_COMPOUND",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɑː",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"f",
+"s",
+"n",
+"ph",
+"ss"
+],
+"word_contains_grapheme": [
+"aircraft",
+"witchcraft",
+"spacecraft",
+"hovercraft",
+"watercraft",
+"broadcast",
+"forecast",
+"podcast",
+"newscast",
+"outcast",
+"overcast",
+"typecast",
+"headmaster",
+"webmaster",
+"quartermaster",
+"postmaster",
+"transplant",
+"autograph",
+"paragraph",
+"telegraph",
+"sunglass",
+"bypass",
+"underpass",
+"overpass"
+],
+"word_contains_grapheme_not": [
+"telegraphi",
+"autographi",
+"telegraphy",
+"telegrapher",
+"transplantat"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries AIRCRAFT, SPACECRAFT, HOVERCRAFT, WATERCRAFT, BROADCAST, FORECAST, PODCAST, HEADMASTER",
+"citation_status": "cited",
+"notes": "⟨a⟩ of the BATH words keeps its vowel in the second element of a compound: aircraft, broadcast, headmaster. Britfone has no entry with ⟨autograph⟩, ⟨newscast⟩, ⟨outcast⟩, ⟨overcast⟩, ⟨overpass⟩, ⟨postmaster⟩, ⟨quartermaster⟩, ⟨typecast⟩, ⟨underpass⟩, ⟨witchcraft⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_AR_FULL_PRETONIC",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"artiller",
+"armeni",
+"artistic",
+"articul",
+"arthrit",
+"particip",
+"narcot",
+"cartoon",
+"bartend",
+"carbox",
+"harmoni",
+"sardin",
+"marsup"
+],
+"word_contains_grapheme_not": [
+"particul"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+"citation_status": "cited",
+"notes": "⟨ar⟩ before a consonant keeps its full vowel before the stress: artistic, participate, cartoon. Britfone has no entry with ⟨artiller⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨marsup⟩, ⟨narcot⟩, ⟨sardin⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_AR_FULL",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑːɹ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"backyard",
+"courtyard",
+"graveyard",
+"junkyard",
+"shipyard",
+"schoolyard",
+"barnyard",
+"farmyard",
+"bodyguard",
+"lifeguard",
+"postcard",
+"scorecard",
+"discard",
+"supermarket",
+"kindergarten",
+"superstar",
+"rockstar",
+"denmark",
+"landmark",
+"benchmark",
+"bookmark",
+"birthmark",
+"discharg",
+"seminar",
+"guitar",
+"boulevard",
+"avatar",
+"caviar",
+"handlebar",
+"crowbar"
+],
+"word_contains_grapheme_not": [
+"guitarist",
+"seminara",
+"seminary",
+"seminari"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+"citation_status": "cited",
+"notes": "⟨ar⟩ keeps its full vowel without the main stress in the second element of a compound and in some endings: supermarket, bodyguard, postcard, seminar. Britfone has no entry with ⟨backyard⟩, ⟨barnyard⟩, ⟨birthmark⟩, ⟨bodyguard⟩, ⟨caviar⟩, ⟨crowbar⟩, ⟨farmyard⟩, ⟨graveyard⟩, ⟨handlebar⟩, ⟨junkyard⟩, ⟨landmark⟩, ⟨lifeguard⟩, ⟨rockstar⟩, ⟨schoolyard⟩, ⟨scorecard⟩, ⟨shipyard⟩, ⟨superstar⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_OR_FULL_PRETONIC",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"portray",
+"cornel",
+"cordel",
+"portug",
+"formation",
+"organic",
+"orchestral",
+"mortal",
+"normal",
+"formal",
+"torped",
+"tornad",
+"portfol",
+"northeast",
+"northwest",
+"orlando",
+"orthod",
+"corpor"
+],
+"word_contains_grapheme_not": [
+"information",
+"transformation",
+"reformation",
+"deformation",
+"conformation",
+"corporal",
+"corporat",
+"abnormal",
+"incorpor"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+"citation_status": "cited",
+"notes": "⟨or⟩ before a consonant keeps its full vowel before the stress: formation, organic, tornado. Britfone has no entry with ⟨cordel⟩, ⟨cornel⟩, ⟨orchestral⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_WORD_NURSE",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɜːɹ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"password",
+"crossword",
+"keyword",
+"buzzword",
+"catchword",
+"underworld",
+"netherworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+"citation_status": "cited",
+"notes": "⟨wor⟩ keeps the vowel of word and world in a compound: password, underworld. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨netherworld⟩, ⟨underworld⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_AR_FULL_PRETONIC",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"artiller",
+"armeni",
+"artistic",
+"articul",
+"arthrit",
+"particip",
+"narcot",
+"cartoon",
+"bartend",
+"carbox",
+"harmoni",
+"sardin",
+"marsup"
+],
+"word_contains_grapheme_not": [
+"particul"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries ARTISTIC, ARTICULATE, ARTHRITIS, PARTICIPATE, CARTOON",
+"citation_status": "cited",
+"notes": "⟨ar⟩ before a consonant keeps its full vowel before the stress: artistic, participate, cartoon. Britfone has no entry with ⟨artiller⟩, ⟨bartend⟩, ⟨carbox⟩, ⟨harmoni⟩, ⟨marsup⟩, ⟨narcot⟩, ⟨sardin⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_AR_FULL",
+"phonemes": [
+"ɑːɹ",
+"əɹ"
+],
+"surface": "ɑɹ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"backyard",
+"courtyard",
+"graveyard",
+"junkyard",
+"shipyard",
+"schoolyard",
+"barnyard",
+"farmyard",
+"bodyguard",
+"lifeguard",
+"postcard",
+"scorecard",
+"discard",
+"supermarket",
+"kindergarten",
+"superstar",
+"rockstar",
+"denmark",
+"landmark",
+"benchmark",
+"bookmark",
+"birthmark",
+"discharg",
+"seminar",
+"guitar",
+"boulevard",
+"avatar",
+"caviar",
+"handlebar",
+"crowbar"
+],
+"word_contains_grapheme_not": [
+"guitarist",
+"seminara",
+"seminary",
+"seminari"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "britfone301",
+"locator": "entries COURTYARD, POSTCARD, DISCARD, SUPERMARKET, KINDERGARTEN, DENMARK, BENCHMARK, BOOKMARK",
+"citation_status": "cited",
+"notes": "⟨ar⟩ keeps its full vowel without the main stress in the second element of a compound and in some endings: supermarket, bodyguard, postcard, seminar. Britfone has no entry with ⟨backyard⟩, ⟨barnyard⟩, ⟨birthmark⟩, ⟨bodyguard⟩, ⟨caviar⟩, ⟨crowbar⟩, ⟨farmyard⟩, ⟨graveyard⟩, ⟨handlebar⟩, ⟨junkyard⟩, ⟨landmark⟩, ⟨lifeguard⟩, ⟨rockstar⟩, ⟨schoolyard⟩, ⟨scorecard⟩, ⟨shipyard⟩, ⟨superstar⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OR_FULL_PRETONIC",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"portray",
+"cornel",
+"cordel",
+"portug",
+"formation",
+"organic",
+"orchestral",
+"mortal",
+"normal",
+"formal",
+"torped",
+"tornad",
+"portfol",
+"northeast",
+"northwest",
+"orlando",
+"orthod",
+"corpor"
+],
+"word_contains_grapheme_not": [
+"information",
+"transformation",
+"reformation",
+"deformation",
+"conformation",
+"corporal",
+"corporat",
+"abnormal",
+"incorpor"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries FORMATION, ORGANIC, TORNADO, PORTFOLIO",
+"citation_status": "cited",
+"notes": "⟨or⟩ before a consonant keeps its full vowel before the stress: formation, organic, tornado. Britfone has no entry with ⟨cordel⟩, ⟨cornel⟩, ⟨orchestral⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_WORD_NURSE",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɝ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"password",
+"crossword",
+"keyword",
+"buzzword",
+"catchword",
+"underworld",
+"netherworld"
+],
+"grapheme": [
+"or"
+],
+"source_id": "britfone301",
+"locator": "entries PASSWORD, CROSSWORD, KEYWORD",
+"citation_status": "cited",
+"notes": "⟨wor⟩ keeps the vowel of word and world in a compound: password, underworld. Britfone has no entry with ⟨buzzword⟩, ⟨catchword⟩, ⟨netherworld⟩, ⟨underworld⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_BATH_COMPOUND",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "æ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"f",
+"s",
+"n",
+"ph",
+"ss"
+],
+"word_contains_grapheme": [
+"aircraft",
+"witchcraft",
+"spacecraft",
+"hovercraft",
+"watercraft",
+"broadcast",
+"forecast",
+"podcast",
+"newscast",
+"outcast",
+"overcast",
+"typecast",
+"headmaster",
+"webmaster",
+"quartermaster",
+"postmaster",
+"transplant",
+"autograph",
+"paragraph",
+"telegraph",
+"sunglass",
+"bypass",
+"underpass",
+"overpass"
+],
+"word_contains_grapheme_not": [
+"telegraphi",
+"autographi",
+"telegraphy",
+"telegrapher",
+"transplantat"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries AIRCRAFT, SPACECRAFT, HOVERCRAFT, WATERCRAFT, BROADCAST, FORECAST, PODCAST, HEADMASTER",
+"citation_status": "cited",
+"notes": "⟨a⟩ of the BATH words keeps its vowel in the second element of a compound: aircraft, broadcast, headmaster. Britfone has no entry with ⟨autograph⟩, ⟨newscast⟩, ⟨outcast⟩, ⟨overcast⟩, ⟨overpass⟩, ⟨postmaster⟩, ⟨quartermaster⟩, ⟨typecast⟩, ⟨underpass⟩, ⟨witchcraft⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE",
+"en-US"
+]
+},
+{
+"id": "EN_GB_A_FULL_COMPOUND",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "æ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"c",
+"ck",
+"g",
+"m",
+"n",
+"p",
+"d",
+"ss"
+],
+"word_contains_grapheme": [
+"backpack",
+"feedback",
+"payback",
+"setback",
+"comeback",
+"flashback",
+"drawback",
+"hunchback",
+"throwback",
+"playback",
+"cutback",
+"paperback",
+"hatchback",
+"kickback",
+"scumbag",
+"handbag",
+"sandbag",
+"airbag",
+"granddad",
+"maniac",
+"cardiac",
+"zodiac",
+"insomniac",
+"program",
+"telegram",
+"diagram",
+"kilogram",
+"hologram",
+"instagram",
+"monogram",
+"handicap",
+"caravan",
+"amsterdam",
+"catamaran",
+"jackass",
+"dumbass",
+"badass"
+],
+"word_contains_grapheme_not": [
+"iacal"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries FEEDBACK, PLAYBACK, PAPERBACK, HANDBAG, GRANDDAD, CARDIAC, ZODIAC, PROGRAM",
+"citation_status": "cited",
+"notes": "⟨a⟩ keeps its full vowel in the last syllable of a compound and in ⟨-gram -iac⟩: feedback, telegram, cardiac. Britfone has no entry with ⟨airbag⟩, ⟨backpack⟩, ⟨badass⟩, ⟨catamaran⟩, ⟨comeback⟩, ⟨cutback⟩, ⟨drawback⟩, ⟨dumbass⟩, ⟨flashback⟩, ⟨hatchback⟩, ⟨hologram⟩, ⟨hunchback⟩, ⟨insomniac⟩, ⟨instagram⟩, ⟨jackass⟩, ⟨kickback⟩, ⟨kilogram⟩, ⟨maniac⟩, ⟨monogram⟩, ⟨payback⟩, ⟨sandbag⟩, ⟨scumbag⟩, ⟨setback⟩, ⟨throwback⟩.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_A_FACE_COMPOUND",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"followed_by_grapheme": [
+"s",
+"g",
+"v",
+"d",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"briefcase",
+"suitcase",
+"bookcase",
+"staircase",
+"showcase",
+"database",
+"backstage",
+"teenage",
+"teenager",
+"microwav",
+"shockwave",
+"decade",
+"blockade",
+"upgrade",
+"translat",
+"operational",
+"interfac",
+"blade",
+"everglade",
+"spade"
+],
+"word_contains_grapheme_not": [
+"decaden"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries SUITCASE, STAIRCASE, SHOWCASE, DATABASE, TEENAGE, TEENAGER, MICROWAVE, DECADES",
+"citation_status": "cited",
+"notes": "⟨a⟩ keeps its open-syllable value in the second element of a compound: database, teenager, microwave. Britfone has no entry with ⟨backstage⟩, ⟨blockade⟩, ⟨bookcase⟩, ⟨briefcase⟩, ⟨shockwave⟩. Jones (1919) has the full vowel in nightshade.",
+"before": "EN_GB_U_TUTE"
+},
+{
+"id": "EN_GB_O_LOT_COMPOUND",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "ɒ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"p",
+"ck",
+"k",
+"ng",
+"n",
+"l"
+],
+"word_contains_grapheme": [
+"workshop",
+"barbershop",
+"pawnshop",
+"sweatshop",
+"roadblock",
+"livestock",
+"padlock",
+"deadlock",
+"gridlock",
+"hemlock",
+"warlock",
+"woodstock",
+"protocol"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries WORKSHOP, LIVESTOCK, ARMSTRONG, PROTOCOL, CHOLESTEROL",
+"citation_status": "cited",
+"notes": "⟨o⟩ keeps its full vowel in the second element of a compound: workshop, livestock, padlock. Britfone has no entry with ⟨barbershop⟩, ⟨deadlock⟩, ⟨gridlock⟩, ⟨hemlock⟩, ⟨padlock⟩, ⟨pawnshop⟩, ⟨roadblock⟩, ⟨sweatshop⟩, ⟨warlock⟩, ⟨woodstock⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_GOAT_COMPOUND",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"p",
+"t",
+"m",
+"b",
+"n",
+"l"
+],
+"word_contains_grapheme": [
+"telescope",
+"microscope",
+"stethoscope",
+"horoscope",
+"kaleidoscope",
+"periscope",
+"envelope",
+"antelope",
+"antidote",
+"anecdote",
+"syndrome",
+"aerodrome",
+"wardrobe",
+"postpone",
+"household",
+"stronghold",
+"blindfold"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries TELESCOPE, ENVELOPE, ANTIDOTE, ANECDOTE, SYNDROME, WARDROBE, POSTPONE, HOUSEHOLD",
+"citation_status": "cited",
+"notes": "⟨o⟩ keeps its long vowel without the main stress in ⟨-scope -lope -dote -drome -hold⟩: telescope, envelope, household. Britfone has no entry with ⟨aerodrome⟩, ⟨antelope⟩, ⟨blindfold⟩, ⟨horoscope⟩, ⟨kaleidoscope⟩, ⟨microscope⟩, ⟨periscope⟩, ⟨stethoscope⟩, ⟨stronghold⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_GOAT_STEMS",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"followed_by_2": "vowel",
+"followed_by_grapheme": [
+"l",
+"th",
+"s",
+"n",
+"c",
+"v",
+"t"
+],
+"word_contains_grapheme": [
+"solo",
+"clothing",
+"closest",
+"closure",
+"exposure",
+"disposal",
+"oppon",
+"cocoa",
+"dosage",
+"moreover",
+"devot",
+"protot",
+"notif",
+"notori",
+"located",
+"locate",
+"locati",
+"donat"
+],
+"word_contains_grapheme_not": [
+"devotee",
+"isolog",
+"solomon",
+"disloc",
+"relocat",
+"allocat",
+"colloc",
+"dislocat"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCONUT",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in these stems: clothing, closure, opponent, notify.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_STRUT_COMPOUND",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ʌ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"haircut",
+"shortcut",
+"peanut",
+"coconut",
+"doughnut",
+"walnut",
+"chestnut",
+"impulse"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries HAIRCUT, PEANUT, COCONUT, IMPULSE",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full vowel in the second element of a compound: haircut, peanut. Britfone has no entry with ⟨chestnut⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_JU_LONG",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "juː",
+"followed_by_grapheme": [
+"t",
+"s",
+"g",
+"n"
+],
+"word_contains_grapheme": [
+"tribution",
+"ecution",
+"execut",
+"prosecut",
+"persecut",
+"accusat",
+"refuge",
+"municip"
+],
+"word_contains_grapheme_not": [
+"executive",
+"executor"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries DISTRIBUTION, EXECUTION, EXECUTED, PROSECUTION, REFUGE, MUNICIPAL",
+"citation_status": "cited",
+"notes": "⟨u⟩ after a consonant other than ⟨t d s l r⟩ is [juː] in ⟨-cute -cution -bution⟩: execute, distribution, accusation. Britfone has no entry with ⟨persecut⟩.",
+"before": "EN_GB_U_BEFORE_A",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_JU_SHORT",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "jʊ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"occup",
+"accura",
+"formul",
+"monument",
+"communis",
+"mercur",
+"manuscr",
+"ammunit"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries OCCUPIED, ACCURATE, FORMULA, MONUMENT, COMMUNIST, MERCURY, MANUSCRIPT, EDUCATION",
+"citation_status": "cited",
+"notes": "An unstressed ⟨u⟩ before one consonant letter and a vowel letter keeps its [j] in these stems: occupation, accurate, formula, monument. Britfone has no entry with ⟨ammunit⟩.",
+"before": "EN_GB_U_BEFORE_A",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_LOT_COMPOUND",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "ɑ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"p",
+"ck",
+"k",
+"ng",
+"n",
+"l"
+],
+"word_contains_grapheme": [
+"workshop",
+"barbershop",
+"pawnshop",
+"sweatshop",
+"roadblock",
+"livestock",
+"padlock",
+"deadlock",
+"gridlock",
+"hemlock",
+"warlock",
+"woodstock",
+"protocol"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries WORKSHOP, LIVESTOCK, ARMSTRONG, PROTOCOL, CHOLESTEROL",
+"citation_status": "cited",
+"notes": "⟨o⟩ keeps its full vowel in the second element of a compound: workshop, livestock, padlock. Britfone has no entry with ⟨barbershop⟩, ⟨deadlock⟩, ⟨gridlock⟩, ⟨hemlock⟩, ⟨padlock⟩, ⟨pawnshop⟩, ⟨roadblock⟩, ⟨sweatshop⟩, ⟨warlock⟩, ⟨woodstock⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_O_GOAT_COMPOUND",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"p",
+"t",
+"m",
+"b",
+"n",
+"l"
+],
+"word_contains_grapheme": [
+"telescope",
+"microscope",
+"stethoscope",
+"horoscope",
+"kaleidoscope",
+"periscope",
+"envelope",
+"antelope",
+"antidote",
+"anecdote",
+"syndrome",
+"aerodrome",
+"wardrobe",
+"postpone",
+"household",
+"stronghold",
+"blindfold"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries TELESCOPE, ENVELOPE, ANTIDOTE, ANECDOTE, SYNDROME, WARDROBE, POSTPONE, HOUSEHOLD",
+"citation_status": "cited",
+"notes": "⟨o⟩ keeps its long vowel without the main stress in ⟨-scope -lope -dote -drome -hold⟩: telescope, envelope, household. Britfone has no entry with ⟨aerodrome⟩, ⟨antelope⟩, ⟨blindfold⟩, ⟨horoscope⟩, ⟨kaleidoscope⟩, ⟨microscope⟩, ⟨periscope⟩, ⟨stethoscope⟩, ⟨stronghold⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_O_GOAT_STEMS",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"followed_by_2": "vowel",
+"followed_by_grapheme": [
+"l",
+"th",
+"s",
+"n",
+"c",
+"v",
+"t"
+],
+"word_contains_grapheme": [
+"solo",
+"clothing",
+"closest",
+"closure",
+"exposure",
+"disposal",
+"oppon",
+"cocoa",
+"dosage",
+"moreover",
+"devot",
+"protot",
+"notif",
+"notori",
+"located",
+"locate",
+"locati",
+"donat"
+],
+"word_contains_grapheme_not": [
+"devotee",
+"isolog",
+"solomon",
+"disloc",
+"relocat",
+"allocat",
+"colloc",
+"dislocat"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries SOLO, CLOTHING, CLOSEST, CLOSURE, EXPOSURE, DISPOSAL, OPPONENT, COCONUT",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in these stems: clothing, closure, opponent, notify.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_STRUT_COMPOUND",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ʌ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"haircut",
+"shortcut",
+"coconut",
+"doughnut",
+"walnut"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries HAIRCUT, PEANUT, COCONUT, IMPULSE",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full vowel in the second element of a compound: haircut, peanut. Britfone has no entry with ⟨chestnut⟩.",
+"before": "EN_GB_U_TUTE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_JU_LONG",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ju",
+"followed_by_grapheme": [
+"t",
+"s",
+"g",
+"n"
+],
+"word_contains_grapheme": [
+"tribution",
+"ecution",
+"execut",
+"prosecut",
+"persecut",
+"accusat",
+"refuge",
+"municip"
+],
+"word_contains_grapheme_not": [
+"executive",
+"executor"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries DISTRIBUTION, EXECUTION, EXECUTED, PROSECUTION, REFUGE, MUNICIPAL",
+"citation_status": "cited",
+"notes": "⟨u⟩ after a consonant other than ⟨t d s l r⟩ is [juː] in ⟨-cute -cution -bution⟩: execute, distribution, accusation. Britfone has no entry with ⟨persecut⟩.",
+"before": "EN_GB_U_BEFORE_A",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_JU_SHORT",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "jə",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"occup",
+"accura",
+"formul",
+"monument",
+"communis",
+"mercur",
+"manuscr",
+"ammunit"
+],
+"grapheme": [
+"u"
+],
+"source_id": "britfone301",
+"locator": "entries OCCUPIED, ACCURATE, FORMULA, MONUMENT, COMMUNIST, MERCURY, MANUSCRIPT, EDUCATION",
+"citation_status": "cited",
+"notes": "An unstressed ⟨u⟩ before one consonant letter and a vowel letter keeps its [j] in these stems: occupation, accurate, formula, monument. Britfone has no entry with ⟨ammunit⟩.",
+"before": "EN_GB_U_BEFORE_A",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_NG_STEM",
+"phonemes": [
+"ŋ",
+"ŋɡ"
+],
+"surface": "ŋɡ",
+"followed_by_grapheme": [
+"a",
+"o",
+"u",
+"l",
+"oo"
+],
+"word_contains_grapheme": [
+"bingo",
+"tango",
+"mango",
+"flamingo",
+"dingo",
+"congo",
+"angola",
+"bengal",
+"hungar",
+"kangaroo",
+"bungalow",
+"fungus",
+"singular",
+"triangul",
+"angular",
+"strangl",
+"tangl",
+"angler",
+"jungl",
+"wrangl"
+],
+"word_contains_grapheme_not": [
+"fungi"
+],
+"grapheme": [
+"ng"
+],
+"source_id": "britfone301",
+"locator": "entries BINGO, TANGO, CONGO, ANGOLA, HUNGARIAN, BUNGALOW, FUNGUS, SINGULAR",
+"citation_status": "cited",
+"notes": "⟨ng⟩ inside a stem is [ŋɡ] before ⟨a o u l⟩: bingo, tango, Hungarian, strangled. Britfone has no entry with ⟨angler⟩, ⟨angular⟩, ⟨bengal⟩, ⟨dingo⟩, ⟨flamingo⟩, ⟨kangaroo⟩, ⟨mango⟩, ⟨strangl⟩, ⟨tangl⟩, ⟨triangul⟩, ⟨wrangl⟩.",
+"before": "EN_GB_S_AFTER_R"
+},
+{
+"id": "EN_GB_OW_GOAT",
+"phonemes": [
+"aʊ"
+],
+"surface": "əʊ",
+"word_contains_grapheme": [
+"follower",
+"borrower",
+"widower",
+"yellower",
+"narrower",
+"shallower"
+],
+"grapheme": [
+"ow"
+],
+"source_id": "britfone301",
+"locator": "entries FOLLOWERS",
+"citation_status": "cited",
+"notes": "⟨-ow⟩ keeps its vowel before ⟨-er⟩: follower, borrower. Britfone has no entry with ⟨borrower⟩, ⟨narrower⟩, ⟨shallower⟩, ⟨widower⟩, ⟨yellower⟩.",
+"before": "EN_GB_S_AFTER_R",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OW_GOAT",
+"phonemes": [
+"aʊ"
+],
+"surface": "oʊ",
+"word_contains_grapheme": [
+"follower",
+"borrower",
+"widower",
+"yellower",
+"narrower",
+"shallower"
+],
+"grapheme": [
+"ow"
+],
+"source_id": "britfone301",
+"locator": "entries FOLLOWERS",
+"citation_status": "cited",
+"notes": "⟨-ow⟩ keeps its vowel before ⟨-er⟩: follower, borrower. Britfone has no entry with ⟨borrower⟩, ⟨narrower⟩, ⟨shallower⟩, ⟨widower⟩, ⟨yellower⟩.",
+"before": "EN_GB_S_AFTER_R",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_S_SON",
+"phonemes": [
+"z"
+],
+"surface": "s",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"rrison",
+"llison",
+"dison",
+"alison",
+"grayson",
+"dawson",
+"carson",
+"morrison",
+"tyson",
+"nursing",
+"nurser",
+"versus",
+"premis",
+"countryside",
+"babysit",
+"lawsuit",
+"jumpsuit",
+"dosage",
+"closest"
+],
+"word_contains_grapheme_not": [
+"comparison"
+],
+"grapheme": [
+"s"
+],
+"source_id": "britfone301",
+"locator": "entries PERSON, HARRISON, MADISON, ALISON, MORRISON, NURSING, NURSERY, VERSUS",
+"citation_status": "cited",
+"notes": "⟨s⟩ is [s] in the names in ⟨-son⟩, after ⟨r⟩ in nursing and versus, and at the start of the second element of a compound: Jefferson, countryside, lawsuit. Britfone has no entry with ⟨carson⟩, ⟨dawson⟩, ⟨grayson⟩, ⟨jumpsuit⟩, ⟨llison⟩, ⟨tyson⟩.",
+"before": "EN_GB_S_AFTER_R"
+},
+{
+"id": "EN_GB_S_VOICELESS_STEMS",
+"phonemes": [
+"z"
+],
+"surface": "s",
+"word_contains_grapheme": [
+"osity",
+"philosoph",
+"fantas",
+"ecstas",
+"dinosaur",
+"isolat",
+"asylum",
+"parasit",
+"gasolin",
+"disorder",
+"crusad",
+"persua",
+"pursu",
+"releasing",
+"courtesy",
+"hypocrisy",
+"precise",
+"concise",
+"nuisance",
+"overseas",
+"misunderst"
+],
+"word_contains_grapheme_not": [
+"fantasia"
+],
+"grapheme": [
+"s"
+],
+"source_id": "britfone301",
+"locator": "entries CURIOSITY, PHILOSOPHY, FANTASTIC, ECSTASY, ISOLATED, ASYLUM, GASOLINE, DISORDER",
+"citation_status": "cited",
+"notes": "⟨s⟩ between vowels is [s] in these stems: philosophy, fantasy, generosity, isolated, dinosaur, asylum. Britfone has no entry with ⟨crusad⟩, ⟨dinosaur⟩, ⟨hypocrisy⟩, ⟨parasit⟩, ⟨releasing⟩.",
+"before": "EN_GB_NG_UI"
+},
+{
+"id": "EN_GB_EI_PRICE",
+"phonemes": [
+"iː",
+"eɪ",
+"i"
+],
+"surface": "aɪ",
+"word_contains_grapheme": [
+"stein",
+"heist",
+"heidi",
+"reich",
+"heil",
+"heinz",
+"poltergeist",
+"zeitgeist"
+],
+"word_contains_grapheme_not": [
+"sheila",
+"theirs"
+],
+"grapheme": [
+"ei"
+],
+"source_id": "britfone301",
+"locator": "entries LICHTENSTEIN, HEIST, HEIDI",
+"citation_status": "cited",
+"notes": "⟨ei⟩ is [aɪ] in words from German: heist, Einstein. Britfone has no entry with ⟨heinz⟩, ⟨poltergeist⟩, ⟨reich⟩, ⟨zeitgeist⟩.",
+"before": "EN_GB_NG_UI"
+},
+{
+"id": "EN_GB_N_BEFORE_K",
+"phonemes": [
+"n"
+],
+"surface": "ŋ",
+"followed_by_grapheme": [
+"c",
+"ck",
+"qu"
+],
+"word_contains_grapheme": [
+"zinc",
+"duncan",
+"conquer",
+"banquet",
+"lincoln",
+"tranquil",
+"relinquish",
+"bronco"
+],
+"word_contains_grapheme_not": [
+"franci",
+"france",
+"franco",
+"franca",
+"conqueror"
+],
+"grapheme": [
+"n"
+],
+"source_id": "britfone301",
+"locator": "entries SYNC, FRANCS, ZINC, DUNCAN, CONQUER, BANQUET, LINCOLN",
+"citation_status": "cited",
+"notes": "⟨n⟩ before a [k] of the same stem is [ŋ]: sync, conquer, banquet, zinc. Britfone has no entry with ⟨bronco⟩, ⟨relinquish⟩, ⟨tranquil⟩.",
+"before": "EN_GB_NG_UI"
+},
+{
+"id": "EN_GB_UI_HIATUS",
+"phonemes": [
+"uː",
+"ɪ",
+"juː"
+],
+"surface": "uːɪ",
+"word_contains_grapheme": [
+"fluid",
+"ruin",
+"suicid",
+"druid",
+"jesuit"
+],
+"grapheme": [
+"ui"
+],
+"source_id": "britfone301",
+"locator": "entries FLUID, RUINED, SUICIDE",
+"citation_status": "cited",
+"notes": "⟨ui⟩ is two vowels, [uːɪ], in fluid, ruin and suicide. Britfone has no entry with ⟨druid⟩, ⟨jesuit⟩.",
+"before": "EN_GB_UI_HIATUS_JU",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_AL_THOUGHT",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɔː",
+"followed_by_grapheme": [
+"l"
+],
+"word_contains_grapheme": [
+"almight",
+"altogeth",
+"altern",
+"baltim",
+"altar",
+"baltic",
+"falter"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, WALTER",
+"citation_status": "cited",
+"notes": "⟨a⟩ before ⟨l⟩ and a consonant is the vowel of thought in almighty, altogether, alternative, altar. Britfone has no entry with ⟨falter⟩.",
+"before": "EN_GB_IZING",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_UI_HIATUS",
+"phonemes": [
+"uː",
+"ɪ",
+"juː"
+],
+"surface": "uɪ",
+"word_contains_grapheme": [
+"fluid",
+"ruin",
+"suicid",
+"druid",
+"jesuit"
+],
+"grapheme": [
+"ui"
+],
+"source_id": "britfone301",
+"locator": "entries FLUID, RUINED, SUICIDE",
+"citation_status": "cited",
+"notes": "⟨ui⟩ is two vowels, [uːɪ], in fluid, ruin and suicide. Britfone has no entry with ⟨druid⟩, ⟨jesuit⟩.",
+"before": "EN_GB_UI_HIATUS_JU",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_AL_THOUGHT",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ɔ",
+"followed_by_grapheme": [
+"l"
+],
+"word_contains_grapheme": [
+"almight",
+"altogeth",
+"altern",
+"baltim",
+"altar",
+"baltic",
+"falter"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries ALMIGHTY, ALTOGETHER, ALTERNATIVE, BALTIMORE, ALTAR, BALTIC, WALTER",
+"citation_status": "cited",
+"notes": "⟨a⟩ before ⟨l⟩ and a consonant is the vowel of thought in almighty, altogether, alternative, altar. Britfone has no entry with ⟨falter⟩.",
+"before": "EN_GB_IZING",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_Y_FINAL_PRICE",
+"phonemes": [
+"ɪ",
+"aɪ",
+"i",
+"iː",
+"j"
+],
+"surface": "aɪ",
+"word_final": true,
+"word_contains_grapheme": [
+"satisfy",
+"butterfly",
+"standby",
+"dragonfly",
+"firefly",
+"occupy",
+"multiply",
+"hereby",
+"whereby",
+"thereby",
+"lullaby",
+"liquefy",
+"stupefy"
+],
+"grapheme": [
+"y"
+],
+"source_id": "britfone301",
+"locator": "entries SATISFY, BUTTERFLY, STANDBY, OCCUPY, MULTIPLY, HEREBY, WHEREBY, THEREBY",
+"citation_status": "cited",
+"notes": "Final ⟨y⟩ is [aɪ] in ⟨-fy⟩, in occupy and multiply, and in compounds of fly and by. Britfone has no entry with ⟨dragonfly⟩, ⟨firefly⟩, ⟨lullaby⟩, ⟨stupefy⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_ITE_KIT",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə",
+"j"
+],
+"surface": "ɪ",
+"followed_by_2": "vowel",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"definit",
+"infinit",
+"exquisit",
+"hypocrit",
+"composit",
+"requisit",
+"favorit",
+"favourit",
+"opposit"
+],
+"word_contains_grapheme_not": [
+"composition",
+"opposition",
+"requisition",
+"infinitive",
+"definition",
+"definitive"
+],
+"grapheme": [
+"i"
+],
+"source_id": "britfone301",
+"locator": "entries DEFINITELY, INFINITE, GRANITE, COMPOSITE, PREREQUISITE, FAVORITE, FAVOURITE, OPPOSITE",
+"citation_status": "cited",
+"notes": "⟨i⟩ is short in the unstressed ⟨-ite⟩ of definite, infinite, exquisite, hypocrite and opposite. Britfone has no entry with ⟨exquisit⟩, ⟨hypocrit⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_A_FACE_ST",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"followed_by_grapheme": [
+"s"
+],
+"word_contains_grapheme": [
+"tasty",
+"tasti",
+"hasty",
+"hasti",
+"pastry",
+"pastri",
+"pasting",
+"tasting",
+"wasting"
+],
+"word_contains_grapheme_not": [
+"pastel",
+"tastic",
+"chast",
+"bombast"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries TASTY, HASTY, HASTINGS, PASTE, PASTRY, WASTING",
+"citation_status": "cited",
+"notes": "⟨a⟩ before ⟨st⟩ has its long value in taste, haste and pastry. Britfone has no entry with ⟨pasting⟩, ⟨pastri⟩, ⟨tasting⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_A_FACE_STOP_R",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"d",
+"b",
+"t",
+"c",
+"p",
+"g"
+],
+"word_contains_grapheme": [
+"hatred",
+"sacred",
+"acres",
+"apron",
+"patron",
+"fragran",
+"flagran"
+],
+"word_contains_grapheme_not": [
+"massacre",
+"patronag",
+"patroni",
+"patronym",
+"gabriell",
+"adriano"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries ADRIAN, GABRIEL, ABRAHAM, HATRED, SACRED, ACRES, APRON, PATRON",
+"citation_status": "cited",
+"notes": "Stressed ⟨a⟩ before one consonant and ⟨r⟩ has its long value in hatred, sacred, apron, patron. Britfone has no entry with ⟨flagran⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_A_FACE_STEMS",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"v",
+"p",
+"l",
+"b",
+"d",
+"c",
+"n",
+"f",
+"t",
+"qu"
+],
+"word_contains_grapheme": [
+"behaving",
+"shaving",
+"rapist",
+"raping",
+"laden",
+"volcan",
+"tornad",
+"safest",
+"babysit",
+"incapab",
+"equation",
+"ungrateful",
+"davey",
+"stacey",
+"gracie"
+],
+"word_contains_grapheme_not": [
+"cabel",
+"babel",
+"anabel",
+"annabel",
+"abelard",
+"abelson",
+"schnabel",
+"volcanic"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries LABEL, LADEN, VOLCANO, TORNADO, BABYSITTING, INCAPABLE, EQUATION, SPONTANEOUS",
+"citation_status": "cited",
+"notes": "⟨a⟩ has its open-syllable value in these stems: volcano, behaving, babysit, safest. Britfone has no entry with ⟨behaving⟩, ⟨davey⟩, ⟨gracie⟩, ⟨raping⟩, ⟨safest⟩, ⟨shaving⟩, ⟨ungrateful⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_IA_WEAK",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "ə",
+"preceded_by_grapheme": [
+"i"
+],
+"word_contains_grapheme": [
+"liabl",
+"viabl",
+"friabl",
+"diabet",
+"diaper",
+"diagnos"
+],
+"grapheme": [
+"a"
+],
+"source_id": "britfone301",
+"locator": "entries RELIABLE, VIABLE, DIABETES, DIAGNOSIS",
+"citation_status": "cited",
+"notes": "⟨a⟩ after a stressed ⟨i⟩ in hiatus is weak: reliable, viable, diabetes. Britfone has no entry with ⟨diaper⟩, ⟨friabl⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_O_GOAT_NAMES",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"m",
+"s",
+"l",
+"n",
+"v",
+"g",
+"t",
+"b",
+"p"
+],
+"word_contains_grapheme": [
+"coma",
+"rosa",
+"rosie",
+"lola",
+"jonah",
+"nova",
+"nolan",
+"hogan",
+"polo",
+"noticing",
+"omega",
+"obama",
+"lopez"
+],
+"word_contains_grapheme_not": [
+"comat",
+"monarch",
+"monast",
+"innovat",
+"renovat",
+"prosaic",
+"apolog",
+"logog",
+"amonab",
+"comatos",
+"polon",
+"opolo",
+"donovan",
+"monaco",
+"monahan",
+"rosalin",
+"cosmona",
+"logos"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries COMA, ROSIE, NOVA, POLO, LOGO, OMEGA, LOPEZ",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in these words: coma, polo, Rosa. Britfone has no entry with ⟨hogan⟩, ⟨jonah⟩, ⟨lola⟩, ⟨nolan⟩, ⟨noticing⟩, ⟨obama⟩, ⟨rosa⟩.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_GOAT_NAMES",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"m",
+"s",
+"l",
+"n",
+"v",
+"g",
+"t",
+"b",
+"p"
+],
+"word_contains_grapheme": [
+"coma",
+"rosa",
+"rosie",
+"lola",
+"jonah",
+"nova",
+"nolan",
+"hogan",
+"polo",
+"noticing",
+"omega",
+"obama",
+"lopez"
+],
+"word_contains_grapheme_not": [
+"comat",
+"monarch",
+"monast",
+"innovat",
+"renovat",
+"prosaic",
+"apolog",
+"logog",
+"amonab",
+"comatos",
+"polon",
+"opolo",
+"donovan",
+"monaco",
+"monahan",
+"rosalin",
+"cosmona",
+"logos"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries COMA, ROSIE, NOVA, POLO, LOGO, OMEGA, LOPEZ",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in these words: coma, polo, Rosa. Britfone has no entry with ⟨hogan⟩, ⟨jonah⟩, ⟨lola⟩, ⟨nolan⟩, ⟨noticing⟩, ⟨obama⟩, ⟨rosa⟩.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_EW_IS_W",
+"phonemes": [
+"juː",
+"uː"
+],
+"surface": "w",
+"word_contains_grapheme": [
+"sidewalk",
+"sideway",
+"driveway",
+"likewis",
+"housewif",
+"somewhat"
+],
+"grapheme": [
+"ew"
+],
+"source_id": "britfone301",
+"locator": "entries SIDEWAYS, LIKEWISE, HOUSEWIFE, SOMEWHAT",
+"citation_status": "cited",
+"notes": "The mute ⟨e⟩ of the first element and the ⟨w⟩ of the second do not join in a compound: sidewalk, driveway, likewise. Britfone has no entry with ⟨driveway⟩, ⟨sidewalk⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_EWR_MUTE",
+"phonemes": [
+"juː",
+"uː"
+],
+"word_contains_grapheme": [
+"typewrit"
+],
+"grapheme": [
+"ew"
+],
+"surface": "",
+"source_id": "britfone301",
+"locator": "entries TYPEWRITER",
+"citation_status": "cited",
+"notes": "⟨ewr⟩ in typewriter is a mute ⟨e⟩ and a mute ⟨w⟩.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_H_SOMEWHAT",
+"phonemes": [
+"h",
+""
+],
+"word_contains_grapheme": [
+"somewhat"
+],
+"grapheme": [
+"h"
+],
+"surface": "",
+"source_id": "britfone301",
+"locator": "entries SOMEWHAT",
+"citation_status": "cited",
+"notes": "⟨wh⟩ after a mute ⟨e⟩ is [w] in somewhat.",
+"before": "EN_GB_SM_Z"
+},
+{
+"id": "EN_GB_O_GOAT_COCONUT",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"followed_by_grapheme": [
+"c"
+],
+"word_contains_grapheme": [
+"coconut"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries COCONUT",
+"citation_status": "cited",
+"notes": "The first ⟨o⟩ of coconut has its long value.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_GOAT_PROTOCOL",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"protocol"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries PROTOCOL",
+"citation_status": "cited",
+"notes": "The first ⟨o⟩ of protocol has its long value.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_GOAT_COCONUT",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"followed_by_grapheme": [
+"c"
+],
+"word_contains_grapheme": [
+"coconut"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries COCONUT",
+"citation_status": "cited",
+"notes": "The first ⟨o⟩ of coconut has its long value.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_O_GOAT_PROTOCOL",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"protocol"
+],
+"grapheme": [
+"o"
+],
+"source_id": "britfone301",
+"locator": "entries PROTOCOL",
+"citation_status": "cited",
+"notes": "The first ⟨o⟩ of protocol has its long value.",
+"before": "EN_GB_SM_Z",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OPEN_A_WORDS",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"followed_by_2": "vowel",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"ch",
+"th",
+"j"
+],
+"word_contains_grapheme": [
+"major",
+"taken",
+"david",
+"major",
+"agent",
+"agenc",
+"data",
+"jason",
+"favor",
+"favour",
+"labor",
+"flavor",
+"flavour",
+"savior",
+"saviour",
+"paper",
+"vacan",
+"radar",
+"basic",
+"basis",
+"naked",
+"fatal",
+"naval",
+"nasal",
+"status",
+"satan",
+"haven",
+"raven",
+"bacon",
+"rachel",
+"jamie",
+"mason",
+"nathan",
+"vegas",
+"katie",
+"casey",
+"native",
+"patien",
+"amazin",
+"blatant",
+"hazel",
+"nadia",
+"naomi",
+"bracelet",
+"hasting",
+"label",
+"razor",
+"danish",
+"sacred",
+"hatred",
+"pastry",
+"acres",
+"apron",
+"shaken",
+"caleb",
+"damon",
+"radiat",
+"operational",
+"tasty"
+],
+"word_contains_grapheme_not": [
+"cadav",
+"laborat",
+"elabor",
+"collabor",
+"sataniq",
+"national",
+"anagen",
+"fatali",
+"vacat",
+"majorit",
+"majorca",
+"satanic",
+"radiator"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨a⟩ has its open-syllable value in the stems of taken, agent, paper, data, labour.",
+"before": "EN_GB_GOAT_BEFORE_ST"
+},
+{
+"id": "EN_GB_OPEN_E_WORDS",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"surface": "iː",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"cr",
+"qu",
+"th"
+],
+"word_contains_grapheme": [
+"evil",
+"jesus",
+"legal",
+"peter",
+"secret",
+"recent",
+"decen",
+"female",
+"equal",
+"penal",
+"regal",
+"lethal",
+"cedar",
+"zebra",
+"fever",
+"evening",
+"venus",
+"previe",
+"demon",
+"genius",
+"peking",
+"detail",
+"felix",
+"penis",
+"species",
+"ethan",
+"theme",
+"region",
+"regional",
+"retail",
+"senior",
+"deity",
+"email",
+"veto",
+"cathedr"
+],
+"word_contains_grapheme_not": [
+"devil",
+"clever",
+"beverage",
+"secretar",
+"legali",
+"illegalit",
+"several",
+"demonst",
+"academ",
+"perimeter",
+"ameter",
+"eleven",
+"seventeen",
+"diameter",
+"penalt",
+"cemeter",
+"equali",
+"revenue",
+"sevent",
+"reven",
+"seven",
+"irregional",
+"eleg",
+"parameter",
+"thermometer",
+"kilometer",
+"premet",
+"vegeta",
+"lieuten",
+"neville"
+],
+"grapheme": [
+"e"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨e⟩ has its open-syllable value in the stems of evil, legal, secret, recent.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OPEN_E_WORDS",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"surface": "i",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"cr",
+"qu",
+"th"
+],
+"word_contains_grapheme": [
+"evil",
+"jesus",
+"legal",
+"peter",
+"secret",
+"recent",
+"decen",
+"female",
+"equal",
+"penal",
+"regal",
+"lethal",
+"cedar",
+"zebra",
+"fever",
+"evening",
+"venus",
+"previe",
+"demon",
+"genius",
+"peking",
+"detail",
+"felix",
+"penis",
+"species",
+"ethan",
+"theme",
+"region",
+"regional",
+"retail",
+"senior",
+"deity",
+"email",
+"veto",
+"cathedr"
+],
+"word_contains_grapheme_not": [
+"devil",
+"clever",
+"beverage",
+"secretar",
+"legali",
+"illegalit",
+"several",
+"demonst",
+"academ",
+"perimeter",
+"ameter",
+"eleven",
+"seventeen",
+"diameter",
+"penalt",
+"cemeter",
+"equali",
+"revenue",
+"sevent",
+"reven",
+"seven",
+"irregional",
+"eleg",
+"parameter",
+"thermometer",
+"kilometer",
+"premet",
+"vegeta",
+"lieuten",
+"neville"
+],
+"grapheme": [
+"e"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨e⟩ has its open-syllable value in the stems of evil, legal, secret, recent.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OPEN_I_WORDS",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "aɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"final",
+"privat",
+"pilot",
+"tiny",
+"silen",
+"china",
+"chinese",
+"friday",
+"license",
+"licence",
+"rival",
+"bridal",
+"vital",
+"vitam",
+"private",
+"item",
+"minus",
+"sinus",
+"crisis",
+"tiger",
+"bison",
+"idol",
+"identi",
+"ideolog",
+"ident",
+"diver",
+"hijack",
+"migrant",
+"primar",
+"viking",
+"climat",
+"spider",
+"cider",
+"rider",
+"biden",
+"tyler",
+"siren",
+"crisis",
+"virus",
+"irish",
+"diana",
+"finest",
+"isaac"
+],
+"word_contains_grapheme_not": [
+"affinit",
+"trinit",
+"vicin",
+"examin",
+"resident",
+"president",
+"incident",
+"dissiden",
+"evident",
+"accident",
+"confident",
+"coincident",
+"provident",
+"oxident",
+"occident",
+"invidio",
+"avital",
+"hospital",
+"capital",
+"digital",
+"consider",
+"insid",
+"infinit",
+"diverg",
+"bipri",
+"minusc",
+"isabel",
+"deprivat",
+"providen",
+"festival",
+"carnival",
+"chivalr",
+"residen",
+"maximinus",
+"nonresident",
+"hideo",
+"ridere",
+"isilen",
+"ividen",
+"cident",
+"sident",
+"fident",
+"minorit",
+"definite",
+"infinite",
+"affinity",
+"nirish",
+"immigr",
+"vitamin",
+"finale"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨i⟩ has its open-syllable value in the stems of final, private, silent, tiny.",
+"before": "EN_GB_GOAT_BEFORE_ST"
+},
+{
+"id": "EN_GB_OPEN_O_WORDS",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"ph",
+"gr",
+"br",
+"t",
+"cr",
+"gl",
+"bl"
+],
+"word_contains_grapheme": [
+"open",
+"moment",
+"notice",
+"broken",
+"token",
+"spoken",
+"stolen",
+"woken",
+"frozen",
+"chosen",
+"focus",
+"total",
+"local",
+"social",
+"socia",
+"ocean",
+"photo",
+"motel",
+"rotat",
+"donat",
+"donor",
+"motor",
+"bonus",
+"polar",
+"solar",
+"poland",
+"roman",
+"bogus",
+"lotus",
+"logan",
+"joseph",
+"global",
+"rosar",
+"vocal",
+"focal",
+"yoga",
+"soda",
+"sofa",
+"cobra",
+"noble",
+"mobile",
+"oval",
+"crocus",
+"sober",
+"clover",
+"program",
+"profile",
+"protein",
+"potent",
+"hormon",
+"modem",
+"explosi",
+"corrosi",
+"erosi",
+"opus",
+"oprah",
+"owen",
+"tokyo",
+"gross",
+"rolling",
+"homework",
+"patrolling",
+"nomad",
+"cola",
+"soviet",
+"omen",
+"aroma",
+"diploma"
+],
+"word_contains_grapheme_not": [
+"romantic",
+"romance",
+"abolocal",
+"component",
+"localit",
+"socialit",
+"associa",
+"dissocia",
+"sociat",
+"propeller",
+"impotent",
+"omnipotent",
+"protect",
+"bosomoment",
+"copen",
+"solarium",
+"polarit",
+"polari",
+"donate",
+"processi",
+"romania",
+"yogurt",
+"omenad",
+"women",
+"phenomen",
+"abdomen",
+"notori",
+"octop",
+"robotic",
+"rosity"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in the stems of open, moment, local, total.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OPEN_U_WORDS",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "juː",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"humor",
+"humour",
+"music"
+],
+"word_contains_grapheme_not": [
+"humanit"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ has its open-syllable value in the stems of humour, music.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OPEN_U_CORONAL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "juː",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"student",
+"stupid",
+"tumor",
+"tumour"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ has its open-syllable value in the stems of student, stupid, tumour.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OPEN_O_WORDS",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z",
+"ph",
+"gr",
+"br",
+"t",
+"cr",
+"gl",
+"bl"
+],
+"word_contains_grapheme": [
+"open",
+"moment",
+"notice",
+"broken",
+"token",
+"spoken",
+"stolen",
+"woken",
+"frozen",
+"chosen",
+"focus",
+"total",
+"local",
+"social",
+"socia",
+"ocean",
+"photo",
+"motel",
+"rotat",
+"donat",
+"donor",
+"motor",
+"bonus",
+"polar",
+"solar",
+"poland",
+"roman",
+"bogus",
+"lotus",
+"logan",
+"joseph",
+"global",
+"rosar",
+"vocal",
+"focal",
+"yoga",
+"soda",
+"sofa",
+"cobra",
+"noble",
+"mobile",
+"oval",
+"crocus",
+"sober",
+"clover",
+"program",
+"profile",
+"protein",
+"potent",
+"hormon",
+"modem",
+"explosi",
+"corrosi",
+"erosi",
+"opus",
+"oprah",
+"owen",
+"tokyo",
+"gross",
+"rolling",
+"homework",
+"patrolling",
+"nomad",
+"cola",
+"soviet",
+"omen",
+"aroma",
+"diploma"
+],
+"word_contains_grapheme_not": [
+"romantic",
+"romance",
+"abolocal",
+"component",
+"localit",
+"socialit",
+"associa",
+"dissocia",
+"sociat",
+"propeller",
+"impotent",
+"omnipotent",
+"protect",
+"bosomoment",
+"copen",
+"solarium",
+"polarit",
+"polari",
+"donate",
+"processi",
+"romania",
+"yogurt",
+"omenad",
+"women",
+"phenomen",
+"abdomen",
+"notori",
+"octop",
+"robotic",
+"rosity"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨o⟩ has its open-syllable value in the stems of open, moment, local, total.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OPEN_U_WORDS",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ju",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"humor",
+"humour",
+"music"
+],
+"word_contains_grapheme_not": [
+"humanit"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ has its open-syllable value in the stems of humour, music.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OPEN_U_CORONAL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "u",
+"stress": "stressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"student",
+"stupid",
+"tumor",
+"tumour"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ has its open-syllable value in the stems of student, stupid, tumour.",
+"before": "EN_GB_GOAT_BEFORE_ST",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_UR_UNSTRESSED_T",
+"phonemes": [
+"t"
+],
+"surface": "tʃ",
+"followed_by_grapheme": [
+"ur"
+],
+"word_contains_grapheme": [
+"natura",
+"centur",
+"adventur",
+"structura",
+"cultura",
+"capturi",
+"featuri",
+"picturi",
+"lecturi",
+"agricultura",
+"sculptur",
+"torturi"
+],
+"grapheme": [
+"t"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨-ture⟩ unstressed, nature, picture",
+"citation_status": "cited",
+"notes": "⟨t⟩ before an unstressed ⟨ur⟩ and a vowel is [tʃ], as in nature: natural, century, naturally.",
+"before": "EN_GB_UR_UNSTRESSED_PREVOCALIC"
+},
+{
+"id": "EN_GB_AR_SQUARE",
+"phonemes": [
+"ɑːɹ",
+"æɹ"
+],
+"surface": "ɛəɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"scary",
+"scari",
+"staring",
+"scaring",
+"caring",
+"sharing",
+"daring",
+"glaring",
+"blaring",
+"baring",
+"preparing",
+"comparing",
+"declaring",
+"sparing",
+"squaring",
+"vary",
+"varia",
+"variou",
+"vario",
+"mary",
+"parent",
+"aware",
+"hilar",
+"canary",
+"dairy",
+"rarity",
+"garish",
+"wariness",
+"wary",
+"aquari",
+"malaria"
+],
+"word_contains_grapheme_not": [
+"parenth",
+"variet",
+"summary",
+"customary",
+"primary",
+"rosemary",
+"infirmary",
+"apparent",
+"transparen",
+"library",
+"librar",
+"grammary",
+"cigar"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+"citation_status": "cited",
+"notes": "⟨ar⟩ before a vowel is the vowel of square and [ɹ] when the stem ends in ⟨-are⟩ and in vary, Mary, parent, scary.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_ARE_SQUARE",
+"phonemes": [
+"ɑːɹ",
+"æɹ"
+],
+"surface": "ɛəɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"transparen"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+"citation_status": "cited",
+"notes": "EN_GB_AR_SQUARE in transparent.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_ER_NEAR",
+"phonemes": [
+"əɹ",
+"ɜːɹ",
+"ɛɹ"
+],
+"surface": "ɪəɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"heroe",
+"heros",
+"zero",
+"serie",
+"query",
+"queri",
+"cereal",
+"serum"
+],
+"word_contains_grapheme_not": [
+"heroin",
+"heroic"
+],
+"grapheme": [
+"er"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨er⟩ before a spoken vowel, /ɪər/",
+"citation_status": "cited",
+"notes": "⟨er⟩ before a vowel is the vowel of near and [ɹ] in hero, zero, era, series, query and theory.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OR_FULL",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"uniform",
+"platform",
+"airport",
+"passport",
+"popcorn",
+"unicorn",
+"seaport",
+"heliport",
+"waveform",
+"microform",
+"landlord",
+"overlord",
+"transform"
+],
+"word_contains_grapheme_not": [
+"transformation"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel without the main stress in the final elements ⟨-form⟩, ⟨-port⟩ and ⟨-corn⟩: uniform, platform, airport, passport.",
+"before": "EN_GB_ISLAND_S",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_OR_FULL",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"uniform",
+"platform",
+"airport",
+"passport",
+"popcorn",
+"unicorn",
+"seaport",
+"heliport",
+"waveform",
+"microform",
+"landlord",
+"overlord",
+"transform"
+],
+"word_contains_grapheme_not": [
+"transformation"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel without the main stress in the final elements ⟨-form⟩, ⟨-port⟩ and ⟨-corn⟩: uniform, platform, airport, passport.",
+"before": "EN_GB_ISLAND_S",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_PHONE_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"n",
+"d"
+],
+"word_contains_grapheme": [
+"phone",
+"ozone",
+"episode",
+"cyclone",
+"hormone",
+"backbone",
+"gemstone",
+"limestone",
+"milestone",
+"tombstone"
+],
+"word_contains_grapheme_not": [
+"phonem",
+"phonet"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩",
+"citation_status": "cited",
+"notes": "⟨-phone⟩ keeps its full vowel: telephone, microphone, headphones.",
+"before": "EN_GB_ISLAND_S",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_AR_SQUARE",
+"phonemes": [
+"ɑːɹ",
+"æɹ"
+],
+"surface": "ɛɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"scary",
+"scari",
+"staring",
+"scaring",
+"caring",
+"sharing",
+"daring",
+"glaring",
+"blaring",
+"baring",
+"preparing",
+"comparing",
+"declaring",
+"sparing",
+"squaring",
+"vary",
+"varia",
+"variou",
+"vario",
+"mary",
+"parent",
+"aware",
+"hilar",
+"canary",
+"dairy",
+"rarity",
+"garish",
+"wariness",
+"wary",
+"aquari",
+"malaria"
+],
+"word_contains_grapheme_not": [
+"parenth",
+"variet",
+"summary",
+"customary",
+"primary",
+"rosemary",
+"infirmary",
+"apparent",
+"transparen",
+"library",
+"librar",
+"grammary",
+"cigar"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+"citation_status": "cited",
+"notes": "⟨ar⟩ before a vowel is the vowel of square and [ɹ] when the stem ends in ⟨-are⟩ and in vary, Mary, parent, scary.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_ARE_SQUARE",
+"phonemes": [
+"ɑːɹ",
+"æɹ"
+],
+"surface": "ɛɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"transparen"
+],
+"grapheme": [
+"ar"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ar⟩ before a spoken vowel, /ɛər/ area, care, vary, scary, sharing",
+"citation_status": "cited",
+"notes": "EN_GB_AR_SQUARE in transparent.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_ER_NEAR",
+"phonemes": [
+"əɹ",
+"ɜːɹ",
+"ɛɹ"
+],
+"surface": "ɪɹ",
+"stress": "stressed",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"heroe",
+"heros",
+"zero",
+"serie",
+"query",
+"queri",
+"cereal",
+"serum"
+],
+"word_contains_grapheme_not": [
+"heroin",
+"heroic"
+],
+"grapheme": [
+"er"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨er⟩ before a spoken vowel, /ɪər/",
+"citation_status": "cited",
+"notes": "⟨er⟩ before a vowel is the vowel of near and [ɹ] in hero, zero, era, series, query and theory.",
+"before": "EN_GB_UL_JU",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_OR_FULL",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"uniform",
+"platform",
+"airport",
+"passport",
+"popcorn",
+"unicorn",
+"seaport",
+"heliport",
+"waveform",
+"microform",
+"landlord",
+"overlord",
+"transform"
+],
+"word_contains_grapheme_not": [
+"transformation"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel without the main stress in the final elements ⟨-form⟩, ⟨-port⟩ and ⟨-corn⟩: uniform, platform, airport, passport.",
+"before": "EN_GB_ISLAND_S",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_PHONE_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"n",
+"d"
+],
+"word_contains_grapheme": [
+"phone",
+"ozone",
+"episode",
+"cyclone",
+"hormone",
+"backbone",
+"gemstone",
+"limestone",
+"milestone",
+"tombstone"
+],
+"word_contains_grapheme_not": [
+"phonem",
+"phonet"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩",
+"citation_status": "cited",
+"notes": "⟨-phone⟩ keeps its full vowel: telephone, microphone, headphones.",
+"before": "EN_GB_ISLAND_S",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_TAKE_A",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"newspaper",
+"mistake",
+"undertake",
+"overtake",
+"fireplace",
+"workplace",
+"birthplace",
+"airplane",
+"earthquake",
+"handshake",
+"milkshake",
+"cupcake",
+"pancake",
+"landscape",
+"escape",
+"scapegoat",
+"someplace",
+"female",
+"classmate",
+"roommate",
+"teammate",
+"playmate",
+"inmate",
+"nickname",
+"username",
+"surname",
+"filename",
+"overcame",
+"overrate",
+"casemate"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨a⟩ keeps its value in the second element of a compound: newspaper, mistake, fireplace, workplace.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_NGE_ES",
+"phonemes": [
+"ŋ",
+"ŋɡ"
+],
+"surface": "ndʒ",
+"followed_by_grapheme": [
+"e",
+"i",
+"el",
+"ele"
+],
+"word_contains_grapheme": [
+"changes",
+"changing",
+"exchang",
+"ranges",
+"ranging",
+"rangement",
+"challenges",
+"challenging",
+"revenge",
+"avenging",
+"lunging",
+"hinges",
+"hinging",
+"lounges",
+"lounging",
+"oranges",
+"fringes",
+"cringing",
+"sponges",
+"plunging",
+"binges",
+"bingeing",
+"angel",
+"evangel",
+"engineer",
+"congenial",
+"laryngeal",
+"tangent",
+"plungin"
+],
+"word_contains_grapheme_not": [
+"boomerangi"
+],
+"grapheme": [
+"ng"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+"citation_status": "cited",
+"notes": "⟨ng⟩ is [ndʒ] before ⟨-es -ing -el⟩ when the stem ends in ⟨-nge⟩ or ⟨-ngel⟩: changes, changing, arrangement, angel.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_ANGE_ES",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"ng"
+],
+"word_contains_grapheme": [
+"changes",
+"changing",
+"ranges",
+"ranging",
+"rangement",
+"danger",
+"stranger",
+"ranger",
+"angel",
+"exchang"
+],
+"word_contains_grapheme_not": [
+"oranges",
+"evangel",
+"angela",
+"angelic",
+"orang"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ before final -⟨nge, ste⟩",
+"citation_status": "cited",
+"notes": "EN_GB_ANGE before an ending: changes, changing, danger, arrangement, angel.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_IX_KIT",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "ɪ",
+"followed_by_grapheme": [
+"x"
+],
+"word_contains_grapheme": [
+"fix",
+"mix",
+"six",
+"nix",
+"vixen"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "⟨x⟩ spells two consonants, so ⟨i⟩ before it is checked: fixed, sixes, mixed.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_CIED_T",
+"phonemes": [
+"d"
+],
+"surface": "t",
+"word_final": true,
+"followed_by": "word_boundary",
+"word_contains_grapheme": [
+"ticed",
+"forced",
+"fixed",
+"mixed",
+"taxed",
+"relaxed",
+"waxed",
+"boxed",
+"vexed",
+"coaxed",
+"hoaxed",
+"faxed",
+"flexed",
+"indexed",
+"annexed",
+"based",
+"chased",
+"increased",
+"decreased",
+"ceased",
+"purchased",
+"creased",
+"focused",
+"placed",
+"raced",
+"faced",
+"traced",
+"laced",
+"spaced",
+"paced",
+"braced",
+"graced",
+"embraced",
+"replaced",
+"sliced",
+"priced",
+"spiced",
+"diced",
+"iced",
+"danced",
+"advanced",
+"balanced",
+"enhanced",
+"glanced",
+"influenced",
+"experienced",
+"convinced",
+"announced",
+"pronounced",
+"bounced",
+"pounced",
+"reduced",
+"produced",
+"introduced",
+"seduced",
+"divorced",
+"reinforced",
+"enforced",
+"sentenced",
+"practiced",
+"practised",
+"rehearsed",
+"cursed",
+"nursed",
+"reversed",
+"endorsed",
+"collapsed",
+"eclipsed",
+"licensed",
+"sensed",
+"tensed",
+"rinsed",
+"condensed"
+],
+"grapheme": [
+"d"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row /t/ in the sound-to-spelling tables, ed dressed, iced",
+"citation_status": "cited",
+"notes": "⟨-ed⟩ is [t] after a stem in ⟨-ce⟩, ⟨-x⟩ or a voiceless ⟨-se⟩: noticed, forced, fixed, based, released.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_TH_THOMAS",
+"phonemes": [
+"θ",
+"ð"
+],
+"surface": "t",
+"word_contains_grapheme": [
+"thomas",
+"thames",
+"theresa",
+"esther"
+],
+"grapheme": [
+"th"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨th⟩, /t/ thyme",
+"citation_status": "cited",
+"notes": "⟨th⟩ is [t] in Thomas, Thames and Theresa.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_TH_SWEETHEART",
+"phonemes": [
+"θ",
+"ð"
+],
+"surface": "th",
+"word_contains_grapheme": [
+"sweetheart",
+"lighthouse",
+"meathead",
+"courthouse",
+"hothead",
+"penthouse",
+"boathouse",
+"outhouse",
+"pothole",
+"porthole",
+"rathole",
+"foothill",
+"knighthood",
+"fathead",
+"butthead",
+"hothouse",
+"guesthouse",
+"adulthood",
+"parenthood",
+"priesthood",
+"sainthood",
+"anthill",
+"warthog"
+],
+"grapheme": [
+"th"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨th⟩",
+"citation_status": "cited",
+"notes": "⟨th⟩ at the boundary of a compound is two letters: sweetheart, lighthouse, meathead.",
+"before": "EN_GB_ISLAND_S"
+},
+{
+"id": "EN_GB_E_SECONDARY",
+"phonemes": [
+"ɛ",
+"ɪ",
+"ə"
+],
+"surface": "ɛ",
+"followed_by": "consonant",
+"preceded_by_2": "word_boundary",
+"word_contains_grapheme": [
+"revolution",
+"televi",
+"reputat",
+"medicat",
+"recommend",
+"represent",
+"resolution",
+"dedicat",
+"preparat",
+"relativit",
+"penetrat",
+"celebrat",
+"dedic",
+"regulat",
+"hesitat",
+"vegetat",
+"delegat",
+"meditat",
+"devastat",
+"federat",
+"veterinar"
+],
+"grapheme": [
+"e"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ before 2+ unstressed syllables, legacy, elegant",
+"citation_status": "cited",
+"notes": "The first ⟨e⟩ keeps the short vowel when it has the secondary stress: revolution, television.",
+"before": "EN_GB_E_PREFIX"
+},
+{
+"id": "EN_GB_E_SECONDARY_INITIAL",
+"phonemes": [
+"ɛ",
+"ɪ",
+"ə"
+],
+"surface": "ɛ",
+"word_initial": true,
+"word_contains_grapheme": [
+"elevat",
+"estimat",
+"execution",
+"expedition",
+"exhibition"
+],
+"grapheme": [
+"e"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ before 2+ unstressed syllables, legacy, elegant",
+"citation_status": "cited",
+"notes": "EN_GB_E_SECONDARY at the start of a word: elevation.",
+"before": "EN_GB_E_PREFIX"
+},
+{
+"id": "EN_GB_COMPOUND_E",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"preceded_by": "consonant",
+"followed_by_grapheme": [
+"w",
+"l",
+"t",
+"b",
+"p",
+"h",
+"d",
+"m",
+"g",
+"f",
+"s",
+"c",
+"k",
+"r",
+"sh",
+"wh",
+"ch",
+"u",
+"a",
+"o",
+"j",
+"n",
+"v",
+"ou",
+"ar"
+],
+"word_contains_grapheme": [
+"homework",
+"homeland",
+"homesick",
+"hometown",
+"homemade",
+"lifetime",
+"lifestyle",
+"lifeboat",
+"lifeguard",
+"baseball",
+"someplace",
+"sometime",
+"somehow",
+"someday",
+"somewhat",
+"fireplace",
+"firefight",
+"makeup",
+"policeman",
+"policemen",
+"therefore",
+"wherefore",
+"safeguard",
+"spaceship",
+"racecourse",
+"horseback",
+"facebook",
+"graveyard",
+"namesake",
+"notebook",
+"statesman",
+"tradesman",
+"voicemail",
+"wholesale",
+"timetable",
+"timeline",
+"sidewalk",
+"sideways",
+"storeroom",
+"iceberg",
+"spokesman",
+"pipeline",
+"milestone",
+"gravestone",
+"limestone",
+"grapefruit",
+"caretaker",
+"rideshare",
+"hideout",
+"takeout",
+"timeout",
+"comeback",
+"household",
+"housekeep",
+"battlefield",
+"lovejoy",
+"lonesome",
+"shameful",
+"spacecraft",
+"caveman",
+"coleman",
+"iceland",
+"wormhole",
+"hopeful",
+"tasteful",
+"graceful",
+"peaceful",
+"careful"
+],
+"word_contains_grapheme_not": [
+"xx"
+],
+"grapheme": [
+"e"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ unstressed, word-final ∅ discipline, smile",
+"citation_status": "cited",
+"notes": "The mute ⟨e⟩ at the end of the first element of a compound stays silent: homework, lifetime, baseball, sometimes.",
+"before": "EN_GB_SOME"
+},
+{
+"id": "EN_GB_COMPOUND_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"homework",
+"homeland",
+"homesick",
+"hometown",
+"homemade",
+"notebook",
+"spokesman",
+"lonesome",
+"coleman",
+"wormhole"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
+"citation_status": "cited",
+"notes": "The first element of a compound keeps its open vowel: homework, hometown, notebook.",
+"before": "EN_GB_KNESS_N",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_COMPOUND_O",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"homework",
+"homeland",
+"homesick",
+"hometown",
+"homemade",
+"notebook",
+"spokesman",
+"lonesome",
+"coleman",
+"wormhole"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o_e⟩, /oʊ/",
+"citation_status": "cited",
+"notes": "The first element of a compound keeps its open vowel: homework, hometown, notebook.",
+"before": "EN_GB_KNESS_N",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_COMPOUND_A",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"baseball",
+"safeguard",
+"spaceship",
+"racecourse",
+"facebook",
+"graveyard",
+"namesake",
+"statesman",
+"tradesman",
+"makeup",
+"grapefruit",
+"takeout",
+"gravestone",
+"spacecraft",
+"caveman",
+"shameful"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a_e⟩, /eɪ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_O for ⟨a⟩: baseball, spaceship, graveyard.",
+"before": "EN_GB_KNESS_N"
+},
+{
+"id": "EN_GB_COMPOUND_I",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "aɪ",
+"word_contains_grapheme": [
+"lifetime",
+"lifestyle",
+"lifeboat",
+"lifeguard",
+"timetable",
+"timeline",
+"sidewalk",
+"sideways",
+"iceberg",
+"pipeline",
+"hideout",
+"timeout",
+"limestone",
+"driveway",
+"likewis",
+"iceland"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i_e⟩, /aɪ/",
+"citation_status": "cited",
+"notes": "EN_GB_COMPOUND_O for ⟨i⟩: lifetime, sidewalk, timeline.",
+"before": "EN_GB_KNESS_N"
+},
+{
+"id": "EN_GB_S_SEDIAL",
+"phonemes": [
+"z"
+],
+"surface": "s",
+"word_contains_grapheme": [
+"jason",
+"mason",
+"basic",
+"basis",
+"crisis",
+"thesis",
+"basement",
+"chasing",
+"increasing",
+"decreasing",
+"purchasing",
+"episod",
+"useful",
+"useless",
+"greasy",
+"closely",
+"closer",
+"disag",
+"disap",
+"disob",
+"dison",
+"oasis",
+"casement",
+"paris",
+"comparison",
+"garrison",
+"casing"
+],
+"word_contains_grapheme_not": [
+"parisian",
+"enclosere"
+],
+"grapheme": [
+"s"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨s⟩ elsewhere, /s/",
+"citation_status": "cited",
+"notes": "⟨s⟩ between vowels is [s] in a closed set of stems: basic, crisis, mason, useful. Spelling does not separate them from music and season.",
+"before": "EN_GB_AGED"
+},
+{
+"id": "EN_GB_KEN_A",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"followed_by_grapheme": [
+"n",
+"m"
+],
+"word_contains_grapheme": [
+"ancient",
+"chamber",
+"cambridge"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨a⟩ is [eɪ] in ancient, chamber and Cambridge.",
+"before": "EN_GB_AGED"
+},
+{
+"id": "EN_GB_CLOSING",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "əʊ",
+"word_contains_grapheme": [
+"closing"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨o⟩ is the GOAT vowel in closing.",
+"before": "EN_GB_UN_PREFIX",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_CLOSING",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "oʊ",
+"word_contains_grapheme": [
+"closing"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨o⟩ is the GOAT vowel in closing.",
+"before": "EN_GB_UN_PREFIX",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_IVER_LIVER",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "ɪ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"deliver",
+"libert",
+"liberal",
+"liberat",
+"miserab",
+"misery",
+"literal",
+"literat",
+"literar",
+"considera"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ in open syllables, /ɪ/",
+"citation_status": "cited",
+"notes": "⟨i⟩ is [ɪ] in deliver, delivery, liberty, miserable and their forms.",
+"before": "EN_GB_EX_CHECKED"
+},
+{
+"id": "EN_GB_ITED",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "ɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"visited",
+"limited",
+"edited",
+"inherited",
+"exhibited",
+"profited",
+"prohibited",
+"spirited",
+"merited",
+"deposited",
+"credited",
+"inhabited",
+"solicited",
+"visites",
+"limites"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ unstressed, /ɪ/",
+"citation_status": "cited",
+"notes": "An unstressed ⟨i⟩ keeps [ɪ] before ⟨-ted⟩ and ⟨-ting⟩, where a stressed one is [aɪ] (invited): visited, limited, edited.",
+"before": "EN_GB_EX_CHECKED"
+},
+{
+"id": "EN_GB_ISES_WEAK",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i"
+],
+"surface": "ɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"c",
+"s",
+"v"
+],
+"word_contains_grapheme": [
+"services",
+"serviced",
+"notices",
+"noticed",
+"practices",
+"practiced",
+"practised",
+"offices",
+"officer",
+"justices",
+"prejudice",
+"premises",
+"relatives",
+"natives",
+"detectives",
+"executives",
+"motives",
+"captives",
+"olives",
+"sives"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ unstressed, /ɪ, ə/ in -⟨ice⟩",
+"citation_status": "cited",
+"notes": "An unstressed ⟨i⟩ keeps [ɪ] before ⟨-ces -ced -ses -sed⟩ and ⟨-ves⟩: services, notices, relatives.",
+"before": "EN_GB_EX_CHECKED"
+},
+{
+"id": "EN_GB_BOMBS",
+"phonemes": [
+"b"
+],
+"preceded_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"bombs",
+"bombed",
+"bombing",
+"bomber",
+"climbs",
+"climbed",
+"climbing",
+"climber",
+"thumbs",
+"lambs",
+"limbs",
+"tombs",
+"wombs",
+"combs",
+"combed",
+"combing",
+"plumber",
+"plumbing",
+"numbing",
+"numbed",
+"dumber",
+"crumbs",
+"tombst",
+"thumbn"
+],
+"word_contains_grapheme_not": [
+"cumber"
+],
+"grapheme": [
+"b"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨mb⟩",
+"citation_status": "cited",
+"notes": "The ⟨b⟩ of ⟨mb⟩ stays silent before an ending: bombs, bombing, climbing, thumbs.",
+"before": "EN_GB_EX_CHECKED"
+},
+{
+"id": "EN_GB_DAMNED",
+"phonemes": [
+"n"
+],
+"preceded_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"damned",
+"columns",
+"condemned",
+"hymns",
+"condemns",
+"damns"
+],
+"grapheme": [
+"n"
+],
+"surface": "",
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨mn⟩",
+"citation_status": "cited",
+"notes": "The ⟨n⟩ of ⟨mn⟩ stays silent before ⟨-ed⟩ and ⟨-s⟩: damned, columns.",
+"before": "EN_GB_EX_CHECKED"
+},
+{
+"id": "EN_GB_U_JU_M",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "jʊ",
+"stress": "unstressed",
+"preceded_by_phoneme": [
+"k",
+"ɡ"
+],
+"followed_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"document",
+"argument",
+"accumul"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "An unstressed ⟨u⟩ after a velar and before ⟨m⟩ keeps its [j]: document, argument.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_FULL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "juː",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"d",
+"m",
+"n",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"communic",
+"reputat",
+"tribute",
+"computat",
+"amputat"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value before ⟨-cat -tat⟩: reputation, communication.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_FULL_CORONAL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "juː",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"d",
+"m",
+"n",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"titude",
+"costume",
+"produce",
+"reproduce",
+"longitude",
+"latitude"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value in the endings ⟨-tude -tume⟩ and ⟨-duce⟩: attitude, costume, produce.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_FULL_L",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "uː",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"absolute",
+"resolute",
+"dissolute"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value without [j] after ⟨l⟩ in absolute.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_U_JU_M",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "jə",
+"stress": "unstressed",
+"preceded_by_phoneme": [
+"k",
+"ɡ"
+],
+"followed_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"document",
+"argument",
+"accumul"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "An unstressed ⟨u⟩ after a velar and before ⟨m⟩ keeps its [j]: document, argument.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_FULL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ju",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"d",
+"m",
+"n",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"communic",
+"reputat",
+"tribute",
+"computat",
+"amputat"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value before ⟨-cat -tat⟩: reputation, communication.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_FULL_CORONAL",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "u",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"d",
+"m",
+"n",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"titude",
+"costume",
+"produce",
+"reproduce",
+"longitude",
+"latitude"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value in the endings ⟨-tude -tume⟩ and ⟨-duce⟩: attitude, costume, produce.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_FULL_L",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "u",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"absolute",
+"resolute",
+"dissolute"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, sound-to-spelling row /juː/, u music, few",
+"citation_status": "cited",
+"notes": "⟨u⟩ keeps its full value without [j] after ⟨l⟩ in absolute.",
+"before": "EN_GB_A_BEFORE_SIVE",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_E_FULL",
+"phonemes": [
+"ɛ",
+"iː",
+"ə",
+"ɪ",
+"i"
+],
+"surface": "ɛ",
+"stress": "unstressed",
+"followed_by_grapheme_not": [
+"d"
+],
+"word_contains_grapheme": [
+"internet",
+"access",
+"process",
+"progress",
+"project",
+"subject",
+"insect",
+"aspect",
+"concept",
+"contest",
+"protest",
+"context",
+"footstep",
+"doorbell",
+"comment",
+"intellect",
+"dialect",
+"suspect"
+],
+"grapheme": [
+"e"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨e⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "⟨e⟩ keeps its full vowel without the stress in the second element of two-syllable nouns: internet, access, contest.",
+"before": "EN_GB_OLL_GOAT"
+},
+{
+"id": "EN_GB_A_FULL",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "æ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"impact",
+"combat",
+"contact",
+"abstract",
+"artefact",
+"artifact",
+"extract",
+"compact",
+"transact",
+"batman",
+"habitat",
+"diplomat",
+"acrobat",
+"democrat",
+"aristocrat",
+"thermostat",
+"kidnap"
+],
+"word_contains_grapheme_not": [
+"formatio",
+"contracep",
+"diplomati",
+"habitatio",
+"democrati",
+"aristocrati",
+"acrobati"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "EN_GB_E_FULL for ⟨a⟩: impact, combat.",
+"before": "EN_GB_OLL_GOAT"
+},
+{
+"id": "EN_GB_O_FULL",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "ɒ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"gunshot",
+"laptop",
+"desktop",
+"headshot",
+"snapshot",
+"slingshot",
+"teapot",
+"hotspot",
+"jackpot"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "EN_GB_E_FULL for ⟨o⟩: gunshot, laptop.",
+"before": "EN_GB_OLL_GOAT",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_O_FULL",
+"phonemes": [
+"ɒ",
+"əʊ",
+"ɔː",
+"ʌ",
+"uː",
+"oʊ",
+"ɑ",
+"ɔ",
+"ə"
+],
+"surface": "ɑ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"gunshot",
+"laptop",
+"desktop",
+"headshot",
+"snapshot",
+"slingshot",
+"teapot",
+"hotspot",
+"jackpot"
+],
+"grapheme": [
+"o"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨o⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "EN_GB_E_FULL for ⟨o⟩: gunshot, laptop.",
+"before": "EN_GB_OLL_GOAT",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_U_FULL_STRUT",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "ʌ",
+"stress": "unstressed",
+"word_contains_grapheme": [
+"backup",
+"makeup",
+"setup",
+"checkup",
+"breakup",
+"pickup",
+"cleanup",
+"startup",
+"lineup",
+"closeup",
+"fucker",
+"interrupt",
+"handcuff",
+"insult",
+"sawdust",
+"thumb",
+"aqueduct",
+"abrupt"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ before multiple consonants",
+"citation_status": "cited",
+"notes": "EN_GB_E_FULL for ⟨u⟩: backup, makeup, fucker, interrupt.",
+"before": "EN_GB_OLL_GOAT"
+},
+{
+"id": "EN_GB_RECORD_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔː",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"record",
+"transport",
+"escort",
+"airport",
+"discord",
+"import",
+"export"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel in record, transport, escort and headquarters.",
+"before": "EN_GB_OLL_GOAT",
+"langs": [
+"en-AU",
+"en-GB",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_RECORD_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔːɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"record",
+"transport",
+"escort",
+"airport",
+"discord",
+"import",
+"export"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel in record, transport, escort and headquarters.",
+"before": "EN_GB_OLL_GOAT",
+"langs": [
+"en-CA",
+"en-GB-x-scotland",
+"en-IE"
+]
+},
+{
+"id": "EN_GB_IR_PRICE",
+"phonemes": [
+"ɜːɹ",
+"ɪɹ"
+],
+"surface": "aɪəɹ",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"virus",
+"siren",
+"irish",
+"environ",
+"firing",
+"hiring",
+"wiring",
+"tiring",
+"inspiring",
+"admiring",
+"requiring",
+"retiring",
+"expiring",
+"acquiring",
+"spiral",
+"aspiring",
+"ireland"
+],
+"grapheme": [
+"ir"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ir⟩ before a vowel, /aɪr/ virus",
+"citation_status": "cited",
+"notes": "⟨ir⟩ before a vowel is the vowel of fire in virus, siren, Irish, environment and the forms of ⟨-ire⟩ verbs: firing, hiring.",
+"before": "EN_GB_QUARTER",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_LU_OPEN",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "uː",
+"stress": "stressed",
+"preceded_by_phoneme": [
+"l"
+],
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"lucy",
+"lucas",
+"luna",
+"lucid",
+"ludic",
+"illumin",
+"lubric",
+"lucif",
+"lucrat",
+"luke",
+"lurid",
+"allud",
+"fluid",
+"salut",
+"lucil"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ after a word-initial [l] has no [j] in current British speech: Lucy, lunatic. Gimson 1989 (p. 214) gives [uː] as the more common value after /l/ in a stressed syllable.",
+"before": "EN_GB_QUARTER",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_RECORD_OR",
+"phonemes": [
+"ɔːɹ",
+"əɹ"
+],
+"surface": "ɔɹ",
+"stress": "unstressed",
+"followed_by": "consonant",
+"word_contains_grapheme": [
+"record",
+"transport",
+"escort",
+"airport",
+"discord",
+"import",
+"export"
+],
+"grapheme": [
+"or"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨or⟩, before a consonant",
+"citation_status": "cited",
+"notes": "⟨or⟩ keeps its full vowel in record, transport, escort and headquarters.",
+"before": "EN_GB_OLL_GOAT",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_IR_PRICE",
+"phonemes": [
+"ɜːɹ",
+"ɪɹ"
+],
+"surface": "aɪɹ",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"virus",
+"siren",
+"irish",
+"environ",
+"firing",
+"hiring",
+"wiring",
+"tiring",
+"inspiring",
+"admiring",
+"requiring",
+"retiring",
+"expiring",
+"acquiring",
+"spiral",
+"aspiring",
+"ireland"
+],
+"grapheme": [
+"ir"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ir⟩ before a vowel, /aɪr/ virus",
+"citation_status": "cited",
+"notes": "⟨ir⟩ before a vowel is the vowel of fire in virus, siren, Irish, environment and the forms of ⟨-ire⟩ verbs: firing, hiring.",
+"before": "EN_GB_QUARTER",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_LU_OPEN",
+"phonemes": [
+"ʌ",
+"juː",
+"uː",
+"ʊ",
+"ə",
+"ju",
+"u"
+],
+"surface": "u",
+"stress": "stressed",
+"preceded_by_phoneme": [
+"l"
+],
+"followed_by_grapheme": [
+"b",
+"c",
+"d",
+"f",
+"g",
+"k",
+"l",
+"m",
+"n",
+"p",
+"s",
+"t",
+"v",
+"z"
+],
+"word_contains_grapheme": [
+"lucy",
+"lucas",
+"luna",
+"lucid",
+"ludic",
+"illumin",
+"lubric",
+"lucif",
+"lucrat",
+"luke",
+"lurid",
+"allud",
+"fluid",
+"salut",
+"lucil"
+],
+"grapheme": [
+"u"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨u⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨u⟩ after a word-initial [l] has no [j] in current British speech: Lucy, lunatic. Gimson 1989 (p. 214) gives [uː] as the more common value after /l/ in a stressed syllable.",
+"before": "EN_GB_QUARTER",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_TH_VOICELESS",
+"phonemes": [
+"ð",
+"θ"
+],
+"surface": "θ",
+"word_contains_grapheme": [
+"pathetic",
+"pathy",
+"pathi",
+"patho",
+"method",
+"author",
+"arthur",
+"martha",
+"catherine",
+"katherine",
+"jonathan",
+"ethan",
+"nathan",
+"sympath",
+"empath",
+"ethic",
+"ethni",
+"mathem",
+"aesthe",
+"cathed",
+"cathol",
+"doroth",
+"bethan",
+"gotham",
+"athen",
+"marath"
+],
+"word_contains_grapheme_not": [
+"gather",
+"heathen"
+],
+"grapheme": [
+"th"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨th⟩, /θ/ thing, absinthe",
+"citation_status": "cited",
+"notes": "⟨th⟩ is [θ] between vowels in names and words of Greek origin: pathetic, method, author, Martha, Catherine.",
+"before": "EN_GB_FASHION_I"
+},
+{
+"id": "EN_GB_NGINE",
+"phonemes": [
+"ŋ",
+"ŋɡ"
+],
+"surface": "ndʒ",
+"followed_by_grapheme": [
+"i",
+"y",
+"ie",
+"ia"
+],
+"word_contains_grapheme": [
+"engin",
+"angina",
+"longit",
+"stingy",
+"dingy",
+"frangi",
+"tangib",
+"laryngi",
+"meningi",
+"fungi",
+"evangeli"
+],
+"grapheme": [
+"ng"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+"citation_status": "cited",
+"notes": "⟨ng⟩ before ⟨i y⟩ is [ndʒ] in engine, ginger, angina, longitude, dingy and stingy.",
+"before": "EN_GB_I_HIATUS"
+},
+{
+"id": "EN_GB_INE_UNSTRESSED",
+"phonemes": [
+"aɪ",
+"iː"
+],
+"surface": "ɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"n"
+],
+"word_contains_grapheme": [
+"engine",
+"magine",
+"xamine",
+"termine",
+"medicine",
+"genuine",
+"discipline",
+"feminine",
+"masculine",
+"famine",
+"jasmine",
+"doctrine",
+"heroine",
+"urine"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i⟩ unstressed",
+"citation_status": "cited",
+"notes": "⟨i⟩ of an unstressed ⟨-ine⟩ is [ɪ] in a closed set of words: engine, imagine, examine, determine, medicine, genuine, discipline.",
+"before": "EN_GB_I_HIATUS"
+},
+{
+"id": "EN_GB_I_E_FLEECE",
+"phonemes": [
+"ɪ",
+"aɪ",
+"iː"
+],
+"surface": "iː",
+"followed_by_grapheme": [
+"n",
+"c",
+"t",
+"m",
+"g",
+"gu"
+],
+"word_contains_grapheme": [
+"machine",
+"magazine",
+"marine",
+"routine",
+"limousine",
+"vaccine",
+"ravine",
+"sardine",
+"cuisine",
+"submarine",
+"trampoline",
+"gasoline",
+"regime",
+"prestige",
+"police",
+"fatigue",
+"suite",
+"tangerine",
+"nectarine"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i_e⟩, /iː/ police, elite; sound-to-spelling row /iː/, i...e machine",
+"citation_status": "cited",
+"notes": "⟨i⟩ before one consonant and a mute ⟨e⟩ is [iː] in loans from French: machine, police, magazine.",
+"before": "EN_GB_A_BEFORE_CIV",
+"langs": [
+"en-AU",
+"en-CA",
+"en-GB",
+"en-GB-x-scotland",
+"en-IE",
+"en-ZA"
+]
+},
+{
+"id": "EN_GB_I_E_FLEECE",
+"phonemes": [
+"ɪ",
+"aɪ",
+"iː"
+],
+"surface": "i",
+"followed_by_grapheme": [
+"n",
+"c",
+"t",
+"m",
+"g",
+"gu"
+],
+"word_contains_grapheme": [
+"machine",
+"magazine",
+"marine",
+"routine",
+"limousine",
+"vaccine",
+"ravine",
+"sardine",
+"cuisine",
+"submarine",
+"trampoline",
+"gasoline",
+"regime",
+"prestige",
+"police",
+"fatigue",
+"suite",
+"tangerine",
+"nectarine"
+],
+"grapheme": [
+"i"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨i_e⟩, /iː/ police, elite; sound-to-spelling row /iː/, i...e machine",
+"citation_status": "cited",
+"notes": "⟨i⟩ before one consonant and a mute ⟨e⟩ is [iː] in loans from French: machine, police, magazine.",
+"before": "EN_GB_A_BEFORE_CIV",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_GB_CH_SH",
+"phonemes": [
+"tʃ",
+"k"
+],
+"surface": "ʃ",
+"word_contains_grapheme": [
+"machine",
+"machinery",
+"parachut",
+"chef",
+"champagn",
+"brochure",
+"chateau",
+"chauff",
+"chauvin",
+"chandel",
+"charade",
+"nonchal",
+"crochet",
+"ricochet",
+"quiche",
+"cliche",
+"moustache",
+"mustache",
+"michelle",
+"chevro",
+"chicago",
+"charlotte"
+],
+"word_contains_grapheme_not": [
+"chick",
+"chicory",
+"achef",
+"chicken",
+"mischief",
+"chief",
+"chico"
+],
+"grapheme": [
+"ch"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ch⟩ in words of Modern French origin, /ʃ/ chaise, machine, cached, parachute",
+"citation_status": "cited",
+"notes": "⟨ch⟩ is [ʃ] in loans from French: machine, parachute, chef, champagne, brochure.",
+"before": "EN_GB_A_BEFORE_CIV"
+},
+{
+"id": "EN_GB_NGED",
+"phonemes": [
+"ŋ"
+],
+"surface": "ndʒ",
+"followed_by_grapheme": [
+"e"
+],
+"word_contains_grapheme": [
+"changed",
+"rranged",
+"estranged",
+"lenged",
+"venged",
+"lunged",
+"hinged",
+"lounged",
+"fringed",
+"cringed",
+"sponged",
+"singed",
+"deranged"
+],
+"grapheme": [
+"ng"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+"citation_status": "cited",
+"notes": "⟨ng⟩ before ⟨-ed⟩ is [ndʒ] when the verb ends in ⟨-nge⟩: changed, arranged, challenged. A verb in ⟨-ng⟩ keeps [ŋ] (belonged, banged).",
+"before": "EN_GB_G_HARD_GET"
+},
+{
+"id": "EN_GB_NGE_BEFORE_ED",
+"phonemes": [
+"æ"
+],
+"surface": "eɪ",
+"followed_by_grapheme": [
+"ng"
+],
+"word_contains_grapheme": [
+"changed",
+"rranged",
+"estranged",
+"deranged"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ before final -⟨nge, ste⟩",
+"citation_status": "cited",
+"notes": "EN_GB_ANGE before ⟨-ed⟩: changed, arranged.",
+"before": "EN_GB_G_HARD_GET"
+},
+{
+"id": "EN_GB_FOREIGN_I_PRICE",
+"phonemes": [
+"ɪ",
+"iː",
+"aɪ",
+"i",
+"ə"
+],
+"surface": "aɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"l",
+"v",
+"z",
+"n",
+"d",
+"c"
+],
+"word_contains_grapheme": [
+"saliva",
+"eliza",
+"silo",
+"albino",
+"fido",
+"rhino",
+"angina",
+"vagina",
+"godiva",
+"conjunctiva",
+"aquinas",
+"indochina"
+],
+"word_contains_grapheme_not": [
+"elizab"
+],
+"grapheme": [
+"i"
+],
+"followed_by_grapheme_2": [
+"a",
+"o"
+],
+"source_id": "cmudict",
+"locator": "entries SALIVA, ELIZA, SILO, ALBINO, MILO, FIDO, MICA, DIDO, RHINO, ANGINA, VAGINA, GODIVA, CONJUNCTIVA, AQUINAS, INDOCHINA, LINO",
+"citation_status": "cited",
+"notes": "These older loans have the English long ⟨i⟩, [aɪ]. The rules for foreign ⟨i⟩ leave them out. SPE p. 71 gives angina with a tense vowel.",
+"before": "EN_GB_FOREIGN_O"
+},
+{
+"id": "EN_GB_FOREIGN_A_FACE",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ",
+"ɒ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"followed_by_grapheme": [
+"l",
+"t",
+"c"
+],
+"word_contains_grapheme": [
+"halo",
+"nato",
+"plato",
+"draco"
+],
+"word_contains_grapheme_not": [
+"anatom",
+"halogen"
+],
+"grapheme": [
+"a"
+],
+"followed_by_grapheme_2": [
+"o"
+],
+"source_id": "cmudict",
+"locator": "entries HALO, NATO, PLATO, DRACO",
+"citation_status": "cited",
+"notes": "These names and older loans have the English long ⟨a⟩, [eɪ]. The rules for foreign ⟨a⟩ leave them out.",
+"before": "EN_GB_FOREIGN_O"
+},
+{
+"id": "EN_GB_OPEN_A_STEMS",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "stressed",
+"word_contains_grapheme": [
+"nature",
+"famous"
+],
+"word_contains_grapheme_not": [
+"signature"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ in open syllables, before single consonant",
+"citation_status": "cited",
+"notes": "⟨a⟩ has its open-syllable value in nature and famous.",
+"before": "EN_GB_OPEN_O_TION"
+},
+{
+"id": "EN_GB_NGER",
+"phonemes": [
+"ŋ",
+"ŋɡ"
+],
+"surface": "ndʒ",
+"followed_by_grapheme": [
+"er"
+],
+"word_contains_grapheme": [
+"danger",
+"stranger",
+"ranger",
+"manger",
+"ssenger",
+"avenger",
+"ginger",
+"challenger",
+"plunger"
+],
+"grapheme": [
+"ng"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨ng⟩ before ⟨e, i, y⟩, /ndʒ/",
+"citation_status": "cited",
+"notes": "⟨ng⟩ before ⟨er⟩ is [ndʒ] in a closed set of stems: danger, stranger, passenger, ginger. Spelling does not separate them from singer, anger and finger.",
+"before": "EN_GB_ER_STRESSED_PRECONS"
+},
+{
+"id": "EN_GB_NGER_A",
+"phonemes": [
+"æ",
+"ɑː",
+"eɪ",
+"ə",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"followed_by_grapheme": [
+"ng"
+],
+"word_contains_grapheme": [
+"danger",
+"stranger",
+"ranger",
+"manger"
+],
+"grapheme": [
+"a"
+],
+"source_id": "wp_english_orthography",
+"locator": "spelling-to-sound tables, row ⟨a⟩ before final -⟨nge, ste⟩",
+"citation_status": "cited",
+"notes": "EN_GB_ANGE before ⟨er⟩: danger, stranger, ranger.",
+"before": "EN_GB_ER_STRESSED_PRECONS"
+},
+{
+"id": "EN_US_HALF_STRESS_ATIVE",
+"phonemes": [
+"æ",
+"ə",
+"eɪ",
+"ɑː",
+"ɔː",
+"ɑ",
+"ɔ"
+],
+"surface": "eɪ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"accommodativ",
+"accumulativ",
+"administrativ",
+"authoritativ",
+"dissipativ",
+"elucidativ",
+"facultativ",
+"imitativ",
+"innovativ",
+"investigativ",
+"iterativ",
+"legislativ",
+"manipulativ",
+"meditativ",
+"prognosticativ",
+"qualitativ",
+"quantitativ",
+"regulativ",
+"stimulativ"
+],
+"word_contains_grapheme_not": [
+"ativit"
+],
+"grapheme": [
+"a"
+],
+"followed_by_grapheme_2": [
+"i"
+],
+"source_id": "kenyon1940",
+"locator": "§120",
+"citation_status": "cited",
+"notes": "American English has a half stress and [eɪ] in words in ⟨-ative⟩ where British English has a weak vowel: accumulative, administrative (Kenyon 1940, §120). CMUdict does not show it in every word, so the list holds the words where all CMUdict entries have [eɪ].",
+"before": "EN_US_HALF_STRESS_ORY",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_US_ILE_WEAK",
+"phonemes": [
+"aɪ"
+],
+"surface": "ə",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"l"
+],
+"word_contains_grapheme": [
+"missile",
+"fertile",
+"fragile",
+"hostile",
+"agile",
+"sterile",
+"futile",
+"docile",
+"ductile",
+"volatile",
+"versatile",
+"projectile",
+"juvenile",
+"servile",
+"virile",
+"facile",
+"tensile",
+"motile",
+"fissile",
+"imbecile",
+"infantile"
+],
+"grapheme": [
+"i"
+],
+"followed_by_grapheme_2": [
+"e"
+],
+"source_id": "kenyon1940",
+"locator": "§258",
+"citation_status": "cited",
+"notes": "American English has a weak vowel in ⟨-ile⟩ where British English has [aɪ]: agile, docile, fertile, fragile, hostile, juvenile, servile, virile (Kenyon 1940, §258). Gimson (1989) gives fertile, futile and missile with a syllabic [l] for American English. CMUdict has the weak vowel in all the listed stems. Kenyon (§258) also gives textile, and Gimson (1989) reptile, with the weak vowel. CMUdict has [aɪ] in both, so the list leaves them out.",
+"before": "EN_US_HALF_STRESS_ORY",
+"langs": [
+"en-US"
+]
+},
+{
+"id": "EN_US_HALF_STRESS_ERY",
+"phonemes": [
+"ɜːɹ",
+"əɹ",
+"ɚ",
+"ɝ"
+],
+"surface": "ɛɹ",
+"stress": "unstressed",
+"followed_by_grapheme": [
+"y",
+"i",
+"ie",
+"ies"
+],
+"word_contains_grapheme": [
+"monaster",
+"cemeter",
+"stationery",
+"confectioner",
+"dysenter",
+"millinery",
+"presbyter"
+],
+"grapheme": [
+"er"
+],
+"source_id": "kenyon1940",
+"locator": "§§115-120",
+"citation_status": "cited",
+"notes": "American English keeps a half stress and the full vowel in the endings ⟨-ary -ery -ory⟩ and ⟨-mony⟩ of words such as monastery and cemetery, where British English has a weak vowel. Kenyon (1940, §115) gives millinery, presbytery and stationery with [ɛ]. The syllable directly after the main stress has no half stress (§112), so factory, history and salary keep the weak vowel. CMUdict agrees: the listed words have the full vowel, and the other words in ⟨-ery⟩ have the weak one. The list holds the letter groups of these endings, and the words of CMUdict that a group does not catch.",
+"before": "EN_US_HALF_STRESS_MONY",
+"langs": [
+"en-US"
+]
 }
+]
 }

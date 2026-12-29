@@ -12349,5 +12349,457 @@
 "élan": 1,
 "élite": 2
 }
+},
+"allophony": [
+{
+"id": "IT_ZZ_VOICED_STEM",
+"phonemes": [
+"tːs"
+],
+"surface": "dːz",
+"word_contains_grapheme": [
+"magazzin",
+"mezzanott",
+"mezzogiorn",
+"mezzalun",
+"mezzadr",
+"dozzin",
+"azzard",
+"azzurr",
+"bizzarr",
+"orizzont",
+"lazzar",
+"indennizz",
+"gazzell",
+"bizzeff",
+"gazzos",
+"tramezzin",
+"tramezz",
+"azzecc",
+"aeromezz",
+"ammarezz",
+"ammezz",
+"azzann",
+"azzopp",
+"bazzecol",
+"bazzott",
+"bizzos",
+"bozzim",
+"buzzon",
+"buzzurr",
+"chiozzott",
+"derattizz",
+"dialogizz",
+"dimezzan",
+"dimezz",
+"dirozz",
+"esorcizz",
+"frammezz",
+"gazzarr",
+"gazzer",
+"gozzovigli",
+"grecizz",
+"imbizzit",
+"imbozzacchir",
+"intermezz",
+"inuzzolir",
+"lacchezz",
+"magazzen",
+"mezzani",
+"mezzanin",
+"mezzen",
+"mezzeri",
+"mezzetint",
+"mezzett",
+"mezzin",
+"muezzin",
+"nazzaren",
+"passemezz",
+"pulezz",
+"rateizz",
+"razzent",
+"riazzerar",
+"rimalmezz",
+"sbizzisc",
+"sbozzacchisc",
+"sbozzim",
+"sbuzz",
+"settemmezz",
+"sillogizz",
+"smezz",
+"spetezz",
+"spulezz",
+"suzzaccher",
+"zazzer",
+"zizzol",
+"zuzzurellon",
+"zuzzurullon",
+"azzitt"
+],
+"word_contains_grapheme_not": [
+"volazz",
+"sollazz",
+"trallazz"
+],
+"grapheme": [
+"zz"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; azzardo p. 289; azzurro p. 290; bizzarre p. 318; bizzarro p. 318; bizzeffe p. 318; dozzina p. 463; gazzella p. 520; gazzosa p. 520; indennizzo p. 565; lazzaro p. 598; magazzino p. 624; mezzaluna p. 654; mezzanotte p. 654; mezzogiorno p. 655; orizzonte p. 708; tramezzino p. 927",
+"citation_status": "cited",
+"notes": "The ⟨zz⟩ of these stems has [dz] first in DìPIn. svolazzo 897, sollazzo 872 and intrallazzare (CLIPS) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT",
+"it-IT-x-marche",
+"it-IT-x-roma"
+]
+},
+{
+"id": "IT_Z_VOICED_STEM",
+"phonemes": [
+"ts"
+],
+"surface": "dz",
+"preceded_by_grapheme": [
+"n",
+"r"
+],
+"word_contains_grapheme": [
+"pranz",
+"benzin",
+"romanzo",
+"romanzier",
+"menzogn",
+"barzellett",
+"bronz",
+"garz",
+"zenzer",
+"enzim",
+"donzell",
+"banzai",
+"marzapan",
+"branzin",
+"zanzar",
+"fronzol",
+"gironzol",
+"penzol",
+"gorgonzol",
+"inzupp",
+"ramanzin",
+"arsenobenzol",
+"arzanà",
+"arzent",
+"arzigogol",
+"arzill",
+"arzinc",
+"barzemin",
+"barzott",
+"benzaldeid",
+"benzen",
+"benzoic",
+"benzoil",
+"benzol",
+"benzopiren",
+"calenzol",
+"enzostic",
+"fronzut",
+"inzepp",
+"inzimin",
+"inzuccher",
+"kunzit",
+"lanzichenecc",
+"marzemin",
+"marzocc",
+"monzes",
+"organz",
+"organzin",
+"orzaiol",
+"punzecchi",
+"rinverz",
+"ronzon",
+"sbonzol",
+"sfronz",
+"sverz",
+"sverzin",
+"verzelat",
+"verzic",
+"verzin",
+"verzur"
+],
+"word_contains_grapheme_not": [
+"indolenzim"
+],
+"grapheme": [
+"z"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; marzapane p. 638; menzogna p. 650; pranzo p. 769; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
+"citation_status": "cited",
+"notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT"
+]
+},
+{
+"id": "IT_Z_VOICED_STEM",
+"phonemes": [
+"ts"
+],
+"surface": "dz",
+"preceded_by_grapheme": [
+"n",
+"r"
+],
+"word_contains_grapheme": [
+"dopopranz",
+"benzin",
+"romanzo",
+"romanzier",
+"menzogn",
+"barzellett",
+"bronz",
+"garz",
+"zenzer",
+"enzim",
+"donzell",
+"banzai",
+"marzapan",
+"branzin",
+"zanzar",
+"fronzol",
+"gironzol",
+"penzol",
+"gorgonzol",
+"inzupp",
+"ramanzin"
+],
+"word_contains_grapheme_not": [
+"indolenzim"
+],
+"grapheme": [
+"z"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; marzapane p. 638; menzogna p. 650; pranzo p. 769; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
+"citation_status": "cited",
+"notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT-x-marche",
+"it-IT-x-roma"
+]
+},
+{
+"id": "IT_ZZ_VOICED_STEM",
+"phonemes": [
+"tːs"
+],
+"surface": "dːz",
+"word_contains_grapheme": [
+"magazzin",
+"mezzanott",
+"mezzogiorn",
+"mezzalun",
+"mezzadr",
+"dozzin",
+"azzard",
+"azzurr",
+"bizzarr",
+"orizzont",
+"lazzar",
+"indennizz",
+"gazzell",
+"bizzeff",
+"gazzos",
+"tramezzin",
+"tramezz"
+],
+"word_contains_grapheme_not": [
+"volazz",
+"sollazz",
+"trallazz"
+],
+"grapheme": [
+"zz"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; azzardo p. 289; azzurro p. 290; bizzarre p. 318; bizzarro p. 318; bizzeffe p. 318; dozzina p. 463; gazzella p. 520; gazzosa p. 520; indennizzo p. 565; lazzaro p. 598; magazzino p. 624; mezzaluna p. 654; mezzanotte p. 654; mezzogiorno p. 655; orizzonte p. 708; tramezzino p. 927",
+"citation_status": "cited",
+"notes": "The ⟨zz⟩ of these stems has [dz] first in DìPIn. svolazzo 897, sollazzo 872 and intrallazzare (CLIPS) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT-x-toscana",
+"it-IT-x-umbria"
+]
+},
+{
+"id": "IT_Z_VOICED_STEM",
+"phonemes": [
+"ts"
+],
+"surface": "dz",
+"preceded_by_grapheme": [
+"n",
+"r"
+],
+"word_contains_grapheme": [
+"pranz",
+"benzin",
+"romanzo",
+"romanzier",
+"barzellett",
+"bronz",
+"garz",
+"zenzer",
+"enzim",
+"donzell",
+"banzai",
+"branzin",
+"zanzar",
+"fronzol",
+"gironzol",
+"penzol",
+"gorgonzol",
+"ramanzin"
+],
+"word_contains_grapheme_not": [
+"indolenzim",
+"sbronz"
+],
+"grapheme": [
+"z"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; marzapane p. 638; menzogna p. 650; pranzo p. 769; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
+"citation_status": "cited",
+"notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT-x-toscana"
+]
+},
+{
+"id": "IT_Z_VOICED_STEM",
+"phonemes": [
+"ts"
+],
+"surface": "dz",
+"preceded_by_grapheme": [
+"n",
+"r"
+],
+"word_contains_grapheme": [
+"dopopranz",
+"benzin",
+"romanzo",
+"romanzier",
+"menzogn",
+"barzellett",
+"bronz",
+"garz",
+"zenzer",
+"enzim",
+"donzell",
+"banzai",
+"marzapan",
+"branzin",
+"zanzar",
+"fronzol",
+"gironzol",
+"spenzol",
+"archipenzol",
+"gorgonzol",
+"inzupp",
+"ramanzin"
+],
+"word_contains_grapheme_not": [
+"indolenzim"
+],
+"grapheme": [
+"z"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; banzai p. 296; barzelletta p. 300; benzina p. 309; branzino p. 330; bronzo p. 334; donzella p. 461; enzimi p. 477; garza p. 518; garzone p. 518; gorgonzola p. 538; manzo p. 632; marzapane p. 638; menzogna p. 650; pranzo p. 769; ramanzina p. 794; romanziere p. 816; romanzo p. 816; zanzariera p. 983; zenzero p. 985",
+"citation_status": "cited",
+"notes": "The ⟨z⟩ of these stems after ⟨n r⟩ has [dz] first in DìPIn. The forms of indolenzire (indolenzito 566) have [ts] and are outside the rule. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD",
+"langs": [
+"it-IT-x-umbria"
+]
+},
+{
+"id": "IT_Z_VOICED_LONG_STEM",
+"phonemes": [
+"ts"
+],
+"surface": "ddz",
+"preceded_by": "vowel",
+"word_contains_grapheme": [
+"aziend",
+"gazeb",
+"bazar",
+"perizom",
+"schizofren",
+"allozim",
+"askenazit",
+"ashkenazit",
+"atrazin",
+"azimut",
+"diazin",
+"eterozigot",
+"iazig",
+"idrazid",
+"monazit",
+"monozigot",
+"omozigot",
+"piazin",
+"porpezit",
+"sizigi",
+"tetrazin",
+"trapezit",
+"vazimb"
+],
+"grapheme": [
+"z"
+],
+"source_id": "canepari2026",
+"locator": "p. 92; azienda p. 289; bazar p. 303; gazebo p. 520; perizoma p. 739; schizofrenia p. 842; schizofrenico p. 842",
+"citation_status": "cited",
+"notes": "The ⟨z⟩ of these stems between vowels is [ddz]: azienda, gazebo, bazar. A stem or word of the list with no page here is from the DìPIn headword that starts with it or has the same spelling, printed with the voiced affricate.",
+"before": "IT_E_OPEN_HEADWORD"
+},
+{
+"id": "IT_S_VOICELESS_STEM",
+"phonemes": [
+"z"
+],
+"surface": "s",
+"preceded_by": "vowel",
+"followed_by": "vowel",
+"word_contains_grapheme": [
+"stasera",
+"preservativ",
+"dinosaur",
+"musulman",
+"unison",
+"resuscit",
+"preserv",
+"reset",
+"bisex"
+],
+"word_contains_grapheme_not": [
+"cereset"
+],
+"grapheme": [
+"s"
+],
+"source_id": "canepari2026",
+"locator": "p. 90; stasera p. 885; preservativo p. 772; dinosauro p. 453; musulmano p. 678; unisono p. 942; resuscito p. 803; preservo p. 772; reset p. 803; bisex p. 317",
+"citation_status": "cited",
+"notes": "The ⟨s⟩ of these stems is [s] first in DìPIn, against the [z] between vowels. Cereseto 383 has [z] and is outside the rule.",
+"before": "IT_E_OPEN_HEADWORD"
 }
+]
 }

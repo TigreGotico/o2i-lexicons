@@ -94,7 +94,15 @@ The `nl-NL` exception file has `wiktionary_rows`: the license and the count of t
 
 ## Fragments
 
-A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the o2i engine word data that its rules use. `data/fragments/<language>.json` is an IR fragment with a `stress` part, as section 3.5.2 of the o2i IR document describes it:
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the o2i engine word data that its rules use. `data/fragments/<language>.json` is an IR fragment. Sections 3.5.2 to 3.5.4 of the o2i IR document describe its parts:
+
+| Part | Content |
+| :--- | :--- |
+| `stress` | the stress of words and of compounds |
+| `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *politie* |
+| `composition` | the first parts of compounds, and the letters that can start the second part |
+
+The `stress` part has these keys:
 
 | Key | Content |
 | :--- | :--- |
@@ -105,7 +113,15 @@ A lexicon gives the reading of a whole word, so it does not help with a compound
 
 `langs` names each code that the fragment serves, a language and its regional specs. The sidecar `<language>.meta.json` gives the license, the source and the number of entries, and `source_notes` names the file with the page or the count for the entries. A new code goes in `langs`, in the sidecar and in the entry points of `pyproject.toml`.
 
-A key of a fragment replaces the whole key of the spec. So each list holds the entries of the spec too.
+A key of the `stress` part and the `composition` part replace the same key of the spec. So each list holds the entries of the spec too.
+
+An `allophony` row has the keys of a rule in `allophone_rules` of a spec, with its source. `before` names the rule of the spec that the row goes in front of, and `langs` limits the row to some codes. The row adds to the rules of the spec, so its `id` must not be in the spec.
+
+### A stem or a word
+
+Put a stem in an `allophony` row when its sound stays the same in the compounds and the derived words that contain it. A lexicon row reads one word only, and no dictionary lists each compound: a row for *functie* does not read *functiegroep*. Put a word in `word_rows.tsv` when only that word has the sound.
+
+Before you move a stem from a fragment to a lexicon, compare the readings of compounds and of dictionary words that no lexicon lists, with the published packages and with the change. A stem that makes as many dictionary words worse as better does not go in a fragment: English *haven* gives *haven't* the vowel of *haven*.
 
 ## Entry points
 

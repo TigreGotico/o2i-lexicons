@@ -10,9 +10,10 @@
   "en-ZA"
  ],
  "licence": "CC-BY-SA-4.0",
- "source": "Jones 1919 and 1922, Britfone and CMUdict, as the source file names them",
+ "source": "Jones 1919 and 1922, Kenyon 1940, Britfone, CMUdict and the English orthography page of Wikipedia, as the source file and the rows name them",
  "source_notes": "sources/en-GB/stress_sources.txt",
  "entries": {
+  "allophony": 193,
   "second_stress_beginnings": 1455,
   "stress_words": 2007
  }

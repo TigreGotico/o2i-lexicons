@@ -58,6 +58,8 @@
   "topless": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "transação": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "transações": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "trevo-violeta": "no dictionary supports this; the reading of orthography2ipa 12.0",
+  "turaco-violeta": "no dictionary supports this; the reading of orthography2ipa 12.0",
   "verseto": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "versetos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "violeta": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -67,7 +69,7 @@
  "code": "pt-PT-x-beira",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "12.0.0a2",
+ "o2i_version": "12.1.0a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
   "lexical_stress": "The spelling does not show the stressed syllable of the word; the source of the row gives it."
@@ -130,6 +132,8 @@
   "topless": "irregular",
   "transação": "irregular",
   "transações": "irregular",
+  "trevo-violeta": "irregular",
+  "turaco-violeta": "irregular",
   "verseto": "irregular",
   "versetos": "irregular",
   "violeta": "irregular",
@@ -141,7 +145,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 61,
+  "count": 63,
   "input": "sources/pt-PT-x-beira/word_rows.tsv",
   "words": [
    "aeroespacial",
@@ -200,6 +204,8 @@
    "topless",
    "transação",
    "transações",
+   "trevo-violeta",
+   "turaco-violeta",
    "verseto",
    "versetos",
    "violeta",

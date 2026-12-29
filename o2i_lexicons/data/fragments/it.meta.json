@@ -11,6 +11,7 @@
  "source": "CLIPS lexicon, and the headwords of DìPIn (Canepari 2026) that the source file names",
  "source_notes": "sources/it-IT/stress_sources.txt",
  "entries": {
+  "allophony": 8,
   "antepenult_stress_endings": 494,
   "hiatus_endings": 662,
   "stress_words": 11179

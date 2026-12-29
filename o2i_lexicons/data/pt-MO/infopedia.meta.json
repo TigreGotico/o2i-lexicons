@@ -76,6 +76,7 @@
   "carpocraciano": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "ciberespião": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "cicloviário": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "cinomolgo": "no dictionary supports this; the reading of orthography2ipa 12.0",
   "circunspecionar": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "citodiérese": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "cocos": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -297,7 +298,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6493,
+  "count": 6494,
   "input": "sources/pt-MO/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2204,6 +2205,7 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
+   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",

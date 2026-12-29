@@ -3306,6 +3306,7 @@
   "cinofobia": "Infopédia: cinofobia",
   "cinofóbico": "Infopédia: cinofóbico",
   "cinoglossa": "Infopédia: cinoglossa",
+  "cinomolgo": "Infopédia: macaco-cinomolgo",
   "cinomose": "Infopédia: cinomose",
   "cinopiteco": "Infopédia: cinopiteco",
   "cinorexia": "Infopédia: cinorexia",
@@ -22646,6 +22647,7 @@
   "cinofobia": "irregular",
   "cinofóbico": "irregular",
   "cinoglossa": "irregular",
+  "cinomolgo": "irregular",
   "cinomose": "irregular",
   "cinopiteco": "irregular",
   "cinorexia": "irregular",
@@ -31005,7 +31007,7 @@
  "stress": "source",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 8529,
+  "count": 8530,
   "input": "sources/pt-PT/word_rows.tsv",
   "words": [
    "a-historicamente",
@@ -33461,6 +33463,7 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
+   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",
