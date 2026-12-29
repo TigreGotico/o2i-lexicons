@@ -96,6 +96,8 @@
   "outperformers": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "passport": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "periodically": "CMUdict, with the vowels of this accent: periodically",
+  "photographer": "the reading of the en-GB word with the sounds of en-CA, by orthography2ipa 12.0",
+  "photographers": "the reading of the en-GB word with the sounds of en-CA, by orthography2ipa 12.0",
   "platform": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "portending": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "portends": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -1169,7 +1171,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3328,
+  "count": 3330,
   "input": "sources/en-CA/word_rows.tsv",
   "words": [
    "aargh",
@@ -3479,6 +3481,8 @@
    "photocopiers",
    "photograph",
    "photographed",
+   "photographer",
+   "photographers",
    "photographs",
    "picard",
    "pier",

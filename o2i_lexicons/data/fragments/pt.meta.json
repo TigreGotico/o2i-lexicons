@@ -30,6 +30,8 @@
  "source": "Infopédia headwords, by portuguese-unified-pronunciation-lexicon, as the source file names them",
  "source_notes": "sources/pt-PT/stress_sources.txt",
  "entries": {
+  "allophony": 54,
+  "composition": 162,
   "neutral_endings": 6,
   "noncohering_bases": 778,
   "noncohering_exceptions": 4293,

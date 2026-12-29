@@ -6,7 +6,7 @@
  "code": "pt-BR-x-sul",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "12.0.0a2",
+ "o2i_version": "11.12.0a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },

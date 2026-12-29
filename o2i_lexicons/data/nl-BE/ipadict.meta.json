@@ -13,6 +13,8 @@
   "haspel": "the nl-NL entry, without the change that the rules of nl-BE make",
   "haspeltje": "the nl-NL entry, without the change that the rules of nl-BE make",
   "haspeltjes": "the nl-NL entry, without the change that the rules of nl-BE make",
+  "herenenkelspel": "the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 12.0",
+  "hoteldebotel": "the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 12.0",
   "kerkgebruik": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "kerkgebruiken": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "kikkererwt": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -40,7 +42,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 5197,
+  "count": 5199,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -1970,6 +1972,7 @@
    "hennepnetel",
    "hennepplantage",
    "herenen",
+   "herenenkelspel",
    "herhalingsles",
    "herkenbaar",
    "herkenbare",
@@ -2032,6 +2035,7 @@
    "hotch",
    "hotchner",
    "hotelbar",
+   "hoteldebotel",
    "hotelgang",
    "hotelgroep",
    "hotellerie",

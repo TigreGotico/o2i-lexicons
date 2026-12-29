@@ -58,6 +58,8 @@
   "outperformer": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "outperformers": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "passport": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "photographer": "the reading of the en-GB word with the sounds of en-IE, by orthography2ipa 12.0",
+  "photographers": "the reading of the en-GB word with the sounds of en-IE, by orthography2ipa 12.0",
   "platform": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "portending": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "portends": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -1091,7 +1093,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 3273,
+  "count": 3275,
   "input": "sources/en-IE/word_rows.tsv",
   "words": [
    "aargh",
@@ -3366,6 +3368,8 @@
    "photocopiers",
    "photograph",
    "photographed",
+   "photographer",
+   "photographers",
    "photographs",
    "picard",
    "pier",
