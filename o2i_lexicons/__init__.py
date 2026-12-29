@@ -21,6 +21,12 @@ orthography2ipa finds the exception files through the
 ``orthography2ipa.lexicon_patches``. Each entry point is named for a language
 code and loads :func:`tsv_path` or :func:`patch_tsv_path`, which
 orthography2ipa calls with that code.
+
+A fragment, ``data/fragments/<language>.json``, holds word data that the rules
+use for words that no lexicon lists: the stressed syllable of a word, which its
+inflected forms keep, and the parts of compounds. One fragment serves a language
+and its regional specs. orthography2ipa finds it through the
+``orthography2ipa.fragments`` group and :func:`fragment_path`.
 """
 from __future__ import annotations
 
@@ -31,13 +37,17 @@ from o2i_lexicons.version import VERSION_STR
 
 __version__ = VERSION_STR
 __all__ = ["DATA_DIR", "PATCH_DIR", "KINDS", "available_codes", "tsv_path", "meta_path",
-           "load_meta", "patch_tsv_path", "patch_meta_path", "load_patch_meta"]
+           "load_meta", "patch_tsv_path", "patch_meta_path", "load_patch_meta",
+           "FRAGMENT_DIR", "fragment_path"]
 
 #: The packaged ``data/<code>/<source>.tsv`` tree of the exceptions.
 DATA_DIR = Path(__file__).parent / "data"
 
 #: The name of the directory under :data:`DATA_DIR` that holds the patches.
 PATCH_DIR = "patches"
+
+#: The name of the directory under :data:`DATA_DIR` that holds the IR fragments.
+FRAGMENT_DIR = "fragments"
 
 #: The two kinds of entry.
 KINDS = ("exception", "patch")
@@ -121,3 +131,12 @@ def load_meta(code: str) -> dict:
 def load_patch_meta(code: str) -> dict:
     """Return the parsed sidecar of the patch file for *code*."""
     return json.loads(patch_meta_path(code).read_text(encoding="utf-8"))
+
+
+def fragment_path(code: str) -> Path:
+    """Return the IR fragment whose ``langs`` hold *code*."""
+    root = DATA_DIR / FRAGMENT_DIR
+    for sidecar in sorted(root.glob("*.meta.json")):
+        if code in json.loads(sidecar.read_text(encoding="utf-8"))["langs"]:
+            return root / sidecar.name.replace(".meta.json", ".json")
+    raise LookupError(f"no packaged fragment for {code!r}")

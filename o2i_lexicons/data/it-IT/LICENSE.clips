@@ -1,0 +1,16 @@
+The readings in this directory come from the CLIPS Italian lexicon, through
+the dataset TigreGotico/clips-italian-lexicon-ipa
+(https://huggingface.co/datasets/TigreGotico/clips-italian-lexicon-ipa). The
+field source_url of the .meta.json file names the revision.
+
+The dataset gives the lexicon under the licence
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This directory keeps that licence.
+
+Changes: the file holds a selection of the words, with one reading for each
+word, in the notation of the orthography2ipa it-IT spec. A reading takes from
+CLIPS only the height of e and o, the stressed vowel, a glide or a vowel for i
+and u, and the value of z. The other sounds are those of the spec rules.
+WikiPron (https://github.com/CUNY-CL/wikipron, CC BY-SA 4.0) confirms readings.

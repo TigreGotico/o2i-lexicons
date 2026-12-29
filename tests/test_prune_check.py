@@ -216,26 +216,26 @@ def test_an_exception_whose_stress_the_rules_miss_is_not_stale(packaged):
 
 
 def test_an_entry_that_the_spec_holds_is_shadowed():
-    # The en-GB spec lists quay in word_exceptions, so no entry may replace that row.
-    entries = {"mainwaring": "mænəɹɪŋ", "quay": "kiː"}
-    assert prune_check.shadowed_entries("en-GB", entries) == ["quay"]
+    # The en-GB spec lists drawer in word_exceptions, so no entry may replace that row.
+    entries = {"mainwaring": "mænəɹɪŋ", "drawer": "ˈdɹɔː"}
+    assert prune_check.shadowed_entries("en-GB", entries) == ["drawer"]
 
 
 def test_write_removes_a_shadowed_patch(packaged):
-    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"mainwaring": "mænəɹɪŋ", "quay": "kweɪ"})
+    root = packaged({"mainwaring": "mænəɹɪŋ"}, {"mainwaring": "mænəɹɪŋ", "drawer": "ˈdɹɔːə"})
     report = root / "report.json"
     assert prune_check.main(["--cache", str(root)]) == 1
     assert prune_check.main(["--cache", str(root), "--write", "--report", str(report)]) == 0
     patches = root / "patches" / "en-GB"
     assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
     assert json.loads(report.read_text(encoding="utf-8"))["codes"]["en-GB"]["patch"] == {
-        "entries": 2, "stale": [], "shadowed": ["quay"]}
+        "entries": 2, "stale": [], "shadowed": ["drawer"]}
 
 
 def test_a_shadowed_exception_fails_and_stays(packaged):
-    root = packaged({"quay": "kiː"}, {})
+    root = packaged({"drawer": "ˈdɹɔː"}, {})
     assert prune_check.main(["--cache", str(root), "--write"]) == 1
-    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "quay\tkiː\n"
+    assert (root / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "drawer\tˈdɹɔː\n"
 
 
 WAITING = "value of x: Infopédia; rule pending in orthography2ipa"
@@ -315,3 +315,14 @@ def test_a_pruned_verb_form_stays_in_the_input_of_the_other_lect(packaged, monke
     assert prune_check.main(["--cache", str(root), "--write"]) == 0
     assert verb_forms.read_text(encoding="utf-8") == "word\tipa\tsource\tverbs\n"
     assert other.read_text(encoding="utf-8") == before
+
+
+def test_an_entry_that_only_the_fragments_make_wrong_stays():
+    # ⟨haspel⟩ is not a compound of ⟨spel⟩ "game", which the Dutch fragments list with a full vowel.
+    entries = {"haspel": "ˈɦɑspəl", "tafel": "ˈtaːfəl"}
+    assert prune_check.stale_entries("nl-NL", entries, BENCH, "source") == ["tafel"]
+
+
+def test_the_full_and_the_weak_r_coloured_vowel_are_two_sounds():
+    # CMUdict: password P AE1 S W ER2 D, with secondary stress; the rules read [ɚ], the vowel of ER0.
+    assert prune_check.stale_entries("en-US", {"password": "ˈpæswɝd"}, BENCH, "source") == []

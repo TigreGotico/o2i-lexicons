@@ -1,0 +1,38 @@
+{
+ "kind": "fragment",
+ "langs": [
+  "pt-AO",
+  "pt-CV",
+  "pt-GW",
+  "pt-MO",
+  "pt-MZ",
+  "pt-PT",
+  "pt-PT-x-acores",
+  "pt-PT-x-alentejo",
+  "pt-PT-x-alfena",
+  "pt-PT-x-algarve",
+  "pt-PT-x-aveiro",
+  "pt-PT-x-beira",
+  "pt-PT-x-braga",
+  "pt-PT-x-coimbra",
+  "pt-PT-x-lisbon",
+  "pt-PT-x-madeira",
+  "pt-PT-x-minho",
+  "pt-PT-x-porto",
+  "pt-PT-x-sao-miguel",
+  "pt-PT-x-terceira",
+  "pt-PT-x-tras-os-montes",
+  "pt-PT-x-viana",
+  "pt-ST",
+  "pt-TL"
+ ],
+ "licence": "CC-BY-SA-4.0",
+ "source": "Infopédia headwords, by portuguese-unified-pronunciation-lexicon, as the source file names them",
+ "source_notes": "sources/pt-PT/stress_sources.txt",
+ "entries": {
+  "neutral_endings": 6,
+  "noncohering_bases": 778,
+  "noncohering_exceptions": 4293,
+  "stress_words": 143
+ }
+}

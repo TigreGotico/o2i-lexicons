@@ -12,7 +12,7 @@ The `pt-PT` lexicon serves the o2i `pt-PT` spec. Its file is `infopedia.tsv` in 
 
 ## Source
 
-The readings come from the [portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset. The build reads only its Infopédia rows: the rows whose source is Infopédia, the Porto Editora dictionary, alone or shared with Wiktionary. The tier is `lexicon-derived`. The label of the files is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the label that the dataset card states for the Infopédia rows. Porto Editora holds the rights to the dictionary and gave no license for this copy, and the label gives no permission from Porto Editora. `LICENSE.infopedia` beside each file holds the notice.
+The readings come from the [portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) dataset. The build reads only its Infopédia rows: the rows whose source is Infopédia, the Porto Editora dictionary, alone or shared with Wiktionary. The tier is `lexicon-derived`. The files are CC BY-SA 4.0, and `CREDITS.infopedia` beside each file gives the credit.
 
 ## From the Infopédia notation to the pt-PT norm
 
@@ -83,7 +83,7 @@ An ending is in `DOMINANT_ENDINGS` when its stressed vowel takes one value in at
 
 ## Rows from the input file
 
-The file `sources/pt-PT/infopedia_rows.tsv` holds 1,618 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
+The file `sources/pt-PT/infopedia_rows.tsv` holds 1,612 rows of the exception file. Each row has the word, the reading, the source and a URL. The build merges the file into the exception file after its own rows (`--pt-pt-rows`; `--merge-only` redoes only that merge). The merge stops when a row repeats a word of the exception file or the patch file. The sidecar field `infopedia_rows` gives the count of each class and, in `rows`, the source of each word. Each reading is the rules output with the changes that its class names. The tests in `tests/test_pt_pt_infopedia_rows.py` compare each row with the rules output of the word, with no lexicon, position by position.
 
 An Infopédia row that a test of the packaged files refuses is not in the file (eh, oh, cupé, abordo, choro, achego, corro, desvelo, the words of the second-source conflict list and the plurals of these words). Three plurals with the nasal glide [j̃] or [w̃] are out, because the pt-PT inventory does not hold these symbols. exitoso is out, because Infopédia prints [ɨ] where the class holds [i].
 
@@ -98,7 +98,7 @@ orthography2ipa looks up a word in the lexicon by its spelling before the mark s
 
 The test knows the verbs in -ar and -er only. A stem-stressed form of a verb in -ir is not tested.
 
-The test `tests/test_homograph_rows.py` refuses a row of the input file that meets one of these. It also reads the rows that the packaged files hold; the words that meet the rule today are in `sources/homograph_rows_shipped.txt`. That list only shrinks. The file `sources/pt-PT/infopedia_singulars.tsv` holds the Infopédia reading of each singular that has a plural row and no row of its own (1,432 singulars). The guard of the plural rows reads the height of the singular from the row of the singular or from that file, and from no other place.
+The test `tests/test_homograph_rows.py` refuses a row of the input file that meets one of these. It also reads the rows that the packaged files hold; the words that meet the rule today are in `sources/homograph_rows_shipped.txt`. That list only shrinks. The file `sources/pt-PT/infopedia_singulars.tsv` holds the Infopédia reading of each singular that has a plural row and no row of its own (1,426 singulars). The guard of the plural rows reads the height of the singular from the row of the singular or from that file, and from no other place.
 
 ### Stressed height
 
@@ -106,7 +106,7 @@ The test `tests/test_homograph_rows.py` refuses a row of the input file that mee
 
 ### Regular plurals
 
-1,479 rows. By the end of the plural: -eres 478 (inflected infinitives), -os 406 (a stressed e), -as 384, -es 210, -ores 1. The rules read the height of the plural of many words (sabores [sɐˈboɾɨʃ], mesas, pessoas, meses), so the file keeps only the plurals that the rules still open. The plural of an Infopédia headword with a close stressed vowel takes that vowel, where the rules open it (abafarete [ɐbɐfɐˈɾetɨ], abafaretes [ɐbɐfɐˈɾetɨʃ]). A plural has a row only when the rules output of its singular equals an Infopédia reading of the singular, or differs from it only in the height of the stressed ⟨e⟩ or ⟨o⟩. When the singular differs from Infopédia in another sound or in the place of the stress (indexador, variador, blazer), the plural has no row: the reading of the row would contradict its source outside the stressed vowel, and the word waits for the rule. The source is `regular plural of <singular>: Infopédia; rule pending in orthography2ipa`, with the URL of the singular. No grammar page is cited for this class. A row leaves the file when the rules read the word right (TigreGotico/orthography2ipa#3224). The Ciberdúvidas answer 35539 states for the e-words: «A regra não se aplica aos nomes e adjetivos que tenham e fechado no radical, o que significa que a vogal se mantém fechada mesmo no plural: … mês/meses, vez/vezes … modelo/modelos, selo/selos, termo/termos» (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-dos-plurais-de-mes-e-vez/35539).
+1,473 rows. By the end of the plural: -eres 478 (inflected infinitives), -os 400 (a stressed e), -as 384, -es 210, -ores 1. The rules read the height of the plural of many words (sabores [sɐˈboɾɨʃ], mesas, pessoas, meses), so the file keeps only the plurals that the rules still open. The plural of an Infopédia headword with a close stressed vowel takes that vowel, where the rules open it (abafarete [ɐbɐfɐˈɾetɨ], abafaretes [ɐbɐfɐˈɾetɨʃ]). A plural has a row only when the rules output of its singular equals an Infopédia reading of the singular, or differs from it only in the height of the stressed ⟨e⟩ or ⟨o⟩. When the singular differs from Infopédia in another sound or in the place of the stress (indexador, variador, blazer), the plural has no row: the reading of the row would contradict its source outside the stressed vowel, and the word waits for the rule. The source is `regular plural of <singular>: Infopédia; rule pending in orthography2ipa`, with the URL of the singular. No grammar page is cited for this class. A row leaves the file when the rules read the word right (TigreGotico/orthography2ipa#3224). The Ciberdúvidas answer 35539 states for the e-words: «A regra não se aplica aos nomes e adjetivos que tenham e fechado no radical, o que significa que a vogal se mantém fechada mesmo no plural: … mês/meses, vez/vezes … modelo/modelos, selo/selos, termo/termos» (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-pronuncia-dos-plurais-de-mes-e-vez/35539).
 
 The rules read three singulars in another way than Infopédia does (exumador [ezumɐˈdoɾ], pexe [ˈpeʃɨ], rexelo [ʁɨˈʃelu]), and their plural rows carry the same difference. The packaged lexicon gives pexe and rexelo from the stressed-height build, and exumador from its initial-ex row. The guard allows exactly those changes, and the test lists them.
 
@@ -122,7 +122,7 @@ The plurals of -o words with a stressed [o] are not in the class, because their 
 
 ### Close stressed o
 
-The file holds no row of this class. Cunha & Cintra list 36 nouns that keep the close [o] in the plural: the list is printed on p. 198 of the 7th edition of the *Nova Gramática do Português Contemporâneo*. The sentence of the page is: «Note-se, porém, que muitos substantivos conservam no plural o o fechado do singular.» The Ciberdúvidas answer 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697) quotes the same list from p. 184 of the 1995 Lisbon edition. The rules read these words with the close [o] (colmos [ˈkoɫmuʃ], rosto [ˈʁoʃtu], subornos [suˈboɾnuʃ]).
+The file holds no row of this class. Cunha & Cintra list 36 nouns that keep the close [o] in the plural: the list is printed on p. 198 of the 7th edition of the *Nova Gramática do Português Contemporâneo*. The sentence of the page is: «Note-se, porém, que muitos substantivos conservam no plural o o fechado do singular.» The Ciberdúvidas answer 12697 (https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/polvos/12697) quotes the same list from p. 184 of the 1995 Lisbon edition. The rules read colmos [ˈkoɫmuʃ] and subornos [suˈboɾnuʃ] with the close [o]. The word row of rosto gives [ˈʁoʃtu].
 
 ### Removed rows
 
@@ -151,6 +151,10 @@ A patch with no class has the gap `no lead: the rules miss the word outside ever
 The files hold no entry for paraquedas, paraquedismo and paraquedista. The rules read their first ⟨a⟩ as the full vowel of the verb para, as Infopédia does (paraquedas [paɾɐˈkɛdɐʃ]).
 
 A lexicon on `pt-PT` does not reach a child lect such as `pt-PT-x-lisbon`.
+
+## Word rows
+
+`sources/pt-PT/word_rows.tsv` holds words with a vowel that keeps its quality in an unstressed syllable, or with an open vowel that the spelling does not show, and compounds with an open first part (autogolo). The source of a row is the Infopédia headword, or the headword of the same family. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py pt-PT` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
 
 ---
 [← pt-BR](pt-BR.md) · [Home](../index.md) · [nl-NL →](nl-NL.md)

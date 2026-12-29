@@ -32,6 +32,7 @@ python scripts/build_lexicon.py <code> <dataset> [input files] --report build-re
 ```
 
 The two English codes have their own script ([below](#build-the-english-lexicons)).
+The it-IT lexicon has its own script, `scripts/build_it_clips.py` ([it-IT](languages/it-IT.md#build)).
 
 The sidecar field `build_command` holds the command that built each packaged file. The build writes the input files by base name only. To read the command of a file:
 
@@ -132,6 +133,70 @@ The script writes `sources/nl-NL/excluded.tsv`. It adds the rows of `sources/nl-
 
 The o2i engine caches its compiled rules on disk. After a change to the installed rules, set `O2I_IR_CACHE` to an empty directory for a build.
 
+## Merge the word rows
+
+A dictionary build does not give every word that the spelling rules read wrong. A dictionary can lack an inflected form, a compound or a name, and a screen can refuse a reading. `sources/<code>/word_rows.tsv` holds these words. Its columns are `word`, `ipa`, `reason` (a reason class of [the data format](data-format.md)) and `source`. The source names the dictionary, the base form or the parts of the compound that give the reading.
+
+Run the merge after the build of the language:
+
+```bash
+python scripts/word_rows.py nl-NL
+```
+
+A row replaces the entry that the build gives the same word. The script stops when a row is a word of a homograph list of the repository. The field `word_rows` of the sidecar lists the words, so a second run gives the same files, and a row that leaves the input also leaves the package.
+
+`scripts/check_citations.py` compares each row of en-GB, en-US, it-IT and nl-NL with the dictionaries. The second argument is a folder with the dictionary files that `FILES` names:
+
+```bash
+python scripts/check_citations.py nl-NL <folder>
+```
+
+A row passes when a dictionary entry of the word agrees with it. When no dictionary has the word, a row also passes when it is an ending on a dictionary word, or a compound of two dictionary words. A reading agrees when these are those of the dictionary:
+
+- the consonants, the stressed vowel and the stressed syllable;
+- in English, each full vowel, so a schwa does not agree with a full vowel;
+- in Italian, each vowel, but the height of ⟨e o⟩ without stress is free.
+
+In Dutch, a vowel without stress is free. WikiPron marks no stress, so a row that cites it has a source for its sounds only. When a dictionary with stress marks stresses another syllable, the citation says so.
+
+Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. The citation "no dictionary supports this; changed from the reading of orthography2ipa 11.12" marks a corrected reading. "No dictionary supports this" is about the reading: a dictionary can have the word with another reading. Replace such a row when a dictionary gives the reading of the accent.
+
+A regional row with the citation "the pt-PT entry, without the change that the rules of pt-PT-x-lisbon make" has the reading of the national entry. The rules of the variety change a sound there that they must not change: the [ej] of email is not the ⟨ei⟩ that Lisbon reads as [ɐj].
+
+The script exits 1 when a row has no support and does not say so. With `--drop` it writes the citation that supports each row, and removes the rows that fail. Run it after each change of these files.
+
+## Build the regional varieties
+
+`scripts/build_regional.py` computes the lexicon of 24 regional varieties: 12 of Portugal, 9 of Brazil and 3 of the Netherlands. `NATIONAL` in the script lists them.
+
+```bash
+python scripts/build_regional.py pt-PT-x-minho
+```
+
+The script gives each entry of the national lexicon the sounds of the variety (`scripts/regional_sounds.py`). It reads the word by the national rules and by the regional rules, and makes the same change in the entry. For example, the rules read ⟨aceso⟩ as [ɐˈsɛzu], and the rules of Minho as [ɐˈs̺ɛz̺u]. The dictionary entry [ɐˈsezu] becomes [ɐˈs̺ez̺u].
+
+Where the entry differs from the national rules, three sources decide in this order: the other words with the same sounds on both sides, the change that the regional rules make in the word itself, and the other words with the same sound on one side.
+
+pt-PT-x-coimbra has no file: it reads each word of the national lexicon as pt-PT does.
+
+`sources/<code>/word_rows.tsv` holds the exceptions only: a word that the national lexicon does not have, a cited regional reading, or a word that the computation gets wrong. Add a row for such a word, and never change a packaged file by hand.
+
+Build the 24 varieties again after a change of a national lexicon or of the rules. A test builds one variety of each country and compares it with the package.
+
+The other varieties keep every reading in their rows, and `scripts/word_rows.py` merges them. Their rules are too far from the national ones for this computation (Irish English has an [ɹ] that the British entry lacks), or they do not follow the national dictionary (Braga, Porto, pt-MO).
+
+## Compare the regional varieties
+
+A change of a rule or of a national row can move a reading of a region that nobody looked at. `scripts/region_readings.py` reads every lexicon word in every variety, before and after a change:
+
+```bash
+python scripts/region_readings.py read before   # in an environment with only the published packages
+python scripts/region_readings.py read after    # with the changed packages
+python scripts/region_readings.py compare before after > moved.tsv
+```
+
+`compare` lists each word that moved and the origin of its new reading: an entry of the variety (`own`), the national entry (`inherited`) or the rules (`rules`). A `rules` word had an entry before, so it usually needs one again. In the other two groups, look for a sound of the variety that is gone.
+
 ## Build the English lexicons
 
 `scripts/build_english_lexicon.py` builds `en-GB` and `en-US` from a pronouncing dictionary. It needs the dictionary file at the commit that the sidecar field `source_url` names, and it checks the sha256:
@@ -169,6 +234,8 @@ python scripts/prune_check.py --write    # removes the stale patches in place
 
 [Exceptions and patches](kinds.md) states what a stale entry means for each kind. The check also lists each entry whose word the spec's `word_exceptions` hold. `--write` removes such a patch, and such an exception fails the check. `--write` checks each file that it writes against the schema, and exits with status 1 when one fails. `--report` writes the stale words as JSON.
 
+An entry is stale only when the rules read the word right both with the packaged fragments and without them. A fragment can change the reading of a word that only looks like a compound: the rules read haspel right, but not with the fragment spel.
+
 `measure.py` and `prune_check.py` read the files of the checkout, never an installed copy of the package.
 
 ## Tests and CI
@@ -196,4 +263,4 @@ A full pt-PT build with these inputs does not reproduce the packaged files (Tigr
 The pt-PT and pt-BR sidecars record only the base name of each input file, with no version or hash. The en-GB sidecars record the sha256 of the WikiPron file and the Britfone file, and the en-US sidecars that of the CMUdict file. The pt-PT `source_url` names the main branch of the dataset, not a revision. The Michaelis snapshot is revision `d8e5e0e4` of its dataset. The pt-BR sidecar does not record that revision.
 
 ---
-[← nl-NL](languages/nl-NL.md) · [Home](index.md) · [Rule leads →](leads.md)
+[← Regional varieties](languages/regional.md) · [Home](index.md) · [Rule leads →](leads.md)

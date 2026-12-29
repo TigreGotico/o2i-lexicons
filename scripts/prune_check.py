@@ -4,7 +4,8 @@
     python scripts/prune_check.py --write    # remove stale patches in place
 
 Each entry is transcribed by an engine with an empty lexicon, so the check sees
-the rules alone, and compared with the entry's IPA under the board's broad,
+the rules alone, once without and once with the packaged fragments. An entry is
+stale only when both readings are right. Each is compared with the entry's IPA under the board's broad,
 stress-free normalisation. In a file whose sidecar gives ``"stress": "source"``,
 the entry's stress is part of its reading, so the rules must also stress the
 same vowel; an entry of such a file with no stress mark is compared by its
@@ -48,15 +49,15 @@ INPUT_ROWS = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 VERB_FORM_ROWS = ROOT / "sources" / "pt-BR" / "verb_forms.tsv"
 
 #: code -> spellings of one sound that the comparison folds, applied in order.
-#: The en-US spec writes the r-coloured schwa [ɚ]; its rules also write an
-#: unstressed [ɝ] or [əɹ] for it. The stress mark tells [ɝ] from [ɚ].
-NOTATION = {"en-US": (("ɝ", "ɚ"), ("əɹ", "ɚ"))}
+#: The en-US spec writes the r-coloured schwa [ɚ]; its rules also write [əɹ] for it.
+#: [ɝ] is another sound: CMUdict has ER1 or ER2 for it, and ER0 for [ɚ].
+NOTATION = {"en-US": (("əɹ", "ɚ"),)}
 # The checkout goes on the path before any import of o2i_lexicons, which
 # lexicon_build makes, so an installed copy cannot take its place.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT)]
 
 from orthography2ipa import G2P, Pipeline, get as get_spec  # noqa: E402
-from orthography2ipa.lexicon import parse_lexicon_text  # noqa: E402
+from orthography2ipa.lexicon import packaged_fragments, packaged_lexicon, parse_lexicon_text  # noqa: E402
 from orthography2ipa.version import VERSION_STR  # noqa: E402
 
 import lexicon_build as lb  # noqa: E402
@@ -79,26 +80,49 @@ def normaliser(code: str, bench):
     return norm
 
 
+def rules_engines(code: str) -> list[G2P]:
+    """The engines of *code* with no lexicon: without fragments, and with those of the package."""
+    pipelines = [Pipeline(lexicon={})]
+    try:
+        pipelines.append(Pipeline(lexicon={}, fragments=packaged_fragments(code)))
+    except LookupError:
+        pass
+    return [G2P(code, expose_ambiguous_endings=False, pipeline=pipeline) for pipeline in pipelines]
+
+
 def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> list[str]:
-    """The words of *entries* that the rules alone now transcribe right.
+    """The words of *entries* that the rules alone now transcribe right, with the fragments and without them.
 
     *stress* is the ``stress`` field of the file's sidecar.
     """
-    engine = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon={}))
+    engines = rules_engines(code)
     norm = normaliser(code, bench)
-    stale = []
-    for word, ipa in entries.items():
+
+    def right(engine: G2P, word: str, ipa: str) -> bool:
         try:
             rules = engine.transcribe_word(word)
         except Exception:
-            continue
+            return False
         hyp = norm(rules)
         if not hyp or hyp != norm(ipa):
-            continue
+            return False
         # An entry with no stress mark leaves the stress to the rules.
-        if stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False)):
-            stale.append(word)
-    return sorted(stale)
+        return stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False))
+
+    return sorted(word for word, ipa in entries.items() if all(right(engine, word, ipa) for engine in engines))
+
+
+def inherited_words(code: str) -> set[str]:
+    """The words that *code* takes from the lexicon of its ``lexicon_base``.
+
+    An own row of such a word stays although the rules read the word right, because
+    without it the engine takes the reading of the base.
+    """
+    base = get_spec(code).lexicon_base
+    try:
+        return set(packaged_lexicon(base, patches=True)) if base else set()
+    except LookupError:
+        return set()
 
 
 def written_problems(tsv: Path, meta_file: Path, code: str, kind: str) -> list[str]:
@@ -111,7 +135,7 @@ def written_problems(tsv: Path, meta_file: Path, code: str, kind: str) -> list[s
 
 def shadowed_entries(code: str, entries: dict[str, str]) -> list[str]:
     """The words of *entries* that the spec's ``word_exceptions`` hold."""
-    exceptions = get_spec(code).word_exceptions
+    exceptions = get_spec(code).word_exceptions or {}
     return sorted(w for w in entries if w in exceptions)
 
 
@@ -181,7 +205,8 @@ def main(argv=None) -> int:
             tsv = tsv_of(code)
             entries = parse_lexicon_text(tsv.read_text(encoding="utf-8"))
             meta = json.loads(meta_of(code).read_text(encoding="utf-8"))
-            stale = stale_entries(code, entries, bench, meta["stress"])
+            inherited = inherited_words(code)
+            stale = [w for w in stale_entries(code, entries, bench, meta["stress"]) if w not in inherited]
             shadowed = shadowed_entries(code, entries)
             report["codes"].setdefault(code, {})[kind] = {"entries": len(entries),
                                                           "stale": stale, "shadowed": shadowed}

@@ -15,13 +15,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
+import word_rows  # noqa: E402
 
 INPUT = ROOT / "sources" / "pt-PT" / "infopedia_rows.tsv"
 PACKAGED = ROOT / "o2i_lexicons" / "data" / "pt-PT"
 PATCHES = ROOT / "o2i_lexicons" / "data" / "patches" / "pt-PT"
 
 N_HEIGHT = 76
-N_PLURAL = 1479
+N_PLURAL = 1473
 N_X = 62
 N_X_WITH_VOWEL = 49
 N_X_PHONES_ONLY = 13
@@ -48,6 +49,8 @@ RULES_READ = {
     "exacerbar": "izɐsɨɾˈbaɾ", "exagerado": "izɐʒɨˈɾadu", "exame": "iˈzɐmɨ",
     "idioma": "iˈdjomɐ", "maratona": "mɐɾɐˈtonɐ",
     "sabores": "sɐˈboɾɨʃ", "mesas": "ˈmezɐʃ", "pessoas": "pɨˈsoɐʃ", "meses": "ˈmezɨʃ",
+    "acertos": "ɐˈseɾtuʃ", "apertos": "ɐˈpeɾtuʃ", "aterros": "ɐˈteʁuʃ", "consertos": "kõˈseɾtuʃ",
+    "enterros": "ẽˈteʁuʃ", "secos": "ˈsekuʃ",
 }
 # A singular that the rules read in another x than Infopédia does, as the changes
 # from the rules reading to the Infopédia reading. Its plural row has the same changes.
@@ -245,10 +248,15 @@ def test_a_plural_row_takes_the_height_of_the_stressed_vowel_of_its_singular():
 def test_a_close_o_row_is_a_listed_noun_or_its_plural_with_the_rules_reading_and_a_close_stressed_o():
     rows = rows_of(lambda s: s == bl.lb.PT_PT_CLOSE_O_SOURCE)
     assert len(rows) == N_CLOSE_O
-    # the rules read the listed nouns close, so the file holds no row of them
-    close = {"colmos": "ˈkoɫmuʃ", "rosto": "ˈʁoʃtu", "subornos": "suˈboɾnuʃ"}
+    # the rules read these listed nouns close, so the file holds no row of them
+    close = {"colmos": "ˈkoɫmuʃ", "subornos": "suˈboɾnuʃ"}
     assert {w: rules_of(w) for w in close} == close
-    assert not close.keys() & read_rows().keys()
+    assert not (close.keys() | {"rosto"}) & read_rows().keys()
+    # rosto has a word row, and the packaged lexicon reads it close
+    assert word_rows.read_rows(INPUT.with_name("word_rows.tsv"))["rosto"][0] == "ˈʁoʃtu"
+    engine = G2P("pt-PT", expose_ambiguous_endings=False,
+                 pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
+    assert engine.transcribe("rosto") == "ˈʁoʃtu"
     assert {"lobo", "lobos", "molho", "molhos", "suborno"}.isdisjoint(rows)
     assert len(bl.lb.PT_PT_CLOSE_O_NOUNS) == 36
     for word, ipa in rows.items():
@@ -357,11 +365,13 @@ def test_the_packaged_exceptions_are_the_build_rows_plus_the_input(tmp_path):
     meta = json.loads((PACKAGED / "infopedia.meta.json").read_text(encoding="utf-8"))
     rows = read_rows()
     assert {w: entries[w] for w in rows} == {w: ipa for w, (ipa, _, _) in rows.items()}
+    word_rows.remove(entries, meta)
     bl.without_pt_pt_rows(entries, meta)
-    assert len(entries) == 1515
+    assert len(entries) == 1513
     patched = frozenset(line.split("\t")[0] for line in
                         (PATCHES / "infopedia.tsv").read_text(encoding="utf-8").splitlines())
     bl.merge_pt_pt_rows(entries, meta, INPUT, patched)
+    word_rows.add(entries, meta, "pt-PT", word_rows.read_rows(INPUT.with_name("word_rows.tsv")))
     bl.lb.write_lexicon(tmp_path, "infopedia", entries, meta)
     for name in ("infopedia.tsv", "infopedia.meta.json"):
         assert (tmp_path / name).read_bytes() == (PACKAGED / name).read_bytes()
@@ -434,7 +444,7 @@ def test_the_merge_only_option_takes_the_pt_pt_rows(tmp_path, capsys):
 def test_a_singular_of_the_singulars_file_is_cited_has_no_row_and_is_the_rules_reading_but_for_the_height():
     rows = read_rows()
     cited = {m.group(1) for _, source, _ in rows.values() if (m := bl.lb.PT_PT_PLURAL.fullmatch(source))}
-    assert len(SINGULARS) == 1432
+    assert len(SINGULARS) == 1426
     assert SINGULARS.keys() & rows.keys() == set()
     assert SINGULARS.keys() <= cited
     assert {w: p for w, ipa in SINGULARS.items()

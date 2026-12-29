@@ -12,6 +12,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import orthography2ipa
+
 import lexicon_build as lb  # noqa: E402
 
 SOURCES = ROOT / "sources"
@@ -60,7 +62,7 @@ def pt_pt_rows():
 
 def test_the_pt_pt_input_has_no_word_with_a_homograph():
     rows = pt_pt_rows()
-    assert len(rows) == 1618
+    assert len(rows) == 1612
     assert {w: p for w, ipa, source in rows if (p := input_problem(w, ipa, source))} == {}
 
 
@@ -112,6 +114,16 @@ def test_a_verb_form_with_the_height_of_its_verb_has_no_homograph():
         "verb form with another height", "bocar")
 
 
+UNDECIDED = "verb form that the pages do not decide"
+
+
+def as_the_rules_stress(code, word, ipa):
+    """Whether the row and the rules give one stressed vowel: such a row (seleciona, with the open
+    pretonic vowel of selecionar) decides no height that the pages leave open."""
+    rules = orthography2ipa.G2P(code).transcribe_word(word)
+    return [re.search("ˈ[^aeiouɐɛɔ]*(.)", x).group(1) for x in (rules, ipa)] in [[v, v] for v in "aeiouɐɛɔ"]
+
+
 def shipped_rows():
     """``(lect, kind, word, ipa)`` of each row that the packaged files hold, less the rows of the pt-PT input."""
     own = {r[0] for r in pt_pt_rows()}
@@ -126,7 +138,8 @@ def shipped_rows():
 
 
 def test_a_shipped_row_with_a_homograph_is_on_the_allowlist_and_the_list_only_shrinks():
-    failing = {f"{code}\t{kind}\t{word}" for code, kind, word, ipa in shipped_rows() if reason(word, ipa)}
+    failing = {f"{code}\t{kind}\t{word}" for code, kind, word, ipa in shipped_rows()
+               if reason(word, ipa) and not (reason(word, ipa) == UNDECIDED and as_the_rules_stress(code, word, ipa))}
     allowed = set(lines(ALLOWLIST))
     assert failing - allowed == set()
     assert allowed - failing == set()

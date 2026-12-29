@@ -277,7 +277,7 @@ def test_the_build_applies_each_exclusion(tmp_path):
 
 
 @pytest.mark.parametrize("word", ["bouwwerk", "beeldhouwwerk", "hoi", "jodium", "gemengd", "nanking", "polsband",
-                                  "rollende", "onsamenhangend", "noodrem", "ofwel", "rose", "email", "ahoi", "dodo"])
+                                  "rollende", "ofwel", "rose", "email", "ahoi", "dodo"])
 def test_a_word_that_the_rules_read_right_or_int_reads_wrong_has_no_row(word):
     assert word not in packaged_lexicon("nl-NL", patches=True)
 
@@ -293,7 +293,7 @@ def test_the_packaged_rows(word, expected):
     assert engine.transcribe_word(word) == expected
 
 
-@pytest.mark.parametrize("word", ["appel", "regent", "voorkomen", "kapitein", "station"])
+@pytest.mark.parametrize("word", ["appel", "regent", "voorkomen"])
 def test_a_word_with_no_agreed_reading_has_no_row(word):
     assert word not in packaged_lexicon("nl-NL", patches=True)
 

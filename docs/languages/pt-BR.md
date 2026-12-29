@@ -182,7 +182,7 @@ Numbers of the last run of `scripts/pt_br_infopedia_assumed.py`:
 
 - The covered words that pass tests 1 to 7: 755 agree and 101 conflict, 88.2 percent agreement.
 - After the cut of 2 classes (127 candidates): 713 agree and 85 conflict, 89.3 percent. This is below 95 percent, so only the classes that reach 95 percent ship.
-- Shipped: 2 classes, 344 rows. The rules read 16 of these words with the open vowel, so those words have no row, and the file holds 328 rows. The counts that follow are for the 344. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
+- Shipped: 2 classes, 344 rows. The rules read 191 of these words with the open vowel (every word in -oide among them), so those words have no row, and the file holds 153 rows. The counts that follow are for the 344. WikiPron has 84 of them, and 84 agree with the whole reading (84 agree and 2 conflict among the 86 covered words of the shipped classes, 97.7 percent). 260 rows have no WikiPron entry. A reader can check 100 of them in `sources/pt-BR/infopedia_assumed_sample.tsv` (a fixed seed draws them).
 - The checks beyond the word itself refuse 42 candidates as a sister word, 45 for a regional row and 4 for the Brazilian spelling.
 
 What the numbers say about the error of the rows:
@@ -252,7 +252,11 @@ A lexicon on `pt-BR` does not reach a child lect such as `pt-BR-x-sp`.
 
 ## License
 
-The files are CC BY-SA 4.0, except the [Infopédia assumed rows](#infopédia-assumed-rows) of the exception file. The height of the stressed vowel in those rows comes from Infopédia alone, so they have the label CC BY-NC-SA 4.0. `LICENSE.infopedia` beside the file gives the source and the label. No row copies a Michaelis transcription. The files hold readings from pt.wiktionary and en.wiktionary beside the NILC readings. `LICENSE.wiktionary` beside each file gives the source and the license. The NILC readings are BSD 3-Clause, Copyright (c) 2014, Gustavo Mendonça, and `LICENSE.nilc` beside each file holds that notice.
+The files are CC BY-SA 4.0. The height of the stressed vowel in the [Infopédia assumed rows](#infopédia-assumed-rows) of the exception file comes from Infopédia alone. `CREDITS.infopedia` beside the file gives the credit. No row copies a Michaelis transcription. The files hold readings from pt.wiktionary and en.wiktionary beside the NILC readings. `LICENSE.wiktionary` beside each file gives the source and the license. The NILC readings are BSD 3-Clause, Copyright (c) 2014, Gustavo Mendonça, and `LICENSE.nilc` beside each file holds that notice.
+
+## Word rows
+
+`sources/pt-BR/word_rows.tsv` holds words with an open or a close vowel that the spelling does not show (reza, morna), verb forms, and loans. The source of a row is Michaelis, Infopédia or WikiPron. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py pt-BR` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
 
 ---
 [← en-US](en-US.md) · [Home](../index.md) · [pt-PT →](pt-PT.md)

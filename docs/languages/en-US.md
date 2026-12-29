@@ -50,5 +50,9 @@ The comparison of a reading with the rules reads an unstressed [ɝ] and [əɹ] a
 - ipa-dict `en_US` is made from CMUdict. `measure.py` refuses both as a gold for this lexicon.
 - A name that is written like a common word takes the reading of the dictionary word, because the lexicon has lowercase keys.
 
+## Word rows
+
+`sources/en-US/word_rows.tsv` holds words that CMUdict lacks or that a screen refuses: derived forms, names, and the usual reading of a homograph over the limit of the spec (`homograph_default`). The source of a row is a CMUdict or WikiPron entry, or the entry of the base word. A row that no dictionary supports says so. CMUdict is a machine-readable dictionary, not a printed one. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py en-US` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
+
 ---
 [← en-GB](en-GB.md) · [Home](../index.md) · [pt-BR →](pt-BR.md)
