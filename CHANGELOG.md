@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.15.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.14.0a1...0.15.0a1)
+
+**Merged pull requests:**
+
+- feat: the words that leave the orthography2ipa specs, an Italian lexicon and regional lexicons [\#169](https://github.com/TigreGotico/o2i-lexicons/pull/169) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.14.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.14.0a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.13.0a1...0.14.0a1)
