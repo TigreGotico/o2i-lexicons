@@ -141,14 +141,15 @@ class RegionalSounds:
                 return replacement
         return None
 
-    def learned(self, word: list[Sound], i: int) -> Optional[str]:
-        """What the variety makes of sound *i* in the other words, when the places it is in agree."""
+    def learned(self, word: list[Sound], i: int, change: Optional[str]) -> Optional[str]:
+        """What the variety makes of sound *i* in the other words. The words with the same neighbours on both
+        sides decide first. Then a *change* that the rules make in this word wins over one common neighbour."""
         *narrow, after, before, anywhere = map(self.usual, contexts(word, i))
-        for replacement in narrow:
+        for replacement in (*narrow, change if change != word[i].ipa else None):
             if replacement is not None:
                 return replacement
         found = {after, before, anywhere} - {None}
-        return found.pop() if len(found) == 1 and (after is not None or anywhere is not None) else None
+        return found.pop() if len(found) == 1 and (after is not None or anywhere is not None) else change
 
     def replacement(self, entry: list[Sound], i: int, rules: list[Sound], j: Optional[int], change: str,
                     next_is_aligned: bool) -> str:
@@ -163,15 +164,14 @@ class RegionalSounds:
         # At the end of a word the next sound is certain, so a sound can also drop there.
         if alike and around[1][0] == around[1][1] and (count == 1 or not count and around[1][0] == EDGE):
             return change
-        learned = self.learned(entry, i)
-        if learned is None and alike and count == 1:
-            learned = change
+        learned = self.learned(entry, i, change if alike and count == 1 else None)
         if (learned is None or len(SOUND.findall(learned)) != 1
-                or learned in (GLIDE_VOWEL.get(sound), VOWEL_GLIDE.get(sound))):
+                or learned in (GLIDE_VOWEL.get(sound), VOWEL_GLIDE.get(sound)) and not (alike and learned == change)):
             learned = sound
         if j is not None and kind(rules[j].ipa) == kind(sound) and next_is_aligned:
             before, after = added(rules[j].ipa, change)
-            return before + learned + after
+            if learned not in (before, after):
+                return before + learned + after
         return learned
 
     def read(self, word: str, entry: str) -> str:

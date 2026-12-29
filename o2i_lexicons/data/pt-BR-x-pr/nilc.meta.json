@@ -2,8 +2,8 @@
  "build_command": "python scripts/build_regional.py pt-BR-x-pr",
  "citations": {
   "*": "the pt-BR entry with the sounds of pt-BR-x-pr, by the rules of orthography2ipa",
-  "tcheco": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "tchecos": "no dictionary supports this; the reading of orthography2ipa 11.12"
+  "tcheco": "the pt-BR entry, without the change that the rules of pt-BR-x-pr make",
+  "tchecos": "the pt-BR entry, without the change that the rules of pt-BR-x-pr make"
  },
  "code": "pt-BR-x-pr",
  "kind": "exception",

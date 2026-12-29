@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_regional  # noqa: E402
 import word_rows  # noqa: E402
+from regional_sounds import is_vowel, sounds  # noqa: E402
 
 
 def rows(code):
@@ -32,3 +33,20 @@ def test_each_row_is_in_the_package(code):
 def test_the_row_merge_refuses_a_computed_variety():
     with pytest.raises(SystemExit, match="is a computed variety"):
         word_rows.main(["pt-PT-x-minho"])
+
+
+def doubled(reading):
+    """How many consonants of *reading* are the same as the sound before them."""
+    word = [sound.ipa for sound in sounds(reading)]
+    return sum(a == b and not is_vowel(a) for a, b in zip(word, word[1:]))
+
+
+@pytest.mark.parametrize("code", [code for code in o2i_lexicons.available_codes()
+                                  if code.startswith(("pt-", "nl-")) and code not in ("pt-PT", "pt-BR", "nl-NL")])
+def test_no_regional_reading_doubles_a_consonant(code):
+    nation = "nl-NL" if code.startswith("nl") else "pt-BR" if code.startswith(("pt-BR", "pt-UY")) else "pt-PT"
+    national = word_rows.read_entries(o2i_lexicons.tsv_path(nation))
+    regional = word_rows.read_entries(o2i_lexicons.tsv_path(code))
+    # Two parts of a hyphenated word can meet in one consonant (caçador-recoletor).
+    assert [word for word, ipa in regional.items()
+            if "-" not in word and doubled(ipa) > doubled(national.get(word, ""))] == []

@@ -27,8 +27,8 @@ def test_a_word_that_falls_back_to_the_rules_is_counted(runs, capsys):
 
 
 def test_a_word_of_the_national_lexicon_is_listed_as_inherited(runs, capsys):
-    word = sorted(region_readings.entries("pt-PT") - region_readings.entries("pt-PT-x-coimbra"))[0]
-    assert region_readings.compare(*runs("pt-PT-x-coimbra", {word: "a"}, {word: "b"})) == 0
+    word = sorted(region_readings.entries("pt-PT") - region_readings.entries("pt-PT-x-acores"))[0]
+    assert region_readings.compare(*runs("pt-PT-x-acores", {word: "a"}, {word: "b"})) == 0
     assert f"inherited\t{word}\ta\tb" in capsys.readouterr().out
 
 

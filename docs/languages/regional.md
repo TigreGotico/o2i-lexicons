@@ -29,7 +29,7 @@ A reading of a regional lexicon is the parent entry with the sounds of the varie
 
 The lexicons of Roma, Toscana, Umbria and Marche also have words with the open or close e and o of the region. The source is DìPIn (Canepari 2026), which marks the vowel of each region, and the citation gives the page. When DìPIn gives two vowels for a region, the row has the first one.
 
-`scripts/build_regional.py` computes the lexicon of 25 varieties, and their rows hold the exceptions only. The other varieties keep each reading as a row, and `scripts/word_rows.py` merges them. The rows are in `sources/<code>/word_rows.tsv`. See [Build the regional varieties](../building.md#build-the-regional-varieties). The package has no patches for a regional code.
+`scripts/build_regional.py` computes the lexicon of 24 varieties, and their rows hold the exceptions only. The other varieties keep each reading as a row, and `scripts/word_rows.py` merges them. The rows are in `sources/<code>/word_rows.tsv`. See [Build the regional varieties](../building.md#build-the-regional-varieties). The package has no patches for a regional code.
 
 ---
 [← it-IT](it-IT.md) · [Home](../index.md) · [Building and pruning →](../building.md)

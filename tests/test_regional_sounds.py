@@ -51,3 +51,31 @@ def test_a_variety_can_keep_the_close_vowels_of_the_entry():
 
 def test_an_added_sound_goes_with_the_sound_before_it():
     assert replacements(sounds("ˈtoɾu"), sounds("ˈtwoɾu")) == ["tw", "o", "ɾ", "u"]
+
+
+#: [l] is [ʎ] after [i], and [j] before a vowel is a syllable of its own. Before [o] the other words keep their [l].
+NATION_L = {"lobo": "ˈlobu", "lodo": "ˈlodu", "logo": "ˈloɡu", "loto": "ˈlotu", "lona": "ˈlonɐ", "piloto": "piˈlɔtu",
+            "dieta": "ˈdjɛtɐ", "fria": "ˈfɾjɐ"}
+REGION_L = {**NATION_L, "piloto": "piˈʎɔtu", "dieta": "diˈɛtɐ", "fria": "ˈfɾjɐ"}
+
+
+@pytest.mark.parametrize("word, entry, reading", [
+    ("piloto", "piˈlotu", "piˈʎotu"),    # the change in the word itself wins over the other [lo]
+    ("dieta", "ˈdjetɐ", "diˈetɐ"),       # also when a glide becomes a vowel
+])
+def test_a_change_of_the_word_stays_beside_another_vowel(word, entry, reading):
+    assert RegionalSounds(NATION_L, REGION_L).read(word, entry) == reading
+
+
+def test_the_other_words_decide_when_the_rules_change_nothing_here():
+    # [s] is apical before [ɛ]. The rules read "inseto" with [ɨ], and the entry has [ɛ].
+    nation = {"sela": "ˈsɛlɐ", "seta": "ˈsɛtɐ", "sete": "ˈsɛtɨ", "sebe": "ˈsɛbɨ", "cela": "ˈsɛlɐ", "inseto": "ĩsɨˈtu"}
+    region = {word: reading.replace("sɛ", "s̺ɛ") for word, reading in nation.items()}
+    assert RegionalSounds(nation, region).read("inseto", "ĩˈsɛtu") == "ĩˈs̺ɛtu"
+
+
+def test_a_sound_that_the_entry_has_is_not_added_again():
+    # The rules read ⟨ng⟩ as [ŋ], and the region as [ŋx]. The entry has both sounds of the compound.
+    nation = {"rijngrens": "ˈrɛiŋrəns", "gaan": "χaːn", "goed": "χut", "geel": "χeil", "gil": "χɪl", "acht": "ɑχt"}
+    region = {word: reading.replace("χ", "x").replace("ŋ", "ŋx") for word, reading in nation.items()}
+    assert RegionalSounds(nation, region).read("rijngrens", "ˈrɛinχrɛns") == "ˈrɛinxrɛns"

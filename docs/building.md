@@ -161,11 +161,13 @@ In Dutch, a vowel without stress is free. WikiPron marks no stress, so a row tha
 
 Some rows have the citation "no dictionary supports this; the reading of orthography2ipa 11.12". The word lists of that release gave the reading, and the spelling rules alone read the word another way (sandwiches, matches). The row keeps the reading of the release and claims no source. The citation "no dictionary supports this; changed from the reading of orthography2ipa 11.12" marks a corrected reading. "No dictionary supports this" is about the reading: a dictionary can have the word with another reading. Replace such a row when a dictionary gives the reading of the accent.
 
+A regional row with the citation "the pt-PT entry, without the change that the rules of pt-PT-x-lisbon make" has the reading of the national entry. The rules of the variety change a sound there that they must not change: the [ej] of email is not the ⟨ei⟩ that Lisbon reads as [ɐj].
+
 The script exits 1 when a row has no support and does not say so. With `--drop` it writes the citation that supports each row, and removes the rows that fail. Run it after each change of these files.
 
 ## Build the regional varieties
 
-`scripts/build_regional.py` computes the lexicon of 25 regional varieties: 13 of Portugal, 9 of Brazil and 3 of the Netherlands. `NATIONAL` in the script lists them.
+`scripts/build_regional.py` computes the lexicon of 24 regional varieties: 12 of Portugal, 9 of Brazil and 3 of the Netherlands. `NATIONAL` in the script lists them.
 
 ```bash
 python scripts/build_regional.py pt-PT-x-minho
@@ -173,9 +175,13 @@ python scripts/build_regional.py pt-PT-x-minho
 
 The script gives each entry of the national lexicon the sounds of the variety (`scripts/regional_sounds.py`). It reads the word by the national rules and by the regional rules, and makes the same change in the entry. For example, the rules read ⟨aceso⟩ as [ɐˈsɛzu], and the rules of Minho as [ɐˈs̺ɛz̺u]. The dictionary entry [ɐˈsezu] becomes [ɐˈs̺ez̺u].
 
+Where the entry differs from the national rules, three sources decide in this order: the other words with the same sounds on both sides, the change that the regional rules make in the word itself, and the other words with the same sound on one side.
+
+pt-PT-x-coimbra has no file: it reads each word of the national lexicon as pt-PT does.
+
 `sources/<code>/word_rows.tsv` holds the exceptions only: a word that the national lexicon does not have, a cited regional reading, or a word that the computation gets wrong. Add a row for such a word, and never change a packaged file by hand.
 
-Build the 25 varieties again after a change of a national lexicon or of the rules. A test builds one variety of each country and compares it with the package.
+Build the 24 varieties again after a change of a national lexicon or of the rules. A test builds one variety of each country and compares it with the package.
 
 The other varieties keep every reading in their rows, and `scripts/word_rows.py` merges them. Their rules are too far from the national ones for this computation (Irish English has an [ɹ] that the British entry lacks), or they do not follow the national dictionary (Braga, Porto, pt-MO).
 

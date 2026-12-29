@@ -28,7 +28,7 @@ import o2i_lexicons  # noqa: E402
 import word_rows  # noqa: E402
 from regional_sounds import RegionalSounds  # noqa: E402
 
-PT_PT = ("acores", "alfena", "algarve", "aveiro", "beira", "coimbra", "lisbon", "madeira", "minho", "sao-miguel",
+PT_PT = ("acores", "alfena", "algarve", "aveiro", "beira", "lisbon", "madeira", "minho", "sao-miguel",
          "terceira", "tras-os-montes", "viana")
 PT_BR = ("bahia", "caipira", "ce", "fluminen", "mg", "paraiba", "pr", "sp", "sul")
 #: The varieties that this script builds, with the national variety of each. Every other variety keeps all its
