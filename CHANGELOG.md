@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.16.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.1a1...0.16.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): stress of unlisted compounds, loans, country names and apostrophe plurals [\#178](https://github.com/TigreGotico/o2i-lexicons/pull/178) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.15.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.15.1a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.0a1...0.15.1a1)
@@ -389,10 +397,6 @@
 ## [0.7.8a3](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a3) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.8a2...0.7.8a3)
-
-**Merged pull requests:**
-
-- docs\(en-GB\): describe the Britfone selection and the confirmation field [\#64](https://github.com/TigreGotico/o2i-lexicons/pull/64) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.8a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a2) (2026-11-10)
 
