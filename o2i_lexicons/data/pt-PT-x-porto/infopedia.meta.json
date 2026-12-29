@@ -31,6 +31,7 @@
   "bordeaux": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "capturá": "the pt-PT entry, without the change that the rules of pt-PT-x-porto make",
   "carrossel": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "cinomolgo": "the reading of the pt-PT word with the sounds of pt-PT-x-porto, by orthography2ipa 12.0",
   "ecossistema": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "ecossistemas": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "egocêntrica": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -92,7 +93,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6597,
+  "count": 6598,
   "input": "sources/pt-PT-x-porto/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2002,6 +2003,7 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
+   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",

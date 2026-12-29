@@ -35,6 +35,7 @@
   "capturá": "the pt-PT entry, without the change that the rules of pt-PT-x-braga make",
   "carrossel": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "caçador-recoletor": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "cinomolgo": "the reading of the pt-PT word with the sounds of pt-PT-x-braga, by orthography2ipa 12.0",
   "coorientador": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "dendrocaustológico": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "desorientador": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -108,7 +109,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 6584,
+  "count": 6585,
   "input": "sources/pt-PT-x-braga/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2013,6 +2014,7 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
+   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",

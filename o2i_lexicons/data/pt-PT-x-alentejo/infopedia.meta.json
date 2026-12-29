@@ -89,6 +89,7 @@
   "cardiomotilidade": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "cariodiérese": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "cinodonte": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "cinomolgo": "the reading of the pt-PT word with the sounds of pt-PT-x-alentejo, by orthography2ipa 12.0",
   "citodiérese": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "citofaringe": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "coerente": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -283,7 +284,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7410,
+  "count": 7411,
   "input": "sources/pt-PT-x-alentejo/word_rows.tsv",
   "words": [
    "ab-reação",
@@ -2341,6 +2342,7 @@
    "cinofobia",
    "cinofóbico",
    "cinoglossa",
+   "cinomolgo",
    "cinomose",
    "cinopiteco",
    "cinorexia",
