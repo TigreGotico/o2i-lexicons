@@ -55,6 +55,7 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
 | `nl-NL` | the INT pronunciations of ipa-dict, checked against WikiPron | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
 | `it-IT` | the CLIPS Italian lexicon, checked against [WikiPron](https://github.com/CUNY-CL/wikipron) | [docs/languages/it-IT.md](docs/languages/it-IT.md) |
+| `fr-FR` | [Lexique](http://www.lexique.org/) 3.83, checked against [WikiPron](https://github.com/CUNY-CL/wikipron), and words with a citation of the TLFi | [docs/languages/fr-FR.md](docs/languages/fr-FR.md) |
 | 52 regional codes, such as `nl-BE`, `en-AU`, `pt-AO` and `it-IT-x-roma` | the readings of the national lexicon, with the sounds of the variety | [docs/languages/regional.md](docs/languages/regional.md) |
 
 ## Documentation

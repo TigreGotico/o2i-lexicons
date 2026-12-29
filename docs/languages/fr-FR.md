@@ -1,0 +1,68 @@
+# fr-FR
+
+<!-- agent-hint
+covers: how the fr-FR lexicon is built from Lexique 3.83, and its cited word rows
+source: `scripts/build_french_lexicon.py`, `sources/fr-FR/word_rows.tsv`, `o2i_lexicons/data/patches/fr-FR/lexique.meta.json`
+generated: no
+verify: python -m pytest -q tests/test_french_lexicon.py tests/test_packaged.py
+see: `docs/kinds.md`, `docs/building.md`
+-->
+
+The `fr-FR` lexicon serves the o2i `fr-FR` spec. Each kind has one file, `lexique.tsv`. The patch file holds the words of Lexique, and the exception file holds the word rows.
+
+French spelling does not show whether a final ⟨-ent⟩ is mute. It is mute in a verb form (ils viennent) and a nasal vowel in a noun or an adjective (un client). The o2i rules read the mute ending after a pronoun. After a noun (les parents aiment) only the class of the word decides, and Lexique gives that class.
+
+## Sources
+
+The readings come from [Lexique](http://www.lexique.org/) 3.83 (New, Pallier, Brysbaert and Ferrand 2004), under CC BY-SA 4.0. The sidecar field `source_url` names the file, and `source_sha256` gives its sha256.
+
+The build checks them against [WikiPron](https://github.com/CUNY-CL/wikipron), file `fra_latn_broad.tsv`, CC BY-SA 4.0. `CHECK_URL` and `CHECK_SHA256` in the build script name the revision.
+
+## What an entry takes from Lexique
+
+`to_ipa` puts the Lexique codes in the spec symbols. A word gets an entry only when the rules differ from Lexique in more than a free variant (`fold`). The free variants are:
+
+- a schwa that can be dropped (petite)
+- the height of ⟨e o eu⟩, and [a] for [ɑ]
+- a glide or its vowel (lion)
+- one consonant or two (illégal)
+- [ɛ̃] or [œ̃] (un)
+
+Before the last vowel, an entry keeps the variant of the rules (`to_spec`), so that commencent [kɔmɑ̃s] has the first vowel of commence. The last vowel is that of Lexique.
+
+Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why the spelling misses the reading. To read the verb forms, load the patches: `packaged_lexicon("fr-FR", patches=True)`.
+
+## Words with no entry
+
+- A word that the rules read right.
+- A word of the spec's `word_exceptions`.
+- A homograph, a word with two different readings in Lexique, such as couvent and excellent.
+- A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
+- An abbreviation that Lexique reads in full (mme).
+- A word with a sound outside the spec inventory.
+
+## The word rows
+
+`sources/fr-FR/word_rows.tsv` holds frequent words with a letter that the spelling rules read wrong. Examples are a mute final consonant (fusil), a hard ⟨ch⟩ (orchestre), a sounded ⟨qu⟩ (équateur) and a loan (week-end). [Merge the word rows](../building.md#merge-the-word-rows) describes the file.
+
+Each row cites one of these sources, and the citation quotes the reading of the dictionary:
+
+| Source | Use |
+| :--- | :--- |
+| *Trésor de la langue française informatisé* (TLFi), section Prononciation | the first reading, for a word on which Lexique agrees |
+| Martinon, *Comment on prononce le français* (1913), with the page | the names of towns, and a second source |
+| WikiPron | the names of products, and recent loans |
+
+A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that some speakers drop. The row has the symbols of the spec, with no length and with [a]. When the TLFi puts a sound in parentheses, the row has the reading of Lexique.
+
+## Build
+
+```bash
+python scripts/build_french_lexicon.py --dictionary Lexique383.tsv
+python scripts/word_rows.py fr-FR
+```
+
+`--dictionary` is the file at `source_url`. The script stops when its sha256 is another one. `--report` writes the counts, the homographs and the words that WikiPron refutes.
+
+---
+[← it-IT](it-IT.md) · [Home](../index.md) · [Regional varieties →](regional.md)

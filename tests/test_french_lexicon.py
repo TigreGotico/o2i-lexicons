@@ -1,0 +1,127 @@
+"""The fr-FR lexicon: the selection from Lexique, and the cited word rows."""
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from orthography2ipa import G2P, Pipeline  # noqa: E402
+
+import build_french_lexicon as build  # noqa: E402
+import o2i_lexicons  # noqa: E402
+import word_rows  # noqa: E402
+
+COLUMNS = ["ortho", "phon", "cgram", "freqfilms2", "freqlivres"]
+ROWS = [
+    ("viennent", "vjEn", "VER", "1", "1"),
+    ("vent", "v@", "NOM", "1", "1"),
+    ("couvent", "kuv@", "NOM", "2", "2"),
+    ("couvent", "kuv", "VER", "1", "1"),
+    ("livrent", "livR", "VER", "1", "1"),
+    ("tous", "tus", "PRO:ind", "9", "9"),
+    ("mme", "madam", "NOM", "5", "5"),
+    ("petite", "p°tit", "ADJ", "5", "5"),
+    ("ignorent", "iNoR", "VER", "1", "1"),
+]
+DICTIONARY = "\n".join("\t".join(row) for row in [COLUMNS, *ROWS])
+
+
+def entries(kind):
+    path = {"exception": o2i_lexicons.tsv_path, "patch": o2i_lexicons.patch_tsv_path}[kind]("fr-FR")
+    return dict(line.split("\t") for line in path.read_text(encoding="utf-8").splitlines())
+
+
+@pytest.fixture(scope="module")
+def engine():
+    return G2P("fr-FR", pipeline=Pipeline(lexicon={**entries("patch"), **entries("exception")}))
+
+
+@pytest.fixture(scope="module")
+def selection():
+    dictionary, verbs = build.read_dictionary(DICTIONARY)
+    gold = {"tous": ["tu", "tus"], "livrent": ["livʁɑ̃"], "petite": ["pətit"]}
+    return build.select(dictionary, verbs, gold)
+
+
+def test_a_verb_form_with_a_mute_ending_gets_an_entry(selection):
+    assert selection[0]["viennent"] == "vjɛn"
+
+
+def test_wikipron_does_not_refute_a_verb_form(selection):
+    assert selection[0]["livrent"] == "livʁ"
+
+
+def test_the_last_vowel_before_r_is_open(selection):
+    assert selection[0]["ignorent"].endswith("ɔʁ")
+
+
+def test_a_homograph_an_abbreviation_and_a_word_of_the_rules_get_no_entry(selection):
+    assert selection[0].keys() & {"couvent", "mme", "vent", "petite", "tous"} == set()
+    assert "couvent" in selection[1]["homographs"]
+    assert selection[1]["refuted"] == ["tous"]
+
+
+@pytest.mark.parametrize("left, right, same", [
+    ("pʁəmje", "pʁømje", True),
+    ("lijɔ̃", "ljɔ̃", True),
+    ("ilegal", "illegal", True),
+    ("kuvɑ̃", "kuv", False),
+    ("ʃaos", "kao", False),
+])
+def test_only_free_variants_are_alike(left, right, same):
+    assert build.alike(left, right) is same
+
+
+def test_an_entry_has_the_variants_of_the_rules_before_the_last_vowel():
+    assert build.to_spec("komɑ̃s", "kɔmɑ̃sɑ̃") == "kɔmɑ̃s"
+    assert build.to_spec("pœv", "pøvɑ̃") == "pœv"
+
+
+@pytest.mark.parametrize("sentence, reading", [
+    ("ils viennent", "il vjɛn"),
+    ("les enfants jouent", "le.z‿ɑ̃fɑ̃ ʒu"),
+    ("les parents aiment", "ɛm"),
+    ("l'orchestre", "lɔʁkɛstʁ"),
+    ("un écho", "eko"),
+    ("un fusil", "fyzi"),
+    ("le week-end", "wik ɛnd"),
+])
+def test_the_lexicon_reads_words_in_a_sentence(engine, sentence, reading):
+    said = engine.transcribe(sentence)
+    assert said.replace("‿", "").replace(".", "").endswith(reading.replace("‿", "").replace(".", "")), said
+
+
+@pytest.mark.parametrize("word", ["jean", "marc", "tous", "couvent", "excellent", "président"])
+def test_a_word_with_a_second_common_reading_has_no_entry(word):
+    assert word not in entries("patch")
+    assert word not in entries("exception")
+
+
+def plain(ipa):
+    """*ipa* in the symbols of the spec: the TLFi writes [ʀ], length and a mute mark."""
+    ipa = unicodedata.normalize("NFD", ipa)
+    ipa = re.sub("[ː\u0325]", "", ipa).replace("ʀ", "ʁ").replace("g", "ɡ")
+    return unicodedata.normalize("NFC", re.sub("ɑ(?!\u0303)", "a", ipa))
+
+
+def test_a_row_has_the_reading_that_its_citation_quotes():
+    rows = word_rows.read_rows(ROOT / "sources" / "fr-FR" / "word_rows.tsv")
+    wrong = []
+    for word, (ipa, _, source) in rows.items():
+        quoted = re.search(r"^TLFi, s\.v\. ([^,]+), Prononciation \[(.+?)\]", source)
+        if quoted is None:
+            assert re.match(r"(Martinon \(1913\), .*p\. \d+|WikiPron fra_latn_broad\.tsv, commit \w+, entry \w+)", source), word
+        elif quoted[1] not in ("week-end", "vraisemblable") or word == quoted[1]:
+            readings = {plain(quoted[2]), plain(re.sub(r"\(.*?\)", "", quoted[2])), plain(re.sub("[()]", "", quoted[2]))}
+            if not any(build.alike(ipa, reading) for reading in readings):
+                wrong.append((word, ipa, source))
+    assert wrong == []
+
+
+def test_the_verb_forms_are_in_the_patches_only():
+    assert {"viennent", "parlent", "aiment"} <= entries("patch").keys()
+    assert not {"viennent", "parlent", "aiment"} & entries("exception").keys()

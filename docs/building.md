@@ -32,7 +32,7 @@ python scripts/build_lexicon.py <code> <dataset> [input files] --report build-re
 ```
 
 The two English codes have their own script ([below](#build-the-english-lexicons)).
-The it-IT lexicon has its own script, `scripts/build_it_clips.py` ([it-IT](languages/it-IT.md#build)).
+The it-IT lexicon has its own script, `scripts/build_it_clips.py` ([it-IT](languages/it-IT.md#build)). The fr-FR lexicon has `scripts/build_french_lexicon.py` ([fr-FR](languages/fr-FR.md#build)).
 
 The sidecar field `build_command` holds the command that built each packaged file. The build writes the input files by base name only. To read the command of a file:
 
