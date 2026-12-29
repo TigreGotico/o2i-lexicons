@@ -106,6 +106,21 @@ def test_a_dutch_compound_has_the_stress_of_its_first_part(engine, word, reading
     assert engine("nl-NL").transcribe_word(word) == reading
 
 
+# INT: procureur-generaal /proː.kyː.ˈrøːr.ɣeː.nə.ˈraːl/, executeur-testamentair /…tɛs.taː.mɛn.ˈtɛːr/, Romeins-katholiek /…kɑ.toː.ˈliːk/.
+@pytest.mark.parametrize("code, word, ending", [
+    ("nl-NL", "procureur-generaal", "χeinəˈraːl"),
+    ("nl-NL", "procureurs-generaal", "χeinəˈraːl"),
+    ("nl-NL", "secretarissen-generaal", "χeinəˈraːl"),
+    ("nl-NL", "thesaurier-generaal", "χeinəˈraːl"),
+    ("nl-BE", "procureur-generaal", "ɣeːnəˈraːl"),
+    ("nl-NL", "executeur-testamentair", "taːmɛnˈtɛːɹ"),
+    ("nl-NL", "romeins-katholiek", "kaːtouˈlik"),
+])
+def test_a_title_keeps_the_stress_and_the_vowels_of_its_last_part(engine, code, word, ending):
+    reading = engine(code).transcribe_word(word)
+    assert reading.endswith(ending) and reading.count("ˈ") == 1
+
+
 def test_an_unlisted_compound_of_computer_has_its_vowel(engine):
     """INT computer kɔm.ˈpjuː.tər."""
     assert "ˈjutəɹtaːl" in engine("nl-NL").transcribe_word("computertaal")  # orthography2ipa#3494: the mark stands after the p
