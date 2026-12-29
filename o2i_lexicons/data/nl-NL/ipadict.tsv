@@ -141,6 +141,7 @@ absurde	ɑpˈsʏɹdə
 abuis	aːˈbœys
 abusievelijk	aːbyˈzivələk
 acacia	aːˈkaːsiaː
+acacialaan	aːˈkaːsiaːlaːn
 academicus	aːkaːˈdeimikʏs
 acanthus	aːˈkɑntʏs
 acceleratiepomp	ɑksələˈraːtsipɔmp
@@ -766,7 +767,6 @@ animeermeisje	aːniˈmeᵊɹmɛiʃə
 annex	ɑˈnɛks
 annexatieplan	ɑnɛkˈsaːtsiplɑn
 annonce	ɑˈnɔnsə
-annunciatie	ɑnʏnˈʃaːtsi
 anode	aːˈnoudə
 anomalie	aːnoumaːˈli
 anomalieën	aːnoumaːˈliən
@@ -842,11 +842,14 @@ appelbeignet	ˈɑpəlbənjei
 appelbeignets	ˈɑpəlbənjeis
 appellant	ɑpəˈlɑnt
 appelsien	ɑpəlˈsin
+appen	ˈɛpən
 appendage	ɑpənˈdaːʒə
 appendicitis	ɑpɛndiˈsitɪs
 appendix	ɑˈpɛndɪks
 appetijt	ɑpəˈtɛit
 appingedam	ɑpɪŋəˈdɑm
+appje	ˈɛpjə
+appjes	ˈɛpjəs
 applaudisseren	ɑplɑudiˈseᵊrən
 applaus	ɑˈplɑus
 applausje	ɑˈplɑuʃə
@@ -857,6 +860,8 @@ appreciatie	ɑpreiˈʃaːtsi
 apprecieren	ɑpreiˈʃeᵊrən
 approach	əˈproutʃ
 apps	ˈɛps
+appt	ˈɛpt
+appte	ˈɛptə
 apraxie	aːprɑkˈsi
 april	ɑˈprɪl
 apropos	aːprouˈpou
@@ -868,7 +873,6 @@ aquarelleren	aːkʋaːrɛˈleᵊrən
 arabesk	aːraːˈbɛsk
 arabier	aːraːˈbiːɹ
 arabieren	aːraːˈbiːrən
-arabië	aːˈraːbiə
 arachideolie	aːraːˈχidəouli
 arak	aːˈrɑk
 arbeiderszelfbestuur	ɑɹbɛidəɹˈsɛlvbəstyːɹ
@@ -918,7 +922,6 @@ armadillo	ɑɹmaːˈdɪlou
 armatuur	ɑɹmaːˈtyːɹ
 armee	ɑɹˈmei
 armelui	ɑɹməˈlœy
-armenië	ɑɹˈmeiniə
 armetierig	ɑɹməˈtiːrəχ
 armtierig	ɑɹmˈtiːrəχ
 armzalig	ɑɹmˈzaːləχ
@@ -942,7 +945,6 @@ arseen	ɑɹˈsein
 arsenicum	ɑɹˈseinikʏm
 artefact	ɑɹtəˈfɑkt
 artefacten	ɑɹtəˈfɑktən
-arterieel	ɑɹteᵊriˈeil
 articulatiebasis	ɑɹtikyˈlaːtsibaːzəs
 articulatieplaats	ɑɹtikyˈlaːtsiplaːts
 artiest	ɑɹˈtist
@@ -950,7 +952,6 @@ artieste	ɑɹˈtistə
 artiesten	ɑɹˈtistən
 artiesteningang	ɑɹˈtistənɪŋχɑŋ
 artiestennaam	ɑɹˈtistənaːm
-artificieel	ɑɹtifiˈʃeil
 artikel	ɑɹˈtikəl
 artikelen	ɑɹˈtikələn
 artikels	ɑɹˈtikəls
@@ -975,7 +976,6 @@ asfalteren	ɑsfɑlˈteᵊrən
 asfyxiatie	ɑsfɪkˈʃaːtsi
 asfyxie	ɑsfɪkˈsi
 asjeblieft	ɑʃəˈblift
-asociaal	aːsouˈʃaːl
 asparagus	ɑspaːˈraːχʏs
 aspect	ɑsˈpɛkt
 aspecten	ɑsˈpɛktən
@@ -1002,13 +1002,9 @@ assimilatieproces	ɑsimiˈlaːtsiprousɛs
 assisen	ɑˈsizən
 assistent-arts	ɑsiˈstɛntɑɹts
 assistentschap	ɑsiˈstɛntsχɑp
-associatie	ɑsouˈʃaːtsi
 associatie-overeenkomst	ɑsouˈʃaːtsiouvəreiŋkɔmst
-associatief	ɑsouʃaːˈtif
 associatiepsychologie	ɑsouˈʃaːtsipsiχoulouχi
-associaties	ɑsouˈʃaːtsis
 associatietheorie	ɑsouˈʃaːtsiteioᵊri
-associatieve	ɑsouʃaːˈtivə
 associeren	ɑsouˈʃeᵊrən
 assurantieagent	ɑsyːˈrɑnsiaːχɛnt
 assurantiebemiddeling	ɑsyːˈrɑnsibəmɪdəlɪŋ
@@ -1180,7 +1176,6 @@ back	ˈbɛk
 background	ˈbɛɡrɑunt
 backing	ˈbɛkɪŋ
 bacon	ˈbeikən
-bacterieel	bɑkteᵊriˈeil
 bacteriofaag	bɑkteᵊriouˈfaːχ
 badge	ˈbɛtʃ
 badwater	ˈbɑtʋaːtəɹ
@@ -2355,11 +2350,14 @@ chassinet	ʃɑsiˈnɛt
 chassis	ʃɑˈsi
 chassisnummer	ʃɑˈsɪsnʏməɹ
 chat	ˈtʃɛt
+chatbot	ˈtʃɛdbɔt
+chatbots	ˈtʃɛdbɔts
 chateau	ˈʃaːtou
 chateaubriand	ʃaːtoubriˈɑn
 chatroom	ˈtʃɛtrum
 chatrooms	ˈtʃaːtroums
 chats	ˈtʃɛts
+chatte	ˈtʃɛtə
 chatten	ˈtʃɛtən
 chaufferen	ʃouˈfeᵊrən
 chauffeur	ʃouˈføᵊɹ
@@ -2751,7 +2749,6 @@ commercial	kɔˈmʏɹʃəl
 commercialiseren	kɔmɛɹʃaːliˈzeᵊrən
 commercialisering	kɔmɛɹʃaːliˈzeᵊrɪŋ
 commercials	kɔˈmʏɹʃəls
-commercieel	kɔməɹˈʃeil
 commies	kɔˈmis
 commissaris	kɔmɪˈsaːrɪs
 commissiebasis	kɔˈmɪsibaːzɪs
@@ -2965,7 +2962,6 @@ conferentiestad	kɔnfəˈrɛnsistɑt
 conferentietafel	kɔnfəˈrɛnsitaːfəl
 conferentiezaal	kɔnfəˈrɛnsizaːl
 confetti	kɔnˈfɛti
-confidentieel	kɔnfidɛnˈʃeil
 confirmeren	kɔnfɪɹˈmeᵊrən
 confisqueren	kɔnfɪsˈkeᵊrən
 confiteor	kɔnˈfiteiɔɹ
@@ -3116,6 +3112,7 @@ convex	kɔnˈvɛks
 convocatiebiljet	kɔnvouˈkaːtsibɪljɛt
 convocatiebriefje	kɔnvouˈkaːtsibrifjə
 cookie	ˈkuki
+cookiebeleid	ˈkukibəlɛit
 cookies	ˈkukis
 cooperatie	kououpəˈraːtsi
 cooperatiewijn	kouʋoupəˈraːtsiʋɛin
@@ -3288,7 +3285,6 @@ croupier	kruˈpjei
 croupiers	kruˈpjeis
 crouton	kruˈtɔn
 croutons	kruˈtɔns
-cruciaal	kryˈʃaːl
 cruise	ˈkrus
 cruisen	ˈkruzən
 crunch	ˈkrʏnʃ
@@ -3431,6 +3427,7 @@ dauphin	douˈfɛː
 dauwnetel	ˈdɑuneitəl
 davidster	ˈdaːvɪtstɛɹ
 deadline	ˈdɛdlɑjn
+deadlines	ˈdɛdlɑjns
 deal	ˈdil
 dealen	ˈdilən
 dealer	ˈdiləɹ
@@ -3688,7 +3685,6 @@ dierenbescherming	ˈdiːrənbəsχɛɹmɪŋ
 dierenepos	ˈdiːrəneipɔs
 dierenkerkhof	ˈdiːrəŋkɛɹkɦɔf
 dierenkliniek	ˈdiːrəŋklinik
-dierenspeciaalzaak	ˈdiːrənspeisiaːlzaːk
 dierevel	ˈdiːrəvɛl
 dierkundeles	ˈdiːɹkʏndəlɛs
 dievegge	diˈvɛχə
@@ -3962,8 +3958,11 @@ douchte	ˈduʃtə
 dovenetel	ˈdouvəneitəl
 down	ˈdɑun
 download	ˈdɑunlout
+downloadde	ˈdɑunloudə
+downloadden	ˈdɑunloudən
 downloaden	ˈdɑunloudən
 downloads	ˈdɑunlouts
+downloadt	ˈdɑunlout
 downs	ˈdɑuns
 dozijn	douˈzɛin
 draaistel	ˈdraːistɛl
@@ -4080,8 +4079,12 @@ dyspepsie	dɪspɛpˈsi
 dysplasie	dɪsplaːˈzi
 dystrofie	dɪstrouˈfi
 e-mail	ˈimeil
+e-mailadres	ˈimeilaːdrɛs
+e-mailadressen	ˈimeilaːdrɛsən
+e-mailde	ˈimeildə
 e-mailen	ˈimeilən
 e-mails	ˈimeils
+e-mailt	ˈimeilt
 eau-de-colognefles	oudəˈklɔnjəflɛs
 ebaucheren	eibouˈʃeᵊrən
 echange	eiˈʃɑnʒə
@@ -4459,7 +4462,6 @@ esprit	ɛsˈpri
 essay	ɛˈsei
 essays	ɛˈseis
 essence	ɛˈsɑns
-essentieel	ɛsɛnˈʃeil
 establishment	ɛsˈtɛblɪʃmənt
 estheet	ɛsˈteit
 esthetica	ɛsˈteitikaː
@@ -4594,9 +4596,7 @@ exhibitionist	ɛksɦibiʃouˈnɪst
 exhibitionisten	ɛksɦibiʃouˈnɪstən
 exhibitionistisch	ɛksɦibiʃouˈnɪstis
 exhibitionistische	ɛksɦibiʃouˈnɪstisə
-existentialist	ɛksistɛnʃaːˈlɪst
 existentialistisch	ɛksistɛnʃaːˈlɪstis
-existentieel	ɛksistɛnˈʃeil
 existentiefilosofie	ɛksiˈstɛnsifilousoufi
 existentiefilosoof	ɛksiˈstɛnsifilousouf
 exosfeer	ɛksouˈsfeᵊɹ
@@ -4632,7 +4632,6 @@ exploiteren	ɛksplʋɑˈteᵊrən
 exploot	ɛkˈsplout
 exploratiedrang	ɛksploᵊˈraːtsidrɑŋ
 exploratiedrift	ɛksploᵊˈraːtsidrɪft
-exponentieel	ɛkspounɛnˈʃeil
 exportartikel	ɛkˈspɔɹtɑɹtikəl
 exporthandel	ˈɛkspɔɹtɦɑndəl
 expose	ɛkspouˈsei
@@ -4675,6 +4674,7 @@ fabuleus	faːbyˈløys
 face	ˈfɑs
 face-lift	ˈfeislɪft
 facebook	ˈfeizbuk
+facebooken	ˈfeizbukən
 facet	faːˈsɛt
 facetten	faːˈsɛtən
 facsimile	fɑkˈsimilei
@@ -4868,7 +4868,6 @@ filmversie	ˈfɪlmvɛɹzi
 filosofen	filouˈsoufən
 filosoferen	filousouˈfeᵊrən
 filosoof	filouˈsouf
-financieel	finɑnˈʃeil
 financien	fiˈnɑnsiən
 financier	finɑnˈsiːɹ
 financiering	finɑnˈsiːrɪŋ
@@ -5215,12 +5214,11 @@ gazelle	χaːˈzɛlə
 gazet	χaːˈzɛt
 gazeuse	χaːˈzøyzə
 gazon	χaːˈzɔn
+ge-e-maild	χəˈimeilt
 geaccrediteerd	χəɑkreidiˈteᵊɹt
 geaccrediteerde	χəɑkreidiˈteᵊɹdə
-geallieerde	χəɑliˈeᵊɹdə
-geallieerden	χəɑliˈeᵊɹdən
+geappt	χəˈɛpt
 gearing	ˈɡiːrɪŋ
-geassocieerde	χəɑsouˈʃeᵊɹdə
 geautoriseerd	χəɑutoᵊriˈzeᵊɹt
 geautoriseerde	χəɑutoᵊriˈzeᵊɹdə
 gebarentaal	χəˈbaːrəntaːl
@@ -5234,6 +5232,7 @@ gebrouilleerd	χəbruˈjeᵊɹt
 gebruikersinterface	χəˈbrœykəɹsɪntəɹfeis
 gebruiksklaar	χəbrœykˈsklaːɹ
 gecharmeerd	χəʃɑɹˈmeᵊɹt
+gechat	χəˈtʃɛt
 gecheckt	χəˈtʃɛkt
 gechicaneer	χəʃikaːˈneᵊɹ
 gechoqueerd	χəʃouˈkʋeᵊɹt
@@ -5279,6 +5278,8 @@ gedistilleerd	χədɪstiˈleᵊɹt
 gedistilleerde	χədɪstiˈleᵊɹdə
 gedoe	χəˈdu
 gedoucht	χəˈduʃt
+gedownload	χəˈdɑunlout
+gedownloade	χəˈdɑunloudə
 gedraai	χəˈdraːi
 gedragsdeskundige	χəˈdrɑχzdɛskʏndəχə
 gedragsmodificatie	χəˈdrɑχsmoudifikaːtsi
@@ -5303,6 +5304,8 @@ gegageerd	χəχaːˈʒeᵊɹt
 gegeneerd	χəʒəˈneᵊɹt
 geglazuurd	χəχlaːˈzyːɹt
 gegniffel	χəˈχnɪfəl
+gegoogeld	χəˈɡuɡəlt
+gegoogelde	χəˈɡuɡəldə
 gegooi	χəˈχoːi
 gegraai	χəˈχraːi
 gegrilld	χəˈɡrɪlt
@@ -5352,7 +5355,6 @@ gelei	ʒəˈlɛi
 geleiachtig	ʒəˈlɛiɑχtəχ
 geleiachtige	ʒəˈlɛiɑχtəχə
 geleidingssysteem	χəˈlɛidɪŋsisteim
-gelieerd	χəliˈeᵊɹt
 gelijkbenig	χəlɛiɡˈbeinəχ
 gelijkgestemd	χəlɛikχəˈstɛmt
 gelijkgestemde	χəlɛikχəˈstɛmdə
@@ -5363,7 +5365,7 @@ gelijksoortig	χəlɛikˈsoᵊɹtəχ
 gelijkspel	χəlɛikˈspɛl
 gelijktijdig	χəlɛikˈtɛidəχ
 gelijkvloers	χəlɛikˈfluɹs
-gelinieerd	χəliniˈeᵊɹt
+geliket	χəˈlɑikt
 geloei	χəˈlui
 geluidmontage	χəˈlœydmɔntaːʒə
 geluidsdecor	χəˈlœydzdeikɔɹ
@@ -5375,6 +5377,8 @@ gelukstelegram	χəˈlʏksteiləχrɑm
 gelukwens	χəˈlʏkʋɛns
 gelukwensen	χəˈlʏkʋɛnsən
 geluncht	χəˈlʏnʃt
+gemaild	χəˈmeilt
+gemailde	χəˈmeildə
 gemalin	χəmaːˈlɪn
 gemanierd	χəmaːˈniːɹt
 gemarcheer	χəmɑɹˈʃeᵊɹ
@@ -5490,6 +5494,8 @@ gesteriliseerde	χəsteᵊriliˈzeᵊɹdə
 gesteunden	χəˈstøyndɛn
 gesticuleren	χɛstikyˈleᵊrən
 gestoei	χəˈstui
+gestreamd	χəˈstrimt
+gestreamde	χəˈstrimdə
 getailleerd	χətɑˈjeᵊɹt
 getalsterkte	χəˈtɑlstɛɹktə
 getalvers	χəˈtɑlvɛɹs
@@ -5507,9 +5513,6 @@ gevangenisdirecteur	χəˈvɑŋənɪzdiːrɛktøᵊɹ
 gevangennemen	χəˈvɑŋəneimən
 gevangenneming	χəˈvɑŋəneimɪŋ
 gevarenzone	χəˈvaːrənzɒːnə
-gevarieerd	χəvaːriˈeᵊɹt
-gevarieerde	χəvaːriˈeᵊɹdə
-gevarieerder	χəvaːriˈeᵊɹdəɹ
 gevatheid	χəˈvɑtɦɛit
 gevechtsactie	χəˈvɛχtsɑksi
 gevechtservaring	χəˈvɛχtsɛɹvaːrɪŋ
@@ -5553,7 +5556,11 @@ gezinstherapie	χəˈzɪnsteᵊraːpi
 gezondheidsfreak	χəˈzɔntɦɛitsfrik
 gezondheidsfreaks	χəˈzɔntɦɛitsfriks
 gezwaai	χəˈzʋaːi
+geüpdate	χəˈʏbdeitə
 geüpdatet	χəˈʏbdeit
+geüpdatete	χəˈʏbdeitə
+geüpload	χəˈʏplout
+geüploade	χəˈʏploudə
 gierigaard	ˈχiːrəχaːɹt
 gierigaards	ˈχiːrəχaːɹts
 giessendam	χisənˈdɑm
@@ -5654,6 +5661,11 @@ goochelarij	χouχəlaːˈrɛi
 goocheltruc	ˈχouχəltryk
 goocheltrucjes	ˈχouχəltrykjəs
 goocheltrucs	ˈχouχəltryks
+googel	ˈɡuɡəl
+googelde	ˈɡuɡəldə
+googelden	ˈɡuɡəldən
+googelen	ˈɡuɡələn
+googelt	ˈɡuɡəlt
 gooimeer	χoːiˈmeᵊɹ
 gordelwervel	ˈχɔɹdəlʋɛɹvəl
 gordijn	χɔɹˈdɛin
@@ -5956,6 +5968,7 @@ hardnekkig	ɦɑɹdˈnɛkəχ
 hardop	ɦɑɹˈdɔp
 hardstenen	ˈɦɑɹtsteinən
 hardvochtig	ɦɑɹtˈfɔχtəχ
+hardware	ˈɦɑɹtʋɛːɹ
 harem	ˈɦaːrɛm
 harenthalve	ˈɦaːrəntɦɑlvə
 harkkeerder	ˈɦɑɹkeᵊɹdəɹ
@@ -6701,7 +6714,6 @@ imago	iˈmaːχou
 imago's	iˈmaːχous
 imam	iˈmɑm
 imitatiedrift	imiˈtaːtsidrɪft
-immaterieel	ɪmaːteᵊriˈeil
 immens	ɪˈmɛns
 immense	ɪˈmɛnsə
 immensiteit	ɪmɛnziˈtɛit
@@ -6782,7 +6794,6 @@ individu's	ɪndiviˈdys
 individuatieproces	ɪndividyˈaːtsiprousɛs
 individuen	ɪndiviˈdyən
 indochina	ˈɪndɔʃinaː
-indonesië	ɪndouˈneiziə
 indringend	ɪnˈdrɪŋənt
 inductieklos	ɪnˈdʏksiklɔs
 inductiemeter	ɪnˈdʏksimeitəɹ
@@ -6795,7 +6806,6 @@ inductor	ɪnˈdʏktɔɹ
 industrialisatiebeleid	ɪndʏstriaːliˈzaːtsibəlɛit
 industrialisatieproces	ɪndʏstriaːliˈzaːtsiprousɛs
 industrialisatieproject	ɪndʏstriaːliˈzaːtsiproujɛkt
-industrieel	ɪndʏstriˈeil
 industriehaven	ɪndʏsˈtriɦaːvən
 industriepark	ɪndʏsˈtripɑɹk
 industrieterrein	ɪndʏsˈtritɛrɛin
@@ -6839,6 +6849,8 @@ inflatiepercentage	ɪnˈflaːtsipɛɹsɛntaːʒə
 inflatieproces	ɪnˈflaːtsiprousɛs
 inflatiespiraal	ɪnˈflaːtsispiːraːl
 inflatietempo	ɪnˈflaːtsitɛmpou
+influencer	ˈɪnfluɛnsəɹ
+influencers	ˈɪnfluɛnsəɹs
 influenza	ɪnflyˈɛnzaː
 info's	ˈɪnfous
 informatica	ɪnfɔɹˈmaːtikaː
@@ -6939,14 +6951,9 @@ inhibitor	ɪnˈɦibitɔɹ
 inhoudelijk	ɪnˈɦɑudələk
 inhuldigen	ˈɪnɦʏldəχən
 inhumaan	ɪnɦyˈmaːn
-initiaal	iniˈtʃaːl
-initiatie	iniˈtʃaːtsi
-initiatief	initʃaːˈtif
 initiatiefnemer	initʃaːˈtifneiməɹ
 initiatierite	iniˈtʃaːtsiːritə
 initiatieritueel	iniˈtʃaːtsiːrityeil
-initiator	iniˈtʃaːtɔɹ
-initieel	iniˈtʃeil
 injectiegeweer	ɪnˈjɛksiχəʋeᵊɹ
 injectienaald	ɪnˈjɛksinaːlt
 injectienaaldtheorie	ɪnˈjɛksinaːlteioᵊri
@@ -6978,7 +6985,6 @@ innovatieproces	ɪnouˈvaːtsiprousɛs
 innovatieprogramma	ɪnouˈvaːtsiprouχrɑmaː
 innovatieproject	ɪnouˈvaːtsiproujɛkt
 innovatiestrategie	ɪnouˈvaːtsistraːteiχi
-inofficieel	ɪnɔfiˈʃeil
 inpekelen	ˈɪmpeikələn
 inpeperen	ˈɪmpeipərən
 inperken	ˈɪmpɛɹkən
@@ -7089,6 +7095,7 @@ interneren	ɪntɛɹˈneᵊrən
 internering	ɪntɛɹˈneᵊrɪŋ
 interneringskamp	ɪntɛɹˈneᵊrɪŋskɑmp
 interneringskampen	ɪntɛɹˈneᵊrɪŋskɑmpən
+internetbrowser	ˈɪntəɹnɛtbrɑuzəɹ
 interplanetair	ˈɪntəɹplaːnətɛːɹ
 interpretatiekader	ɪntəɹprəˈtaːtsikaːdəɹ
 interpretatiekunst	ɪntəɹprəˈtaːtsikʏnst
@@ -7181,7 +7188,6 @@ isotoop	isouˈtoup
 isotopen	isouˈtoupən
 issue	ˈɪʃu
 issues	ˈɪʃus
-italië	iˈtaːliə
 itchy	ˈɪtʃi
 ivoor	iˈvoᵊɹ
 ivoorkleurig	iˈvoᵊɹkløᵊrɪχ
@@ -7880,7 +7886,6 @@ kopeke	kouˈpeikə
 kopeken	kouˈpeikən
 kopererts	ˈkoupərɛɹts
 kopieerapparaat	koupiˈeᵊrɑpaːraːt
-kopieerder	koupiˈeᵊɹdəɹ
 kopieermachine	koupiˈeᵊɹmɑʃinə
 kopieermachines	koupiˈeᵊɹmɑʃinəs
 kopieerpapier	koupiˈeᵊɹpaːpiːɹ
@@ -8339,6 +8344,7 @@ lijncliche	ˈlɛiŋkliʃə
 lijngravure	ˈlɛiŋχraːvyːrə
 lijnsignaal	ˈlɛinsɪnjaːl
 lijsterbes	ˈlɛistəɹbɛs
+liken	ˈlɑikən
 likeur	liˈkøᵊɹ
 limerick	ˈlɪmərɪk
 limericks	ˈlɪmərɪks
@@ -8630,10 +8636,16 @@ mahdi	ˈmaːdi
 mahjong	maːˈjɔŋ
 maiden-speech	ˈmeidənspitʃ
 mail	ˈmeil
+mailadres	ˈmeilaːdrɛs
+mailadressen	ˈmeilaːdrɛsən
+mailde	ˈmeildə
+mailden	ˈmeildən
 mailen	ˈmeilən
 mailing	ˈmeilɪŋ
 maillot	mɑˈjou
 maillots	mɑˈjous
+mails	ˈmeils
+mailt	ˈmeilt
 mais	ˈmɑjs
 maiskolf	ˈmɑjskɔlf
 maiskolven	ˈmɑjskɔlvən
@@ -8670,6 +8682,7 @@ management	ˈmɛnədʒmənt
 managementteam	ˈmɛnədʒməntim
 managen	ˈmɛnədʒən
 manager	ˈmɛnədʒəɹ
+managers	ˈmɛnədʒəɹs
 managersfunctie	ˈmɛnədʒəɹsfʏŋksi
 manche	ˈmɑnʃə
 manchester	mɛnˈʃɛstəɹ
@@ -8821,7 +8834,6 @@ matchen	ˈmɑtʃən
 matches	ˈmɑtʃəs
 matchpoint	ˈmɛtʃpɔint
 matcht	ˈmɑtʃt
-materieel	maːteᵊriˈeil
 materniteit	maːtɛɹniˈtɛit
 matheid	ˈmɑtɦɛit
 mathematica	maːteiˈmaːtikaː
@@ -8930,6 +8942,8 @@ meervoudig	meᵊɹˈvɑudəχ
 meervoudige	meᵊɹˈvɑudəχə
 meeslepend	meiˈsleipənt
 meetflens	ˈmeitflɛns
+meeting	ˈmitɪŋ
+meetings	ˈmitɪŋs
 meetsignaal	ˈmeitsɪnjaːl
 meewarig	meːˈʋaːrəχ
 meewarige	meːˈʋaːrəχə
@@ -9058,7 +9072,6 @@ mevrouwtje	mɛˈvrɑutjə
 miasma	miˈɑsmaː
 miauw	miˈɑu
 microbe	miˈkroubə
-microbieel	mikroubiˈeil
 microchip	ˈmikrɔtʃɪp
 microchips	ˈmikrɔtʃɪps
 microchirurgie	ˈmikrɔʃiːrʏɹχi
@@ -9159,7 +9172,6 @@ mineraalwater	minəˈraːlʋaːtəɹ
 mini's	ˈminis
 miniatuur	miniaːˈtyːɹ
 minister-president	miˈnɪstəɹpreiziˈdɛnt
-ministerieel	minɪsteᵊriˈeil
 ministerraad	miˈnɪstəraːt
 ministerschap	miˈnɪstəɹsχɑp
 minnares	mɪnaːˈrɛs
@@ -9738,7 +9750,6 @@ normalisatieprincipe	nɔɹmaːliˈzaːtsiprɪnsipə
 normaliter	nɔɹˈmaːlitəɹ
 nostalgie	nɔstɑlˈχi
 nota's	ˈnoutaːs
-notarieel	noutaːriˈeil
 notaris	nouˈtaːrəs
 notatiesysteem	nouˈtaːtsisisteim
 notenmuskaat	ˈnoutənmʏskaːt
@@ -9850,7 +9861,6 @@ offerte	ɔˈfɛɹtə
 office	ɔˈfisə
 official	ɔˈfɪʃəl
 officials	ɔˈfɪʃəls
-officieel	ɔfiˈʃeil
 officier	ɔfiˈsiːɹ
 officieren	ɔfiˈʃeᵊrən
 officiersclub	ɔfiˈsiːɹsklʏp
@@ -10458,7 +10468,6 @@ onnozel	ɔˈnouzəl
 onnozelaar	ɔˈnouzəlaːɹ
 onnozelaars	ɔˈnouzəlaːɹs
 onnozele	ɔˈnouzələ
-onofficieel	ɔnɔfiˈʃeil
 onomatopee	ɔnoumaːtouˈpei
 onomstreden	ɔnɔmˈstreidən
 onomwonden	ɔnɔmˈʋɔndən
@@ -11438,7 +11447,6 @@ participatieonderwijs	pɑɹtisiˈpaːtsiɔndəɹʋɛis
 participatieproces	pɑɹtisiˈpaːtsiprousɛs
 participatiestelsel	pɑɹtisiˈpaːtsistɛlsəl
 particulier	pɑɹtikyˈliːɹ
-partieel	pɑɹtsiˈeil
 partij	pɑɹˈtɛi
 partij-insigne	pɑɹˈtɛiɪnsɪnjə
 partijchef	pɑɹˈtɛiʃɛf
@@ -12114,7 +12122,6 @@ postelein	pɔstəˈlɛin
 postiche	pɔsˈtiʃ
 posticheur	pɔstiˈʃøᵊɹ
 postiljon	pɔstilˈjɔn
-postindustrieel	ˈpɔstɪndʏstriəl
 postkandidaats	ˈpɔstkɑndidaːts
 postscriptum	pɔstsˈkrɪptʏm
 postulant	pɔstyˈlɑnt
@@ -12134,11 +12141,9 @@ postzegelverzamelaar	ˈpɔstseiχəlvəɹzaːməlaːɹ
 postzegelverzameling	ˈpɔstseiχəlvəɹzaːməlɪŋ
 potas	ˈpɔtɑs
 potentaat	poutɛnˈtaːt
-potentiaal	poutɛnˈʃaːl
 potentiaaleenheid	poutɛnˈʃaːleinɦɛit
 potentiaalsprong	poutɛnˈʃaːlsprɔŋ
-potentialis	ˈpoutɛntiaːlɪs
-potentieel	poutɛnˈʃeil
+potentialis	poutɛnˈʃaːlɪs
 potentieprobleem	pouˈtɛnsiproubleim
 potentiestoornis	pouˈtɛnsistoᵊɹnɪs
 potentiometer	ˈpoutɛnʃoumeitəɹ
@@ -12219,7 +12224,6 @@ presentielijst	preiˈzɛnsilɛist
 presents	prəˈzɛnts
 preserveren	preisɛɹˈveᵊrən
 president-directeur	preiziˈdɛndiːrɛktøᵊɹ
-presidentieel	preizidɛnˈʃeil
 presidentschap	preiziˈdɛntsχɑp
 presidentskandidaat	preiziˈdɛntskɑndidaːt
 presidium	preiˈzidiʏm
@@ -12254,8 +12258,6 @@ pretentieuze	prətɛnˈʃøyzə
 preventie-activiteit	preiˈvɛnsiɑktivitɛit
 preview	ˈprivju
 previews	ˈprivjus
-prieel	priˈeil
-prieeltje	priˈeiltjə
 priestercelibaat	ˈpristəɹseilibaːt
 priesterjubileum	ˈpristəɹjybileiʏm
 prijsgrens	ˈprɛisχrɛns
@@ -12449,9 +12451,6 @@ protocollen	proutouˈkɔlən
 protocols	proutouˈkɔls
 protoplasma	proutouˈplɑsmaː
 proviand	prouviˈɑnt
-provinciaal	prouvɪnˈʃaːl
-provinciaals	prouvɪnˈʃaːls
-provinciaaltje	prouvɪnˈʃaːltjə
 provinciaaltjes	prouvɪnˈʃaːltjəs
 provinciehuis	prouˈvɪnsiɦœys
 provincieraad	prouˈvɪnsiːraːt
@@ -12541,7 +12540,6 @@ qui-vive	kiˈvivə
 quiche	ˈkiʃ
 quichot	ˈkʋɪʃɔt
 quitte	ˈkit
-quotiënt	kʋouˈʃɛnt
 raadpensionaris	ˈraːtpɛnsiounaːrɪs
 raadspensionaris	ˈraːtspɛnsiounaːrɪs
 raamantenne	ˈraːmɑntɛnə
@@ -12570,7 +12568,6 @@ racer	ˈreisəɹ
 racers	ˈreisəɹs
 racewagen	ˈreisʋaːχən
 racewagens	ˈreisʋaːχəns
-raciaal	raːˈʃaːl
 racket	ˈrɛkət
 rackets	ˈrɛkəts
 radarantenne	ˈraːdɑrɑntɛnə
@@ -13136,7 +13133,6 @@ reservist	reisɛɹˈvɪst
 reservisten	reisɛɹˈvɪstən
 reservoir	reizəɹˈvʋaːɹ
 reservoirs	reizəɹˈvʋaːɹs
-residentieel	reizidɛnˈʃeil
 residentieorkest	reiziˈdɛnsiɔɹkɛst
 residentiestad	reiziˈdɛnsistɑt
 residu	reiziˈdy
@@ -13327,7 +13323,6 @@ rodeo	rouˈdeiou
 rododendron	roudouˈdɛndrɔn
 roeiriem	ˈruirim
 roekeloosheid	rukəˈlousɦɛit
-roemenië	ruˈmeiniə
 roerpen	ˈruɹpɛn
 roertalie	ˈruɹtaːli
 roethanen	ˈrutɦaːnən
@@ -13862,7 +13857,6 @@ serge	ˈsɛɹʒə
 sergeant	sɛɹˈʒɑnt
 sergeantsstrepen	sɛɹˈʒɑntstreipən
 sergeantstrepen	sɛɹˈʒɑntstreipən
-serieel	seᵊriˈeil
 serieus	seᵊriˈjøːs
 serieusheid	seᵊriˈjøːsɦɛit
 serieux	seᵊriˈøy
@@ -14091,7 +14085,6 @@ slotpassage	ˈslɔtpɑsaːʒə
 slotscene	ˈslɔtsɛːnə
 slotvers	ˈslɔtfɛɹs
 slotwens	ˈslɔtʋɛns
-slovenië	slouˈveiniə
 sluikpers	ˈslœykpɛɹs
 sluiproute	ˈslœyprutə
 sluiproutes	ˈslœyprutəs
@@ -14134,19 +14127,11 @@ snijmachine	ˈsnɛimɑʃinə
 snotpegel	ˈsnɔtpeiχəl
 snottebel	ˈsnɔtəbɛl
 snotverdorie	ˈsnɔtfəɹdoᵊri
-sociaal	souˈʃaːl
 sociaal-democraat	souˈʃaːldeimoukraːt
 sociaal-economisch	souʃaːleikouˈnoumis
-socialisatie	souʃaːliˈzaːtsi
 socialisatieproces	souʃaːliˈzaːtsiprousɛs
 socialisatierapport	souʃaːliˈzaːtsiːrɑpɔɹt
-socialiseren	souʃaːliˈzeᵊrən
-socialisme	souʃaːˈlɪsmə
-socialist	souʃaːˈlɪst
-socialiste	souʃaːˈlɪstə
-socialisten	souʃaːˈlɪstən
-socialistisch	souʃaːˈlɪstis
-socialistische	souʃaːˈlɪstisə
+sociatrie	sousiaːˈtri
 societeit	sousiəˈtɛit
 society	souˈsɑjəti
 societynieuws	souˈsɑjətinius
@@ -14259,22 +14244,11 @@ spatiering	spaːtsiˈeᵊrɪŋ
 spatietoets	ˈspaːtsituts
 speaker	ˈspikəɹ
 speakers	ˈspikəɹs
-speciaal	speiˈʃaːl
 speciaalzaak	speiˈʃaːlzaːk
 speciaalzaken	speiˈʃaːlzaːkən
 special	ˈspɛʃəl
-specialisatie	speiʃaːliˈzaːtsi
 specialisatiegraad	speiʃaːliˈzaːtsiχraːt
-specialisaties	speiʃaːliˈzaːtsis
 specialisatietendens	speiʃaːliˈzaːtsitɛndɛns
-specialiseren	speiʃaːliˈzeᵊrən
-specialisme	speiʃaːˈlɪsmə
-specialist	speiʃaːˈlɪst
-specialiste	speiʃaːˈlɪstə
-specialisten	speiʃaːˈlɪstən
-specialistisch	speiʃaːˈlɪstis
-specialistische	speiʃaːˈlɪstisə
-specialiteit	speiʃaːliˈtɛit
 species	ˈspeisiɛs
 specimen	ˈspeisimɛn
 specimens	ˈspeisimɛns
@@ -14645,8 +14619,11 @@ strategieën	straːteiˈχiən
 stratosfeer	straːtɔsˈfeᵊɹ
 streaken	ˈstrikən
 stream	ˈstrim
+streamde	ˈstrimdə
 streamen	ˈstrimən
+streaming	ˈstrimɪŋ
 streams	ˈstrims
+streamt	ˈstrimt
 streekmuseum	ˈstreikmyseiʏm
 streptococcus	strɛptouˈkɔkʏs
 streptokok	strɛptouˈkɔk
@@ -14721,7 +14698,6 @@ sublimeren	sybliˈmeᵊrən
 subroutine	ˈsʏbrutinə
 subroutines	ˈsʏbrutinəs
 subspecies	ˈsʏpspeisiɛs
-substantieel	sʏpstɑnˈʃeil
 substantieels	sʏpstɑnˈʃeils
 substitutiemogelijkheid	sʏpstiˈtytsimouχələkɦɛit
 substituut-officier	sʏpstiˈtytɔfisiːɹ
@@ -15488,7 +15464,6 @@ transportkosten	trɑnˈspɔɹtkɔstən
 transportmiddel	trɑnˈspɔɹtmɪdəl
 transportschip	trɑnˈspɔɹtsχɪp
 transportsector	trɑnˈspɔɹtsɛktɔɹ
-transsubstantiatie	trɑnsʏpstɑnˈʃaːtsi
 transvestiet	trɑnsfɛsˈtit
 trapeze	traːˈpeizə
 trapezium	traːˈpeiziʏm
@@ -15756,6 +15731,8 @@ ultrasone	ʏltraːˈsounə
 ultrasoon	ʏltraːˈsoun
 umlaut	ˈumlɑut
 umpire	ˈʏmpɑjəɹ
+unciaal	ʏnsiˈaːl
+unciaalletter	ʏnsiˈaːlɛtəɹ
 undercoveragent	ˈʏndəɹkouvəraːχɛnt
 undercoveragenten	ˈʏndəɹkouvəraːχəntən
 underdog	ˈʏndəɹdɔk
@@ -15778,10 +15755,12 @@ universums	yniˈvɛɹsʏms
 update	ˈʏbdeit
 updaten	ˈʏbdeitən
 updates	ˈʏbdeits
+updatet	ˈʏbdeit
 upgrading	ˈʏpɡreidɪŋ
 upload	ˈʏplout
 uploaden	ˈʏploudən
 uploads	ˈʏplouts
+uploadt	ˈʏplout
 uraniumerts	yˈraːniʏmɛɹts
 urbanisatiegraad	ʏɹbaːniˈzaːtsiχraːt
 urbanisatieproces	ʏɹbaːniˈzaːtsiprousɛs
@@ -16667,6 +16646,8 @@ waterreservoirs	ˈʋaːtəreizəɹvʋaːɹs
 waterschade	ˈʋaːtəɹsχaːdə
 waterskien	ˈʋaːtəɹskiən
 waterskiën	ˈʋaːtəɹskiən
+waterskiër	ˈʋaːtəɹskiəɹ
+waterskiërs	ˈʋaːtəɹskiəɹs
 waterstraal	ˈʋaːtəɹstraːl
 watertank	ˈʋaːtəɹtɛŋk
 watertanks	ˈʋaːtəɹtɛŋks
@@ -17013,6 +16994,8 @@ yoga's	ˈjouχaːs
 yoghurt	ˈjɔχəɹt
 yogi	ˈjouχi
 youtube	ˈjutup
+youtuber	ˈjutʃubəɹ
+youtubers	ˈjutʃubəɹs
 ypsilon	ˈɪpsilɔn
 yquem	iˈkʋɛm
 ytterbium	iˈtɛɹbiʏm
