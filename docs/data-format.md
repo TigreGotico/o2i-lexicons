@@ -99,7 +99,7 @@ A lexicon gives the reading of a whole word, so it does not help with a compound
 | Part | Content |
 | :--- | :--- |
 | `stress` | the stress of words and of compounds |
-| `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *functie* |
+| `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *politie* |
 | `composition` | the first parts of compounds, and the letters that can start the second part |
 
 The `stress` part has these keys:
@@ -121,7 +121,7 @@ An `allophony` row has the keys of a rule in `allophone_rules` of a spec, with i
 
 Put a stem in an `allophony` row when its sound stays the same in the compounds and the derived words that contain it. A lexicon row reads one word only, and no dictionary lists each compound: a row for *functie* does not read *functiegroep*. Put a word in `word_rows.tsv` when only that word has the sound.
 
-Before you move a stem from a fragment to a lexicon, compare the readings of compounds that no lexicon lists.
+Before you move a stem from a fragment to a lexicon, compare the readings of compounds and of dictionary words that no lexicon lists, with the published packages and with the change. A stem that makes as many dictionary words worse as better does not go in a fragment: English *haven* gives *haven't* the vowel of *haven*.
 
 ## Entry points
 

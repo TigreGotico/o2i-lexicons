@@ -78,6 +78,20 @@ def test_a_compound_that_no_lexicon_lists_keeps_the_sounds_of_its_parts(engine, 
     assert sound in engine(code).transcribe_word(word)
 
 
+# Britfone: haven't [hˈævənt]. CMUdict: amicable [AE1 M IH0], colander [K AA1 L], photometer [T AA1 M].
+@pytest.mark.parametrize("code, word, sound", [
+    ("en-GB", "haven't", "ˈhæv"),
+    ("en-GB", "haven’t", "ˈhæv"),
+    ("en-US", "haven't", "ˈhæv"),
+    ("en-CA", "haven't", "ˈhæv"),
+    ("en-US", "amicable", "ˈæmɪ"),
+    ("en-US", "colander", "ˈkɑl"),
+    ("en-GB", "photometer", "ˈtɒm"),
+])
+def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, word, sound):
+    assert sound in engine(code).transcribe(word)
+
+
 @pytest.mark.parametrize("sidecar", SIDECARS, ids=lambda p: p.name)
 def test_each_sound_rule_and_first_part_has_a_source_or_says_that_it_has_none(sidecar):
     fragment = json.loads(sidecar.with_name(sidecar.name.replace(".meta", "")).read_text(encoding="utf-8"))

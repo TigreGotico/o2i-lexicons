@@ -5165,7 +5165,6 @@
 "s"
 ],
 "word_contains_grapheme": [
-"psych",
 "cycle",
 "cycli",
 "cyclo",
@@ -5183,7 +5182,6 @@
 "tyrant",
 "asylum",
 "thyroid",
-"gyro",
 "tycoon",
 "python",
 "hygien",
@@ -5225,7 +5223,6 @@
 "c"
 ],
 "word_contains_grapheme": [
-"micro",
 "spicy",
 "nicest"
 ],
@@ -5380,7 +5377,6 @@
 ],
 "word_contains_grapheme": [
 "nigel",
-"gigant",
 "signing"
 ],
 "grapheme": [
@@ -5622,7 +5618,6 @@
 "antiq",
 "antag",
 "magnet",
-"salvat",
 "shampo",
 "cantee",
 "athlet",
@@ -6450,7 +6445,6 @@
 "operational",
 "interfac",
 "blade",
-"shade",
 "everglade",
 "spade"
 ],
@@ -6502,9 +6496,7 @@
 "hemlock",
 "warlock",
 "woodstock",
-"armstrong",
-"protocol",
-"cholesterol"
+"protocol"
 ],
 "grapheme": [
 "o"
@@ -6763,8 +6755,7 @@
 "communis",
 "mercur",
 "manuscr",
-"ammunit",
-"educat"
+"ammunit"
 ],
 "grapheme": [
 "u"
@@ -6819,9 +6810,7 @@
 "hemlock",
 "warlock",
 "woodstock",
-"armstrong",
-"protocol",
-"cholesterol"
+"protocol"
 ],
 "grapheme": [
 "o"
@@ -7097,9 +7086,7 @@
 "triangul",
 "angular",
 "strangl",
-"mangl",
 "tangl",
-"dangl",
 "angler",
 "jungl",
 "wrangl"
@@ -7181,7 +7168,6 @@
 "surface": "s",
 "followed_by": "vowel",
 "word_contains_grapheme": [
-"erson",
 "rrison",
 "llison",
 "dison",
@@ -7298,13 +7284,10 @@
 "qu"
 ],
 "word_contains_grapheme": [
-"sync",
-"franc",
 "zinc",
 "duncan",
 "conquer",
 "banquet",
-"sinclair",
 "lincoln",
 "tranquil",
 "relinquish",
@@ -7380,9 +7363,7 @@
 "baltim",
 "altar",
 "baltic",
-"falter",
-"halter",
-"walter"
+"falter"
 ],
 "grapheme": [
 "a"
@@ -7450,9 +7431,7 @@
 "baltim",
 "altar",
 "baltic",
-"falter",
-"halter",
-"walter"
+"falter"
 ],
 "grapheme": [
 "a"
@@ -7521,7 +7500,6 @@
 "infinit",
 "exquisit",
 "hypocrit",
-"granit",
 "composit",
 "requisit",
 "favorit",
@@ -7565,7 +7543,6 @@
 "tasti",
 "hasty",
 "hasti",
-"paste",
 "pastry",
 "pastri",
 "pasting",
@@ -7609,9 +7586,6 @@
 "g"
 ],
 "word_contains_grapheme": [
-"adrian",
-"gabriel",
-"abraham",
 "hatred",
 "sacred",
 "acres",
@@ -7667,8 +7641,6 @@
 "shaving",
 "rapist",
 "raping",
-"salem",
-"abel",
 "laden",
 "volcan",
 "tornad",
@@ -7677,8 +7649,6 @@
 "incapab",
 "equation",
 "ungrateful",
-"spontane",
-"sadie",
 "davey",
 "stacey",
 "gracie"
@@ -7765,13 +7735,11 @@
 "rosa",
 "rosie",
 "lola",
-"mona",
 "jonah",
 "nova",
 "nolan",
 "hogan",
 "polo",
-"logo",
 "noticing",
 "omega",
 "obama",
@@ -7845,13 +7813,11 @@
 "rosa",
 "rosie",
 "lola",
-"mona",
 "jonah",
 "nova",
 "nolan",
 "hogan",
 "polo",
-"logo",
 "noticing",
 "omega",
 "obama",
@@ -8159,7 +8125,6 @@
 "vegas",
 "katie",
 "casey",
-"jacob",
 "native",
 "patien",
 "amazin",
@@ -8167,15 +8132,10 @@
 "hazel",
 "nadia",
 "naomi",
-"mabel",
-"cable",
 "bracelet",
 "hasting",
-"gabriel",
-"adrian",
 "label",
 "razor",
-"abraham",
 "danish",
 "sacred",
 "hatred",
@@ -8253,23 +8213,18 @@
 "decen",
 "female",
 "equal",
-"vegan",
 "penal",
 "regal",
 "lethal",
 "cedar",
 "zebra",
 "fever",
-"lever",
 "evening",
 "venus",
 "previe",
 "demon",
-"genie",
 "genius",
 "peking",
-"meter",
-"metre",
 "detail",
 "felix",
 "penis",
@@ -8374,23 +8329,18 @@
 "decen",
 "female",
 "equal",
-"vegan",
 "penal",
 "regal",
 "lethal",
 "cedar",
 "zebra",
 "fever",
-"lever",
 "evening",
 "venus",
 "previe",
 "demon",
-"genie",
 "genius",
 "peking",
-"meter",
-"metre",
 "detail",
 "felix",
 "penis",
@@ -8485,13 +8435,10 @@
 "china",
 "chinese",
 "friday",
-"simon",
 "license",
 "licence",
 "rival",
-"tidal",
 "bridal",
-"spinal",
 "vital",
 "vitam",
 "private",
@@ -8500,21 +8447,16 @@
 "sinus",
 "crisis",
 "tiger",
-"tigre",
 "bison",
 "idol",
-"iris",
-"idea",
 "identi",
 "ideolog",
 "ident",
 "diver",
 "hijack",
 "migrant",
-"pirate",
 "primar",
 "viking",
-"dino",
 "climat",
 "spider",
 "cider",
@@ -8524,10 +8466,7 @@
 "siren",
 "crisis",
 "virus",
-"riley",
 "irish",
-"ivan",
-"minor",
 "diana",
 "finest",
 "isaac"
@@ -8642,7 +8581,6 @@
 "woken",
 "frozen",
 "chosen",
-"woven",
 "focus",
 "total",
 "local",
@@ -8677,7 +8615,6 @@
 "oval",
 "crocus",
 "sober",
-"october",
 "clover",
 "program",
 "profile",
@@ -8694,11 +8631,9 @@
 "tokyo",
 "gross",
 "rolling",
-"robot",
 "homework",
 "patrolling",
 "nomad",
-"coca",
 "cola",
 "soviet",
 "omen",
@@ -8784,7 +8719,6 @@
 "z"
 ],
 "word_contains_grapheme": [
-"human",
 "humor",
 "humour",
 "music"
@@ -8910,7 +8844,6 @@
 "woken",
 "frozen",
 "chosen",
-"woven",
 "focus",
 "total",
 "local",
@@ -8945,7 +8878,6 @@
 "oval",
 "crocus",
 "sober",
-"october",
 "clover",
 "program",
 "profile",
@@ -8962,11 +8894,9 @@
 "tokyo",
 "gross",
 "rolling",
-"robot",
 "homework",
 "patrolling",
 "nomad",
-"coca",
 "cola",
 "soviet",
 "omen",
@@ -9047,7 +8977,6 @@
 "z"
 ],
 "word_contains_grapheme": [
-"human",
 "humor",
 "humour",
 "music"
@@ -9135,8 +9064,7 @@
 "lecturi",
 "agricultura",
 "sculptur",
-"torturi",
-"venturi"
+"torturi"
 ],
 "grapheme": [
 "t"
@@ -9862,7 +9790,6 @@
 "flexed",
 "indexed",
 "annexed",
-"promised",
 "based",
 "chased",
 "increased",
@@ -9941,10 +9868,8 @@
 "word_contains_grapheme": [
 "thomas",
 "thames",
-"thyme",
 "theresa",
-"esther",
-"anthony"
+"esther"
 ],
 "grapheme": [
 "th"
@@ -10010,9 +9935,6 @@
 "revolution",
 "televi",
 "reputat",
-"educat",
-"generat",
-"explanat",
 "medicat",
 "recommend",
 "represent",
@@ -10051,8 +9973,6 @@
 "surface": "ɛ",
 "word_initial": true,
 "word_contains_grapheme": [
-"educat",
-"explanat",
 "elevat",
 "estimat",
 "execution",
@@ -10380,8 +10300,7 @@
 "paris",
 "comparison",
 "garrison",
-"casing",
-"promising"
+"casing"
 ],
 "word_contains_grapheme_not": [
 "parisian",
@@ -10579,8 +10498,6 @@
 "serviced",
 "notices",
 "noticed",
-"promises",
-"promised",
 "practices",
 "practiced",
 "practised",
@@ -11017,13 +10934,10 @@
 "access",
 "process",
 "progress",
-"success",
-"object",
 "project",
 "subject",
 "insect",
 "aspect",
-"prospect",
 "concept",
 "contest",
 "protest",
@@ -11059,10 +10973,8 @@
 "stress": "unstressed",
 "followed_by": "consonant",
 "word_contains_grapheme": [
-"contract",
 "impact",
 "combat",
-"format",
 "contact",
 "abstract",
 "artefact",
@@ -11071,7 +10983,6 @@
 "compact",
 "transact",
 "batman",
-"pacman",
 "habitat",
 "diplomat",
 "acrobat",
@@ -11114,7 +11025,6 @@
 "surface": "ɒ",
 "stress": "unstressed",
 "word_contains_grapheme": [
-"alcohol",
 "gunshot",
 "laptop",
 "desktop",
@@ -11123,7 +11033,6 @@
 "slingshot",
 "teapot",
 "hotspot",
-"robot",
 "jackpot"
 ],
 "grapheme": [
@@ -11159,7 +11068,6 @@
 "surface": "ɑ",
 "stress": "unstressed",
 "word_contains_grapheme": [
-"alcohol",
 "gunshot",
 "laptop",
 "desktop",
@@ -11168,7 +11076,6 @@
 "slingshot",
 "teapot",
 "hotspot",
-"robot",
 "jackpot"
 ],
 "grapheme": [
@@ -11301,7 +11208,6 @@
 "virus",
 "siren",
 "irish",
-"iris",
 "environ",
 "firing",
 "hiring",
@@ -11314,8 +11220,6 @@
 "expiring",
 "acquiring",
 "spiral",
-"pirate",
-"giro",
 "aspiring",
 "ireland"
 ],
@@ -11379,7 +11283,6 @@
 "lucif",
 "lucrat",
 "luke",
-"illus",
 "lurid",
 "allud",
 "fluid",
@@ -11445,7 +11348,6 @@
 "virus",
 "siren",
 "irish",
-"iris",
 "environ",
 "firing",
 "hiring",
@@ -11458,8 +11360,6 @@
 "expiring",
 "acquiring",
 "spiral",
-"pirate",
-"giro",
 "aspiring",
 "ireland"
 ],
@@ -11518,7 +11418,6 @@
 "lucif",
 "lucrat",
 "luke",
-"illus",
 "lurid",
 "allud",
 "fluid",
@@ -11687,11 +11586,8 @@
 "gasoline",
 "regime",
 "prestige",
-"elite",
-"petite",
 "police",
 "fatigue",
-"intrigue",
 "suite",
 "tangerine",
 "nectarine"
@@ -11744,11 +11640,8 @@
 "gasoline",
 "regime",
 "prestige",
-"elite",
-"petite",
 "police",
 "fatigue",
-"intrigue",
 "suite",
 "tangerine",
 "nectarine"
@@ -11784,7 +11677,6 @@
 "chauvin",
 "chandel",
 "charade",
-"chic",
 "nonchal",
 "crochet",
 "ricochet",
@@ -11836,7 +11728,6 @@
 "fringed",
 "cringed",
 "sponged",
-"tinged",
 "singed",
 "deranged"
 ],
@@ -11897,18 +11788,14 @@
 "eliza",
 "silo",
 "albino",
-"milo",
 "fido",
-"mica",
-"dido",
 "rhino",
 "angina",
 "vagina",
 "godiva",
 "conjunctiva",
 "aquinas",
-"indochina",
-"lino"
+"indochina"
 ],
 "word_contains_grapheme_not": [
 "elizab"
@@ -12131,7 +12018,6 @@
 "futile",
 "docile",
 "ductile",
-"tactile",
 "volatile",
 "versatile",
 "projectile",
