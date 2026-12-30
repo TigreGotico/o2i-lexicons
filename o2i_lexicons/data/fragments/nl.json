@@ -47449,7 +47449,10 @@
 "locator": "data/nl.txt",
 "citation_status": "cited",
 "notes": "INT pronunciation data: the [s] at the end of the first part and the [ʃ] of the second part are one [ʃ]: seksshop /ˈsɛk.ʃɔp/. So kaasshop is [ˈkaːʃɔp].",
-"before": "NL_SH_S_INITIAL"
+"before": "NL_SH_S_INITIAL",
+"preceded_by_phoneme_2": [
+"s"
+]
 }
 ],
 "composition": {

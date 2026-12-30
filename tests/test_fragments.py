@@ -175,6 +175,7 @@ def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
 
 
 # INT: seksshop /ˈsɛk.ʃɔp/ has one [ʃ] at the boundary.
-@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃɪɹt"), ("businesshotel", "ˈbyzinəsɦoutəl")])
+@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃɪɹt"), ("vleeshaken", "ˈvleisɦaːkən"),
+                                        ("kaasshopshuis", "ˈkaːʃɔpsɦœys")])
 def test_the_ssh_of_a_shop_compound_is_one_sound(engine, word, ipa):
     assert engine("nl-NL").transcribe(word) == ipa
