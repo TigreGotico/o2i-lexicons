@@ -9685,6 +9685,7 @@
   "gruizementen": "INT pronunciation data (ipa-dict nl.txt): gruizementen",
   "gruyere": "INT pronunciation data (ipa-dict nl.txt): gruyere",
   "gruyerekaas": "INT pronunciation data (ipa-dict nl.txt)",
+  "gruyère": "INT pronunciation data (ipa-dict nl.txt): gruyere",
   "gsm": "en.wiktionary, by WikiPron (nld_latn_broad, no stress marks)",
   "guano": "INT pronunciation data (ipa-dict nl.txt): guano",
   "gueridon": "INT pronunciation data (ipa-dict nl.txt)",
@@ -37828,6 +37829,7 @@
   "gruizementen": "word_row",
   "gruyere": "word_row",
   "gruyerekaas": "word_row",
+  "gruyère": "word_row",
   "gsm": "word_row",
   "guano": "word_row",
   "gueridon": "word_row",
@@ -65986,6 +65988,7 @@
   "gruizementen": "lexical_stress",
   "gruyere": "lexical_stress",
   "gruyerekaas": "lexical_stress",
+  "gruyère": "lexical_stress",
   "gsm": "loanword",
   "guano": "irregular",
   "gueridon": "lexical_stress",
@@ -84467,7 +84470,7 @@
   }
  },
  "word_rows": {
-  "count": 27948,
+  "count": 27949,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "a-al-tolletje",
@@ -94047,6 +94050,7 @@
    "gruizementen",
    "gruyere",
    "gruyerekaas",
+   "gruyère",
    "gsm",
    "guano",
    "gueridon",

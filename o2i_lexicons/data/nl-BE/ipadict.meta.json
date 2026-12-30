@@ -1094,6 +1094,7 @@
   "groupie": "INT pronunciation data (ipa-dict nl.txt): groupie, with the sounds of nl-BE",
   "groupies": "form of groupie: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE",
   "gruyere": "INT pronunciation data (ipa-dict nl.txt): gruyere, with the sounds of nl-BE",
+  "gruyère": "INT pronunciation data (ipa-dict nl.txt): gruyere, with the sounds of nl-BE",
   "gsm": "en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE",
   "guano": "INT pronunciation data (ipa-dict nl.txt): guano, with the sounds of nl-BE",
   "guero": "INT pronunciation data (ipa-dict nl.txt): guero, with the sounds of nl-BE",
@@ -3237,6 +3238,7 @@
   "groepeer": "lexical_stress",
   "grossiert": "lexical_stress",
   "gruyere": "loanword",
+  "gruyère": "lexical_stress",
   "gsm": "loanword",
   "guano": "loanword",
   "guero": "loanword",
@@ -4079,7 +4081,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7741,
+  "count": 7742,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -6965,6 +6967,7 @@
    "groupie",
    "groupies",
    "gruyere",
+   "gruyère",
    "gsm",
    "guano",
    "guero",
