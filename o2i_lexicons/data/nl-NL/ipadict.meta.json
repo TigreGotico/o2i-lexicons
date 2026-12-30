@@ -3825,6 +3825,7 @@
   "documentatiemap": "INT pronunciation data (ipa-dict nl.txt): documentatiemap",
   "documentatiemateriaal": "INT pronunciation data (ipa-dict nl.txt): documentatiemateriaal",
   "documentatiesysteem": "INT pronunciation data (ipa-dict nl.txt): documentatiesysteem",
+  "dodencel": "INT pronunciation data (ipa-dict nl.txt): dodencel",
   "doe-het-zelf-zaak": "INT pronunciation data (ipa-dict nl.txt): doe-het-zelf-zaak",
   "doe-het-zelver": "INT pronunciation data (ipa-dict nl.txt): doe-het-zelver",
   "doekspeld": "INT pronunciation data (ipa-dict nl.txt): doekspeld",
@@ -21062,6 +21063,7 @@
   "documentatiemap": "word_row",
   "documentatiemateriaal": "word_row",
   "documentatiesysteem": "word_row",
+  "dodencel": "word_row",
   "doe-het-zelf-zaak": "word_row",
   "doe-het-zelver": "word_row",
   "doekspeld": "word_row",
@@ -38312,6 +38314,7 @@
   "documentatiemap": "irregular",
   "documentatiemateriaal": "irregular",
   "documentatiesysteem": "irregular",
+  "dodencel": "irregular",
   "doe-het-zelf-zaak": "lexical_stress",
   "doe-het-zelver": "lexical_stress",
   "doekspeld": "irregular",
@@ -51746,7 +51749,7 @@
   }
  },
  "word_rows": {
-  "count": 17040,
+  "count": 17041,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "aalbes",
@@ -55487,6 +55490,7 @@
    "documentatiemap",
    "documentatiemateriaal",
    "documentatiesysteem",
+   "dodencel",
    "doe-het-zelf-zaak",
    "doe-het-zelver",
    "doekspeld",
