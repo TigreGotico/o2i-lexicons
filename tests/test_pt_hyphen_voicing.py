@@ -36,12 +36,48 @@ def test_no_voiceless_sibilant_before_a_voiced_sound_at_a_boundary(code):
     ("agrostis-gigante", "ɐɡɾɔʃˌtiʒiˈɡɐ̃tɨ"),
     ("erva-das-azeitonas", "ˌɛɾvɐdɐzɐzejˈtonɐʃ"),
     ("pós-apocalíptico", "ˌpɔzɐpɔkɐˈliptiku"),
+])
+def test_the_pt_pt_reading(word, reading):
+    assert hyphenated("pt-PT")[word] == reading
+
+
+def reading(code: str, word: str) -> str:
+    """The row of the variety, or the pt-PT row that it inherits."""
+    return hyphenated(code).get(word) or hyphenated("pt-PT")[word]
+
+
+@pytest.mark.parametrize("code, sound", [
+    *[(f"pt-PT-x-{name}", "ʒ") for name in ("acores", "algarve", "sao-miguel")],
+    *[(f"pt-PT-x-{name}", "z̺") for name in ("alfena", "aveiro", "beira", "minho", "tras-os-montes", "viana")],
+    *[(f"pt-PT-x-{name}", "z") for name in ("alentejo", "braga", "lisbon", "madeira", "porto", "terceira")],
+    ("pt-PT", "z"), ("pt-MO", "z"),
+])
+def test_the_final_s_of_a_member_before_a_vowel(code, sound):
+    assert re.search("d[ɐɔu](z̺|z|ʒ)ˈ?[ɐa]", reading(code, "erva-das-azeitonas")).group(1) == sound
+
+
+@pytest.mark.parametrize("name", ["acores", "algarve", "sao-miguel", "tras-os-montes", "viana", "beira"])
+def test_a_final_z_of_a_member_stays(name):
+    assert re.search("ʁo(z|ʒ)ɐ", reading(f"pt-PT-x-{name}", "arroz-arbório")).group(1) == "z"
+
+
+@pytest.mark.parametrize("name", ["acores", "algarve", "beira", "sao-miguel"])
+def test_the_member_keeps_the_vowel_of_the_variety(name):
+    assert "syʒ" in reading(f"pt-PT-x-{name}", "alcaçuz-da-américa").replace("\u033a", "")
+
+
+@pytest.mark.parametrize("word, part", [("erva-dos-unheiros", "dɔz̺u"), ("trombeta-dos-anjos", "dɔˈz̺ɐ̃")])
+def test_beira_reads_dos_with_its_vowel(word, part):
+    assert part in reading("pt-PT-x-beira", word)
+
+
+@pytest.mark.parametrize("word, ipa", [
     ("rosa-do-lobo", "ˌʁɔzɐduˈlobu"),
     ("borboleta-axadrezada", "buɾbuˌletɐɐʃɐdɾɨˈzadɐ"),
     ("estrela-do-mar-vermelha-do-mediterrâneo", "iʃˌtɾelɐduˌmaɾvɨɾˌmeʎɐdumɨditɨˈʁɐnju"),
 ])
-def test_the_pt_pt_reading(word, reading):
-    assert hyphenated("pt-PT")[word] == reading
+def test_terceira_keeps_the_height_of_the_dictionary(word, ipa):
+    assert hyphenated("pt-PT-x-terceira")[word] == ipa
 
 
 @pytest.mark.parametrize("code", ["en-GB", "en-US"])
