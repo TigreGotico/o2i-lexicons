@@ -91,7 +91,7 @@ REASON_BASIS = {
 
 #: Words with two readings by sense or by construction, which a lexicon keyed
 #: by spelling cannot choose between. A verb here also covers its forms.
-HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "bedelt", "regent",
+HOMOGRAPH_WORDS = frozenset({"appel", "appels", "appèl", "bedelen", "regent",
                              "regenten", "kantelen", "negeren", "negert", "verkoop", "voornaam",
                              # the enamel and e-mail; INT reads rose as rosé
                              "email", "rose"})
