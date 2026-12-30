@@ -2156,6 +2156,8 @@
   "server": "INT pronunciation data (ipa-dict nl.txt): server, with the sounds of nl-BE",
   "service": "Hiligsmann & Rasier 2007, Uitspraakleer Nederlands voor Franstaligen, service, Belg. [sɛrvis] with final stress",
   "servicestation": "INT pronunciation data (ipa-dict nl.txt): servicestation, with the sounds of nl-BE",
+  "seríeus": "INT pronunciation data (ipa-dict nl.txt): serieus, with the sounds of nl-BE",
+  "seríeuze": "form of serieus: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE",
   "severe": "INT pronunciation data (ipa-dict nl.txt): severe, with the sounds of nl-BE",
   "sfinx": "INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE",
   "shag": "INT pronunciation data (ipa-dict nl.txt): shag, with the sounds of nl-BE",
@@ -4239,7 +4241,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7876,
+  "count": 7878,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -10484,6 +10486,8 @@
    "server",
    "service",
    "servicestation",
+   "seríeus",
+   "seríeuze",
    "severe",
    "sfinx",
    "shag",
