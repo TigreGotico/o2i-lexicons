@@ -123,7 +123,7 @@ def test_a_title_keeps_the_stress_and_the_vowels_of_its_last_part(engine, code, 
 
 def test_an_unlisted_compound_of_computer_has_its_vowel(engine):
     """INT computer kɔm.ˈpjuː.tər."""
-    assert "ˈjutəɹtaːl" in engine("nl-NL").transcribe_word("computertaal")  # orthography2ipa#3494: the mark stands after the p
+    assert engine("nl-NL").transcribe_word("computertaal") == "kɔmˈpjutəɹtaːl"
 
 
 # Britfone: haven't [hˈævənt]. CMUdict: amicable [AE1 M IH0], colander [K AA1 L], photometer [T AA1 M].
