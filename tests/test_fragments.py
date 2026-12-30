@@ -167,7 +167,7 @@ def test_a_dutch_particle_has_its_mark_before_a_pause(engine, text, ipa):
 
 # INT prints the division of the loans: workshop ˈʋʉrk.ʃɔp, talkshow ˈtɒːk.ʃoːʋ, milkshake ˈmɪlk.ʃeːk.
 @pytest.mark.parametrize("word, division", [
-    ("workshop", "work-shop"), ("talkshow", "talk-show"), ("slaapshirt", "slaap-shirt"),
+    ("workshop", "work-shop"), ("webshop", "web-shop"), ("molshopen", "mols-ho-pen"), ("talkshow", "talk-show"), ("slaapshirt", "slaap-shirt"),
     ("damesshirt", "da-mes-shirt"), ("huishouden", "huis-hou-den"), ("bondshotel", "bonds-ho-tel"),
     ("loshaken", "los-ha-ken"), ("vleeshaken", "vlees-ha-ken")])
 def test_the_written_division_keeps_the_sh_of_a_loan(word, division):

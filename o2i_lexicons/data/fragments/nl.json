@@ -60294,11 +60294,17 @@
 "ashow": [
 1
 ],
+"bishop": [
+2
+],
 "blusher": [
 3
 ],
 "boxershort": [
 5
+],
+"bshop": [
+1
 ],
 "bshow": [
 1
@@ -60353,8 +60359,8 @@
 "gshow": [
 1
 ],
-"ishop": [
-1
+"hengelshop": [
+6
 ],
 "jumpshot": [
 4
@@ -60368,9 +60374,6 @@
 "lshirt": [
 1
 ],
-"lshop": [
-1
-],
 "lshow": [
 1
 ],
@@ -60379,6 +60382,9 @@
 ],
 "mshow": [
 1
+],
+"noedelshop": [
+6
 ],
 "nshirt": [
 1
