@@ -154,6 +154,7 @@ def test_dutch_function_words_have_no_mark_and_a_full_vowel(engine):
     text = "Er was een man en hij had het met de hond van zijn vrouw."
     assert engine("nl-NL").transcribe(text) == "ɛɹ ʋɑs ən ˈmɑn ɛn ɦɛi ɦɑt ət mɛt də ˈɦɔnt vɑn zɛin ˈvrɑu"
     assert engine("nl-NL").transcribe("dát") == "ˈdɑt"
+    assert engine("nl-NL").transcribe("Ik ben, jij bent, wij en hen.") == "ɪk bɛn jɛi bɛnt ʋɛi ɛn ɦɛn"
 
 
 # INT prints the division of the loans: workshop ˈʋʉrk.ʃɔp, talkshow ˈtɒːk.ʃoːʋ, milkshake ˈmɪlk.ʃeːk.
