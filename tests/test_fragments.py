@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
+from orthography2ipa.ir.cache import interpreter
 
 import o2i_lexicons
 
@@ -23,6 +24,7 @@ def test_the_sidecar_describes_the_fragment(sidecar):
     counts = {key: len(value) for key, value in fragment["stress"].items()}
     counts["allophony"] = len(fragment.get("allophony", ()))
     counts["composition"] = len(fragment.get("composition", {}).get("first", ()))
+    counts["stem_cuts"] = len(fragment.get("syllable", {}).get("stem_cuts", ()))
     assert meta["entries"] == {key: count for key, count in counts.items() if count}
     assert (ROOT / meta["source_notes"]).is_file()
 
@@ -145,3 +147,19 @@ def test_each_sound_rule_and_first_part_has_a_source_or_says_that_it_has_none(si
     fragment = json.loads(sidecar.with_name(sidecar.name.replace(".meta", "")).read_text(encoding="utf-8"))
     rows = [*fragment.get("allophony", ()), *fragment.get("composition", {}).get("first", ())]
     assert [r for r in rows if not (r.get("source_id") or r.get("notes"))] == []
+
+
+# ANS §1.7.1.3: "functiewoorden krijgen normaal gesproken geen zinsaccent".
+def test_dutch_function_words_have_no_mark_and_a_full_vowel(engine):
+    text = "Er was een man en hij had het met de hond van zijn vrouw."
+    assert engine("nl-NL").transcribe(text) == "ɛɹ ʋɑs ən ˈmɑn ɛn ɦɛi ɦɑt ət mɛt də ˈɦɔnt vɑn zɛin ˈvrɑu"
+    assert engine("nl-NL").transcribe("dát") == "ˈdɑt"
+
+
+# INT prints the division of the loans: workshop ˈʋʉrk.ʃɔp, talkshow ˈtɒːk.ʃoːʋ, milkshake ˈmɪlk.ʃeːk.
+@pytest.mark.parametrize("word, division", [
+    ("workshop", "work-shop"), ("talkshow", "talk-show"), ("slaapshirt", "slaap-shirt"),
+    ("damesshirt", "da-mes-shirt"), ("huishouden", "huis-hou-den"), ("bondshotel", "bonds-ho-tel"),
+    ("loshaken", "los-ha-ken"), ("vleeshaken", "vlees-ha-ken")])
+def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
+    assert "-".join(interpreter("nl-NL", fragments=packaged_fragments("nl-NL")).syllables(word)) == division

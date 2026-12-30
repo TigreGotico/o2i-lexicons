@@ -9,6 +9,102 @@
 "nl-NL-x-polder"
 ],
 "stress": {
+"cliticless_words": [
+"'k",
+"'m",
+"'n",
+"'r",
+"'s",
+"'t",
+"aan",
+"af",
+"als",
+"ben",
+"bent",
+"bij",
+"d'r",
+"dan",
+"dat",
+"de",
+"door",
+"d’r",
+"een",
+"en",
+"er",
+"haar",
+"had",
+"hadden",
+"heb",
+"hebben",
+"hebt",
+"heeft",
+"hem",
+"het",
+"hij",
+"hun",
+"ik",
+"in",
+"is",
+"je",
+"kan",
+"kon",
+"konden",
+"kun",
+"kunnen",
+"kunt",
+"m'n",
+"maar",
+"mag",
+"me",
+"met",
+"mij",
+"mijn",
+"moest",
+"moet",
+"moeten",
+"mogen",
+"m’n",
+"naar",
+"of",
+"om",
+"ons",
+"op",
+"per",
+"te",
+"tot",
+"u",
+"uit",
+"uw",
+"van",
+"voor",
+"want",
+"waren",
+"was",
+"we",
+"werd",
+"werden",
+"wil",
+"word",
+"worden",
+"wordt",
+"z'n",
+"zal",
+"ze",
+"zij",
+"zijn",
+"zou",
+"zouden",
+"zul",
+"zullen",
+"zult",
+"z’n",
+"’k",
+"’m",
+"’n",
+"’r",
+"’s",
+"’t"
+],
 "compound_first_parts": {
 "aalmoezenier": 4,
 "aamborstig": 2,
@@ -47209,6 +47305,64 @@
 "locator": "data/nl.txt",
 "citation_status": "cited",
 "notes": "INT: binnenkort bɪ.nə.ˈkɔrt, boekenkennis. The stems in -enk and the simple stems in -en keep [ŋk]: schenken, havenkosten."
+},
+{
+"id": "NL_FUNCTION_WORD_FULL_E",
+"phonemes": [
+"ɛ",
+"eː",
+"ə"
+],
+"surface": "ɛ",
+"grapheme": [
+"e"
+],
+"word": [
+"en",
+"er",
+"heb",
+"hebben",
+"hebt",
+"hem",
+"met",
+"per",
+"werd",
+"werden"
+],
+"preceded_by": "word_boundary",
+"source_id": "ans_morfemen",
+"locator": "§1.2.5.1",
+"citation_status": "partial",
+"notes": "ANS §1.2.5.1, table 2, gives er, hem and hen a full and a weak form, and the spelling of a sentence holds the full one. A function word with no stress mark (cliticless_words) keeps [ɛ], so en differs from een [ən].",
+"before": "NL_TI_AFTER_S"
+},
+{
+"id": "NL_FUNCTION_WORD_FULL_E_2",
+"phonemes": [
+"ɛ",
+"eː",
+"ə"
+],
+"surface": "ɛ",
+"grapheme": [
+"e"
+],
+"word": [
+"heb",
+"hebben",
+"hebt",
+"hem",
+"met",
+"per",
+"werd",
+"werden"
+],
+"preceded_by_2": "word_boundary",
+"source_id": "ans_morfemen",
+"locator": "§1.2.5.1",
+"citation_status": "partial",
+"notes": "ANS §1.2.5.1, table 2, gives er, hem and hen a full and a weak form, and the spelling of a sentence holds the full one. A function word with no stress mark (cliticless_words) keeps [ɛ], so en differs from een [ən].",
+"before": "NL_TI_AFTER_S"
 }
 ],
 "composition": {
@@ -60119,5 +60273,189 @@
 }
 ],
 "notes": "Second parts of compounds and separable verbs whose first vowel is a full ⟨e⟩. Each pair of element and stem occurs in a headword of the INT dictionary whose transcription has [eː] or [ɛ] at that place (uitkering, meehelpen, slotvers), so the unstressed ⟨e⟩ does not reduce to [ə] there. A stem without final ⟨en⟩ also covers the inflected forms."
+},
+"syllable": {
+"stem_cuts": {
+"ashop": [
+1
+],
+"ashow": [
+1
+],
+"blusher": [
+3
+],
+"boxershort": [
+5
+],
+"bshow": [
+1
+],
+"bullshit": [
+4
+],
+"cashen": [
+2
+],
+"cashew": [
+2
+],
+"crashen": [
+3
+],
+"crusher": [
+3
+],
+"dropshot": [
+4
+],
+"dshirt": [
+1
+],
+"dshow": [
+1
+],
+"eshop": [
+1
+],
+"eshow": [
+1
+],
+"finishen": [
+2,
+4
+],
+"fotoshoot": [
+2,
+4
+],
+"fshop": [
+1
+],
+"geisha": [
+3
+],
+"gshirt": [
+1
+],
+"gshow": [
+1
+],
+"ishop": [
+1
+],
+"jumpshot": [
+4
+],
+"kshop": [
+1
+],
+"kshow": [
+1
+],
+"lshirt": [
+1
+],
+"lshop": [
+1
+],
+"lshow": [
+1
+],
+"milkshake": [
+4
+],
+"mshow": [
+1
+],
+"nshirt": [
+1
+],
+"nshop": [
+1
+],
+"nshow": [
+1
+],
+"nutshell": [
+3
+],
+"offshore": [
+3
+],
+"oshirt": [
+1
+],
+"oshop": [
+1
+],
+"oshow": [
+1
+],
+"partnership": [
+4,
+7
+],
+"pshirt": [
+1
+],
+"pshop": [
+1
+],
+"pshow": [
+1
+],
+"pushen": [
+2
+],
+"rshop": [
+1
+],
+"rshow": [
+1
+],
+"snapshot": [
+4
+],
+"squashen": [
+4
+],
+"sshirt": [
+1
+],
+"sshop": [
+1
+],
+"sshow": [
+1
+],
+"sushi": [
+2
+],
+"tshirt": [
+1
+],
+"tshop": [
+1
+],
+"tshow": [
+1
+],
+"ushop": [
+1
+],
+"xshop": [
+1
+],
+"yshampoo": [
+1
+],
+"yshop": [
+1
+],
+"yshow": [
+1
+]
+}
 }
 }
