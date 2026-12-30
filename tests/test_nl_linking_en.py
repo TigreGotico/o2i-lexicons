@@ -24,6 +24,18 @@ def engine():
     ("tussendoor", "tʏsəˈdoᵊɹ"),
     ("boekenkennis", "ˈbukəkɛnɪs"),
     ("binnenkort", "bɪnəˈkɔɹt"),
+    ("binnenkant", "ˈbɪnəkɑnt"),
+    ("bovendien", "bouvəˈdin"),
+    ("morgenochtend", "mɔɹχəˈɔχtənt"),
+    ("tegenaanvallen", "teiχəˈaːnvɑlən"),
+    ("goedenacht", "χudəˈnɑχt"),
+    ("ziekenwagen", "ˈzikəʋaːχən"),
+    ("regengebied", "ˈreiχəŋχəbit"),
+    ("vijfenveertig", "ˈvɛifənveᵊɹtəχ"),
+    ("dankzij", "ˈdɑŋksɛi"),
+    ("honkbal", "ˈɦɔŋɡbɑl"),
+    ("dodenherdenking", "ˈdoudəɦɛɹdɛŋkɪŋ"),
+    ("hedendaags", "ˈɦeidəndaːχs"),
 ])
 def test_reading(engine, word, reading):
     assert engine.transcribe_word(word) == reading
