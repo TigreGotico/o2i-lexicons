@@ -10927,6 +10927,7 @@
   "ouwehoeren": "INT pronunciation data (ipa-dict nl.txt): ouwehoeren",
   "ovaal": "INT pronunciation data (ipa-dict nl.txt): ovaal",
   "ovale": "form of ovaal: INT pronunciation data (ipa-dict nl.txt)",
+  "ovendeur": "INT pronunciation data (ipa-dict nl.txt): ovendeur",
   "ovenvers": "INT pronunciation data (ipa-dict nl.txt): ovenvers",
   "overall": "INT pronunciation data (ipa-dict nl.txt): overall",
   "overbeladen": "INT pronunciation data (ipa-dict nl.txt): overbeladen",
@@ -28163,6 +28164,7 @@
   "ouwehoeren": "word_row",
   "ovaal": "word_row",
   "ovale": "word_row",
+  "ovendeur": "word_row",
   "ovenvers": "word_row",
   "overall": "word_row",
   "overbeladen": "word_row",
@@ -45416,6 +45418,7 @@
   "ouwehoeren": "lexical_stress",
   "ovaal": "lexical_stress",
   "ovale": "lexical_stress",
+  "ovendeur": "irregular",
   "ovenvers": "irregular",
   "overall": "lexical_stress",
   "overbeladen": "lexical_stress",
@@ -51749,7 +51752,7 @@
   }
  },
  "word_rows": {
-  "count": 17041,
+  "count": 17042,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "aalbes",
@@ -62530,6 +62533,7 @@
    "ouwehoeren",
    "ovaal",
    "ovale",
+   "ovendeur",
    "ovenvers",
    "overall",
    "overbeladen",
