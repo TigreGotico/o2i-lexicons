@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.18.0a1) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.17.0a1...0.18.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): the word data for the silent \[n\] of -en- inside a word [\#182](https://github.com/TigreGotico/o2i-lexicons/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.17.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.17.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.16.0a1...0.17.0a1)
