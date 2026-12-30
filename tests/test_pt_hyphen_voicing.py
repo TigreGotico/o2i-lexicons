@@ -12,7 +12,7 @@ import o2i_lexicons
 
 DATA = Path(o2i_lexicons.__file__).parent / "data"
 CODES = sorted(p.name for p in DATA.iterdir() if p.name == "pt-MO" or p.name.startswith("pt-PT"))
-VOICED = re.compile("ʃ[ˈˌ]?[bdɡvzʒmnɲlɫʎɾʁʀ]")
+VOICED = re.compile("(?:ʃ|s̺)[ˈˌ]?[bdɡvzʒmnɲlɫʎɾʁʀ]")
 BEFORE_VOWEL = re.compile("ʃ[ˈˌ]?[aeiouɐɛɔɨəɑyø]")
 #: The spellings of an [ʃ] that starts a syllable inside a member.
 SPELLED = re.compile("(?:ch|sh|x)(?=[aeiouáàâãéêíóôõú])")
@@ -56,9 +56,24 @@ def test_the_final_s_of_a_member_before_a_vowel(code, sound):
     assert re.search("d[ɐɔu](z̺|z|ʒ)ˈ?[ɐa]", reading(code, "erva-das-azeitonas")).group(1) == sound
 
 
-@pytest.mark.parametrize("name", ["acores", "algarve", "sao-miguel", "tras-os-montes", "viana", "beira"])
-def test_a_final_z_of_a_member_stays(name):
-    assert re.search("ʁo(z|ʒ)ɐ", reading(f"pt-PT-x-{name}", "arroz-arbório")).group(1) == "z"
+@pytest.mark.parametrize("name, sound", [
+    *[(name, "ʒ") for name in ("acores", "sao-miguel")],
+    *[(name, "z̺") for name in ("alfena", "aveiro", "beira", "minho")],
+    *[(name, "z") for name in ("algarve", "tras-os-montes", "viana")],
+])
+def test_the_final_z_of_a_member_before_a_vowel(name, sound):
+    assert re.search("ʁo(z̺|z|ʒ)ɐ", reading(f"pt-PT-x-{name}", "arroz-arbório")).group(1) == sound
+
+
+@pytest.mark.parametrize("name", ["algarve", "tras-os-montes", "viana", "beira", "sao-miguel"])
+def test_no_sibilant_stays_before_zh(name):
+    assert "tiʒi" in reading(f"pt-PT-x-{name}", "agrostis-gigante").replace("ˈ", "")
+
+
+@pytest.mark.parametrize("name", ["tras-os-montes", "viana"])
+@pytest.mark.parametrize("word, part", [("anis-verde", "niʒˈ"), ("trombeta-dos-mortos", "duʒˈm")])
+def test_an_apical_variety_voices_before_a_voiced_consonant(name, word, part):
+    assert part in reading(f"pt-PT-x-{name}", word)
 
 
 @pytest.mark.parametrize("name", ["acores", "algarve", "beira", "sao-miguel"])

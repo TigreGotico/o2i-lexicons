@@ -177,7 +177,7 @@ The script gives each entry of the national lexicon the sounds of the variety (`
 
 Where the entry differs from the national rules, three sources decide in this order: the other words with the same sounds on both sides, the change that the regional rules make in the word itself, and the other words with the same sound on one side.
 
-Some pt-PT rows of hyphenated words get the sound at a member boundary from the pt-PT sandhi rules, and their source column says so. In these words, the script gives each boundary the sandhi of the variety: the reading of the members as separate words. A variety with an apical ⟨s⟩ takes [z̺] before a vowel from its spec. A final ⟨z⟩ stays [z] before a vowel.
+In a hyphenated word, a member that ends in ⟨s⟩ or ⟨z⟩ takes the sandhi of the variety at its boundary: the sibilant of the members read as separate words. A voiceless sibilant before a voiced consonant is [ʒ], and the sibilant drops before [ʒ]. Before a vowel, a letter that the spec reads as [z̺] is [z̺]: ⟨s⟩ in the apical varieties, and ⟨z⟩ where the spec gives it that value.
 
 pt-PT-x-coimbra has no file: it reads each word of the national lexicon as pt-PT does.
 

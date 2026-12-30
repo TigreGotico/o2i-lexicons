@@ -38,8 +38,8 @@ NATIONAL = {**{f"pt-PT-x-{name}": "pt-PT" for name in PT_PT}, **{f"pt-BR-x-{name
 #: The rules of Terceira have no source for the height of e and o, so the dictionary entry gives it.
 KEEP_MID = {"pt-PT-x-terceira"}
 SIBILANT = {"s", "z", "ʃ", "ʒ", "s̺", "z̺"}
-#: In the source of a pt-PT row: a member boundary of the row follows the pt-PT sandhi, not a dictionary.
-NATIONAL_SANDHI = ("of the next member", "no [ʃ] before [ʒ]")
+#: The first sound of a member that makes a final sibilant before it voiced.
+VOICED_CONSONANT = tuple("bdɡvzʒmnɲɾʁʀlʎɫβðɣ")
 
 
 def rules_of(code: str) -> G2P:
@@ -58,7 +58,8 @@ def by_the_rules(code: str, words: list[str]) -> dict[str, str]:
 
 
 def at_members(reading: str, spaced: list[str], finals: dict[int, str]) -> str:
-    """*reading* with the sound of *finals* at the end of each named member; "" removes the sibilant there.
+    """*reading* with the sibilant at the end of each named member replaced by that of *finals*; "" removes it.
+    A boundary with no sibilant in *reading* keeps none.
 
     *spaced* is the rule reading of the members written as separate words. It gives the place of each boundary.
     """
@@ -76,42 +77,46 @@ def at_members(reading: str, spaced: list[str], finals: dict[int, str]) -> str:
         while first and (left or parts[at[first - 1]] in ("w", "j")):
             first -= 1
             left -= parts[at[first]] not in ("w", "j")
-        if not first:
-            continue
-        end, start = at[first - 1], at[first]
-        if parts[end] in SIBILANT:
-            parts[end] = sound
-        elif sound:
-            while parts[start - 1] in "ˈˌ ":
-                start -= 1
-            parts.insert(start, sound)
+        if first and parts[at[first - 1]] in SIBILANT:
+            parts[at[first - 1]] = sound
     return "".join(parts)
 
 
 def member_finals(code: str, words: list[str]) -> dict[str, tuple[list[str], dict[int, str]]]:
-    """For each word of *words*: the spaced reading, and the sound that the variety gives a final ⟨s z x⟩ of a
-    member. A member is followed by the next as a word is, so the sandhi of the variety applies. A variety with
-    an apical ⟨s⟩ has [z̺] before a vowel (``intervocalic_cross_word``), which the sandhi rules do not give. A final ⟨z⟩ stays [z] before a vowel."""
+    """For each hyphenated word of *words*: the spaced reading, and the sound that the variety gives a final
+    ⟨s z⟩ of a member.
+
+    The sound is that of the member written as a separate word before the next one, with three changes. Before a
+    voiced consonant, a voiceless sibilant is [ʒ]: the sandhi rules match [ʃ] only, and an apical variety keeps
+    the pt-PT [ʃ ʒ] there. Before [ʒ], the sibilant drops. Before a vowel, a letter that the spec gives [z̺]
+    (⟨s⟩ by ``intervocalic_cross_word``, ⟨z⟩ by its value) is [z̺], which the sandhi rules do not give.
+    """
     engine = rules_of(code)
-    prevocalic = get(code).positional_graphemes["s"]["intervocalic_cross_word"][0]
+    spec = get(code)
+    apical = {"s": spec.positional_graphemes["s"]["intervocalic_cross_word"][0] == "z̺",
+              "z": spec.graphemes["z"][0] == "z̺"}
     found = {}
     for word in words:
         members = word.split("-")
+        if len(members) == 1 or not any(member.endswith(("s", "z")) for member in members[:-1]):
+            continue
         spaced = engine.transcribe(" ".join(members)).split(" ")
-        if len(members) == 1 or len(spaced) != len(members) or not all(
+        if len(spaced) != len(members) or not all(
                 any(is_vowel(s.ipa) for s in sounds_of(member)) for member in spaced):
             continue
         finals = {}
         for k, member in enumerate(members[:-1]):
-            if member[-1:] not in ("s", "z", "x"):
+            if not member.endswith(("s", "z")):
                 continue
-            last = sounds_of(spaced[k])[-1].ipa
-            finals[k] = last if last in SIBILANT else ""
-            if is_vowel(sounds_of(spaced[k + 1])[0].ipa):
-                if member.endswith("z"):
-                    finals[k] = "z"
-                elif member.endswith("s") and prevocalic == "z̺":
-                    finals[k] = prevocalic
+            last, onset = sounds_of(spaced[k])[-1].ipa, sounds_of(spaced[k + 1])[0].ipa
+            if onset == "ʒ":
+                finals[k] = ""
+            elif is_vowel(onset) and apical[member[-1]]:
+                finals[k] = "z̺"
+            elif onset.startswith(VOICED_CONSONANT) and last in ("s", "s̺", "ʃ"):
+                finals[k] = "ʒ"
+            elif last in SIBILANT:
+                finals[k] = last
         if finals:
             found[word] = spaced, finals
     return found
@@ -124,16 +129,12 @@ def readings(code: str) -> tuple[dict[str, str], dict[str, str]]:
     region = by_the_rules(code, words)
     sounds = RegionalSounds(by_the_rules(NATIONAL[code], words), region, keep_mid=code in KEEP_MID)
     computed = {}
-    joined = {}
-    if NATIONAL[code] == "pt-PT":
-        rows = word_rows.read_rows(ROOT / "sources" / "pt-PT" / "word_rows.tsv")
-        joined = member_finals(code, [word for word, (_, _, source) in rows.items()
-                                      if any(note in source for note in NATIONAL_SANDHI)])
+    joined = member_finals(code, words) if NATIONAL[code] == "pt-PT" else {}
     for word, entry in national.items():
         if word not in joined:
             computed[word] = sounds.read(word, entry)
             continue
-        # the pt-PT sandhi made this entry: map it with [ʃ] as the rules read a member, then apply the variety's
+        # the rules read a member final as [ʃ]: compare the entry with them in that form, then set the sound
         spaced, finals = joined[word]
         computed[word] = at_members(sounds.read(word, at_members(entry, spaced, dict.fromkeys(finals, "ʃ"))),
                                     spaced, finals)
