@@ -172,3 +172,9 @@ def test_a_dutch_particle_has_its_mark_before_a_pause(engine, text, ipa):
     ("loshaken", "los-ha-ken"), ("vleeshaken", "vlees-ha-ken")])
 def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
     assert "-".join(interpreter("nl-NL", fragments=packaged_fragments("nl-NL")).syllables(word)) == division
+
+
+# INT: seksshop /ˈsɛk.ʃɔp/ has one [ʃ] at the boundary.
+@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃɪɹt"), ("businesshotel", "ˈbyzinəsɦoutəl")])
+def test_the_ssh_of_a_shop_compound_is_one_sound(engine, word, ipa):
+    assert engine("nl-NL").transcribe(word) == ipa
