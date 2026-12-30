@@ -60469,5 +60469,13 @@
 1
 ]
 }
+},
+"sandhi": [
+{
+"left": "^(.)",
+"left_out": "ˈ\\1",
+"left_spelling": "^(aan|bij|door|in|om|op|uit|voor)$",
+"pause": true
 }
+]
 }

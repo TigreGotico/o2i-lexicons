@@ -24,6 +24,7 @@ def test_the_sidecar_describes_the_fragment(sidecar):
     counts = {key: len(value) for key, value in fragment["stress"].items()}
     counts["allophony"] = len(fragment.get("allophony", ()))
     counts["composition"] = len(fragment.get("composition", {}).get("first", ()))
+    counts["sandhi"] = len(fragment.get("sandhi", ()))
     counts["stem_cuts"] = len(fragment.get("syllable", {}).get("stem_cuts", ()))
     assert meta["entries"] == {key: count for key, count in counts.items() if count}
     assert (ROOT / meta["source_notes"]).is_file()
@@ -155,6 +156,13 @@ def test_dutch_function_words_have_no_mark_and_a_full_vowel(engine):
     assert engine("nl-NL").transcribe(text) == "ɛɹ ʋɑs ən ˈmɑn ɛn ɦɛi ɦɑt ət mɛt də ˈɦɔnt vɑn zɛin ˈvrɑu"
     assert engine("nl-NL").transcribe("dát") == "ˈdɑt"
     assert engine("nl-NL").transcribe("Ik ben, jij bent, wij en hen.") == "ɪk bɛn jɛi bɛnt ʋɛi ɛn ɦɛn"
+
+
+# ANS §1.7.1.3 prints the accent on the particle: "De diRECtie geeft DIEven AAN".
+@pytest.mark.parametrize("text, ipa", [
+    ("Het licht aan.", "ət ˈlɪχt ˈaːn"), ("Hij gaat aan het werk.", "ɦɛi ˈχaːt aːn ət ˈʋɛɹk"), ("Ik heb het.", "ɪk ɦɛp ət")])
+def test_a_dutch_particle_has_its_mark_before_a_pause(engine, text, ipa):
+    assert engine("nl-NL").transcribe(text) == ipa
 
 
 # INT prints the division of the loans: workshop ˈʋʉrk.ʃɔp, talkshow ˈtɒːk.ʃoːʋ, milkshake ˈmɪlk.ʃeːk.
