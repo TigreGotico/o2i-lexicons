@@ -16,7 +16,7 @@ The `nl-NL` lexicon serves the o2i `nl-NL` spec. It holds common words that the 
 | :--- | :--- | :--- |
 | Dutch file of [ipa-dict](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt), pronunciations of the Instituut voor de Nederlandse Taal (INT) | the reading and the stress | CC BY. The ipa-dict README names no version. The sidecar records CC-BY-4.0. |
 | [nl.wiktionary](https://nl.wiktionary.org) and [en.wiktionary](https://en.wiktionary.org) | the words that get no row, in `refused.tsv` | CC BY-SA 4.0 |
-| [WikiPron](https://github.com/CUNY-CL/wikipron) `nld_latn_broad` | the second source for the segments. It has no stress. | CC BY-SA 4.0 |
+| [WikiPron](https://github.com/CUNY-CL/wikipron) `nld_latn_broad` | the second source for the segments, and the sounds of loans, names and letter words that INT does not have. It has no stress. | CC BY-SA 4.0 |
 | Two Wiktionary pages, in `sources/nl-NL/wiktionary_rows.tsv` | fraîche and jørgen, whose letters Dutch spelling does not read | CC BY-SA 4.0 |
 
 The INT file is an automated conversion with no manual revision of the entire set. A frequency list of subtitle words selects the candidates. It gives no reading.
@@ -64,6 +64,22 @@ A lexicon row does not pass the allophone rules of the spec, so a row holds the 
 - The voicing and nasal place that INT writes stay. A restored ⟨n⟩ is [ŋ] before ⟨k⟩ and [n] elsewhere.
 - The build stops if a row differs from the rules only by voicing or nasal place, and INT does not write that difference.
 - The stress mark stands before the onset of the stressed syllable.
+
+## Function words
+
+The Dutch fragment gives function words no stress mark in a sentence: articles, prepositions of one syllable, auxiliary verbs, personal and possessive pronouns, and conjunctions (*en er had met van*). ANS §1.7.1.3 says that they normally have no sentence accent. Their vowel stays full. Only *de een het je me te we ze* and the forms with an apostrophe have the weak vowel. A particle such as *aan* has its mark before a pause: *het licht aan*.
+
+To hear the full *het*, give the engine a spec with that row:
+
+```python
+from dataclasses import replace
+from orthography2ipa import G2P, Pipeline, get, packaged_fragments, packaged_lexicon
+
+spec = get("nl-NL")
+pipeline = Pipeline(lexicon=packaged_lexicon("nl-NL"), fragments=packaged_fragments("nl-NL"))
+g = G2P("nl-NL", spec=replace(spec, word_exceptions={**spec.word_exceptions, "het": "ɦɛt"}), pipeline=pipeline)
+print(g.transcribe("het huis"))  # ɦɛt ˈɦœys
+```
 
 ## Kinds
 
