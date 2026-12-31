@@ -16,6 +16,7 @@ def engine(code):
     ("autorijles", "ˈɑutoᵊrɛilɛs"),
     ("wiskundebijles", "ˈʋɪskʏndəbɛilɛs"),
     ("gymles", "ˈχɪmlɛs"),
+    ("trawler", "ˈtrɒːləɹ"),
     ("formules", "fɔɹˈmyləs"),
     ("vrouwenkerk", "ˈvrɑuəkɛɹk"),
     ("oudenkerk", "ˈɑudəkɛɹk"),
