@@ -20,3 +20,14 @@ def engine():
 ])
 def test_an_inherited_word_has_the_sounds_of_antwerp(engine, word, reading):
     assert engine.transcribe_word(word) == reading
+
+
+# Hiligsmann & Rasier 2007, Uitspraakleer Nederlands voor Franstaligen: energie (B. [enɛrɣi.]). INT: energie eː.nɛr.ˈʒiː.
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-BE", "energiedrank", "eːnɛrˈɣidrɑŋk"), ("nl-BE", "energie", "eːnɛrˈɣi"), ("nl-BE", "origineel", "oːriʒiˈneːl"),
+    (CODE, "energiedrank", "eːnɛrˈɣiːdɾɑŋk"),
+    ("nl-NL", "energiedrank", "einɛɹˈʒidrɑŋk"), ("nl-NL-x-limburg", "energiedrank", "einɛrˈʒidrɑŋk"),
+])
+def test_energie_has_the_belgian_sound_in_belgium_only(code, word, reading):
+    g2p = G2P(code, pipeline=Pipeline(lexicon=packaged_lexicon(code), fragments=packaged_fragments(code)))
+    assert g2p.transcribe_word(word) == reading
