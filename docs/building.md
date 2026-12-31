@@ -177,6 +177,8 @@ The script gives each entry of the national lexicon the sounds of the variety (`
 
 Where the entry differs from the national rules, three sources decide in this order: the other words with the same sounds on both sides, the change that the regional rules make in the word itself, and the other words with the same sound on one side.
 
+In a hyphenated word, a member that ends in ⟨s⟩ or ⟨z⟩ takes the sandhi of the variety at its boundary: the sibilant of the members read as separate words. A voiceless sibilant before a voiced consonant is [ʒ], and the sibilant drops before [ʒ]. Before a vowel, a letter that the spec reads as [z̺] is [z̺]: ⟨s⟩ in the apical varieties, and ⟨z⟩ where the spec gives it that value.
+
 pt-PT-x-coimbra has no file: it reads each word of the national lexicon as pt-PT does.
 
 `sources/<code>/word_rows.tsv` holds the exceptions only: a word that the national lexicon does not have, a cited regional reading, or a word that the computation gets wrong. Add a row for such a word, and never change a packaged file by hand.

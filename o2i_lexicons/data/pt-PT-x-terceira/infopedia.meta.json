@@ -5,6 +5,7 @@
   "acordos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "adornos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "bolos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
+  "borboleta-axadrezada": "Infopédia: borboleta-axadrezada, for the height of e and o, which the Terceira rules give with no source; the other sounds are the pt-PT rules",
   "boxer": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "cachorros": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "calor": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -16,6 +17,7 @@
   "ervilhana": "the pt-PT entry, without the change that the rules of pt-PT-x-terceira make",
   "esplenografia": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "esplenotomia": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "estrela-do-mar-vermelha-do-mediterrâneo": "Infopédia: estrela-do-mar-vermelha-do-mediterrâneo, for the height of e and o, which the Terceira rules give with no source; the other sounds are the pt-PT rules",
   "famoso": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "glamour": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "globos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
@@ -29,13 +31,14 @@
   "pilotos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "piolhos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "rolos": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
+  "rosa-do-lobo": "Infopédia: rosa-do-lobo, for the height of e and o, which the Terceira rules give with no source; the other sounds are the pt-PT rules",
   "saboroso": "no dictionary supports this; changed from the reading of orthography2ipa 11.12",
   "snowboard": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "pt-PT-x-terceira",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "12.1.0a2",
+ "o2i_version": "12.4.0a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
@@ -44,6 +47,7 @@
   "acordos": "irregular",
   "adornos": "irregular",
   "bolos": "irregular",
+  "borboleta-axadrezada": "irregular",
   "boxer": "irregular",
   "cachorros": "irregular",
   "calor": "irregular",
@@ -55,6 +59,7 @@
   "ervilhana": "irregular",
   "esplenografia": "irregular",
   "esplenotomia": "irregular",
+  "estrela-do-mar-vermelha-do-mediterrâneo": "irregular",
   "famoso": "irregular",
   "glamour": "irregular",
   "globos": "irregular",
@@ -68,6 +73,7 @@
   "pilotos": "irregular",
   "piolhos": "irregular",
   "rolos": "irregular",
+  "rosa-do-lobo": "irregular",
   "saboroso": "irregular",
   "snowboard": "irregular"
  },
@@ -76,12 +82,13 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 29,
+  "count": 32,
   "input": "sources/pt-PT-x-terceira/word_rows.tsv",
   "words": [
    "acordos",
    "adornos",
    "bolos",
+   "borboleta-axadrezada",
    "boxer",
    "cachorros",
    "calor",
@@ -93,6 +100,7 @@
    "ervilhana",
    "esplenografia",
    "esplenotomia",
+   "estrela-do-mar-vermelha-do-mediterrâneo",
    "famoso",
    "glamour",
    "globos",
@@ -106,6 +114,7 @@
    "pilotos",
    "piolhos",
    "rolos",
+   "rosa-do-lobo",
    "saboroso",
    "snowboard"
   ]
