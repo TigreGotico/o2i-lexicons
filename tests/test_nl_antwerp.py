@@ -13,7 +13,10 @@ def engine():
 # The spec of Antwerp has [ɾ] at the start of a syllable and [r] in the coda. The other sounds are those of the nl-BE rows.
 @pytest.mark.parametrize("word, reading", [
     ("aantreft", "ˈaːntɾɛft"), ("routine", "ɾuˈtiːnə"), ("research", "ɾiˈsʏrtʃ"), ("team", "ˈtiːm"),
-    ("energiegebruik", "eːnɛrˈɣiːɣəbɾœyk"), ("gevaren", "ɣəˈvaːɾən"),
+    ("energiegebruik", "eːnɛrˈɣiːɣəbɾœyk"), ("gevaren", "ɣəˈvaːɾən"), ("kernenergie", "ˈkɛrneːnɛrɣiː"),
+    ("rancher", "ˈɾɛnʃər̥"),
+    # [i] and [u] are long under the stress of the word, also where the rules stress another syllable
+    ("financiert", "finɑnˈsiːr̥t"), ("chicago", "ʃiˈkaːɡoː"), ("groepeer", "ɣɾuˈpeːr̥"), ("machine", "mɑˈʃiːnə"),
 ])
 def test_an_inherited_word_has_the_sounds_of_antwerp(engine, word, reading):
     assert engine.transcribe_word(word) == reading
