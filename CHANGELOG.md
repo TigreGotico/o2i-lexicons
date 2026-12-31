@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.0a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.18.0a1...0.19.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): readings for the INT words, verb forms and loans that the rules miss [\#184](https://github.com/TigreGotico/o2i-lexicons/pull/184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.18.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.18.0a1) (2026-12-30)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.17.0a1...0.18.0a1)
