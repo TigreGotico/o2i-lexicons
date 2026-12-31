@@ -9,9 +9,9 @@
   "fr-FR-x-midi"
  ],
  "licence": "CC-BY-SA-4.0",
- "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83",
+ "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83; Tranel (1987) for the final ⟨-enn⟩",
  "source_notes": "sources/fr-FR/stem_sources.txt",
  "entries": {
-  "allophony": 8
+  "allophony": 10
  }
 }

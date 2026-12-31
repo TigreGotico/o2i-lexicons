@@ -51,7 +51,8 @@ Each row cites one of these sources, and the citation quotes the reading of the 
 | :--- | :--- |
 | *Trésor de la langue française informatisé* (TLFi), section Prononciation | the first reading, for a word on which Lexique agrees |
 | Martinon, *Comment on prononce le français* (1913), with the page | the names of towns, and a second source |
-| WikiPron | the names of products, and recent loans |
+| WikiPron | the names of products, recent loans, and first names (Solenn, Nolwenn) |
+| French Wiktionary, with the revision | first names that WikiPron lacks (Rozenn, Maïwenn) |
 
 A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that some speakers drop. The row has the symbols of the spec, with no length and with [a]. When the TLFi puts a sound in parentheses, the row has the reading of Lexique.
 
@@ -65,10 +66,11 @@ A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that
 | damner | the ⟨m⟩ is mute and the vowel is oral | condamner [kɔ̃dane] |
 | baptême, septième, exempter, prompt, sculpter | the ⟨p⟩ is mute | baptiser, but exemption [p] |
 | aiguille, linguiste | the ⟨u⟩ is [ɥ] | linguistique |
-| solennel, femmelette | the ⟨e⟩ is [a] | solennité |
+| solennel, femmelette | the ⟨e⟩ is [a] | solennité, but the names Solenn and Solenne [ɛ] |
 | initier | the ⟨t⟩ is [s] | initiative |
+| the final ⟨-enn⟩ of Breton first names | [ɛn], not nasal | Tifenn, Rozenn |
 
-The source is Martinon (1913), and each row gives the page. `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
+The source is Martinon (1913), and each row gives the page. The row for ⟨-enn⟩ cites Tranel (1987). `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
 
 ```python
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon

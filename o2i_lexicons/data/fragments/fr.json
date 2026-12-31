@@ -193,13 +193,14 @@
 "mm"
 ],
 "word_contains_grapheme": [
-"solenn",
+"solennel",
+"solenni",
 "femmel"
 ],
 "source_id": "martinon1913",
 "locator": "p. 74",
 "citation_status": "cited",
-"notes": "The ⟨e⟩ before a doubled nasal is [a] in solennel, solennité and femmelette. Martinon (1913, p. 74): l'e de femme se prononçait a; il en est de même de celui de solennel ou solennité.",
+"notes": "The ⟨e⟩ before a doubled nasal is [a] in solennel, solennité and femmelette. Martinon (1913, p. 74): l'e de femme se prononçait a; il en est de même de celui de solennel ou solennité. The first names Solenn and Solenne have [ɛ] and do not match.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 },
 {
@@ -231,6 +232,44 @@
 "locator": "pp. 333-334, p. 336 note 1",
 "citation_status": "cited",
 "notes": "The ⟨t⟩ of initier is [s] in every form and in its derivatives: initié, initiâmes, initièrent, initiions, initiative, initiation. Martinon (1913, pp. 333-334): la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ENN_FINAL_E",
+"phonemes": [
+"ə"
+],
+"surface": "ɛ",
+"grapheme": [
+"e"
+],
+"followed_by_grapheme": [
+"nn"
+],
+"followed_by_2": "word_boundary",
+"source_id": "tranel1987",
+"locator": "§ 3",
+"citation_status": "cited",
+"notes": "A vowel letter plus ⟨n⟩ spells a nasal vowel only when the ⟨n⟩ is neither doubled nor before a vowel letter (Tranel 1987 § 3, as the o2i fr-FR spec cites it). The final ⟨-enn⟩ of the Breton first names is so [ɛn]: Solenn, Nolwenn (WikiPron fra_latn_broad.tsv, commit d282e84), Rozenn (French Wiktionary, revision 32225768), Maïwenn (revision 34648146). No dictionary gives a French reading of Tifenn; the rule reads it. A name in ⟨-en⟩ keeps the rules: Martinon (1913, p. 138 note 2) has Lesneven and Rosporden nasal.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ENN_FINAL_N",
+"phonemes": [
+"n"
+],
+"surface": "n",
+"grapheme": [
+"nn"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_final": true,
+"source_id": "tranel1987",
+"locator": "§ 3",
+"citation_status": "cited",
+"notes": "The ⟨nn⟩ of the final ⟨-enn⟩ is a sounded [n], and no nasal vowel absorbs it. See FR_ENN_FINAL_E.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 }
 ]

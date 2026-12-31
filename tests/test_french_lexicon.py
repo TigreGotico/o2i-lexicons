@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from orthography2ipa import G2P, Pipeline  # noqa: E402
+from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon  # noqa: E402
 
 import build_french_lexicon as build  # noqa: E402
 import o2i_lexicons  # noqa: E402
@@ -130,6 +130,17 @@ def test_the_lexicon_reads_words_in_a_sentence(engine, sentence, reading):
     assert said.replace("‿", "").replace(".", "").endswith(reading.replace("‿", "").replace(".", "")), said
 
 
+# WikiPron: Solenn, Solenne [sɔlɛn], Nolwenn [nɔlwɛn]. Wiktionary: Rozenn [ʁo.zɛn], Maïwenn [maj.wɛn]. The stem of solennel must not read the first names.
+@pytest.mark.parametrize("sentence, reading", [
+    ("Solenn", "sɔlɛn"), ("Solenne", "sɔlɛn"), ("Nolwenn", "nɔlwɛn"), ("Rozenn", "ʁozɛn"),
+    ("Maïwenn", "majwɛn"), ("Tifenn", "tifɛn"), ("Solenn arrive", "sɔlɛnaʁiv"),
+    ("solennel", "sɔlanɛl"), ("solennité", "sɔlanite")])
+def test_a_breton_first_name_ends_in_a_sounded_n(sentence, reading):
+    said = G2P("fr-FR", pipeline=Pipeline(lexicon=packaged_lexicon("fr-FR", patches=True),
+                                          fragments=packaged_fragments("fr-FR"))).transcribe(sentence)
+    assert said.replace("‿", "").replace(".", "") == reading
+
+
 @pytest.mark.parametrize("word", ["jean", "marc", "tous", "couvent", "excellent", "président"])
 def test_a_word_with_a_second_common_reading_has_no_entry(word):
     assert word not in entries("patch")
@@ -149,7 +160,8 @@ def test_a_row_has_the_reading_that_its_citation_quotes():
     for word, (ipa, _, source) in rows.items():
         quoted = re.search(r"^TLFi, s\.v\. ([^,]+), Prononciation \[(.+?)\]", source)
         if quoted is None:
-            assert re.match(r"(Martinon \(1913\), .*p\. \d+|WikiPron fra_latn_broad\.tsv, commit \w+, entry \w+)", source), word
+            assert re.match(r"(Martinon \(1913\), .*p\. \d+|WikiPron fra_latn_broad\.tsv, commit \w+, entry \w+|French Wiktionary, entry \w+, revision \d+, \[.+\])",
+                            source), word
         elif quoted[1] not in ("week-end", "vraisemblable") or word == quoted[1]:
             readings = {plain(quoted[2]), plain(re.sub(r"\(.*?\)", "", quoted[2])), plain(re.sub("[()]", "", quoted[2]))}
             if not any(build.alike(ipa, reading) for reading in readings):

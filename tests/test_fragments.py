@@ -183,6 +183,12 @@ def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, wo
     ("fr-FR", "linguistique", "lɛ̃ɡɥistik"),
     ("fr-FR", "anguille", "ɑ̃ɡij"),
     ("fr-FR", "solennité", "sɔlanite"),
+    ("fr-FR", "solenniser", "sɔlanize"),
+    # the final -enn of the Breton first names is [ɛn]; -en keeps the rules (Martinon, p. 138 note 2)
+    ("fr-FR", "Rozenn", "ʁozɛn"),
+    ("fr-FR", "Tifenn", "tifɛn"),
+    ("fr-CA", "Solenn", "sɔlɛn"),
+    ("fr-FR", "Rosporden", "ʁɔspɔʁdɑ̃"),
     ("fr-FR", "initiative", "inisjativ"),
     ("fr-FR", "initiâmes", "inisjɑm"),
     ("fr-FR", "initièrent", "inisjɛʁɑ̃"),
