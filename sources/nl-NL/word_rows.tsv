@@ -2251,7 +2251,7 @@ bedrijfsmanager	bəˈdrɛifsmɛnədʒəɹ	irregular	INT pronunciation data (ipa-
 bedrijfsongeluk	bəˈdrɛifsɔŋχəlʏk	irregular	INT pronunciation data (ipa-dict nl.txt): bedrijfsongeluk
 bedrijfsongeval	bəˈdrɛifsɔŋχəvɑl	irregular	INT pronunciation data (ipa-dict nl.txt): bedrijfsongeval
 bedrijfsorganisatorisch	bəˈdrɛifsɔɹχaːnisaːtoᵊris	irregular	INT pronunciation data (ipa-dict nl.txt)
-bedrijfspensioenfonds	bəˈdrɛifspɛnʃunfɔnts	irregular	no dictionary supports this; changed from the reading of orthography2ipa 11.12
+bedrijfspensioenfonds	bəˈdrɛifspɛnʃunfɔnts	irregular	INT pronunciation data (ipa-dict nl.txt): bedrijfspensioenfonds
 bedrijfsplanning	bəˈdrɛifsplɛnɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
 bedrijfsresultaat	bəˈdrɛifsreizʏltaːt	irregular	INT pronunciation data (ipa-dict nl.txt)
 bedrijfssociologie	bəˈdrɛifsouʃoulouχi	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -3937,7 +3937,7 @@ cheffin	ʃɛˈfɪn	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chef
 chefhofmeester	ˈʃɛfɦɔfmeistəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): chefhofmeester
 chefkok	ˈʃɛfkɔk	irregular	compound of chef + kok: INT pronunciation data (ipa-dict nl.txt)
 chefs	ˈʃɛfs	irregular	form of chef: INT pronunciation data (ipa-dict nl.txt)
-chelatietherapie	χeiˈlaːtiteᵊraːpi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chelatietherapie
+chelatietherapie	χeiˈlaːtsiteᵊraːpi	lexical_stress	INT pronunciation data (ipa-dict nl.txt), with the [siː] that it prints in the nouns in -tie
 chemicalien	χeimiˈkaːliən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chemicalien
 chemicien	χeimiˈʃɛn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 chemotherapeuticum	χeimouteᵊraːˈpøytikʏm	irregular	INT pronunciation data (ipa-dict nl.txt): chemotherapeuticum
@@ -5253,6 +5253,7 @@ creditcard	ˈkrɛdɪtkɑɹt	irregular	INT pronunciation data (ipa-dict nl.txt): 
 crediteurenadministratie	kreidiˈtøᵊrəɑdministraːtsi	irregular	INT pronunciation data (ipa-dict nl.txt)
 creeren	kreiˈeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): creeren
 crematieoven	krəˈmaːtsiouvən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): crematieoven
+crematieuitrusting	kreiˈmaːtsiœytrʏstɪŋ	irregular	the reading of crematie-uitrusting: the two letters ie belong to the first noun
 crematievereniging	krəˈmaːtsivəreinəχɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
 crematorium	kreimaːˈtoᵊriʏm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): crematorium
 creme	ˈkrɛːm	irregular	INT pronunciation data (ipa-dict nl.txt): creme
@@ -5656,6 +5657,7 @@ defenestratie	deifeinəsˈtraːtsi	loanword	en.wiktionary, by WikiPron (nld_latn
 defensiebeleid	deiˈfɛnsibəlɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): defensiebeleid
 defensiebudget	deiˈfɛnsibʏdʒɛt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): defensiebudget
 defensiemechanisme	deiˈfɛnsimeiχaːnɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt)
+defensieuitgaven	deiˈfɛnsiœytχaːvən	irregular	the reading of defensie-uitgaven: the two letters ie belong to the first noun
 defibrilleer	deifibriˈleᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): defibrilleren
 defibrilleert	deifibriˈleᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): defibrilleren
 defibrilleren	deifibriˈleᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): defibrilleren
@@ -6070,8 +6072,8 @@ dieët	diˈeit	irregular	INT pronunciation data (ipa-dict nl.txt): dieet
 differentiaalquotient	dɪfərɛnˈʃaːlkouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt)
 differentiaalquotiënt	dɪfərɛnˈʃaːlkouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): differentiaalquotient
 differentiaalvergelijking	dɪfərɛnˈʃaːlvəɹχəlɛikɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
-differentiatiemogelijkheid	ˈdɪfərəntiaːtsimouχələkɦɛit	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
-differentiatieproces	ˈdɪfərəntiaːtsiprousɛs	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
+differentiatiemogelijkheid	dɪfərɛnˈʃaːtsimouχələkɦɛit	loanword	INT pronunciation data (ipa-dict nl.txt): differentiatiemogelijkheid
+differentiatieproces	dɪfərɛnˈʃaːtsiprousɛs	loanword	INT pronunciation data (ipa-dict nl.txt): differentiatieproces
 differentieren	dɪfərɛnˈʃeᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt)
 differentiering	dɪfərɛnˈʃeᵊrɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 differentieringsproces	dɪfərɛnˈʃeᵊrɪŋsprousɛs	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -7034,6 +7036,7 @@ emigratiegolf	eimɪˈχraːtsiχɔlf	irregular	INT pronunciation data (ipa-dict 
 emigratiekoorts	eimiˈχraːtsikoᵊɹts	irregular	INT pronunciation data (ipa-dict nl.txt): emigratiekoorts
 emir	ˈeimiːɹ	irregular	INT pronunciation data (ipa-dict nl.txt): emir
 emirs	ˈeimiːɹs	lexical_stress	form of emir: INT pronunciation data (ipa-dict nl.txt)
+emissieuitstoot	eiˈmɪsiœytstout	irregular	the reading of emissie-uitstoot: the two letters ie belong to the first noun
 emmentaler	ˈɛməntaːləɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): emmentaler
 emoji	eiˈmoudʒi	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks)
 emotieloos	eiˈmoutsilous	irregular	INT pronunciation data (ipa-dict nl.txt): emotieloos
@@ -7098,6 +7101,12 @@ energiesector	einɛɹˈʒisɛktɔɹ	lexical_stress	INT pronunciation data (ipa-d
 energiesituatie	einɛɹˈʒisityaːtsi	irregular	INT pronunciation data (ipa-dict nl.txt): energiesituatie
 energietekort	einɛɹˈʒitəkɔɹt	irregular	INT pronunciation data (ipa-dict nl.txt): energietekort
 energietoeslag	einɛɹˈʒituslɑχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): energietoeslag
+energieuitbarsting	einɛɹˈʒiœydbɑɹstɪŋ	irregular	the reading of energie-uitbarsting: the two letters ie belong to the first noun
+energieuitbarstingen	einɛɹˈʒiœydbɑɹstɪŋən	irregular	the reading of energie-uitbarstingen: the two letters ie belong to the first noun
+energieuitbraak	einɛɹˈʒiœydbraːk	irregular	the reading of energie-uitbraak: the two letters ie belong to the first noun
+energieuitstoot	einɛɹˈʒiœytstout	irregular	the reading of energie-uitstoot: the two letters ie belong to the first noun
+energieuitval	einɛɹˈʒiœytfɑl	irregular	the reading of energie-uitval: the two letters ie belong to the first noun
+energieuitwisseling	einɛɹˈʒiœytʋɪsəlɪŋ	irregular	the reading of energie-uitwisseling: the two letters ie belong to the first noun
 energieveld	einɛɹˈʒivɛlt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): energieveld
 energieverslindend	einɛɹˈʒivəɹslɪndənt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): energieverslindend
 energievoorraad	einɛɹˈʒivoᵊraːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): energievoorraad
@@ -7742,6 +7751,10 @@ familiesfeer	faːˈmilisfeᵊɹ	lexical_stress	INT pronunciation data (ipa-dict 
 familiestructuur	faːˈmilistrʏktyːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familiestructuur
 familiestuk	faːˈmilistʏk	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familiestuk
 familietraditie	faːˈmilitraːditsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familietraditie
+familieuitgaven	faːˈmiliœytχaːvən	irregular	the reading of familie-uitgaven: the two letters ie belong to the first noun
+familieuitje	faːˈmiliœytjə	irregular	the reading of familie-uitje: the two letters ie belong to the first noun
+familieuitstap	faːˈmiliœytstɑp	irregular	the reading of familie-uitstap: the two letters ie belong to the first noun
+familieuitstapje	faːˈmiliœytstɑpjə	irregular	the reading of familie-uitstapje: the two letters ie belong to the first noun
 familievete	faːˈmiliveitə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familievete
 familievriend	faːˈmilivrint	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familievriend
 familiewapen	faːˈmiliʋaːpən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): familiewapen
@@ -8285,7 +8298,7 @@ frequentieband	frəˈkʋɛnsibɑnt	irregular	INT pronunciation data (ipa-dict nl
 frequentiecijfer	freiˈkʋɛnsisɛifəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): frequentiecijfer
 frequentielijst	frəˈkʋɛnsilɛist	irregular	INT pronunciation data (ipa-dict nl.txt): frequentielijst
 frequentiemeter	frəˈkʋɛnsimeitəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): frequentiemeter
-frequentiemodulatie	freikʋɛnsimoudyˈlaːtsi	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
+frequentiemodulatie	frəˈkʋɛnsimoudylaːtsi	loanword	INT pronunciation data (ipa-dict nl.txt): frequentiemodulatie
 freudiaans	frɔidiˈaːns	irregular	INT pronunciation data (ipa-dict nl.txt): freudiaans
 freudiaanse	frɔidiˈaːnsə	irregular	form of freudiaans: INT pronunciation data (ipa-dict nl.txt)
 freule	ˈfrœːlə	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -10371,6 +10384,7 @@ hinniken	ˈɦɪnəkən	irregular	INT pronunciation data (ipa-dict nl.txt): hinni
 hintham	ˈɦɪntɦɑm	irregular	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): hintham
 hippodroom	ɦɪpouˈdroum	lexical_stress	INT pronunciation data (ipa-dict nl.txt): hippodroom
 hippopotamus	ɦɪpouˈpoutaːmʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): hippopotamus
+histologieuitslag	ɦɪstoulouˈχiœytslɑχ	irregular	the reading of histologie-uitslag: the two letters ie belong to the first noun
 historicus	ɦiˈstoᵊrikʏs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): historicus
 historisme	ɦistoᵊˈrɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt)
 historistisch	ɦistoᵊˈrɪstis	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -11026,6 +11040,7 @@ inactiveer	ɪnɑktiˈveᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.
 inas	ˈinɑs	irregular	INT pronunciation data (ipa-dict nl.txt)
 inauguraal	ɪnɑuχyːˈraːl	irregular	INT pronunciation data (ipa-dict nl.txt)
 inauguratie	ɪnɑuχyːˈraːtsi	irregular	INT pronunciation data (ipa-dict nl.txt): inauguratie
+inauguratieuitzending	inɑuχyːˈraːtsiœytsɛndɪŋ	irregular	the reading of inauguratie-uitzending: the two letters ie belong to the first noun
 inaugureel	ɪnɑuχyːˈreil	irregular	INT pronunciation data (ipa-dict nl.txt)
 inaugureren	ɪnɑuχyːˈreᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt)
 inbegrepen	ˈɪmbəχreipən	irregular	INT pronunciation data (ipa-dict nl.txt): inbegrepen
@@ -11160,6 +11175,7 @@ infertiliteit	ɪnfɛɹtiliˈtɛit	irregular	INT pronunciation data (ipa-dict nl.
 infesteren	ɪnfɛsˈteᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 infiltraat	ɪnfɪlˈtraːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): infiltraat
 infiltratietechniek	ɪnfɪlˈtraːtsitɛχnik	irregular	INT pronunciation data (ipa-dict nl.txt): infiltratietechniek
+infiltratieuitrusting	ɪnfɪlˈtraːtsiœytrʏstɪŋ	irregular	the reading of infiltratie-uitrusting: the two letters ie belong to the first noun
 infinitesimaalrekening	ɪnfinitəsiˈmaːlreikənɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
 infinitief	ˈɪnfinitif	lexical_stress	INT pronunciation data (ipa-dict nl.txt): infinitief
 infirmerie	ɪnfɪɹməˈri	lexical_stress	INT pronunciation data (ipa-dict nl.txt): infirmerie
@@ -11452,7 +11468,7 @@ intelligentie-eigenschap	ɪntəliˈχɛnsiɛiχəsχɑp	irregular	INT pronunciat
 intelligentieniveau	ɪntəliˈχɛnsinivou	loanword	INT pronunciation data (ipa-dict nl.txt): intelligentieniveau
 intelligentiequotient	ɪntəliˈχɛnsikouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt)
 intelligentiequotiënt	ɪntəliˈχɛnsikouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): intelligentiequotient
-intelligentietest	ɪntəliˈχɛntitɛst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): intelligentietest
+intelligentietest	ɪntəliˈχɛnsitɛst	lexical_stress	INT pronunciation data (ipa-dict nl.txt), with the [siː] that it prints in the nouns in -tie
 intelligentsia	ɪntəliˈχɛnsiaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): intelligentsia
 intendance	ɪntɛnˈdɑnsə	irregular	INT pronunciation data (ipa-dict nl.txt): intendance
 intendant	ɪntɛnˈdɑnt	irregular	INT pronunciation data (ipa-dict nl.txt): intendant
@@ -16148,6 +16164,7 @@ olietanker	ˈoulitɛŋkəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): 
 olietankers	ˈoulitɛŋkəɹs	irregular	form of olietanker: INT pronunciation data (ipa-dict nl.txt)
 olietanks	ˈoulitɛŋks	irregular	form of olietank: INT pronunciation data (ipa-dict nl.txt)
 olietankwagen	ˈoulitɛŋkʋaːχən	irregular	INT pronunciation data (ipa-dict nl.txt)
+olieuitbraak	ˈouliœydbraːk	irregular	the reading of olie-uitbraak: the two letters ie belong to the first noun
 olieverfportret	ˈoulivɛɹfpɔɹtrɛt	irregular	INT pronunciation data (ipa-dict nl.txt): olieverfportret
 olieverfschilderij	ˈoulivɛɹfsχɪldərɛi	irregular	INT pronunciation data (ipa-dict nl.txt): olieverfschilderij
 olieverfschildering	ˈoulivɛɹfsχɪldərɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): olieverfschildering
@@ -16366,7 +16383,7 @@ omzetpremie	ˈɔmzɛtpreimi	irregular	INT pronunciation data (ipa-dict nl.txt): 
 omzetprovisie	ˈɔmzɛtprouvizi	irregular	INT pronunciation data (ipa-dict nl.txt): omzetprovisie
 omzwachteld	ɔmˈzʋɑχtəlt	lexical_stress	form of omzwachtelen: INT pronunciation data (ipa-dict nl.txt)
 omzwachtelde	ɔmˈzʋɑχtəldə	lexical_stress	form of omzwachtelen: INT pronunciation data (ipa-dict nl.txt)
-omzwermen	ˈɔmzʋɛɹmən	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
+omzwermen	ˈɔmzʋɛɹmən	irregular	INT pronunciation data (ipa-dict nl.txt): omzwermen
 on-line	ɔnˈlɑjn	irregular	INT pronunciation data (ipa-dict nl.txt): on-line
 onaangebroken	ɔˈnaːŋχəbroukən	irregular	INT pronunciation data (ipa-dict nl.txt): onaangebroken
 onaangedaan	ɔˈnaːŋχədaːn	irregular	INT pronunciation data (ipa-dict nl.txt): onaangedaan
@@ -16497,7 +16514,7 @@ ondermijnende	ɔndəɹˈmɛinəndə	lexical_stress	form of ondermijnen: INT pron
 ondermijning	ɔndəɹˈmɛinɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ondermijning
 ondermijnt	ɔndəɹˈmɛint	lexical_stress	form of ondermijnen: INT pronunciation data (ipa-dict nl.txt)
 onderminister	ˈɔndəɹminɪstəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): onderminister
-ondernemingspensioenfonds	ɔndəɹˈneimɪŋspɛnʃunfɔnts	irregular	no dictionary supports this; changed from the reading of orthography2ipa 11.12
+ondernemingspensioenfonds	ɔndəɹˈneimɪŋspɛnʃunfɔnts	irregular	INT pronunciation data (ipa-dict nl.txt): ondernemingspensioenfonds
 onderofficieren	ˈɔndərɔfisiːrən	lexical_stress	form of onderofficier: INT pronunciation data (ipa-dict nl.txt)
 onderofficiersstrepen	ˈɔndərɔfisiːɹstreipən	irregular	INT pronunciation data (ipa-dict nl.txt): onderofficiersstrepen
 onderonsje	ɔndəˈrɔnʃə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): onderonsje
@@ -17288,7 +17305,7 @@ optelmachine	ˈɔptɛlmɑʃinə	irregular	INT pronunciation data (ipa-dict nl.tx
 optelsom	ˈɔptɛlsɔm	irregular	INT pronunciation data (ipa-dict nl.txt): optelsom
 optelt	ˈɔptɛlt	irregular	INT pronunciation data (ipa-dict nl.txt): optellen
 optelteken	ˈɔptɛlteikən	irregular	INT pronunciation data (ipa-dict nl.txt)
-opteren	ˈɔpteᵊrən	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
+opteren	ˈɔpteᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): opteren
 opticien	ɔptiˈʃɛː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): opticien
 optiebeurs	ˈɔpsibøᵊɹs	irregular	INT pronunciation data (ipa-dict nl.txt): optiebeurs
 optiebewijs	ˈɔpsibəʋɛis	irregular	INT pronunciation data (ipa-dict nl.txt): optiebewijs
@@ -17493,7 +17510,7 @@ oudeheer	ɑudəˈɦeᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt
 oudejaar	ɑudəˈjaːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): oudejaar
 oudejaarsavond	ɑudəjaːɹˈsaːvɔnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): oudejaarsavond
 oudejaarsnacht	ɑudəjaːɹˈsnɑχt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): oudejaarsnacht
-ouderdomspensioen	ˈɑudəɹdɔmspɛnʃun	irregular	no dictionary supports this; changed from the reading of orthography2ipa 11.12
+ouderdomspensioen	ˈɑudəɹdɔmspɛnʃun	irregular	INT pronunciation data (ipa-dict nl.txt): ouderdomspensioen
 ouderdomsrente	ˈɑudəɹdɔmsrɛntə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ouderdomsrente
 ouderdomsuitkering	ˈɑudəɹdɔmsœytkeᵊrɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
 ouderejaars	ɑudərəˈjaːɹs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ouderejaars
@@ -19224,6 +19241,10 @@ politiespion	pouˈlitsispiɔn	irregular	INT pronunciation data (ipa-dict nl.txt)
 politiestaat	pouˈlitsistaːt	irregular	INT pronunciation data (ipa-dict nl.txt): politiestaat
 politiestraf	pouˈlitsistrɑf	irregular	INT pronunciation data (ipa-dict nl.txt): politiestraf
 politietoezicht	pouˈlitsituzɪχt	irregular	INT pronunciation data (ipa-dict nl.txt): politietoezicht
+politieuitkering	pouˈlitsiœytkeᵊrɪŋ	irregular	the reading of politie-uitkering: the two letters ie belong to the first noun
+politieuitrusting	pouˈlitsiœytrʏstɪŋ	irregular	the reading of politie-uitrusting: the two letters ie belong to the first noun
+politieuniform	pouˈlitsiynifɔɹm	irregular	the reading of politie-uniform: the two letters ie belong to the first noun
+politieuniformen	pouˈlitsiynifɔɹmən	irregular	the reading of politie-uniformen: the two letters ie belong to the first noun
 politieverordening	pouˈlitsivərɔɹdənɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): politieverordening
 politieverslag	pouˈlitsivəɹslɑχ	lexical_stress	compound of politie + verslag: INT pronunciation data (ipa-dict nl.txt)
 politievoorschrift	pouˈlitsivoᵊɹsχrɪft	irregular	INT pronunciation data (ipa-dict nl.txt): politievoorschrift
@@ -19405,7 +19426,7 @@ potentialis	poutɛnˈʃaːlɪs	lexical_stress	INT pronunciation data (ipa-dict n
 potentieprobleem	pouˈtɛnsiproubleim	irregular	INT pronunciation data (ipa-dict nl.txt): potentieprobleem
 potentiestoornis	pouˈtɛnsistoᵊɹnɪs	irregular	INT pronunciation data (ipa-dict nl.txt): potentiestoornis
 potentieël	poutɛnˈʃeil	irregular	INT pronunciation data (ipa-dict nl.txt): potentieel
-potentiometer	ˈpoutɛnʃoumeitəɹ	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
+potentiometer	poutɛnʃouˈmeitəɹ	loanword	INT pronunciation data (ipa-dict nl.txt): potentiometer
 potentiëel	poutɛnˈʃeil	irregular	INT pronunciation data (ipa-dict nl.txt): potentieel
 poterne	pouˈtɛɹnə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): poterne
 potestaat	poutɛsˈtaːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -19710,6 +19731,7 @@ procureur	proukyːˈrøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.
 procédé	prousəˈdei	irregular	INT pronunciation data (ipa-dict nl.txt): procede
 prodigieus	proudiˈʒøys	irregular	INT pronunciation data (ipa-dict nl.txt)
 producer	prouˈdjusəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): producer
+productieuitval	prouˈdʏksiœytfɑl	irregular	the reading of productie-uitval: the two letters ie belong to the first noun
 produkt	prouˈdʏkt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): produkt
 produkten	prouˈdʏktən	lexical_stress	form of produkt: INT pronunciation data (ipa-dict nl.txt)
 produktie	prouˈdʏksi	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -19897,6 +19919,7 @@ propageren	proupaːˈχeᵊrən	lexical_stress	INT pronunciation data (ipa-dict 
 propeller	prouˈpɛləɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): propeller
 propellers	prouˈpɛləɹs	lexical_stress	form of propeller: INT pronunciation data (ipa-dict nl.txt)
 proportie	prouˈpɔɹsi	irregular	INT pronunciation data (ipa-dict nl.txt)
+proporties	prouˈpɔɹsis	irregular	INT pronunciation data (ipa-dict nl.txt): portie, proportie
 proportionaliteitsgrens	proupɔɹʃounaːliˈtɛitsχrɛns	lexical_stress	INT pronunciation data (ipa-dict nl.txt): proportionaliteitsgrens
 propos	prouˈpou	irregular	INT pronunciation data (ipa-dict nl.txt): propos
 propositielogica	proupouˈzitsilouχikaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): propositielogica
@@ -20172,8 +20195,8 @@ quiëtisme	kʋieiˈtɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt): q
 quiëtist	kʋieiˈtɪst	irregular	INT pronunciation data (ipa-dict nl.txt): quietist
 quotient	kouˈʃɛnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 raadadviseur	ˈraːdɑtfizøᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
-raadpensionaris	ˈraːtpɛnsiounaːrɪs	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
-raadspensionaris	ˈraːtspɛnsiounaːrɪs	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
+raadpensionaris	ˈraːtpɛnʃounaːrəs	irregular	INT pronunciation data (ipa-dict nl.txt): raadpensionaris
+raadspensionaris	ˈraːtspɛnʃounaːrəs	irregular	INT pronunciation data (ipa-dict nl.txt): raadspensionaris
 raaklijnenoppervlak	ˈraːklɛinəɔpəɹvlɑk	irregular	INT pronunciation data (ipa-dict nl.txt)
 raamantenne	ˈraːmɑntɛnə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): raamantenne
 raampen	ˈraːmpɛn	irregular	INT pronunciation data (ipa-dict nl.txt): raampen
@@ -23185,6 +23208,7 @@ sporthart	ˈspɔɹtɦɑɹt	irregular	INT pronunciation data (ipa-dict nl.txt): s
 sporthemd	ˈspɔɹtɦɛmt	irregular	INT pronunciation data (ipa-dict nl.txt): sporthemd
 sporthygiene	ˈspɔɹtɦiχieinə	irregular	INT pronunciation data (ipa-dict nl.txt): sporthygiene
 sporthygiëne	ˈspɔɹtɦiχieinə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sporthygiene
+sportie	ˈspɔɹsi	irregular	INT pronunciation data (ipa-dict nl.txt): portie, proportie
 sportieveling	spɔɹˈtivəlɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sportieveling
 sportjournaal	ˈspɔɹdʒuɹnaːl	irregular	INT pronunciation data (ipa-dict nl.txt)
 sportjournalist	ˈspɔɹdʒuɹnaːlɪst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sportjournalist
@@ -24375,6 +24399,7 @@ televisieseries	teiləˈviziseᵊris	lexical_stress	form of televisieserie: INT 
 televisiestudio	teiləˈvizistydiou	lexical_stress	INT pronunciation data (ipa-dict nl.txt): televisiestudio
 televisietoestel	teiləˈvisitustɛl	irregular	INT pronunciation data (ipa-dict nl.txt)
 televisieuitzending	teiləˈviziœytsɛndɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
+televisieuitzendingen	teiləˈviziœytsɛndɪŋən	irregular	the reading of televisie-uitzendingen: the two letters ie belong to the first noun
 televisieverslaggevers	teiləˈvizivəɹslɑχeivəɹs	lexical_stress	form of televisieverslaggever: INT pronunciation data (ipa-dict nl.txt)
 televisiewereld	teiləˈviziʋeᵊrəlt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): televisiewereld
 televisiezendtijd	teiləˈvizizɛntɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): televisiezendtijd
@@ -24928,6 +24953,7 @@ touwpers	ˈtɑupɛɹs	irregular	INT pronunciation data (ipa-dict nl.txt): touwpe
 tovenares	touvənaːˈrɛs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): tovenares
 tovenarij	touvənaːˈrɛi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): tovenarij
 tovermachine	ˈtouvəɹmɑʃinə	irregular	INT pronunciation data (ipa-dict nl.txt): tovermachine
+toxicologieuitslag	tɔksikoulouˈχiœytslɑχ	irregular	the reading of toxicologie-uitslag: the two letters ie belong to the first noun
 toxoplasmose	ˈtɔksouplɑsmouzə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): toxoplasmose
 toynbeewerk	ˈtɔimbiʋɛɹk	irregular	INT pronunciation data (ipa-dict nl.txt)
 traangas	ˈtraːŋχɑs	irregular	INT pronunciation data (ipa-dict nl.txt): traangas
@@ -25666,6 +25692,8 @@ vakantieseizoen	vaːˈkɑnsisɛizun	irregular	INT pronunciation data (ipa-dict n
 vakantiesfeer	vaːˈkɑnsisfeᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): vakantiesfeer
 vakantiespreiding	vaːˈkɑnsisprɛidɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): vakantiespreiding
 vakantietijd	vaːˈkɑnsitɛit	irregular	INT pronunciation data (ipa-dict nl.txt): vakantietijd
+vakantieuitje	vaːˈkɑnsiœytjə	irregular	the reading of vakantie-uitje: the two letters ie belong to the first noun
+vakantieuitjes	vaːˈkɑnsiœytjəs	irregular	the reading of vakantie-uitjes: the two letters ie belong to the first noun
 vakantieuitwisseling	vaːˈkɑnsiœytʋɪsəlɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt)
 vakantieverlof	vaːˈkɑnsivəɹlɔf	irregular	INT pronunciation data (ipa-dict nl.txt): vakantieverlof
 vakantievriend	vaːˈkɑnsivrint	irregular	INT pronunciation data (ipa-dict nl.txt): vakantievriend
@@ -25906,6 +25934,7 @@ vensterenvelop	ˈvɛnstərɛnvəlɔp	irregular	INT pronunciation data (ipa-dict 
 vensterenveloppe	ˈvɛnstərɛnvəlɔpə	irregular	INT pronunciation data (ipa-dict nl.txt): vensterenveloppe
 ventilatieschacht	vɛntiˈlaːtsisχɑχt	irregular	compound of ventilatie + schacht: INT pronunciation data (ipa-dict nl.txt)
 ventilatiesysteem	vɛntiˈlaːtsisisteim	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ventilatiesysteem
+ventilatieuitgang	vɛntiˈlaːtsiœytχɑŋ	irregular	the reading of ventilatie-uitgang: the two letters ie belong to the first noun
 ventileer	vɛntiˈleᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ventileren
 ventrikel	vɛnˈtrikəl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ventrikel
 ventriloquist	vɛntrilouˈkʋɪst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ventriloquist
@@ -27397,7 +27426,7 @@ wetsovertredingen	ˈʋɛtsouvəɹtreidɪŋən	irregular	form of wetsovertreding:
 wetsuit	ˈʋɛtsut	irregular	INT pronunciation data (ipa-dict nl.txt): wetsuit
 wetsuits	ˈʋɛtsuts	irregular	form of wetsuit: INT pronunciation data (ipa-dict nl.txt)
 wetteloosheid	ʋɛtəˈlousɦɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): wetteloosheid
-wezenpensioen	ˈʋeizəpɛnʃun	irregular	no dictionary supports this; changed from the reading of orthography2ipa 11.12
+wezenpensioen	ˈʋeizəpɛnʃun	irregular	INT pronunciation data (ipa-dict nl.txt): wezenpensioen
 wezenrente	ˈʋeizərɛntə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): wezenrente
 wezensdefinitie	ˈʋeizəzdeifinitsi	irregular	INT pronunciation data (ipa-dict nl.txt)
 wezenseenheid	ˈʋeizəseinɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt)
