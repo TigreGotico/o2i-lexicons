@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.4a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.3a1...0.19.4a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): cyber, hack and security keep their loan vowel; vergeleken and the letters T and R [\#192](https://github.com/TigreGotico/o2i-lexicons/pull/192) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.3a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.2a1...0.19.3a1)
@@ -389,10 +397,6 @@
 ## [0.7.16a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.16a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.15a1...0.7.16a1)
-
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the rule leads page and point the patch gaps to it [\#78](https://github.com/TigreGotico/o2i-lexicons/pull/78) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.15a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.15a1) (2026-11-10)
 
