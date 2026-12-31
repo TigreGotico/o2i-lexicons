@@ -56,6 +56,7 @@
 "kun",
 "kunnen",
 "kunt",
+"langs",
 "m'n",
 "maar",
 "mag",
@@ -68,13 +69,17 @@
 "moeten",
 "mogen",
 "m’n",
+"na",
 "naar",
+"naast",
 "of",
 "om",
 "ons",
 "onze",
 "op",
 "per",
+"rond",
+"sinds",
 "te",
 "tot",
 "u",
@@ -60879,7 +60884,7 @@
 {
 "left": "^(.)",
 "left_out": "ˈ\\1",
-"left_spelling": "^(aan|bij|door|in|om|op|uit|voor)$",
+"left_spelling": "^(aan|bij|door|in|langs|na|naast|om|op|rond|uit|voor)$",
 "pause": true
 }
 ]
