@@ -167,7 +167,7 @@ The script exits 1 when a row has no support and does not say so. With `--drop` 
 
 ## Build the regional varieties
 
-`scripts/build_regional.py` computes the lexicon of 24 regional varieties: 12 of Portugal, 9 of Brazil and 3 of the Netherlands. `NATIONAL` in the script lists them.
+`scripts/build_regional.py` computes the lexicon of 25 regional varieties: 12 of Portugal, 9 of Brazil, 3 of the Netherlands and Antwerp in Belgium. `NATIONAL` in the script lists them.
 
 ```bash
 python scripts/build_regional.py pt-PT-x-minho
@@ -176,6 +176,8 @@ python scripts/build_regional.py pt-PT-x-minho
 The script gives each entry of the national lexicon the sounds of the variety (`scripts/regional_sounds.py`). It reads the word by the national rules and by the regional rules, and makes the same change in the entry. For example, the rules read ⟨aceso⟩ as [ɐˈsɛzu], and the rules of Minho as [ɐˈs̺ɛz̺u]. The dictionary entry [ɐˈsezu] becomes [ɐˈs̺ez̺u].
 
 Where the entry differs from the national rules, three sources decide in this order: the other words with the same sounds on both sides, the change that the regional rules make in the word itself, and the other words with the same sound on one side.
+
+In a hyphenated word, a member that ends in ⟨s⟩ or ⟨z⟩ takes the sandhi of the variety at its boundary: the sibilant of the members read as separate words. A voiceless sibilant before a voiced consonant is [ʒ], and the sibilant drops before [ʒ]. Before a vowel, a letter that the spec reads as [z̺] is [z̺]: ⟨s⟩ in the apical varieties, and ⟨z⟩ where the spec gives it that value.
 
 pt-PT-x-coimbra has no file: it reads each word of the national lexicon as pt-PT does.
 

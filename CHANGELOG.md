@@ -1,5 +1,85 @@
 # Changelog
 
+## [0.19.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.6a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.5a1...0.19.6a1)
+
+**Merged pull requests:**
+
+- fix\(nl-BE\): every compound of energie has the Belgian sound [\#196](https://github.com/TigreGotico/o2i-lexicons/pull/196) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.5a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.4a1...0.19.5a1)
+
+**Merged pull requests:**
+
+- fix\(nl-BE-x-antwerp\): each inherited word has the sounds of Antwerp [\#194](https://github.com/TigreGotico/o2i-lexicons/pull/194) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.4a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.3a1...0.19.4a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): cyber, hack and security keep their loan vowel; vergeleken and the letters T and R [\#192](https://github.com/TigreGotico/o2i-lexicons/pull/192) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.3a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.2a1...0.19.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): short prepositions have no stress mark in a sentence [\#190](https://github.com/TigreGotico/o2i-lexicons/pull/190) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.2a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.1a1...0.19.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): les, controle and a part in ke keep their vowel in a compound [\#187](https://github.com/TigreGotico/o2i-lexicons/pull/187) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.1a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.0a1...0.19.1a1)
+
+**Merged pull requests:**
+
+- fix\(pt-PT\): voice the final sibilant inside hyphenated words [\#185](https://github.com/TigreGotico/o2i-lexicons/pull/185) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.0a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.18.0a1...0.19.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): readings for the INT words, verb forms and loans that the rules miss [\#184](https://github.com/TigreGotico/o2i-lexicons/pull/184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.18.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.18.0a1) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.17.0a1...0.18.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): the word data for the silent \[n\] of -en- inside a word [\#182](https://github.com/TigreGotico/o2i-lexicons/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.17.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.17.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.16.0a1...0.17.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): inflected English loans, and fewer rows after the new Dutch rules [\#180](https://github.com/TigreGotico/o2i-lexicons/pull/180) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.16.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.16.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.1a1...0.16.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): stress of unlisted compounds, loans, country names and apostrophe plurals [\#178](https://github.com/TigreGotico/o2i-lexicons/pull/178) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.15.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.15.1a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.15.0a1...0.15.1a1)
@@ -318,49 +398,25 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.16a2...0.7.16a3)
 
-**Merged pull requests:**
-
-- docs\(pt-PT\): state the ⟨oi⟩ derivative rules in the leads page [\#82](https://github.com/TigreGotico/o2i-lexicons/pull/82) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.16a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.16a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.16a1...0.7.16a2)
-
-**Merged pull requests:**
-
-- docs\(pt-PT\): record the source search for the ⟨-iedade⟩ lead [\#80](https://github.com/TigreGotico/o2i-lexicons/pull/80) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.16a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.16a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.15a1...0.7.16a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the rule leads page and point the patch gaps to it [\#78](https://github.com/TigreGotico/o2i-lexicons/pull/78) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.15a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.15a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.14a1...0.7.15a1)
-
-**Merged pull requests:**
-
-- fix\(pt-PT\): remove the ⟨-oia⟩ and ⟨-oico⟩ exceptions that the rules now reach [\#76](https://github.com/TigreGotico/o2i-lexicons/pull/76) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.14a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.14a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.13a1...0.7.14a1)
 
-**Merged pull requests:**
-
-- fix\(pt\): give the pt-PT and pt-BR entries reason classes from their evidence [\#74](https://github.com/TigreGotico/o2i-lexicons/pull/74) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.13a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.13a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.12a1...0.7.13a1)
-
-**Merged pull requests:**
-
-- fix\(pt-PT\): make the ⟨x⟩ no-lead patches exceptions, and give ⟨mn⟩ its AO90 lead [\#72](https://github.com/TigreGotico/o2i-lexicons/pull/72) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.12a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.12a1) (2026-11-10)
 
@@ -382,17 +438,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.8a3...0.7.8a4)
 
-**Merged pull requests:**
-
-- docs\(scripts\): state why the build compares readings without stress [\#65](https://github.com/TigreGotico/o2i-lexicons/pull/65) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.7.8a3](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a3) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.8a2...0.7.8a3)
-
-**Merged pull requests:**
-
-- docs\(en-GB\): describe the Britfone selection and the confirmation field [\#64](https://github.com/TigreGotico/o2i-lexicons/pull/64) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.8a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.8a2) (2026-11-10)
 

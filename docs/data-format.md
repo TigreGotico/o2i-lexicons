@@ -101,6 +101,8 @@ A lexicon gives the reading of a whole word, so it does not help with a compound
 | `stress` | the stress of words and of compounds |
 | `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *politie* |
 | `composition` | the first parts of compounds, and the letters that can start the second part |
+| `sandhi` | the sound changes that depend on the next word or on a pause: a Dutch particle has its stress mark before a pause (*het licht aan*) |
+| `syllable` | the written divisions that a stem fixes: *work-shop* and *talk-show* keep the ⟨sh⟩ of the loan |
 
 The `stress` part has these keys:
 
@@ -108,7 +110,10 @@ The `stress` part has these keys:
 | :--- | :--- |
 | `stress_words` | the stressed syllable of a word, which its inflected forms keep |
 | `compound_parts`, `compound_links` | the parts of Dutch compounds, and the letters that link them |
+| `compound_first_parts` | the words that begin a compound and give it their stress: the number of the stressed syllable, from the start of the word |
+| `derivation_endings` | the endings after such a word that make a derivation, not a compound |
 | `second_stress_beginnings` | the beginnings of the words with the stress on the second syllable |
+| `cliticless_words` | the function words that have no stress mark in a sentence |
 | the lists of endings | the endings that place the stress, and the endings that leave it in its place |
 
 `langs` names each code that the fragment serves, a language and its regional specs. The sidecar `<language>.meta.json` gives the license, the source and the number of entries, and `source_notes` names the file with the page or the count for the entries. A new code goes in `langs`, in the sidecar and in the entry points of `pyproject.toml`.
