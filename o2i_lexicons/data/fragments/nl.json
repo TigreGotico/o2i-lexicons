@@ -60886,6 +60886,14 @@
 "left_out": "ˈ\\1",
 "left_spelling": "^(aan|bij|door|in|langs|na|naast|om|op|rond|uit|voor)$",
 "pause": true
+},
+{
+"left": "^(.)",
+"left_out": "ˈ\\1",
+"left_spelling": "^na$",
+"right": "^(.)",
+"right_out": "\\1",
+"right_joined_spelling": "^na-[aeiou]"
 }
 ]
 }

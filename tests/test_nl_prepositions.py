@@ -24,3 +24,9 @@ def test_a_preposition_has_no_mark(engine, sentence, word):
 @pytest.mark.parametrize("sentence", ["Hij komt langs.", "Ik denk erover na.", "Ze kijken rond.", "De bal ging naast."])
 def test_a_final_particle_has_the_mark(engine, sentence):
     assert engine.transcribe(sentence).split()[-1].startswith("ˈ")
+
+
+# INT pronunciation data (ipa-dict nl.txt): naapen ˈnaː.aː.pə, naaper ˈnaː.aː.pər, naijver ˈnaː.ɛi.vər, naoogst ˈnaː.oːxst.
+@pytest.mark.parametrize("word", ["na-apen", "na-aper", "na-ijver", "na-ijlen", "na-oogst"])
+def test_na_with_a_hyphen_has_the_mark_of_the_word(engine, word):
+    assert engine.transcribe(f"Het {word} van de hond.").split()[1].startswith("ˈn")
