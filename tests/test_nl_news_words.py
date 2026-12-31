@@ -18,7 +18,24 @@ def engine():
     ("cybernetica", "sibəɹˈneitikaː"), ("cybernetisch", "sibəɹˈneitis"), ("security", "siˈkjurəti"),
     ("hacken", "ˈɦɛkən"), ("hackers", "ˈɦɛkəɹs"), ("gehackt", "χəˈɦɛkt"), ("hackpogingen", "ˈɦɛkpouχɪŋən"),
     ("schacht", "ˈsχɑχt"), ("vergeleken", "vəɹχəˈleikən"), ("vergeleek", "vəɹχəˈleik"), ("vergezeld", "vəɹχəˈzɛlt"),
-    ("tee", "ˈtei"), ("err", "ˈɛɹ"),
+    ("tee", "ˈtei"), ("err", "ˈɛɹ"), ("cybergroep", "ˈsɑjbəɹχrup"), ("cybernetwerk", "ˈsɑjbəɹnɛtʋɛɹk"),
+    ("onvergezelde", "ɔnvəɹχəˈzɛldə"),
 ])
 def test_the_word_reads_as_the_source_gives_it(engine, word, reading):
     assert engine.transcribe_word(word) == reading
+
+
+@pytest.mark.parametrize("word, reading", [
+    ("cybersecuritybedrijf", "ˈsɑjbəɹsəkyːritibədrɛif"), ("hackpraktijken", "ˈɦɛkprɑktɛikən"),
+    ("hackmakers", "ˈɦɛkmaːkəɹs"), ("facebookhack", "ˈfaːsəboukɦɛk"),
+])
+def test_only_the_letter_of_the_loan_takes_its_vowel(engine, word, reading):
+    assert engine.transcribe_word(word) == reading
+
+
+@pytest.mark.parametrize("word, reading", [
+    ("vergeleken", "vərɣəˈleːkən"), ("cybergroep", "ˈsɑjbərɣrup"), ("hackers", "ˈɦɛkərs"), ("tee", "ˈteː"), ("err", "ˈɛr̥"),
+])
+def test_the_word_has_the_sounds_of_flanders_in_nl_be(word, reading):
+    flemish = G2P("nl-BE", pipeline=Pipeline(lexicon=packaged_lexicon("nl-BE"), fragments=packaged_fragments("nl-BE")))
+    assert flemish.transcribe_word(word) == reading
