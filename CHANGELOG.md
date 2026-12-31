@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.5a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.4a1...0.19.5a1)
+
+**Merged pull requests:**
+
+- fix\(nl-BE-x-antwerp\): each inherited word has the sounds of Antwerp [\#194](https://github.com/TigreGotico/o2i-lexicons/pull/194) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.4a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.3a1...0.19.4a1)
@@ -389,10 +397,6 @@
 ## [0.7.16a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.16a2) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.16a1...0.7.16a2)
-
-**Merged pull requests:**
-
-- docs\(pt-PT\): record the source search for the ⟨-iedade⟩ lead [\#80](https://github.com/TigreGotico/o2i-lexicons/pull/80) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.16a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.16a1) (2026-11-10)
 
