@@ -3937,7 +3937,7 @@ cheffin	ʃɛˈfɪn	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chef
 chefhofmeester	ˈʃɛfɦɔfmeistəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): chefhofmeester
 chefkok	ˈʃɛfkɔk	irregular	compound of chef + kok: INT pronunciation data (ipa-dict nl.txt)
 chefs	ˈʃɛfs	irregular	form of chef: INT pronunciation data (ipa-dict nl.txt)
-chelatietherapie	χeiˈlaːtiteᵊraːpi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chelatietherapie
+chelatietherapie	χeiˈlaːtsiteᵊraːpi	lexical_stress	INT pronunciation data (ipa-dict nl.txt), with the [siː] that it prints in the nouns in -tie
 chemicalien	χeimiˈkaːliən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chemicalien
 chemicien	χeimiˈʃɛn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 chemotherapeuticum	χeimouteᵊraːˈpøytikʏm	irregular	INT pronunciation data (ipa-dict nl.txt): chemotherapeuticum
@@ -11468,7 +11468,7 @@ intelligentie-eigenschap	ɪntəliˈχɛnsiɛiχəsχɑp	irregular	INT pronunciat
 intelligentieniveau	ɪntəliˈχɛnsinivou	loanword	INT pronunciation data (ipa-dict nl.txt): intelligentieniveau
 intelligentiequotient	ɪntəliˈχɛnsikouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt)
 intelligentiequotiënt	ɪntəliˈχɛnsikouʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): intelligentiequotient
-intelligentietest	ɪntəliˈχɛntitɛst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): intelligentietest
+intelligentietest	ɪntəliˈχɛnsitɛst	lexical_stress	INT pronunciation data (ipa-dict nl.txt), with the [siː] that it prints in the nouns in -tie
 intelligentsia	ɪntəliˈχɛnsiaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): intelligentsia
 intendance	ɪntɛnˈdɑnsə	irregular	INT pronunciation data (ipa-dict nl.txt): intendance
 intendant	ɪntɛnˈdɑnt	irregular	INT pronunciation data (ipa-dict nl.txt): intendant
@@ -19919,6 +19919,7 @@ propageren	proupaːˈχeᵊrən	lexical_stress	INT pronunciation data (ipa-dict 
 propeller	prouˈpɛləɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): propeller
 propellers	prouˈpɛləɹs	lexical_stress	form of propeller: INT pronunciation data (ipa-dict nl.txt)
 proportie	prouˈpɔɹsi	irregular	INT pronunciation data (ipa-dict nl.txt)
+proporties	prouˈpɔɹsis	irregular	INT pronunciation data (ipa-dict nl.txt): portie, proportie
 proportionaliteitsgrens	proupɔɹʃounaːliˈtɛitsχrɛns	lexical_stress	INT pronunciation data (ipa-dict nl.txt): proportionaliteitsgrens
 propos	prouˈpou	irregular	INT pronunciation data (ipa-dict nl.txt): propos
 propositielogica	proupouˈzitsilouχikaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): propositielogica
@@ -23207,6 +23208,7 @@ sporthart	ˈspɔɹtɦɑɹt	irregular	INT pronunciation data (ipa-dict nl.txt): s
 sporthemd	ˈspɔɹtɦɛmt	irregular	INT pronunciation data (ipa-dict nl.txt): sporthemd
 sporthygiene	ˈspɔɹtɦiχieinə	irregular	INT pronunciation data (ipa-dict nl.txt): sporthygiene
 sporthygiëne	ˈspɔɹtɦiχieinə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sporthygiene
+sportie	ˈspɔɹsi	irregular	INT pronunciation data (ipa-dict nl.txt): portie, proportie
 sportieveling	spɔɹˈtivəlɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sportieveling
 sportjournaal	ˈspɔɹdʒuɹnaːl	irregular	INT pronunciation data (ipa-dict nl.txt)
 sportjournalist	ˈspɔɹdʒuɹnaːlɪst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): sportjournalist

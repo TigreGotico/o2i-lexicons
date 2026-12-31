@@ -12,10 +12,10 @@
  "source": "Instituut voor de Nederlandse Taal, pronunciation data 2023",
  "source_notes": "sources/nl-NL/stress_sources.txt",
  "entries": {
-  "allophony": 77,
+  "allophony": 81,
   "cliticless_words": 105,
   "composition": 1338,
-  "compound_first_parts": 25362,
+  "compound_first_parts": 25363,
   "compound_links": 6,
   "compound_parts": 1799,
   "derivation_endings": 249,
@@ -24,6 +24,6 @@
   "sandhi": 2,
   "second_stress_beginnings": 57,
   "stem_cuts": 61,
-  "stress_words": 12864
+  "stress_words": 12871
  }
 }

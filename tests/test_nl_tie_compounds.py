@@ -18,7 +18,10 @@ def engines():
     ("isolatieveld", "ˈlaːtsiv"), ("encryptiesleutel", "ˈkripsisl"), ("relatiebreuk", "reiˈlaːtsib"),
     ("publicatiedatum", "pybliˈkaːtsid"), ("oriëntatiepunt", "ˈtaːtsip"), ("efficiëntiecontroleur", "ɛfiˈʃɛnsik"),
     ("specialisatiekeuze", "speiʃaːliˈzaːtsik"), ("productiefabriek", "prouˈdʏksif"), ("productieversie", "prouˈdʏksiv"),
-    ("differentiatieproces", "dɪfərɛnˈʃaːtsip"),
+    ("differentiatieproces", "dɪfərɛnˈʃaːtsip"), ("actiepotentieel", "ɑksip"),
+    ("relatiepotentieel", "reiˈlaːtsip"), ("politievereniging", "pouˈlitsiv"), ("vakantievilla", "vaːˈkɑnsiv"),
+    ("intelligentietest", "ˈχɛnsit"), ("chelatietherapie", "ˈlaːtsit"), ("portiecontrole", "ˈpɔɹsik"), ("projectielicht", "ˈjɛksil"), ("proporties", "ˈpɔɹsis"),
+    ("adoptieformulier", "sifɔɹm"), ("actiefiguren", "ˈɑksif"), ("registratieformulier", "ˈstraːtsif"),
 ])
 def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
     assert part in engines["nl-NL"].transcribe_word(word)
@@ -31,6 +34,8 @@ def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
     ("stiekum", "ˈstik"), ("mortieraanval", "ˈtiːr"), ("tiebreak", "ˈtib"), ("potentiele", "ˈtilə"),
     ("politiekunde", "ˈlitik"), ("politiekadviseur", "liˈtik"), ("productiefste", "dʏkˈtifstə"),
     ("productievere", "dʏkˈtivərə"), ("ambitieuzere", "ɑmbitˈjøːzərə"),
+    ("adoptiefouders", "ˈtifɑu"), ("adoptiefmoeder", "ˈtifm"), ("projectielwapens", "tilʋ"), ("politiek-correcte", "tikɔ"),
+    ("politiekvrouw", "tikf"), ("optiekwinkel", "ˈtikʋ"), ("mortierinstallatie", "ˈtiːrɪ"), ("differentieelrekening", "ˈʃeilr"),
 ])
 def test_another_word_with_tie_keeps_its_t(engines, word, part):
     assert part in engines["nl-NL"].transcribe_word(word)
@@ -39,7 +44,7 @@ def test_another_word_with_tie_keeps_its_t(engines, word, part):
 # The ending -tie is [si] in the nl-BE spec: a compound has the value of the noun, also in the rows of the lexicon.
 @pytest.mark.parametrize("code, word, part", [
     ("nl-BE", "politie", "poːˈlisi"), ("nl-BE", "politiemensen", "poːˈlisim"), ("nl-BE", "politieagent", "poːˈlisia"),
-    ("nl-BE", "administratiekantoor", "ˈstraːsik"), ("nl-BE", "nazi-concentratiekamp", "ˈnaːtsi"),
+    ("nl-BE", "administratiekantoor", "ˈstraːsik"), ("nl-BE", "nazi-concentratiekamp", "ˈnaːtsi"), ("nl-BE", "adoptiefouders", "ˈtifɑu"),
     ("nl-BE-x-antwerp", "politieagent", "poːˈliːsia"), ("nl-BE-x-antwerp", "administratiekantoor", "ˈstɾaːsik"),
     ("nl-NL-x-limburg", "politieagent", "pouˈlitsia"),
 ])
