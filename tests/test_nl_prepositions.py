@@ -27,6 +27,6 @@ def test_a_final_particle_has_the_mark(engine, sentence):
 
 
 # INT pronunciation data (ipa-dict nl.txt): naapen ˈnaː.aː.pə, naaper ˈnaː.aː.pər, naijver ˈnaː.ɛi.vər, naoogst ˈnaː.oːxst.
-@pytest.mark.parametrize("word", ["na-apen", "na-aper", "na-ijver", "na-ijlen", "na-oogst"])
+@pytest.mark.parametrize("word", ["na-apen", "na-aper", "na-ijver", "na-ijlen", "na-isoleren"])
 def test_na_with_a_hyphen_has_the_mark_of_the_word(engine, word):
     assert engine.transcribe(f"Het {word} van de hond.").split()[1].startswith("ˈn")
