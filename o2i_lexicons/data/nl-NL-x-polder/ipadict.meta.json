@@ -85,7 +85,7 @@
  "code": "nl-NL-x-polder",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "10.3.5a1",
+ "o2i_version": "12.4.1a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
  },
