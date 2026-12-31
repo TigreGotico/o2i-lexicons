@@ -60,6 +60,10 @@ CHECK_URL = ("https://raw.githubusercontent.com/CUNY-CL/wikipron/"
              "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/fra_latn_broad.tsv")
 CHECK_SHA256 = "86596b51085094e69beef464a4e4949a23c8cbe62ab9535148ac7a1192b44356"
 
+#: Words that WikiPron lacks and Lexique reads wrong, with the right reading.
+#: sévillane: Martinon (1913: 267) has the [j] of sévillan, Lexique has [l].
+CHECK_WORDS = {"sévillane": ["sevijan"]}
+
 #: Lexique code -> spec symbol (Lexique 3 manual, table of the phonetic codes).
 #: ``°`` is the schwa and ``3`` the schwa that can be dropped.
 PHONES = {
@@ -106,6 +110,11 @@ def segments(ipa: str) -> list[str]:
     return [unicodedata.normalize("NFC", s) for s in re.findall(r".[\u0300-\u036f]*", unicodedata.normalize("NFD", ipa))]
 
 
+def last_vowel(sounds: list[str]) -> str:
+    """The last vowel of *sounds*, or nothing."""
+    return next((s for s in reversed(sounds) if s[0] in lb.IPA_VOWELS), "")
+
+
 def to_spec(reading: str, rules: str) -> str:
     """*reading* with the free variants of the *rules* before its last vowel.
 
@@ -113,6 +122,10 @@ def to_spec(reading: str, rules: str) -> str:
     *commence*. The two forms of a word must not differ in that. The last vowel
     stays that of Lexique, because the rules chose its height for another
     syllable (*peuvent* [pœv], rules [pøvɑ̃]).
+
+    A schwa that only the rules have is a free variant between two consonants
+    (*petite*). Next to a vowel, or after a vowel that the rules misread, it is
+    a part of the error: *interviewé* [ɛ̃tɛʁvjəwe], *skateboard* [skatəbɔaʁ].
     """
     source, target = segments(reading), segments(rules)
     last = max((i for i, s in enumerate(source) if s[0] in lb.IPA_VOWELS), default=0)
@@ -122,7 +135,9 @@ def to_spec(reading: str, rules: str) -> str:
         if op == "equal":
             out += [target[j] if i < last and source[i] not in "ijyɥuw" else source[i]
                     for i, j in zip(range(i1, i2), range(j1, j2))]
-        elif op == "insert" and target[j1:j2] == ["ə"] and i1 < last:
+        elif (op == "insert" and target[j1:j2] == ["ə"] and 0 < i1 < last
+              and not {source[i1 - 1][0], source[i1][0]} & lb.IPA_VOWELS
+              and alike(last_vowel(source[:i1]), last_vowel(target[:j1]))):
             out.append("ə")
         else:
             out += source[i1:i2]
@@ -242,7 +257,7 @@ def main(argv=None) -> int:
     data = args.dictionary.read_bytes()
     if hashlib.sha256(data).hexdigest() != SOURCE["source_sha256"]:
         raise SystemExit(f"{args.dictionary} is not the file at {SOURCE['source_url']}")
-    report = build(*read_dictionary(data.decode("utf-8")), read_check(args.cache),
+    report = build(*read_dictionary(data.decode("utf-8")), {**read_check(args.cache), **CHECK_WORDS},
                    f"python scripts/build_french_lexicon.py --dictionary {args.dictionary.name}", args.out)
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

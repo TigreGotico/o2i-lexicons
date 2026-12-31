@@ -8,6 +8,7 @@
   "acrobaties": "TLFi, s.v. acrobatie, Prononciation [akʀɔbasi]; Lexique 3.83",
   "adéquat": "TLFi, s.v. adéquat, Prononciation [adekwa]; Lexique 3.83",
   "agenda": "TLFi, s.v. agenda, Prononciation [aʒɛ̃da]; Lexique 3.83",
+  "agrovilles": "WikiPron fra_latn_broad.tsv, commit d282e84, entry agroville",
   "albatros": "TLFi, s.v. albatros, Prononciation [albatʀoːs]; Lexique 3.83",
   "alléluia": "TLFi, s.v. alléluia, Prononciation [al(l)eluja]; Lexique 3.83",
   "alsacien": "TLFi, s.v. alsacien, Prononciation [alzasjɛ̃]; Lexique 3.83",
@@ -144,6 +145,7 @@
   "eucalyptus": "TLFi, s.v. eucalyptus, Prononciation [økaliptys]; Lexique 3.83",
   "examen": "TLFi, s.v. examen, Prononciation [ɛgzamɛ̃]; Lexique 3.83",
   "examens": "TLFi, s.v. examen, Prononciation [ɛgzamɛ̃]; Lexique 3.83",
+  "exemptiez": "Martinon (1913), Comment on prononce le français, p. 283 (exempter, mais non exemption)",
   "facebook": "WikiPron fra_latn_broad.tsv, commit d282e84, entry Facebook",
   "faciès": "TLFi, s.v. faciès, Prononciation [fasjɛs]; Lexique 3.83",
   "fan": "TLFi, s.v. fan, Prononciation [fan]; Lexique 3.83",
@@ -460,7 +462,7 @@
  "code": "fr-FR",
  "kind": "exception",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "12.1.0a2",
+ "o2i_version": "12.4.3a2",
  "reason_basis": {
   "irregular": "The spelling does not show a sound of the word; the source of the row gives it.",
   "loanword": "The word keeps a foreign spelling; the source of the row gives the reading."
@@ -651,7 +653,7 @@
  "stress": "rules",
  "tier": "lexicon-derived",
  "word_rows": {
-  "count": 456,
+  "count": 458,
   "input": "sources/fr-FR/word_rows.tsv",
   "words": [
    "abdomen",
@@ -660,6 +662,7 @@
    "acrobaties",
    "adéquat",
    "agenda",
+   "agrovilles",
    "albatros",
    "alléluia",
    "alsacien",
@@ -798,6 +801,7 @@
    "eucalyptus",
    "examen",
    "examens",
+   "exemptiez",
    "facebook",
    "faciès",
    "fan",

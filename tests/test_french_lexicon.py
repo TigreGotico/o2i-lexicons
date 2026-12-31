@@ -87,6 +87,35 @@ def test_an_entry_has_the_variants_of_the_rules_before_the_last_vowel():
     assert build.to_spec("pœv", "pøvɑ̃") == "pœv"
 
 
+@pytest.mark.parametrize("reading, rules, entry", [
+    ("ptit", "pətit", "pətit"),
+    ("ʁəʒtɛʁ", "ʁəʒətɛʁɑ̃", "ʁəʒətɛʁ"),
+    # next to a vowel: interviewé, briefings, initiera, lieder
+    ("ɛ̃tɛʁvjuve", "ɛ̃tɛʁvjəwe", "ɛ̃tɛʁvjuve"),
+    ("bʁifiŋ", "bʁjəfɛ̃", "bʁifiŋ"),
+    ("inisiʁa", "initjəʁa", "inisiʁa"),
+    ("lidœʁ", "ljəde", "lidœʁ"),
+    # after a vowel that the rules misread: baseball
+    ("bɛzbol", "bazəbal", "bɛzbol"),
+])
+def test_an_entry_takes_a_schwa_of_the_rules_only_between_two_consonants(reading, rules, entry):
+    assert build.to_spec(reading, rules) == entry
+
+
+# TLFi: interviewer [ɛ̃tɛʀvjuve], briefing [bʀifiŋ], speakerine [spikʀin], retriever [ʀətʀivœ:ʀ]. Wiktionary: ennuiera [ɑ̃.nɥi.ʁa].
+@pytest.mark.parametrize("word, reading", [
+    ("interviewé", "ɛ̃tɛʁvjuve"), ("briefings", "bʁifiŋ"), ("lieder", "lidœʁ"), ("retriever", "ʁitʁivœʁ"),
+    ("ennuiera", "ɑ̃nɥiʁa"), ("speakerine", "spikʁin"), ("rejetèrent", "ʁəʒətɛʁ")])
+def test_a_shipped_patch_has_no_schwa_from_a_misread_spelling(word, reading):
+    assert entries("patch")[word] == reading
+
+
+def test_a_wrong_reading_of_lexique_is_not_shipped():
+    assert entries("exception")["agrovilles"] == "aɡʁɔvil"
+    assert entries("exception")["exemptiez"] == "ɛɡzɑ̃tje"
+    assert not {"agrovilles", "exemptiez", "sévillan", "sévillane"} & entries("patch").keys()
+
+
 @pytest.mark.parametrize("sentence, reading", [
     ("ils viennent", "il vjɛn"),
     ("les enfants jouent", "le.z‿ɑ̃fɑ̃ ʒu"),

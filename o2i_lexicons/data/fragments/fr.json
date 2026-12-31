@@ -42,13 +42,46 @@
 ],
 "word_contains_grapheme_not": [
 "chevill",
+"croquevill",
 "fourmill",
-"quevill"
+"nivillac",
+"novillad",
+"novillero",
+"quevilley",
+"sévill",
+"vermill"
 ],
 "source_id": "martinon1913",
-"locator": "p. 265 note 3, p. 266 note, p. 269",
+"locator": "p. 266 note 3, p. 267, p. 269",
 "citation_status": "cited",
-"notes": "⟨ill⟩ is [il] in the families of ville, mille and tranquille: village, villa, Deauville, million, milliard, tranquillité. Martinon (1913, p. 265 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie; p. 266 note: le son mouillé s'est maintenu dans cheville et recroqueville; p. 269: les dérivés de ville, tranquille et mille. The other proper names in -ville follow from the first of these notes.",
+"notes": "⟨ill⟩ is [il] in the families of ville, mille and tranquille: village, villa, Deauville, million, milliard, tranquillité. Martinon (1913, p. 266 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie; p. 267: le son mouillé s'est maintenu dans cheville et recroqueville; p. 269: les dérivés de ville, tranquille et mille. The other proper names in -ville follow from the first of these notes. Séville and sévillan have [j]: Martinon (1913, p. 267) calls [sevil] a grave error. novillero and novillada have [j]: TLFi, s.v. novillero [nɔvijeʀo], s.v. novillada [nɔvijada]. Nivillac and Équevilley have [j] in the French Wiktionary.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ILL_L_PLACE",
+"phonemes": [
+"ij"
+],
+"surface": "il",
+"grapheme": [
+"ill"
+],
+"word_contains_grapheme": [
+"acheville",
+"ancheville",
+"archeville",
+"ercheville",
+"icheville",
+"incheville",
+"ocheville",
+"orcheville",
+"ucheville",
+"sséville"
+],
+"source_id": "martinon1913",
+"locator": "p. 266 note 3",
+"citation_status": "cited",
+"notes": "The names of places in -ville that contain the letters of cheville or of Séville: Rocheville, Francheville, Porcheville, Housséville. FR_ILL_L_STEM does not read them, because its exclusions are substrings. Martinon (1913, p. 266 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 },
 {
@@ -182,17 +215,22 @@
 "i"
 ],
 "followed_by_grapheme": [
-"i"
+"i",
+"ien"
 ],
 "word_contains_grapheme": [
 "initia",
 "initie",
+"initii",
+"initio",
+"initiâ",
+"initiè",
 "initié"
 ],
 "source_id": "martinon1913",
 "locator": "pp. 333-334, p. 336 note 1",
 "citation_status": "cited",
-"notes": "The ⟨t⟩ of initier is [s] in every form and in its derivatives: initié, initiative, initiation. Martinon (1913, pp. 333-334): la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form.",
+"notes": "The ⟨t⟩ of initier is [s] in every form and in its derivatives: initié, initiâmes, initièrent, initiions, initiative, initiation. Martinon (1913, pp. 333-334): la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 }
 ]

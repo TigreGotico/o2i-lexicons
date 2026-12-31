@@ -28,7 +28,7 @@ The build checks them against [WikiPron](https://github.com/CUNY-CL/wikipron), f
 - one consonant or two (illégal)
 - [ɛ̃] or [œ̃] (un)
 
-Before the last vowel, an entry keeps the variant of the rules (`to_spec`), so that commencent [kɔmɑ̃s] has the first vowel of commence. The last vowel is that of Lexique.
+Before the last vowel, an entry keeps the variant of the rules (`to_spec`), so that commencent [kɔmɑ̃s] has the first vowel of commence. The last vowel is that of Lexique. A schwa that Lexique drops comes back between two consonants (rejetèrent), but not next to a vowel or after a vowel that the rules misread: interviewé is [ɛ̃tɛʁvjuve].
 
 Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why the spelling misses the reading. To read the verb forms, load the patches: `packaged_lexicon("fr-FR", patches=True)`.
 
@@ -37,7 +37,7 @@ Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why
 - A word that the rules read right, both with the French fragment and without it.
 - A word of the spec's `word_exceptions`.
 - A homograph, a word with two different readings in Lexique, such as couvent and excellent.
-- A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
+- A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). `CHECK_WORDS` adds a word that WikiPron lacks (sévillane). This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
 - An abbreviation that Lexique reads in full (mme).
 - A word with a sound outside the spec inventory.
 
@@ -61,7 +61,7 @@ A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that
 
 | Stems | Sound | Example |
 | :--- | :--- | :--- |
-| ville, mille, tranquille | ⟨ill⟩ is [il] | village, million, but cheville [j] |
+| ville, mille, tranquille | ⟨ill⟩ is [il] | village, Tocqueville, million, but cheville, Séville, novillero [j] |
 | damner | the ⟨m⟩ is mute and the vowel is oral | condamner [kɔ̃dane] |
 | baptême, septième, exempter, prompt, sculpter | the ⟨p⟩ is mute | baptiser, but exemption [p] |
 | aiguille, linguiste | the ⟨u⟩ is [ɥ] | linguistique |

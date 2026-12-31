@@ -6,7 +6,7 @@
  },
  "kind": "patch",
  "licence": "CC-BY-SA-4.0",
- "o2i_version": "12.1.0a2",
+ "o2i_version": "12.4.3a2",
  "reason_basis": {},
  "reasons": {
   "*": "unclassified"

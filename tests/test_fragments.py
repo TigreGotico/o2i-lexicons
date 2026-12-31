@@ -143,7 +143,8 @@ def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, wo
     assert sound in engine(code).transcribe(word)
 
 
-# Martinon (1913), Comment on prononce le français: p. 269 village, million; p. 266 cheville; p. 275 damner;
+# Martinon (1913), Comment on prononce le français: p. 269 village, million; p. 266 note 3 the names in -ville;
+# p. 267 cheville, recroqueville, Séville; p. 275 damner;
 # p. 283 baptême, sculpter, exemption; pp. 239, 242 aiguille, linguiste; p. 74 solennel; p. 336 initier.
 # cheville, famille, septembre and anguille only look like a stem.
 @pytest.mark.parametrize("code, word, reading", [
@@ -156,6 +157,19 @@ def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, wo
     ("fr-FR", "fourmillions", "fuʁmijjɔ̃"),
     ("fr-FR", "tranquillité", "tʁɑ̃kilite"),
     ("fr-FR", "cheville", "ʃəvij"),
+    ("fr-FR", "chevillard", "ʃəvijaʁ"),
+    ("fr-FR", "recroqueville", "ʁəkʁɔkəvij"),
+    ("fr-FR", "recroquevillé", "ʁəkʁɔkəvije"),
+    ("fr-FR", "Tocqueville", "tɔkəvil"),
+    ("fr-FR", "Rocheville", "ʁɔʃəvil"),
+    ("fr-FR", "Francheville", "fʁɑ̃ʃəvil"),
+    ("fr-FR", "novilleros", "nɔvijəʁo"),
+    ("fr-FR", "novillada", "nɔvijada"),
+    ("fr-FR", "Novillard", "nɔvilaʁ"),
+    ("fr-FR", "Séville", "sevij"),
+    ("fr-FR", "sévillane", "sevijan"),
+    ("fr-FR", "Housséville", "usevil"),
+    ("fr-FR", "vermillions", "vɛʁmijjɔ̃"),
     ("fr-FR", "famille", "famij"),
     ("fr-FR", "condamner", "kɔ̃dane"),
     ("fr-FR", "baptiser", "batize"),
@@ -170,6 +184,12 @@ def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, wo
     ("fr-FR", "anguille", "ɑ̃ɡij"),
     ("fr-FR", "solennité", "sɔlanite"),
     ("fr-FR", "initiative", "inisjativ"),
+    ("fr-FR", "initiâmes", "inisjɑm"),
+    ("fr-FR", "initièrent", "inisjɛʁɑ̃"),
+    ("fr-FR", "initiions", "inisjjɔ̃"),
+    ("fr-FR", "initions", "inisjɔ̃"),
+    ("fr-FR", "initient", "inisjɛ̃"),
+    ("fr-FR", "définitif", "definitif"),
     ("fr-BE", "village", "vilaʒ"),
     ("fr-FR-x-midi", "village", "vilaʒə"),
 ])
