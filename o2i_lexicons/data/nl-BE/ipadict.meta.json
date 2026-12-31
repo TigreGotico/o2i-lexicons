@@ -4233,7 +4233,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7841,
+  "count": 7838,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -6161,8 +6161,6 @@
    "dievenbende",
    "dieët",
    "differentiaalvergelijking",
-   "differentiatiemogelijkheid",
-   "differentiatieproces",
    "dijon",
    "dikwijls",
    "dilatatievoeg",
@@ -6733,7 +6731,6 @@
    "frequentiecijfer",
    "frequentielijst",
    "frequentiemeter",
-   "frequentiemodulatie",
    "freule",
    "frictiekoppeling",
    "frictieplaat",
