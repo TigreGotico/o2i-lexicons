@@ -44271,7 +44271,14 @@
 "citation_status": "cited",
 "notes": "INT pronunciation data: the linking ⟨en⟩ before a part in ⟨ke⟩ has a schwa: jodenkerk /ˈjoː.də.kɛrk/, mensenkenner /ˈmɛn.sə.kɛ.nər/, heksenketel, kralenketting. The stems name the second part, because ⟨enke⟩ is also a stem in ⟨-enk⟩ with an ending: denken, schenker. The ⟨e⟩ is not the first vowel of the word: zenkennis.",
 "before": "NL_TENSE_E_BEFORE_R_Y",
-"preceded_by_2": "any"
+"preceded_by_2": "any",
+"word_contains_grapheme_not": [
+"denkerko",
+"denkerkr",
+"krenkerk",
+"schenkerk",
+"zwenkerk"
+]
 },
 {
 "id": "NL_CONTROLE_O",
@@ -44291,7 +44298,8 @@
 "word_contains_grapheme_not": [
 "controleer",
 "controleren",
-"controleur"
+"controleur",
+"controlering"
 ],
 "grapheme": [
 "o"
@@ -47533,6 +47541,8 @@
 "christenk",
 "degenk",
 "dekenk",
+"denkerko",
+"denkerkr",
 "diakenk",
 "doordenk",
 "eenhorenk",
@@ -47551,6 +47561,7 @@
 "keukenk",
 "korenk",
 "krenk",
+"krenkerk",
 "kussenk",
 "lakenk",
 "lantarenk",
@@ -47576,6 +47587,7 @@
 "röntgenk",
 "samenk",
 "schenk",
+"schenkerk",
 "shenko",
 "tekenk",
 "terugdenk",
@@ -47589,7 +47601,8 @@
 "wenkb",
 "zegenk",
 "zevenk",
-"zwenk"
+"zwenk",
+"zwenkerk"
 ],
 "before": "NL_N_VELAR_ASSIMILATION",
 "langs": [

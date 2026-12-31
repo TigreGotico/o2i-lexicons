@@ -25,6 +25,7 @@ def engine(code):
     ("venkelknol", "ˈvɛŋkəlknɔl"),
     ("enkelketting", "ˈɛŋkəlkɛtɪŋ"),
     ("denkerkring", "ˈdɛŋkəɹkrɪŋ"),
+    ("wijnschenkerkring", "ˈʋɛinsχɛŋkəɹkrɪŋ"),
     ("bessenkelk", "ˈbɛsəkɛlk"),
     ("controleronde", "kɔnˈtrɒːlərɔndə"),
     ("gymlessen", "ˈχɪmlɛsən"),
