@@ -44131,11 +44131,13 @@
 "aerobicsles",
 "anatomieles",
 "autoles",
+"basles",
 "beginnersles",
 "bijbelles",
 "bijles",
 "biologieles",
 "boksles",
+"breiles",
 "computerles",
 "dansles",
 "drumles",
@@ -44161,9 +44163,11 @@
 "huishoudles",
 "informaticales",
 "inhaalles",
+"italiaansles",
 "judoles",
 "karateles",
 "kerkles",
+"keyboardles",
 "kleuterles",
 "kookles",
 "kunstles",
@@ -44175,6 +44179,8 @@
 "motorles",
 "muziekles",
 "natuurkundeles",
+"natuurles",
+"nederlandsles",
 "pianoles",
 "pilatesles",
 "praktijkles",
@@ -44185,6 +44191,7 @@
 "rekensomles",
 "rijbewijsles",
 "rijles",
+"saxofoonles",
 "schaakles",
 "scheikundeles",
 "schilderles",
@@ -44205,6 +44212,7 @@
 "thuisles",
 "trompetles",
 "turnles",
+"typles",
 "verkeersles",
 "vioolles",
 "voetballes",
@@ -44239,8 +44247,9 @@
 "nk"
 ],
 "word_contains_grapheme": [
+"bessenkelk",
+"bloemenkelk",
 "enkelder",
-"enkelk",
 "enkenn",
 "enkerk",
 "enkermis",
@@ -44249,16 +44258,10 @@
 "enketen",
 "enketting",
 "enkeuken",
-"enkeur"
-],
-"word_contains_grapheme_not": [
-"schenkelk",
-"venkelk",
-"enkelka",
-"enkelki",
-"enkelkl",
-"enkelkn",
-"enkelko"
+"enkeur",
+"lekenkelk",
+"rozenkelk",
+"tulpenkelk"
 ],
 "grapheme": [
 "e"
@@ -44266,8 +44269,9 @@
 "source_id": "int2023",
 "locator": "data/nl.txt",
 "citation_status": "cited",
-"notes": "INT pronunciation data: the linking ⟨en⟩ before a part in ⟨ke⟩ has a schwa: jodenkerk /ˈjoː.də.kɛrk/, mensenkenner /ˈmɛn.sə.kɛ.nər/, heksenketel, kralenketting. The stems name the second part, because ⟨enke⟩ is also a stem in ⟨-enk⟩ with an ending: denken, schenker.",
-"before": "NL_TENSE_E_BEFORE_R_Y"
+"notes": "INT pronunciation data: the linking ⟨en⟩ before a part in ⟨ke⟩ has a schwa: jodenkerk /ˈjoː.də.kɛrk/, mensenkenner /ˈmɛn.sə.kɛ.nər/, heksenketel, kralenketting. The stems name the second part, because ⟨enke⟩ is also a stem in ⟨-enk⟩ with an ending: denken, schenker. The ⟨e⟩ is not the first vowel of the word: zenkennis.",
+"before": "NL_TENSE_E_BEFORE_R_Y",
+"preceded_by_2": "any"
 },
 {
 "id": "NL_CONTROLE_O",
@@ -44285,8 +44289,8 @@
 "controle"
 ],
 "word_contains_grapheme_not": [
-"controlee",
-"controler",
+"controleer",
+"controleren",
 "controleur"
 ],
 "grapheme": [
@@ -47521,13 +47525,6 @@
 "eː"
 ],
 "word_contains_grapheme_not": [
-"schenkelk",
-"venkelk",
-"enkelka",
-"enkelki",
-"enkelkl",
-"enkelkn",
-"enkelko",
 "avlenko",
 "bakenk",
 "bedenk",
@@ -47606,8 +47603,9 @@
 "citation_status": "cited",
 "notes": "INT pronunciation data: the [n] of the linking ⟨en⟩ is silent before a part in ⟨ke⟩: jodenkerk /ˈjoː.də.kɛrk/, lekenkelk /ˈleː.kə.kɛlk/. NL_WORD_EN_K leaves these words out when they hold ⟨denker⟩ or ⟨enkel⟩. A simple stem in ⟨-en⟩ keeps [ŋk]: havenkerk.",
 "word_contains_grapheme": [
+"bessenkelk",
+"bloemenkelk",
 "enkelder",
-"enkelk",
 "enkenn",
 "enkerk",
 "enkermis",
@@ -47616,7 +47614,10 @@
 "enketen",
 "enketting",
 "enkeuken",
-"enkeur"
+"enkeur",
+"lekenkelk",
+"rozenkelk",
+"tulpenkelk"
 ]
 },
 {
