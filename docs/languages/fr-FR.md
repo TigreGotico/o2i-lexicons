@@ -32,12 +32,14 @@ Before the last vowel, an entry keeps the variant of the rules (`to_spec`), so t
 
 Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why the spelling misses the reading. To read the verb forms, load the patches: `packaged_lexicon("fr-FR", patches=True)`.
 
+Lexique writes ⟨oe⟩ for ⟨œ⟩. The build gives each such word an entry with the ligature too (fœtus, phœnix). It gives no entry to a word with a hyphen, so belle-sœur and hors-d'œuvre are cited rows.
+
 ## Words with no entry
 
 - A word that the rules read right, both with the French fragment and without it.
 - A word of the spec's `word_exceptions`.
 - A homograph, a word with two different readings in Lexique, such as couvent and excellent.
-- A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). `CHECK_WORDS` adds a word that WikiPron lacks (sévillane). This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
+- A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). `CHECK_WORDS` adds a word that WikiPron lacks (sévillane, bienfaisante). A plural in ⟨-s⟩ that WikiPron lacks is checked with its singular. When WikiPron confirms the Lexique reading of the singular, the plural takes it: Lexique has [bjɑ̃fəzɑ̃] for bienfaisants and [kukiz] for cookies. This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
 - An abbreviation that Lexique reads in full (mme).
 - A word with a sound outside the spec inventory.
 

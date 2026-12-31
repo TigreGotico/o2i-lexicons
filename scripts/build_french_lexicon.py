@@ -62,7 +62,15 @@ CHECK_SHA256 = "86596b51085094e69beef464a4e4949a23c8cbe62ab9535148ac7a1192b44356
 
 #: Words that WikiPron lacks and Lexique reads wrong, with the right reading.
 #: sévillane: Martinon (1913: 267) has the [j] of sévillan, Lexique has [l].
-CHECK_WORDS = {"sévillane": ["sevijan"]}
+#: bienfaisante: WikiPron has the masculine [bjɛ̃fəzɑ̃]. ambitieuse: TLFi, s.v. ambitieux [ɑ̃bisjø], fém. [-øz].
+CHECK_WORDS = {"sévillane": ["sevijan"], "bienfaisante": ["bjɛ̃fəzɑ̃t"], "ambitieuse": ["ɑ̃bisjøz"]}
+
+#: Plurals in ⟨-s⟩ that do not sound as their singular: bœuf [bœf], bœufs [bø] (TLFi).
+PLURALS_WITH_A_SOUND_OF_THEIR_OWN = frozenset({"boeufs", "bœufs", "oeufs", "œufs"})
+
+#: The ⟨oe⟩ of Lexique that French writes ⟨œ⟩: cœur, œil, fœtus, phœnix, but not coefficient. The words in ⟨œ⟩ before
+#: another consonant (œdème) are not here: Lexique has [ø], and the TLFi and the rules have [e].
+LIGATURE = re.compile("oe(?=u|il)|(?<=^f)oe(?=hn|tus)|(?<=^ph)oe")
 
 #: Lexique code -> spec symbol (Lexique 3 manual, table of the phonetic codes).
 #: ``°`` is the schwa and ``3`` the schwa that can be dropped.
@@ -151,17 +159,31 @@ def is_expansion(word: str, ipa: str) -> bool:
     return phones > letters and fold(ipa) != fold("".join(LETTERS.get(c, c) for c in word))
 
 
+def spellings(word: str) -> set[str]:
+    """*word* as Lexique writes it, and with the ligature ⟨œ⟩ that Lexique never writes."""
+    return {word, LIGATURE.sub("œ", word)}
+
+
 def read_dictionary(text: str) -> tuple[dict[str, list[str]], frozenset[str]]:
     """The readings of each word form, the most frequent first, and the words that are verb forms only."""
     readings: dict[str, Counter] = defaultdict(Counter)
     classes: dict[str, set[str]] = defaultdict(set)
     for row in csv.DictReader(text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE):
-        word = lb.lexicon_key(row["ortho"])
-        classes[word].add(row["cgram"])
-        if ipa := to_ipa(row["phon"]):
-            readings[word][ipa] += float(row["freqfilms2"]) + float(row["freqlivres"])
+        for word in spellings(lb.lexicon_key(row["ortho"])):
+            classes[word].add(row["cgram"])
+            if ipa := to_ipa(row["phon"]):
+                readings[word][ipa] += float(row["freqfilms2"]) + float(row["freqlivres"])
     return ({word: [ipa for ipa, _ in found.most_common()] for word, found in readings.items()},
             frozenset(word for word, found in classes.items() if found <= {"VER", "AUX"}))
+
+
+def read_singulars(text: str) -> dict[str, str]:
+    """The singular of each noun or adjective of Lexique that is a plural in ⟨-s⟩."""
+    rows = list(csv.DictReader(text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE))
+    words = {word for row in rows for word in spellings(lb.lexicon_key(row["ortho"]))}
+    plurals = {word for row in rows if row.get("nombre") == "p" for word in spellings(lb.lexicon_key(row["ortho"]))}
+    return {word: word[:-1] for word in sorted(plurals - PLURALS_WITH_A_SOUND_OF_THEIR_OWN)
+            if word.endswith("s") and word[:-1] in words}
 
 
 def rules_readings(words: list[str]) -> dict[str, list[str]]:
@@ -171,8 +193,14 @@ def rules_readings(words: list[str]) -> dict[str, list[str]]:
 
 
 def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
-           gold: dict[str, list[str]]) -> tuple[dict[str, str], dict]:
+           gold: dict[str, list[str]], singulars: dict[str, str] | None = None) -> tuple[dict[str, str], dict]:
     """The entries that *dictionary* gives, and the report of the selection.
+
+    The plural mark ⟨-s⟩ is mute, so a plural of *singulars* sounds as its
+    singular. The *gold* of the singular checks a plural that *gold* lacks,
+    when it has no reading like that of the dictionary. When it confirms the
+    dictionary reading of the singular, the plural takes that reading
+    (*bienfaisants*).
 
     A word that the rules read right only with the fragment, or only without
     it, keeps its entry, as in ``prune_check.py``.
@@ -198,6 +226,17 @@ def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
             counts["a sound outside the spec inventory"] += 1
         else:
             pending[word] = readings[0]
+    gold, corrected = dict(gold), {}
+    for word, single in (singulars or {}).items():
+        # A noun in ⟨-ers⟩ is not the infinitive that WikiPron may read (posters, bitters).
+        check = [g for g in gold.get(single, []) if not (word.endswith("ers") and g.endswith("e"))]
+        if word not in pending or word in gold or not check or any(alike(pending[word], g) for g in check):
+            continue
+        gold[word] = check
+        said = dictionary[single]
+        if any(alike(said[0], g) for g in check) and all(alike(said[0], r) for r in said):
+            corrected[word] = said[0]
+    pending.update(corrected)
     rules = rules_readings(list(pending))
     entries = {}
     for word, ipa in pending.items():
@@ -209,8 +248,10 @@ def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
         else:
             entries[word] = to_spec(ipa, rules[word][0])
     counts["WikiPron has the reading of the rules"] = len(against)
+    counts["a plural with the reading of its singular"] = len(corrected)
     counts["entries"] = len(entries)
-    return entries, {"counts": dict(counts), "homographs": homographs, "refuted": against}
+    return entries, {"counts": dict(counts), "homographs": homographs, "refuted": against,
+                     "corrected": sorted(corrected)}
 
 
 def sidecar(kind: str, command: str) -> dict:
@@ -224,8 +265,8 @@ def sidecar(kind: str, command: str) -> dict:
 
 
 def build(dictionary: dict[str, list[str]], verbs: frozenset[str], gold: dict[str, list[str]],
-          command: str, out: Path) -> dict:
-    entries, report = select(dictionary, verbs, gold)
+          command: str, out: Path, singulars: dict[str, str] | None = None) -> dict:
+    entries, report = select(dictionary, verbs, gold, singulars)
     lb.write_lexicon(out / CODE, SOURCE["source"], {}, sidecar("exception", command))
     lb.write_lexicon(out / PATCH_DIR / CODE, SOURCE["source"], entries, sidecar("patch", command))
     return report
@@ -257,8 +298,10 @@ def main(argv=None) -> int:
     data = args.dictionary.read_bytes()
     if hashlib.sha256(data).hexdigest() != SOURCE["source_sha256"]:
         raise SystemExit(f"{args.dictionary} is not the file at {SOURCE['source_url']}")
-    report = build(*read_dictionary(data.decode("utf-8")), {**read_check(args.cache), **CHECK_WORDS},
-                   f"python scripts/build_french_lexicon.py --dictionary {args.dictionary.name}", args.out)
+    text = data.decode("utf-8")
+    report = build(*read_dictionary(text), {**read_check(args.cache), **CHECK_WORDS},
+                   f"python scripts/build_french_lexicon.py --dictionary {args.dictionary.name}", args.out,
+                   read_singulars(text))
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(report["counts"], ensure_ascii=False, indent=1))

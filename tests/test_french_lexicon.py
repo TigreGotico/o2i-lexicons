@@ -110,6 +110,48 @@ def test_a_shipped_patch_has_no_schwa_from_a_misread_spelling(word, reading):
     assert entries("patch")[word] == reading
 
 
+def test_the_singular_checks_its_plural():
+    dictionary = {"cookie": ["kuki"], "cookies": ["kukiz"], "poster": ["pɔstɛʁ"], "posters": ["pɔstɛʁ"],
+                  "airbag": ["ɛʁbaɡ"], "airbags": ["ɛʁba"], "looks": ["luks"]}
+    singulars = {word: word[:-1] for word in ("cookies", "posters", "airbags", "looks")}
+    # WikiPron reads the verb poster and lacks look.
+    gold = {"cookie": ["kuki"], "poster": ["pɔste"], "airbag": ["ɛʁbaɡ"]}
+    entries_, report = build.select(dictionary, frozenset(), gold, singulars)
+    assert entries_["cookies"] == "kuki"
+    assert entries_["posters"] == "pɔstɛʁ"
+    assert entries_["looks"] == "luks"
+    assert "airbags" not in entries_
+    assert report["corrected"] == ["airbags", "cookies"]
+
+
+def test_a_word_in_oe_gets_the_ligature_that_french_writes():
+    assert build.spellings("soeurs") == {"soeurs", "sœurs"}
+    assert build.spellings("phoenix") == {"phoenix", "phœnix"}
+    assert build.spellings("coefficient") == {"coefficient"}
+    assert build.spellings("oedème") == {"oedème"}
+
+
+@pytest.mark.parametrize("word, reading", [
+    ("belle-sœur", "bɛlsœʁ"), ("hors-d'œuvre", "ɔʁdœvʁ"), ("chef-d'œuvre", "ʃɛdœvʁ"), ("phœnix", "feniks"),
+    ("fœtus", "fetys"), ("manœuvrent", "manœvʁ"), ("cœur", "kœʁ"), ("œdème", "edɛm")])
+def test_the_ligature_reads_as_the_two_letters(engine, word, reading):
+    assert engine.transcribe_word(word) == reading
+
+
+def test_only_a_regular_plural_has_a_singular():
+    rows = [["ortho", "phon", "nombre"], ["bienfaisants", "x", "p"], ["bienfaisant", "x", "s"], ["boeufs", "b2", "p"],
+            ["boeuf", "b9f", "s"], ["souris", "x", ""], ["souri", "x", "s"], ["gens", "x", "p"]]
+    assert build.read_singulars("\n".join("\t".join(row) for row in rows)) == {"bienfaisants": "bienfaisant"}
+
+
+@pytest.mark.parametrize("word, reading", [
+    ("démangeaisons", "demɑ̃ʒɛzɔ̃"), ("bienfaisants", "bjɛ̃fəzɑ̃"), ("bienfaisantes", "bjɛ̃fəzɑ̃t"),
+    ("footballeurs", "futbolœʁ"), ("ambitieuses", "ɑ̃bisjøz"), ("airbags", "ɛʁbaɡ"), ("cookies", "kuki"),
+    ("designer", "dizajnœʁ"), ("bœufs", "bø"), ("œufs", "ø")])
+def test_a_plural_sounds_as_its_singular(engine, word, reading):
+    assert engine.transcribe_word(word) == reading
+
+
 def test_a_wrong_reading_of_lexique_is_not_shipped():
     assert entries("exception")["agrovilles"] == "aɡʁɔvil"
     assert entries("exception")["exemptiez"] == "ɛɡzɑ̃tje"
@@ -160,8 +202,11 @@ def test_a_row_has_the_reading_that_its_citation_quotes():
     for word, (ipa, _, source) in rows.items():
         quoted = re.search(r"^TLFi, s\.v\. ([^,]+), Prononciation \[(.+?)\]", source)
         if quoted is None:
-            assert re.match(r"(Martinon \(1913\), .*p\. \d+|WikiPron fra_latn_broad\.tsv, commit \w+, entry \w+|French Wiktionary, entry \w+, revision \d+, \[.+\])",
+            assert re.match(r"(Martinon \(1913\), .*p\. \d+|WikiPron fra_latn_broad\.tsv, commit \w+, entry \w+|French Wiktionary, entry [\w-]+, revision \d+, \[.+\])",
                             source), word
+        elif plural := re.search(r"\], plur\. \[(.+?)\]$", source):
+            if not build.alike(ipa, plain(plural[1])):
+                wrong.append((word, ipa, source))
         elif quoted[1] not in ("week-end", "vraisemblable") or word == quoted[1]:
             readings = {plain(quoted[2]), plain(re.sub(r"\(.*?\)", "", quoted[2])), plain(re.sub("[()]", "", quoted[2]))}
             if not any(build.alike(ipa, reading) for reading in readings):
