@@ -34,7 +34,8 @@ PT_BR = ("bahia", "caipira", "ce", "fluminen", "mg", "paraiba", "pr", "sp", "sul
 #: The varieties that this script builds, with the national variety of each. Every other variety keeps all its
 #: readings in its rows: its rules are too far from the national ones, or it does not follow the national dictionary.
 NATIONAL = {**{f"pt-PT-x-{name}": "pt-PT" for name in PT_PT}, **{f"pt-BR-x-{name}": "pt-BR" for name in PT_BR},
-            **{f"nl-NL-x-{name}": "nl-NL" for name in ("groninge", "limburg", "polder")}}
+            **{f"nl-NL-x-{name}": "nl-NL" for name in ("groninge", "limburg", "polder")},
+            "nl-BE-x-antwerp": "nl-BE"}
 #: The rules of Terceira have no source for the height of e and o, so the dictionary entry gives it.
 KEEP_MID = {"pt-PT-x-terceira"}
 SIBILANT = {"s", "z", "ʃ", "ʒ", "s̺", "z̺"}

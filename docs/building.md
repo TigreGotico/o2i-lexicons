@@ -167,7 +167,7 @@ The script exits 1 when a row has no support and does not say so. With `--drop` 
 
 ## Build the regional varieties
 
-`scripts/build_regional.py` computes the lexicon of 24 regional varieties: 12 of Portugal, 9 of Brazil and 3 of the Netherlands. `NATIONAL` in the script lists them.
+`scripts/build_regional.py` computes the lexicon of 25 regional varieties: 12 of Portugal, 9 of Brazil, 3 of the Netherlands and Antwerp in Belgium. `NATIONAL` in the script lists them.
 
 ```bash
 python scripts/build_regional.py pt-PT-x-minho
