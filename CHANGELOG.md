@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.3a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.2a1...0.19.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): short prepositions have no stress mark in a sentence [\#190](https://github.com/TigreGotico/o2i-lexicons/pull/190) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.2a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.1a1...0.19.2a1)
@@ -389,10 +397,6 @@
 ## [0.7.15a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.15a1) (2026-11-10)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.14a1...0.7.15a1)
-
-**Merged pull requests:**
-
-- fix\(pt-PT\): remove the ⟨-oia⟩ and ⟨-oico⟩ exceptions that the rules now reach [\#76](https://github.com/TigreGotico/o2i-lexicons/pull/76) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.7.14a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.14a1) (2026-11-10)
 
