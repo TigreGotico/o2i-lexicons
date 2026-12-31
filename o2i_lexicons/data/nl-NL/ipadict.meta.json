@@ -19660,6 +19660,7 @@
   "preciosa": "INT pronunciation data (ipa-dict nl.txt): preciosa",
   "precisie": "INT pronunciation data (ipa-dict nl.txt): precisie",
   "precisie-instrument": "INT pronunciation data (ipa-dict nl.txt): precisie-instrument",
+  "precisie-uurwerk": "INT pronunciation data (ipa-dict nl.txt): precisieuurwerk",
   "precisiemeter": "INT pronunciation data (ipa-dict nl.txt)",
   "precisieuurwerk": "INT pronunciation data (ipa-dict nl.txt): precisieuurwerk",
   "precisiewerk": "INT pronunciation data (ipa-dict nl.txt): precisiewerk",
@@ -47943,6 +47944,7 @@
   "preciosa": "word_row",
   "precisie": "word_row",
   "precisie-instrument": "word_row",
+  "precisie-uurwerk": "word_row",
   "precisiemeter": "word_row",
   "precisieuurwerk": "word_row",
   "precisiewerk": "word_row",
@@ -76243,6 +76245,7 @@
   "preciosa": "lexical_stress",
   "precisie": "irregular",
   "precisie-instrument": "lexical_stress",
+  "precisie-uurwerk": "lexical_stress",
   "precisiemeter": "irregular",
   "precisieuurwerk": "lexical_stress",
   "precisiewerk": "lexical_stress",
@@ -84890,7 +84893,7 @@
   }
  },
  "word_rows": {
-  "count": 28090,
+  "count": 28091,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "a-al-tolletje",
@@ -104396,6 +104399,7 @@
    "preciosa",
    "precisie",
    "precisie-instrument",
+   "precisie-uurwerk",
    "precisiemeter",
    "precisieuurwerk",
    "precisiewerk",
