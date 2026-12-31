@@ -122,10 +122,12 @@ def added(sound: str, replacement: str) -> tuple[str, str]:
 
 class RegionalSounds:
     """*nation* and *region* hold the rule reading of each word, without the lexicon. With *keep_mid* each
-    e and o of an entry stays open or close, because the rules of the variety do not know it."""
+    e and o of an entry stays open or close, because the rules of the variety do not know it. *stressed_long*
+    names the vowels that the variety makes long under stress and only there."""
 
-    def __init__(self, nation: dict[str, str], region: dict[str, str], keep_mid: bool = False):
-        self.nation, self.region, self.keep_mid = nation, region, keep_mid
+    def __init__(self, nation: dict[str, str], region: dict[str, str], keep_mid: bool = False,
+                 stressed_long: tuple[str, ...] = ()):
+        self.nation, self.region, self.keep_mid, self.stressed_long = nation, region, keep_mid, stressed_long
         self.seen: defaultdict = defaultdict(Counter)
         for word, reading in nation.items():
             national = sounds(reading)
@@ -157,6 +159,8 @@ class RegionalSounds:
         sound = entry[i].ipa
         around = [(neighbour(entry, i + d), neighbour(rules, j + d)) for d in (-1, 1)] if j is not None else []
         same = j is not None and rules[j].ipa == sound
+        if same and sound in self.stressed_long and entry[i].stressed != rules[j].stressed:
+            return sound + "ː" if entry[i].stressed else sound
         if same and all(a == b for a, b in around):
             return change
         alike = same and all(kind(a) == kind(b) for a, b in around)
