@@ -47779,6 +47779,57 @@
 "preceded_by_phoneme_2": [
 "s"
 ]
+},
+{
+"id": "NL_CYBER_Y",
+"phonemes": [
+"i",
+"ɪ",
+"y"
+],
+"surface": "ɑj",
+"grapheme": [
+"y"
+],
+"followed_by_grapheme": [
+"b"
+],
+"word_contains_grapheme": [
+"cyber"
+],
+"word_contains_grapheme_not": [
+"cybernet",
+"cybernan"
+],
+"source_id": "int2023",
+"locator": "https://nl.wiktionary.org/wiki/cyber",
+"citation_status": "partial",
+"notes": "nl.wiktionary: cyber /ˈsɑjbər/, cybercriminaliteit: the English loan has [ɑj], also in a compound. The INT pronunciation data keeps [i] in cybernetica /siː.bər.ˈneː.tiː.kaː/ and cybernantroop.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_HACK_A",
+"phonemes": [
+"ɑ",
+"aː"
+],
+"surface": "ɛ",
+"grapheme": [
+"a"
+],
+"followed_by_grapheme": [
+"ck",
+"c",
+"k"
+],
+"word_contains_grapheme": [
+"hack"
+],
+"source_id": "int2023",
+"locator": "https://en.wiktionary.org/wiki/hacken",
+"citation_status": "partial",
+"notes": "en.wiktionary, Dutch section: hacken /ˈɦɛ.kə(n)/, hacker, hack. INT has no hack and gives the same vowel in crack /ˈkrɛk/.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
 }
 ],
 "composition": {
@@ -49679,6 +49730,15 @@
 "stems": [
 "fenome",
 "periode"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited"
+},
+{
+"element": "cyber",
+"stems": [
+"pest"
 ],
 "source_id": "int2023",
 "locator": "data/nl.txt",
