@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.7a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.7a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.6a1...0.19.7a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a noun in -tie keeps its sound and its stress in a compound [\#199](https://github.com/TigreGotico/o2i-lexicons/pull/199) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.6a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.5a1...0.19.6a1)
@@ -376,7 +384,6 @@
 **Merged pull requests:**
 
 - Update actions/checkout action to v7 [\#85](https://github.com/TigreGotico/o2i-lexicons/pull/85) ([renovate[bot]](https://github.com/apps/renovate))
-- docs: sync README and docs with dev [\#84](https://github.com/TigreGotico/o2i-lexicons/pull/84) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.18a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a1) (2026-11-16)
 
