@@ -45030,7 +45030,6 @@
 "ie"
 ],
 "word_contains_grapheme": [
-"energi",
 "origin",
 "passagier",
 "imagin",
@@ -45046,8 +45045,41 @@
 "source_id": "int2023",
 "locator": "data/nl.txt",
 "citation_status": "cited",
-"notes": "French ⟨g⟩ before ⟨i⟩: energie eː.nɛr.ˈʒiː, origineel, passagier. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings except aborigines.",
+"notes": "French ⟨g⟩ before ⟨i⟩: origineel, passagier. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings except aborigines.",
 "before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_LOAN_G_ENERGIE",
+"phonemes": [
+"ɣ",
+"x",
+"χ"
+],
+"surface": "ʒ",
+"preceded_by_grapheme": [
+"r"
+],
+"followed_by_grapheme": [
+"i",
+"ie"
+],
+"word_contains_grapheme": [
+"energi"
+],
+"grapheme": [
+"g"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "energie eː.nɛr.ˈʒiː. Belgian Dutch has [ɣ]: Hiligsmann & Rasier 2007, Uitspraakleer Nederlands voor Franstaligen, energie (B. [enɛrɣi.]).",
+"before": "NL_TENSE_E_BEFORE_R_Y",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
 },
 {
 "id": "NL_LOAN_G_GEREN",
