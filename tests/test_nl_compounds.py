@@ -28,6 +28,7 @@ def engine(code):
     ("nl-BE", "chauffeurspet", "ʃoːˈføːrspɛt"),
     # no compound of the listed part at their end: soldaten is not sol + daten, begrepen is not beg + repen, aardappelschotels is not aardappelsc + hotels
     ("nl-NL", "soldaten", "sɔlˈdaːtən"),
+    ("nl-BE", "belanghebbende", "bəlɑŋˈɦɛbəndə"),
     ("nl-NL", "begrepen", "bəˈχreipən"),
     ("nl-NL", "gegrepen", "χəˈχreipən"),
     ("nl-NL", "aardappelschotels", "ˈaːɹdɑpəlsχoutəls"),
