@@ -44026,6 +44026,7 @@
 "tatanka",
 "ntanka",
 "toetank",
+"tutank",
 "katanker",
 "kwartanker",
 "neetanker",
@@ -70994,7 +70995,6 @@
 "omegas",
 "omkeren",
 "omsingelingsmanoeuvre",
-"omverhalen",
 "onaangepast",
 "onaangepaste",
 "onaangepasten",
@@ -71077,7 +71077,6 @@
 "onkruidverdelgers",
 "online",
 "onmens",
-"onmensen",
 "onmiskenbaar",
 "onofficiëel",
 "onomatopoetisch",
@@ -71663,8 +71662,6 @@
 "praktijktraining",
 "prealabel",
 "prebende",
-"precept",
-"precepten",
 "preciese",
 "precieser",
 "precisie",
@@ -75328,6 +75325,30 @@
 ]
 },
 {
+"left": "kɑnˈtoᵊrən",
+"right": "",
+"left_out": "kɑnˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "mouˈtoᵊrən",
+"right": "",
+"left_out": "mouˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
 "left": "ˈkɛnteikən",
 "right": "",
 "left_out": "ˈkɛnteikən",
@@ -75679,6 +75700,30 @@
 "right_out": "n",
 "langs": [
 "nl-NL-x-limburg"
+]
+},
+{
+"left": "aːˈtoᵊrən",
+"right": "",
+"left_out": "aːˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "niˈtoᵊrən",
+"right": "",
+"left_out": "niˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
 ]
 },
 {
@@ -76877,87 +76922,6 @@
 "right": "n",
 "left_out": "ˈløyxə",
 "right_out": "n",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "k",
-"left_out": "ˈlɛikəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "ɡ",
-"left_out": "ˈlɛikəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "χ",
-"left_out": "ˈlɛikəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "p",
-"left_out": "ˈlɛikəm",
-"right_out": "p",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "b",
-"left_out": "ˈlɛikəm",
-"right_out": "b",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "n",
-"left_out": "ˈlɛikə",
-"right_out": "n",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "x",
-"left_out": "ˈlɛikəŋ",
-"right_out": "x",
 "langs": [
 "nl-NL-x-limburg"
 ]
@@ -79441,18 +79405,6 @@
 "right_out": "",
 "langs": [
 "nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈlɛikən",
-"right": "",
-"left_out": "ˈlɛikən",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
 ]
 },
 {
