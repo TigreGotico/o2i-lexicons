@@ -48,3 +48,12 @@ def test_a_form_starts_with_the_reading_of_its_word(code):
             wrong.append((word, reading, base, readings[base]))
     assert checked > 1000
     assert wrong == []
+
+
+@pytest.mark.parametrize("code", ["nl-NL", "nl-BE"])
+def test_a_plural_in_sen_keeps_the_s_or_z_of_its_word(code):
+    """INT: analyse aː.naː.ˈliː.zə, coulisse kuː.ˈlɪ.sə. The comparison above does not see the voice of a consonant."""
+    readings = packaged_lexicon(code)
+    plurals = {word: (readings[word[:-1]], reading) for word, reading in readings.items() if word.endswith("sen") and readings.get(word[:-1], "").endswith(("sə", "zə"))}
+    assert {"analysen", "coulissen"} <= set(plurals)
+    assert {word: pair for word, pair in plurals.items() if pair[1][-3:] != pair[0][-2:] + "n"} == {}

@@ -2,7 +2,15 @@
  "build_command": "python scripts/build_regional.py nl-BE-x-antwerp",
  "citations": {
   "*": "the nl-BE entry with the sounds of nl-BE-x-antwerp, by the rules of orthography2ipa",
-  "fourrageres": "the reading of fourragere with the plural s"
+  "arresterende": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "carrousel": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "carrousels": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "farynx": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "fourrageres": "the reading of fourragere with the plural s",
+  "intracellulaire": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "intramusculaire": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "larynx": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable",
+  "stock-car-race": "the nl-BE reading with the tap of nl-BE-x-antwerp at the start of a syllable"
  },
  "code": "nl-BE-x-antwerp",
  "kind": "exception",
@@ -13,17 +21,33 @@
  },
  "reasons": {
   "*": "irregular",
-  "fourrageres": "irregular"
+  "arresterende": "irregular",
+  "carrousel": "irregular",
+  "carrousels": "irregular",
+  "farynx": "irregular",
+  "fourrageres": "irregular",
+  "intracellulaire": "irregular",
+  "intramusculaire": "irregular",
+  "larynx": "irregular",
+  "stock-car-race": "irregular"
  },
  "source": "ipadict",
  "source_url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 1,
+  "count": 9,
   "input": "sources/nl-BE-x-antwerp/word_rows.tsv",
   "words": [
-   "fourrageres"
+   "arresterende",
+   "carrousel",
+   "carrousels",
+   "farynx",
+   "fourrageres",
+   "intracellulaire",
+   "intramusculaire",
+   "larynx",
+   "stock-car-race"
   ]
  }
 }
