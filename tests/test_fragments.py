@@ -254,3 +254,60 @@ def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
                                         ("kaasshopshuis", "ˈkaːʃɔpsɦœys")])
 def test_the_ssh_of_a_shop_compound_is_one_sound(engine, word, ipa):
     assert engine("nl-NL").transcribe(word) == ipa
+
+
+def _liaison_engine(code):
+    """The engine of *code* with the rules and the French fragment, and no lexicon."""
+    fragment = json.loads(o2i_lexicons.fragment_path(code).read_text(encoding="utf-8"))
+    return G2P(code, pipeline=Pipeline(fragments=(fragment,)))
+
+
+# OQLF, Contextes de liaisons obligatoires (2024): de bons amis, le gros arbre. Martinon (1913): p. 373 bas
+# zétage; p. 387 en plei-nair, le moye-nâge, un ancie-nami. The controls: a function word, an aspirate h, a
+# verb after a plural subject (OQLF, Contextes de liaisons facultatives) and the noun moyen.
+@pytest.mark.parametrize("text, expected", [
+    ("petits enfants", "pətiz‿ɑ̃fɑ̃"),
+    ("de bons amis", "də bɔ̃z‿ami"),
+    ("vieux amis", "vjøz‿ami"),
+    ("belles années", "bɛlz‿ane"),
+    ("gros arbre", "ɡʁoz‿aʁbʁ"),
+    ("bas étage", "baz‿etaʒ"),
+    ("plein air", "plɛn‿ɛʁ"),
+    ("un ancien ami", "œ̃n‿ɑ̃sjɛn‿ami"),
+    ("l'ancien appartement", "lɑ̃sjɛn‿apaʁtəmɑ̃"),
+    ("petits et grands", "pəti e ɡʁɑ̃"),
+    ("gros et laid", "ɡʁo e lɛ"),
+    ("petits héros", "pəti eʁo"),
+    ("les petits arrivent", "le pəti aʁivɑ̃"),
+    ("les petits après", "le pəti apʁɛ"),
+    ("en bas il dort", "ɑ̃ ba il dɔʁ"),
+    ("certain et sûr", "sɛʁtɛ̃ e syʁ"),
+    ("plein hiver", "plɛn‿ivɛʁ"),
+])
+def test_a_french_adjective_links_with_its_noun(text, expected):
+    assert _liaison_engine("fr-FR").transcribe(text) == expected
+
+
+def test_moyen_links_only_before_age():
+    engine = _liaison_engine("fr-FR")
+    assert engine.transcribe("le Moyen Âge") == "lə mwajɛn‿ɑʒ"
+    assert "‿" not in engine.transcribe("moyen efficace")
+
+
+# The nasal vowel of certain is [ẽ] in fr-CA and [ɛŋ] in the Midi; the link gives each the oral vowel and [n].
+@pytest.mark.parametrize("code", ["fr-BE", "fr-CA", "fr-CH", "fr-CI", "fr-FR-x-midi"])
+def test_the_varieties_link_the_adjectives_too(code):
+    engine = _liaison_engine(code)
+    assert engine.transcribe("certain ami") == "sɛʁtɛn‿ami"
+    assert "z‿a" in engine.transcribe("petits amis")
+
+
+def test_each_plural_adjective_of_the_fragment_has_an_effect():
+    fragment = json.loads(o2i_lexicons.fragment_path("fr-FR").read_text(encoding="utf-8"))
+    listed = fragment["sandhi"][0]["left_joined_spelling"]
+    words = []
+    for stem in listed.removeprefix("^(?:").removesuffix(")$").split("|"):
+        words += [stem.replace("e?", "").replace("(?:le)?", ""), stem.replace("?", "").replace("(:le)", "le")]
+    engine = _liaison_engine("fr-FR")
+    assert all(re.search(listed, word) for word in words), words
+    assert [word for word in words if not engine.transcribe(f"{word} amis").endswith("z‿ami")] == []

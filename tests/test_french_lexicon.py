@@ -172,6 +172,16 @@ def test_the_lexicon_reads_words_in_a_sentence(engine, sentence, reading):
     assert said.replace("‿", "").replace(".", "").endswith(reading.replace("‿", "").replace(".", "")), said
 
 
+# French Wiktionary: peut-être [pø.t‿ɛtʁ], guet-apens [ɡɛ.t‿a.pɑ̃], États-Unis [e.ta.z‿y.ni], Champs-Élysées
+# [ʃɑ̃.z‿e.li.ze], Moyen-Orient [mwa.jɛ.n‿ɔ.ʁjɑ̃]; TLFi: vis-à-vis [vizavi]. Martinon (1913, p. 379): des gue(ts)-tapens.
+@pytest.mark.parametrize("sentence, reading", [
+    ("peut-être", "pøtɛtʁ"), ("avant-hier", "avɑ̃tjɛʁ"), ("un guet-apens", "œ̃ ɡɛtapɑ̃"),
+    ("des guets-apens", "de ɡɛtapɑ̃"), ("vis-à-vis", "vizavi"), ("les États-Unis", "lez‿etazyni"),
+    ("aux Champs-Élysées", "o ʃɑ̃zelize"), ("le Moyen-Orient", "lə mwajɛnɔʁjɑ̃"), ("le Moyen-Âge", "lə mwajɛnɑʒ")])
+def test_a_compound_with_an_inner_liaison(engine, sentence, reading):
+    assert engine.transcribe(sentence) == reading
+
+
 # WikiPron: Solenn, Solenne [sɔlɛn], Nolwenn [nɔlwɛn]. Wiktionary: Rozenn [ʁo.zɛn], Maïwenn [maj.wɛn]. The stem of solennel must not read the first names.
 @pytest.mark.parametrize("sentence, reading", [
     ("Solenn", "sɔlɛn"), ("Solenne", "sɔlɛn"), ("Nolwenn", "nɔlwɛn"), ("Rozenn", "ʁozɛn"),

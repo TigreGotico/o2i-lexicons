@@ -9,9 +9,10 @@
   "fr-FR-x-midi"
  ],
  "licence": "CC-BY-SA-4.0",
- "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83; WikiPron and the French Wiktionary for the final ⟨-enn⟩",
+ "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83; WikiPron and the French Wiktionary for the final ⟨-enn⟩; the Office québécois de la langue française (Banque de dépannage linguistique, 2024) and Tsedryk (2023) for the liaisons",
  "source_notes": "sources/fr-FR/stem_sources.txt",
  "entries": {
-  "allophony": 10
+  "allophony": 10,
+  "sandhi": 5
  }
 }

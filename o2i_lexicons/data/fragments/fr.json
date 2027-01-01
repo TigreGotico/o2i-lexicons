@@ -272,5 +272,42 @@
 "notes": "The ⟨nn⟩ of the final ⟨-enn⟩ is a sounded [n], and no nasal vowel absorbs it. See FR_ENN_FINAL_E.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 }
+],
+"sandhi": [
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^(?:petits|grands|bons|vieux|vieilles|beaux|belles|nouveaux|nouvelles|premiers|derniers|saints|seconds|grosses|basses|anciens|lointains|pleins|vains|vilains|prochains|jolie?s|gentil(?:le)?s|longs|tel(?:le)?s|mêmes|différents|diverses)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?!(?:et|ou|à|au|aux|en|y|avec|aussi|encore|alors|après|ici|assez|envers|il|elle|on|ils|elles|eux|un|une|est|es|a|as|ont|était|avait|étaient|avaient|aujourd['’]hui|ailleurs|exprès)$).*[sxz]$"
+},
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^(?:gros|mauvais)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?!(?:et|ou|à|au|aux|en|y|avec|aussi|encore|alors|après|ici|assez|envers|il|elle|on|ils|elles|eux|un|une|est|es|a|as|ont|était|avait|étaient|avaient|aujourd['’]hui)$)"
+},
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^bas$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_spelling": "^(?:âge|étage)s?$"
+},
+{
+"left": "(?:ɛ̃|ẽ|ẽ|ɛŋ)$",
+"left_out": "ɛn‿",
+"left_joined_spelling": "^(?:(?:[dl]['’])?ancien|certain|lointain|plein|prochain|vain|vilain)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?!(?:et|ou|à|au|aux|en|y|avec|aussi|encore|alors|après|ici|assez|envers|il|elle|on|ils|elles|eux|un|une|est|es|a|as|ont|était|avait|étaient|avaient|aujourd['’]hui|avril|août|octobre)$)"
+},
+{
+"left": "(?:ɛ̃|ẽ|ẽ|ɛŋ|ɑ̃|ã|ã|aŋ)$",
+"left_out": "ɛn‿",
+"left_joined_spelling": "^moyen$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_spelling": "^âge$"
+}
 ]
 }

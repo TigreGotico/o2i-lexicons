@@ -54,7 +54,7 @@ Each row cites one of these sources, and the citation quotes the reading of the 
 | *Trésor de la langue française informatisé* (TLFi), section Prononciation | the first reading, for a word on which Lexique agrees |
 | Martinon, *Comment on prononce le français* (1913), with the page | the names of towns, and a second source |
 | WikiPron | the names of products, recent loans, and first names (Solenn, Nolwenn) |
-| French Wiktionary, with the revision | first names that WikiPron lacks (Rozenn, Maïwenn), and loans and forms that the TLFi lacks (country, chum, quadrupla) |
+| French Wiktionary, with the revision | first names that WikiPron lacks (Rozenn, Maïwenn), and loans, compounds and forms that the TLFi lacks (country, chum, quadrupla, États-Unis) |
 
 A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that some speakers drop. The row has the symbols of the spec, with no length and with [a]. When the TLFi puts a sound in parentheses, the row has the reading of Lexique.
 
@@ -77,6 +77,24 @@ The engine reads each part of a word with a hyphen with the lexicon. So a row fo
 | the final ⟨-enn⟩ of Breton first names | [ɛn], not nasal | Tifenn, Rozenn |
 
 The source is Martinon (1913), and each row gives the page. The rows for ⟨-enn⟩ cite WikiPron and the French Wiktionary. `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
+
+## The liaisons
+
+The `sandhi` part of the fragment links an adjective with the noun after it. An o2i spec holds the liaisons of the closed classes (les amis, très utile). The adjectives are words, so their rows are here.
+
+| Left word | Link | Example |
+| :--- | :--- | :--- |
+| a plural adjective before a word in ⟨-s⟩, ⟨-x⟩ or ⟨-z⟩ | [z] | petits enfants [pətiz‿ɑ̃fɑ̃], vieux amis |
+| gros, mauvais | [z] | gros arbre [ɡʁoz‿aʁbʁ] |
+| bas before étage or âge | [z] | bas étage |
+| certain, lointain, plein, prochain, ancien, vain, vilain | [n], with an oral vowel | plein air [plɛn‿ɛʁ] |
+| moyen before âge | [n], with an oral vowel | Moyen Âge [mwajɛn‿ɑʒ] |
+
+The sources are Martinon (1913), the liaison pages of the Office québécois de la langue française (2024) and Tsedryk (2023). `sources/fr-FR/stem_sources.txt` gives the page for each row. There is no link before a function word (gros et laid) or an aspirate ⟨h⟩ (petits héros).
+
+The rules of a fragment come after the rules of the spec. When the adjective ends in a consonant that the spec links first, it gets no [z]: grandes amies is [ɡʁɑ̃d‿ami] and autres idées is [otʁ‿ide].
+
+A compound with an inner liaison is a word row: peut-être [pøtɛtʁ], avant-hier, guet-apens, vis-à-vis, États-Unis [etazyni], Champs-Élysées, Moyen-Orient.
 
 ```python
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
