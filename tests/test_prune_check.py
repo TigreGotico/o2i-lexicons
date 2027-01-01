@@ -317,6 +317,13 @@ def test_a_pruned_verb_form_stays_in_the_input_of_the_other_lect(packaged, monke
     assert other.read_text(encoding="utf-8") == before
 
 
+def test_an_entry_with_a_hyphen_that_a_text_reads_wrong_stays():
+    # As one word the rules read vis-à-vis [vizavi] and demi-tour [dəmituʁ]. A text cuts both at the hyphen,
+    # and there the first loses the [z] of its liaison (TLFi, s.v. vis-à-vis, [vizavi]).
+    entries = {"vis-à-vis": "vizavi", "demi-tour": "dəmituʁ"}
+    assert prune_check.stale_entries("fr-FR", entries, BENCH, "rules") == ["demi-tour"]
+
+
 def test_an_entry_that_only_the_fragments_make_wrong_stays():
     # ⟨haspel⟩ is not a compound of ⟨spel⟩ "game", which the Dutch fragments list with a full vowel.
     entries = {"haspel": "ˈɦɑspəl", "tafel": "ˈtaːfəl"}

@@ -236,7 +236,7 @@ python scripts/prune_check.py --write    # removes the stale patches in place
 
 [Exceptions and patches](kinds.md) states what a stale entry means for each kind. The check also lists each entry whose word the spec's `word_exceptions` hold. `--write` removes such a patch, and such an exception fails the check. `--write` checks each file that it writes against the schema, and exits with status 1 when one fails. `--report` writes the stale words as JSON.
 
-An entry is stale only when the rules read the word right both with the packaged fragments and without them. A fragment can change the reading of a word that only looks like a compound: the rules read haspel right, but not with the fragment spel.
+An entry is stale only when the rules read the word right both with the packaged fragments and without them. A fragment can change the reading of a word that only looks like a compound: the rules read haspel right, but not with the fragment spel. A word with a hyphen must also be right as a text, because the engine cuts a text at the hyphen: the rules read vis-à-vis as [vizavi] in one word, but as [vi a vi] in a text.
 
 `measure.py` and `prune_check.py` read the files of the checkout, never an installed copy of the package.
 
