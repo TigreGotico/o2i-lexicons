@@ -132,7 +132,7 @@ def test_a_word_in_oe_gets_the_ligature_that_french_writes():
 
 
 @pytest.mark.parametrize("word, reading", [
-    ("belle-sœur", "bɛlsœʁ"), ("hors-d'œuvre", "ɔʁdœvʁ"), ("chef-d'œuvre", "ʃɛdœvʁ"), ("phœnix", "feniks"),
+    ("belle-sœur", "bɛlsœʁ"), ("chef-d'œuvre", "ʃɛdœvʁ"), ("phœnix", "feniks"),
     ("fœtus", "fetys"), ("manœuvrent", "manœvʁ"), ("cœur", "kœʁ"), ("œdème", "edɛm")])
 def test_the_ligature_reads_as_the_two_letters(engine, word, reading):
     assert engine.transcribe_word(word) == reading
@@ -183,7 +183,37 @@ def test_a_breton_first_name_ends_in_a_sounded_n(sentence, reading):
     assert said.replace("‿", "").replace(".", "") == reading
 
 
-@pytest.mark.parametrize("word", ["jean", "marc", "tous", "couvent", "excellent", "président"])
+# TLFi, s.v. hors-d'œuvre: [ɔʀdœːvʀ̥] init. asp.; s.v. porc-épic: [pɔʀkepik], plur. [pɔʀkepik].
+@pytest.mark.parametrize("sentence, reading", [
+    ("les hors-d'œuvre", "leɔʁdœvʁ"), ("un hors-d'œuvre", "œ̃ɔʁdœvʁ"), ("un haut-le-cœur", "œ̃oləkœʁ"),
+    ("un porc-épic", "œ̃pɔʁkepik"), ("les porcs-épics", "lepɔʁkepik"), ("un porc", "œ̃pɔʁ")])
+@pytest.mark.parametrize("patches", [False, True])
+def test_a_row_keeps_the_aspirated_h_and_the_sounds_of_a_hyphenated_word(sentence, reading, patches):
+    said = G2P("fr-FR", pipeline=Pipeline(lexicon=packaged_lexicon("fr-FR", patches=patches))).transcribe(sentence)
+    assert said.replace(" ", "").replace("‿", "").replace(".", "") == reading
+
+
+# Lexique reads each of these words wrong. TLFi: summum [sɔm(m)ɔm], quadrupler [kwadʀyple], gringo [gʀiŋgo],
+# squatter, verb [skwate]. French Wiktionary: country [kun.tʁi], chum [tʃɔm], booster, noun [bus.tœʁ],
+# computers [kɔ̃.pju.tœʁ], fielleuses [fjɛ.løz]. insights sounds as insight, which Lexique reads [insajt].
+@pytest.mark.parametrize("word, reading", [
+    ("summum", "sɔmɔm"), ("quadrupla", "kwadʁypla"), ("quadruplait", "kwadʁyplɛ"), ("gringos", "ɡʁiŋɡo"),
+    ("squatter", "skwate"), ("squatters", "skwatœʁ"), ("booster", "bustœʁ"), ("boosters", "bustœʁ"),
+    ("country", "kuntʁi"), ("chum", "tʃɔm"), ("chums", "tʃɔm"), ("computers", "kɔ̃pjutœʁ"),
+    ("fielleuses", "fjɛløz"), ("insights", "insajt")])
+def test_a_misreading_of_lexique_is_repaired(engine, word, reading):
+    assert build.alike(engine.transcribe_word(word), reading)
+
+
+def test_a_listed_homograph_gets_no_entry():
+    # logos: the noun of philosophy [lɔgɔs] in the TLFi, and the plural of logo. pub: the bar [pœb] and publicité [pyb].
+    dictionary = {"logos": ["lɔɡɔs"], "pub": ["pœb"], "viennent": ["vjɛn"]}
+    entries_, report = build.select(dictionary, frozenset(), {})
+    assert set(entries_) == {"viennent"}
+    assert report["homographs"] == ["logos", "pub"]
+
+
+@pytest.mark.parametrize("word", ["logos", "pub", "pubs", "jean", "marc", "tous", "couvent", "excellent", "président"])
 def test_a_word_with_a_second_common_reading_has_no_entry(word):
     assert word not in entries("patch")
     assert word not in entries("exception")

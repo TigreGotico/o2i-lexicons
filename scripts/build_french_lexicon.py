@@ -12,9 +12,10 @@ A word gets an entry only when the rules alone read it unlike Lexique in more
 than a free variant (:func:`fold`): the schwa that Lexique drops, the height of
 a mid vowel, a glide or its vowel, a doubled consonant. A word of the spec's
 ``word_exceptions`` gets none, and a word with two readings in Lexique is a
-homograph and gets none (*couvent*, *excellent*). So the verb forms in ⟨-ent⟩
-that no noun or adjective shares get an entry (*viennent*), which no spelling
-rule can tell from *client*. An abbreviation that Lexique reads in full gets
+homograph and gets none (*couvent*, *excellent*). A word of
+``lexicon_build.HOMOGRAPHS`` is one too (*logos*). So the verb forms in
+⟨-ent⟩ that no noun or adjective shares get an entry (*viennent*), which no
+spelling rule can tell from *client*. An abbreviation that Lexique reads in full gets
 none (*mme*). A word for which WikiPron has the reading of the rules gets none
 either: Lexique is wrong, or the word is a homograph that Lexique gives one
 reading (*tous*, *jean*).
@@ -63,7 +64,10 @@ CHECK_SHA256 = "86596b51085094e69beef464a4e4949a23c8cbe62ab9535148ac7a1192b44356
 #: Words that WikiPron lacks and Lexique reads wrong, with the right reading.
 #: sévillane: Martinon (1913: 267) has the [j] of sévillan, Lexique has [l].
 #: bienfaisante: WikiPron has the masculine [bjɛ̃fəzɑ̃]. ambitieuse: TLFi, s.v. ambitieux [ɑ̃bisjø], fém. [-øz].
-CHECK_WORDS = {"sévillane": ["sevijan"], "bienfaisante": ["bjɛ̃fəzɑ̃t"], "ambitieuse": ["ɑ̃bisjøz"]}
+#: fielleuses: French Wiktionary, revision 38100930, [fjɛ.løz]; Lexique has [fjelyz], but [fjɛløz] for fielleuse.
+#: insight: the reading of Lexique, which reads the plural insights as [ɛ̃sit].
+CHECK_WORDS = {"sévillane": ["sevijan"], "bienfaisante": ["bjɛ̃fəzɑ̃t"], "ambitieuse": ["ɑ̃bisjøz"],
+               "fielleuses": ["fjɛløz"], "insight": ["insajt"]}
 
 #: Plurals in ⟨-s⟩ that do not sound as their singular: bœuf [bœf], bœufs [bø] (TLFi).
 PLURALS_WITH_A_SOUND_OF_THEIR_OWN = frozenset({"boeufs", "bœufs", "oeufs", "œufs"})
@@ -217,7 +221,7 @@ def select(dictionary: dict[str, list[str]], verbs: frozenset[str],
             counts["not a word of letters"] += 1
         elif word in spec.word_exceptions:
             counts["held by the spec's word_exceptions"] += 1
-        elif any(not alike(readings[0], r) for r in readings):
+        elif word in lb.HOMOGRAPHS[CODE] or any(not alike(readings[0], r) for r in readings):
             counts["homograph"] += 1
             homographs.append(word)
         elif is_expansion(word, readings[0]):

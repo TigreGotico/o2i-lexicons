@@ -32,13 +32,13 @@ Before the last vowel, an entry keeps the variant of the rules (`to_spec`), so t
 
 Each entry is a patch ([kinds](../kinds.md)), because Lexique does not state why the spelling misses the reading. To read the verb forms, load the patches: `packaged_lexicon("fr-FR", patches=True)`.
 
-Lexique writes ⟨oe⟩ for ⟨œ⟩. The build gives each such word an entry with the ligature too (fœtus, phœnix). It gives no entry to a word with a hyphen, so belle-sœur and hors-d'œuvre are cited rows.
+Lexique writes ⟨oe⟩ for ⟨œ⟩. The build gives each such word an entry with the ligature too (fœtus, phœnix). It gives no entry to a word with a hyphen, so belle-sœur and chef-d'œuvre are cited rows. The word hors-d'œuvre has no row, because the rules read it right. With a row, the engine does not see that its ⟨h⟩ blocks the liaison (les hors-d'œuvre).
 
 ## Words with no entry
 
 - A word that the rules read right, both with the French fragment and without it.
 - A word of the spec's `word_exceptions`.
-- A homograph, a word with two different readings in Lexique, such as couvent and excellent.
+- A homograph, a word with two different readings in Lexique, such as couvent and excellent. A word of `lexicon_build.HOMOGRAPHS` is a homograph too: logos is the noun of philosophy [lɔɡɔs] and the plural of logo, and pub is a bar [pœb] and the short form of publicité [pyb].
 - A word for which WikiPron has the reading of the rules. Lexique is wrong, or the word has a second reading that Lexique lacks (tous, jean). `CHECK_WORDS` adds a word that WikiPron lacks (sévillane, bienfaisante). A plural in ⟨-s⟩ that WikiPron lacks is checked with its singular. When WikiPron confirms the Lexique reading of the singular, the plural takes it: Lexique has [bjɑ̃fəzɑ̃] for bienfaisants and [kukiz] for cookies. This check does not apply to a verb form in ⟨-ent⟩ or ⟨-ions⟩, because WikiPron reads some of them as nouns.
 - An abbreviation that Lexique reads in full (mme).
 - A word with a sound outside the spec inventory.
@@ -54,9 +54,13 @@ Each row cites one of these sources, and the citation quotes the reading of the 
 | *Trésor de la langue française informatisé* (TLFi), section Prononciation | the first reading, for a word on which Lexique agrees |
 | Martinon, *Comment on prononce le français* (1913), with the page | the names of towns, and a second source |
 | WikiPron | the names of products, recent loans, and first names (Solenn, Nolwenn) |
-| French Wiktionary, with the revision | first names that WikiPron lacks (Rozenn, Maïwenn) |
+| French Wiktionary, with the revision | first names that WikiPron lacks (Rozenn, Maïwenn), and loans and forms that the TLFi lacks (country, chum, quadrupla) |
 
 A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that some speakers drop. The row has the symbols of the spec, with no length and with [a]. When the TLFi puts a sound in parentheses, the row has the reading of Lexique.
+
+Two homographs have a row, because the rules give neither of their readings. The row has the reading that is more frequent in Lexique, with the reason `homograph_default`: booster is the noun [bustœʁ] and squatter is the verb [skwate].
+
+The engine reads each part of a word with a hyphen with the lexicon. So a row for the first part can break the whole word: porc is [pɔʁ], and porc-épic has a row of its own, [pɔʁkepik].
 
 ## The stems
 
@@ -72,7 +76,7 @@ A reading in brackets in the TLFi can have a length mark, a [ɑ] or a sound that
 | initier | the ⟨t⟩ is [s] | initiative |
 | the final ⟨-enn⟩ of Breton first names | [ɛn], not nasal | Tifenn, Rozenn |
 
-The source is Martinon (1913), and each row gives the page. The row for ⟨-enn⟩ cites Tranel (1987). `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
+The source is Martinon (1913), and each row gives the page. The rows for ⟨-enn⟩ cite WikiPron and the French Wiktionary. `sources/fr-FR/stem_sources.txt` gives the words of Lexique that a stem reads wrong. The fragment serves `fr-FR` and its regional specs `fr-BE`, `fr-CA`, `fr-CH`, `fr-CI` and `fr-FR-x-midi`. No source for a variety was read, so a regional spec reads the stems as `fr-FR` does.
 
 ```python
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
