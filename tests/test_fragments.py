@@ -23,6 +23,8 @@ def test_the_sidecar_describes_the_fragment(sidecar):
     assert meta["langs"] == fragment["langs"]
     counts = {key: len(value) for key, value in fragment["stress"].items()}
     counts["allophony"] = len(fragment.get("allophony", ()))
+    counts["last_parts"] = len(fragment.get("compounds", {}).get("last_parts", ()))
+    counts["joins"] = len(fragment.get("compounds", {}).get("joins", ()))
     counts["composition"] = len(fragment.get("composition", {}).get("first", ()))
     counts["respell"] = len(fragment.get("respell", {}).get("rewrite", ()))
     counts["sandhi"] = len(fragment.get("sandhi", ()))
@@ -175,8 +177,8 @@ def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
     assert "-".join(interpreter("nl-NL", fragments=packaged_fragments("nl-NL")).syllables(word)) == division
 
 
-# INT: seksshop /ˈsɛk.ʃɔp/ has one [ʃ] at the boundary.
-@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃɪɹt"), ("vleeshaken", "ˈvleisɦaːkən"),
+# INT: seksshop /ˈsɛk.ʃɔp/, shirt /ˈʃʉrt/; one [ʃ] at the boundary.
+@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃʏɹt"), ("vleeshaken", "ˈvleisɦaːkən"),
                                         ("kaasshopshuis", "ˈkaːʃɔpsɦœys")])
 def test_the_ssh_of_a_shop_compound_is_one_sound(engine, word, ipa):
     assert engine("nl-NL").transcribe(word) == ipa
