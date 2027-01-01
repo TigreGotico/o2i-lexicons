@@ -679,6 +679,7 @@
 "agressief": 3,
 "agressiviteit": 5,
 "agressor": 2,
+"agressoren": 3,
 "agroloog": 3,
 "agronomie": 4,
 "agronomisch": 3,
@@ -1923,6 +1924,7 @@
 "baronie": 3,
 "baronnentitel": 2,
 "baroreceptor": 4,
+"baroreceptoren": 5,
 "baroscoop": 3,
 "barouchet": 3,
 "barracuda": 3,
@@ -4043,6 +4045,7 @@
 "cantilene": 3,
 "cantille": 2,
 "cantiniere": 3,
+"cantoren": 2,
 "cantorij": 3,
 "canule": 2,
 "canzone": 2,
@@ -4203,6 +4206,7 @@
 "cenobiet": 3,
 "cenotaaf": 3,
 "censeren": 2,
+"censoren": 2,
 "censureren": 3,
 "censuur": 2,
 "centaur": 2,
@@ -4806,6 +4810,7 @@
 "condensatie": 3,
 "condensator": 3,
 "condensor": 2,
+"condensoren": 3,
 "conditie": 2,
 "condoleance": 4,
 "condoleantie": 4,
@@ -5030,6 +5035,7 @@
 "convalescentie": 4,
 "convectie": 2,
 "convector": 2,
+"convectoren": 3,
 "convenabel": 3,
 "convenant": 3,
 "convent": 2,
@@ -5261,6 +5267,7 @@
 "cursist": 2,
 "cursiveren": 3,
 "cursivering": 3,
+"cursoren": 2,
 "cursorisch": 2,
 "curvimeter": 3,
 "custode": 2,
@@ -5633,6 +5640,7 @@
 "descriptie": 2,
 "descriptief": 3,
 "descriptor": 2,
+"descriptoren": 3,
 "desegregatie": 4,
 "desensibiliseren": 6,
 "desensitisatie": 5,
@@ -5691,6 +5699,7 @@
 "destructie": 2,
 "destructief": 3,
 "destructor": 2,
+"destructoren": 3,
 "desverlangd": 3,
 "detachement": 4,
 "detacheren": 3,
@@ -5847,6 +5856,7 @@
 "diffusie": 2,
 "diffusionisme": 5,
 "diffusor": 2,
+"diffusoren": 3,
 "diffuus": 2,
 "diffuusheid": 2,
 "difterie": 3,
@@ -6095,6 +6105,7 @@
 "donatie": 2,
 "donatrice": 3,
 "doneren": 2,
+"donoren": 2,
 "donquichotterie": 5,
 "doodtij": 2,
 "doopsgezinde": 3,
@@ -6450,6 +6461,7 @@
 "ejecteur": 2,
 "ejectie": 2,
 "ejector": 2,
+"ejectoren": 3,
 "ekwilibre": 3,
 "ekwilibrist": 4,
 "ekwilibriste": 4,
@@ -7091,6 +7103,7 @@
 "exhauster": 2,
 "exhaustief": 3,
 "exhaustor": 2,
+"exhaustoren": 3,
 "exhiberen": 3,
 "exhibitie": 3,
 "exhibitum": 2,
@@ -7722,6 +7735,7 @@
 "fotomorfose": 4,
 "fotonastie": 4,
 "fotonica": 2,
+"fotoreceptoren": 5,
 "fototaxis": 3,
 "fototypie": 4,
 "foulard": 2,
@@ -11096,6 +11110,7 @@
 "inductie": 2,
 "inductief": 3,
 "inductor": 2,
+"inductoren": 3,
 "indulgent": 3,
 "indulgentie": 3,
 "indult": 2,
@@ -11344,6 +11359,7 @@
 "intercalatie": 4,
 "interceptie": 3,
 "interceptor": 3,
+"interceptoren": 4,
 "intercitynet": 3,
 "intercurrent": 4,
 "interdict": 3,
@@ -11383,6 +11399,7 @@
 "interrumperen": 4,
 "interruptie": 3,
 "interruptor": 3,
+"interruptoren": 4,
 "interventie": 3,
 "interviewen": 3,
 "intestaat": 3,
@@ -11645,6 +11662,7 @@
 "jujube": 2,
 "jumelage": 3,
 "junctuur": 2,
+"junioren": 3,
 "jureren": 2,
 "jurering": 2,
 "juridisch": 2,
@@ -12792,6 +12810,7 @@
 "lichtvoetig": 2,
 "lichtvoetigheid": 2,
 "lichtwaterreactor": 2,
+"lictoren": 2,
 "liefdadig": 2,
 "liefdadigheid": 2,
 "liefdoenerij": 4,
@@ -12877,6 +12896,7 @@
 "lobotomie": 4,
 "locatie": 2,
 "locatief": 3,
+"locomotoren": 4,
 "lofwaardig": 2,
 "logaritme": 3,
 "logaritmisch": 3,
@@ -13528,6 +13548,7 @@
 "mentaliteit": 4,
 "menticide": 3,
 "mentoraat": 3,
+"mentoren": 2,
 "menu": 2,
 "menuet": 3,
 "meranti": 2,
@@ -14329,6 +14350,7 @@
 "nerveusheid": 2,
 "nervositeit": 4,
 "nesterij": 3,
+"nestoren": 2,
 "neuraal": 2,
 "neuralgie": 3,
 "neuralgisch": 2,
@@ -18281,6 +18303,7 @@
 "polygrafie": 4,
 "polygynie": 4,
 "polyhistor": 3,
+"polyhistoren": 4,
 "polyidie": 4,
 "polyinterpretabel": 6,
 "polyinterpretabiliteit": 9,
@@ -18448,6 +18471,7 @@
 "precederen": 3,
 "preceptor": 2,
 "preceptoraat": 4,
+"preceptoren": 3,
 "precies": 2,
 "preciesheid": 2,
 "precieus": 2,
@@ -18464,6 +18488,7 @@
 "preconceptie": 3,
 "preconiseren": 4,
 "precursor": 2,
+"precursoren": 3,
 "predatie": 2,
 "predator": 2,
 "predelirium": 3,
@@ -18578,6 +18603,7 @@
 "pretentieus": 3,
 "preteritum": 2,
 "pretext": 2,
+"pretoren": 2,
 "pretoriaan": 4,
 "pretorium": 2,
 "prevalent": 3,
@@ -18606,6 +18632,7 @@
 "prinsessenbier": 2,
 "prinsessenboon": 2,
 "prioraat": 3,
+"prioren": 2,
 "priores": 3,
 "priorij": 3,
 "priorin": 3,
@@ -18644,6 +18671,7 @@
 "processiegewijs": 2,
 "processiegewijze": 2,
 "processor": 2,
+"processoren": 3,
 "processueel": 4,
 "proclamatie": 3,
 "proclameren": 3,
@@ -18753,6 +18781,7 @@
 "promotie": 2,
 "promoting": 2,
 "promotor": 2,
+"promotoren": 3,
 "promovenda": 3,
 "promovendus": 3,
 "pronikgetal": 2,
@@ -18783,6 +18812,7 @@
 "proscenium": 2,
 "proscriptie": 2,
 "prosector": 2,
+"prosectoren": 3,
 "prosecutie": 3,
 "proseliet": 3,
 "proselitisme": 4,
@@ -18793,6 +18823,7 @@
 "prospectie": 2,
 "prospectief": 3,
 "prospector": 2,
+"prospectoren": 3,
 "prospectus": 2,
 "prospereren": 3,
 "prosperiteit": 4,
@@ -19068,6 +19099,7 @@
 "quadrupeden": 3,
 "quadrupel": 2,
 "quadrupleren": 3,
+"quaestoren": 2,
 "quarantaine": 3,
 "quartair": 2,
 "quarterone": 3,
@@ -19406,6 +19438,7 @@
 "reform": 2,
 "reformateur": 4,
 "reformatie": 3,
+"reformatoren": 4,
 "reformatorisch": 4,
 "reformen": 2,
 "reformist": 3,
@@ -19416,6 +19449,7 @@
 "refractometer": 2,
 "refractometrie": 5,
 "refractor": 2,
+"refractoren": 3,
 "refrein": 2,
 "refugie": 3,
 "refuseren": 3,
@@ -19779,6 +19813,7 @@
 "retiniet": 3,
 "retirade": 3,
 "retireren": 3,
+"retoren": 2,
 "retorica": 2,
 "retoriek": 3,
 "retorisch": 2,
@@ -19790,6 +19825,7 @@
 "retract": 2,
 "retractie": 2,
 "retractor": 2,
+"retractoren": 3,
 "retraitant": 3,
 "retraitante": 3,
 "retraite": 2,
@@ -19853,6 +19889,7 @@
 "revisionist": 5,
 "revisionistisch": 5,
 "revisor": 2,
+"revisoren": 3,
 "revival": 2,
 "revivalist": 2,
 "revivescentie": 4,
@@ -20024,6 +20061,7 @@
 "roterij": 3,
 "rotogravure": 4,
 "rotonde": 2,
+"rotoren": 2,
 "rotterdammer": 3,
 "rotuleren": 3,
 "roulade": 2,
@@ -20495,6 +20533,7 @@
 "seniel": 2,
 "seniliteit": 4,
 "senioraat": 4,
+"senioren": 3,
 "senorita": 2,
 "senoritas": 2,
 "sensatie": 2,
@@ -21122,6 +21161,7 @@
 "stenografeermachine": 4,
 "stenograferen": 4,
 "stenotypie": 4,
+"stentoren": 2,
 "steradiaal": 4,
 "sterbladigen": 2,
 "stercoratie": 3,
@@ -21350,12 +21390,14 @@
 "superflu": 3,
 "superheterodyn": 6,
 "superior": 2,
+"superioren": 4,
 "superioriteit": 6,
 "superpli": 3,
 "superplie": 3,
 "superstitie": 3,
 "supervisant": 4,
 "supervisor": 3,
+"supervisoren": 4,
 "supinatie": 3,
 "supineren": 3,
 "supinum": 2,
@@ -21747,6 +21789,7 @@
 "tenonzent": 2,
 "tenor": 2,
 "tenslotte": 2,
+"tensoren": 2,
 "tentakel": 2,
 "tentamenbriefje": 2,
 "tentamineren": 4,
@@ -22159,6 +22202,7 @@
 "transgressie": 2,
 "transigeren": 3,
 "transistor": 2,
+"transistoren": 3,
 "transitie": 2,
 "transitief": 3,
 "transitoir": 3,
@@ -22214,6 +22258,7 @@
 "treiterij": 3,
 "trekkebekkerij": 5,
 "tremoliet": 3,
+"tremoren": 2,
 "tremplin": 2,
 "tremulant": 3,
 "tremuleren": 3,
@@ -74647,186 +74692,6 @@
 ]
 },
 {
-"left": "ˈvyːɹtoᵊrən",
-"right": "k",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "χ",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "p",
-"left_out": "ˈvyːɹtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "b",
-"left_out": "ˈvyːɹtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "n",
-"left_out": "ˈvyːɹtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "k",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "x",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "x",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "p",
-"left_out": "ˈvyːrtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "b",
-"left_out": "ˈvyːrtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "n",
-"left_out": "ˈvyːrtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "k",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "χ",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "p",
-"left_out": "ˈfyːɹtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "b",
-"left_out": "ˈfyːɹtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "n",
-"left_out": "ˈfyːɹtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
 "left": "ˈfouireikən",
 "right": "",
 "left_out": "ˈfouireikən",
@@ -74869,36 +74734,6 @@
 "right_out": "",
 "langs": [
 "nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "",
-"left_out": "ˈvyːɹtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "",
-"left_out": "ˈvyːrtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "",
-"left_out": "ˈfyːɹtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL-x-groninge"
 ]
 },
 {
@@ -75325,30 +75160,6 @@
 ]
 },
 {
-"left": "kɑnˈtoᵊrən",
-"right": "",
-"left_out": "kɑnˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "mouˈtoᵊrən",
-"right": "",
-"left_out": "mouˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
 "left": "ˈkɛnteikən",
 "right": "",
 "left_out": "ˈkɛnteikən",
@@ -75700,30 +75511,6 @@
 "right_out": "n",
 "langs": [
 "nl-NL-x-limburg"
-]
-},
-{
-"left": "aːˈtoᵊrən",
-"right": "",
-"left_out": "aːˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "niˈtoᵊrən",
-"right": "",
-"left_out": "niˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
 ]
 },
 {
@@ -76093,6 +75880,174 @@
 "right_out": "x",
 "langs": [
 "nl-NL-x-limburg"
+]
+},
+{
+"left": "ːˈtoᵊrən",
+"right": "",
+"left_out": "ːˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "uˈtoᵊrən",
+"right": "",
+"left_out": "uˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "iˈtoᵊrən",
+"right": "",
+"left_out": "iˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "yˈtoᵊrən",
+"right": "",
+"left_out": "yˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "nˈtoᵊrən",
+"right": "",
+"left_out": "nˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "kˈtoᵊrən",
+"right": "",
+"left_out": "kˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "pˈtoᵊrən",
+"right": "",
+"left_out": "pˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "sˈtoᵊrən",
+"right": "",
+"left_out": "sˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "lˈtoᵊrən",
+"right": "",
+"left_out": "lˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "ɹˈtoᵊrən",
+"right": "",
+"left_out": "ɹˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "rˈtoᵊrən",
+"right": "",
+"left_out": "rˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "xˈtoᵊrən",
+"right": "",
+"left_out": "xˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "χˈtoᵊrən",
+"right": "",
+"left_out": "χˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "ˈstoᵊrən",
+"right": "",
+"left_out": "ˈstoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
 ]
 },
 {
@@ -77740,87 +77695,6 @@
 "left": "ˈteikən",
 "right": "x",
 "left_out": "ˈteikəŋ",
-"right_out": "x",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "k",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "χ",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "p",
-"left_out": "ˈtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "b",
-"left_out": "ˈtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "n",
-"left_out": "ˈtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "x",
-"left_out": "ˈtoᵊrəŋ",
 "right_out": "x",
 "langs": [
 "nl-NL-x-limburg"
@@ -79534,18 +79408,6 @@
 ]
 },
 {
-"left": "ˈtoᵊrən",
-"right": "",
-"left_out": "ˈtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
 "left": "ˈvɑstən",
 "right": "",
 "left_out": "ˈvɑstən",
@@ -80761,6 +80623,87 @@
 ]
 },
 {
+"left": "toᵊrən",
+"right": "k",
+"left_out": "toᵊrəŋ",
+"right_out": "k",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "ɡ",
+"left_out": "toᵊrəŋ",
+"right_out": "ɡ",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "χ",
+"left_out": "toᵊrəŋ",
+"right_out": "χ",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "p",
+"left_out": "toᵊrəm",
+"right_out": "p",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "b",
+"left_out": "toᵊrəm",
+"right_out": "b",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "n",
+"left_out": "toᵊrə",
+"right_out": "n",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "x",
+"left_out": "toᵊrəŋ",
+"right_out": "x",
+"langs": [
+"nl-NL-x-limburg"
+]
+},
+{
 "left": "moulən",
 "right": "k",
 "left_out": "mouləŋ",
@@ -81070,6 +81013,18 @@
 "right_out": "",
 "langs": [
 "nl-NL-x-limburg"
+]
+},
+{
+"left": "toᵊrən",
+"right": "",
+"left_out": "toᵊrən",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
 ]
 },
 {
