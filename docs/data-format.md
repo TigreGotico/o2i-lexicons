@@ -94,12 +94,13 @@ The `nl-NL` exception file has `wiktionary_rows`: the license and the count of t
 
 ## Fragments
 
-A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the o2i engine word data that its rules use. `data/fragments/<language>.json` is an IR fragment. Sections 3.5.2 to 3.5.4 of the o2i IR document describe its parts:
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the o2i engine word data that its rules use. `data/fragments/<language>.json` is an IR fragment. Sections 3.5.2 to 3.5.6 of the o2i IR document describe its parts:
 
 | Part | Content |
 | :--- | :--- |
 | `stress` | the stress of words and of compounds |
 | `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *politie* |
+| `compounds` | the words that keep their reading at the end of a compound (`last_parts`), and the sounds at the seam (`joins`): Dutch *politiemensen* ends in the reading of *mensen* |
 | `composition` | the first parts of compounds, and the letters that can start the second part |
 | `respell` | the spelling changes before the rules read a word: a Dutch compound without its obligatory hyphen gets it back (*studieuur*, *studie-uur*). `G2P.transcribe` runs them, and a row of the lexicon needs the changed spelling |
 | `sandhi` | the sound changes that depend on the next word or on a pause: a Dutch particle has its stress mark before a pause (*het licht aan*) |
@@ -122,6 +123,8 @@ The `stress` part has these keys:
 A key of the `stress` part and the `composition` part replace the same key of the spec. So each list holds the entries of the spec too.
 
 An `allophony` row has the keys of a rule in `allophone_rules` of a spec, with its source. `before` names the rule of the spec that the row goes in front of, and `langs` limits the row to some codes. The row adds to the rules of the spec, so its `id` must not be in the spec.
+
+A word in `last_parts` also protects the words that end in it: the engine never divides a word of the list. So *schotel* is in the list, and *kipschotel* does not end in *hotel*. Put a word in the list when its sound in a compound is the sound of the word alone. Leave it out when verbs end in the same letters: *delen* also ends *verdelen*, so *lichaamsdelen* has a row in `word_rows.tsv`.
 
 ### A stem or a word
 

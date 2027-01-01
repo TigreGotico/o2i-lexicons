@@ -37,7 +37,7 @@ def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
     ("politiekunde", "ˈlitik"), ("politiekadviseur", "liˈtik"), ("productiefste", "dʏkˈtifstə"),
     ("productievere", "dʏkˈtivərə"), ("ambitieuzere", "ɑmbitˈjøːzərə"),
     ("adoptiefouders", "ˈtifɑu"), ("adoptiefmoeder", "ˈtifm"), ("projectielwapens", "tilʋ"), ("politiek-correcte", "tikɔ"),
-    ("politiekvrouw", "tikf"), ("politiekredacteur", "ˈlitikr"), ("exportief", "ˈtif"), ("supportief", "ˈtif"), ("optiekwinkel", "ˈtikʋ"), ("mortierinstallatie", "ˈtiːrɪ"), ("differentieelrekening", "ˈʃeilr"),
+    ("politiekvrouw", "tikf"), ("politiekredacteur", "liˈtikr"), ("exportief", "ˈtif"), ("supportief", "ˈtif"), ("optiekwinkel", "ˈtikʋ"), ("mortierinstallatie", "ˈtiːrɪ"), ("differentieelrekening", "ˈʃeilr"),
 ])
 def test_another_word_with_tie_keeps_its_t(engines, word, part):
     assert part in engines["nl-NL"].transcribe_word(word)
