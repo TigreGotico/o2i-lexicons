@@ -33,7 +33,7 @@ def test_the_belgian_reading_has_the_same_boundary():
 
 
 @pytest.mark.parametrize("word, part", [
-    ("opnieuw", "ˈniu"), ("superieure", "iˈøᵊr"), ("milieuinspecteur", "milˈjøːɪ"), ("louitje", "ˈlɑuɪ"),
+    ("opnieuw", "ˈniu"), ("superieure", "iˈjøᵊr"), ("milieuinspecteur", "milˈjøːɪ"), ("louitje", "ˈlɑuɪ"),
     ("geuit", "χəˈœyt"), ("leuning", "ˈløynɪŋ"),
 ])
 def test_another_word_with_these_letters_is_unchanged(word, part):

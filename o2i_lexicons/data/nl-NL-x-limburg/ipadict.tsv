@@ -670,7 +670,6 @@ analfabeet	ɑnɑlfaːˈbeit
 analfabetisme	ɑnɑlfaːbeiˈtɪsmə
 analgesie	aːnɑlxeiˈzi
 analysator	aːnaːliˈzaːtɔr
-analyse	aːnaːˈliːzə
 analyseer	aːnaːliˈzeᵊr
 analyseerbaar	aːnaːliˈzeᵊrbaːr
 analyseerde	aːnaːliˈzeᵊrdə
@@ -682,6 +681,7 @@ analyseprocedure	aːnaːˈlizəprousədyːrə
 analyserapport	aːnaːˈlizərɑpɔrt
 analyseren	aːnaːliˈzeᵊrən
 analyseresultaat	aːnaːˈlizəreizʏltaːt
+analyses	aːnaːˈlizəs
 analysetechniek	aːnaːˈlizətɛxnik
 anamnese	aːnɑmˈneisə
 anarcho-syndicalisme	ɑˈnɑrxousɪndikaːlɪsmə
@@ -946,7 +946,7 @@ artillerie	ɑrtiləˈri
 artilleriebombardement	ɑrtiləˈribɔmbɑrdəmɛnt
 artilleriedepot	ɑrtiləˈrideipou
 artilleriegevecht	ɑrtiləˈrixəvɛxt
-artillerieofficier	ɑrtilɪˈriɔfisiːr
+artillerieofficier	ɑrtiləˈriɔfisiːr
 artilleriepark	ɑrtiləˈripɑrk
 artillerieregiment	ɑrtiləˈriːreiʒimɛnt
 artillerietrein	ɑrtiləˈritrɛin
@@ -1054,7 +1054,7 @@ ateliermeisje	ɑtəlˈjeimɛiʃə
 ateliers	ɑtəlˈjeis
 atheisme	aːteiˈɪsmə
 atheist	aːteiˈɪst
-atheistisch	ɑteiˈɪstis
+atheistisch	aːteiˈɪstis
 atheists	aːteiˈɪsts
 athene	aːˈteinə
 atheneum	ɑtəˈneiʏm
@@ -1858,7 +1858,7 @@ biochemie	biouxeiˈmi
 biofysica	biouˈfizikaː
 biofysicus	biouˈfizikʏs
 biologisch-dynamisch	bioulouxizdiˈnaːmis
-biomathematica	ˈbioumɑteimaːtikaː
+biomathematica	ˈbioumaːteimaːtikaː
 biomechanica	bioumeiˈxaːnikaː
 biomechanisch	bioumeiˈxaːnis
 biomechanische	bioumeiˈxaːnisə
@@ -2541,7 +2541,7 @@ cardiochirurg	ˈkɑrdiouʃiːrʏrx
 cardiochirurgie	ˈkɑrdiouʃiːrʏrxi
 care	ˈkɛːr
 caries	ˈkaːriɛs
-carieus	kaːriˈøys
+carieus	kaːriˈjøːs
 carillon	kaːrɪlˈjɔn
 carillonmuziek	kaːrɪlˈjɔmyzik
 cariës	ˈkaːriɛs
@@ -3021,7 +3021,7 @@ cocaïne	koukaːˈinə
 cocaïnegebruik	koukaːˈinəxəbrœyk
 cocker-spaniel	kɔkərˈspɛnjəl
 cockney	ˈkɔkni
-cockneydialect	ˈkɔknədiaːlɛkt
+cockneydialect	ˈkɔknidiaːlɛkt
 cockneys	ˈkɔknis
 cocktail	ˈkɔkteil
 cocktail-lounge	ˈkɔkteilɑuntʃ
@@ -3347,8 +3347,8 @@ conservatoriumleerling	kɔnzərvaːˈtoᵊriʏmleᵊrlɪŋ
 conservatrice	kɔnzərvaːˈtrisə
 conserveer	kɔnzɛrˈveᵊr
 conserveerde	kɔnzɛrˈveᵊrdə
-conserveermiddel	kɔnzərˈveᵊrmɪdəl
-conserveermiddelen	kɔnzərˈveᵊrmɪdələn
+conserveermiddel	kɔnzɛrˈveᵊrmɪdəl
+conserveermiddelen	kɔnzɛrˈveᵊrmɪdələn
 conserveert	kɔnzɛrˈveᵊrt
 conserveren	kɔnzɛrˈveᵊrən
 conservering	kɔnzərˈveᵊrɪŋ
@@ -3516,7 +3516,7 @@ coordineren	kouɔrdiˈneᵊrən
 coordinering	kouɔrdiˈneᵊrɪŋ
 copartnership	ˈkoupɑrtnərʃɪp
 copernicaans	koupɛrniˈkaːns
-copieus	koupiˈøys
+copieus	koupiˈjøːs
 coproduktie	ˈkouproudʏksi
 copyright	ˈkɔpiːrɑjt
 copyrights	ˈkɔpiːrɑjts
@@ -4237,10 +4237,9 @@ diagnostische	diaːˈxnɔstisə
 diagnostiseren	diaːxnɔstiˈzeᵊrən
 dialectgeografie	diaːˈlɛktxeiouxraːfi
 dialysator	diaːliˈzaːtɔr
-dialyse	diaːˈliːzə
 dialyseert	diaːliˈzeᵊrt
 dialyseren	diaːliˈzeᵊrən
-dialyses	diaːˈliːzəs
+dialyses	diaːˈlizəs
 diamagnetisme	diaːmɑxneiˈtɪsmə
 diamantairs	diaːmɑnˈtɛːrs
 diamantje	diaːˈmɑntjə
@@ -5947,7 +5946,7 @@ fysiatrisch	fiziˈaːtris
 fysica	ˈfizikaː
 fysicalisme	fizikaːˈlɪsmə
 fysico-chemicus	fizikouˈxeimikʏs
-fysico-mathematisch	fizikoumɑteiˈmaːtis
+fysico-mathematisch	fizikoumaːteiˈmaːtis
 fysiocraat	fiziouˈkraːt
 fysiocratie	fizioukraːˈtsi
 fysiocratisch	fiziouˈkraːtis
@@ -7396,7 +7395,7 @@ honderdjarige	ɦɔndərdˈjaːrəxə
 hondspeterselie	ˈɦɔntspeitərseili
 hongaars	ɦɔŋˈxaːrs
 hongarije	ɦɔŋxaːˈrɛiə
-hongeroedeem	ˈɦɔŋərœydeim
+hongeroedeem	ˈɦɔŋərøydeim
 hongeroproer	ˈɦɔŋərɔprur
 honig	ˈɦounɪx
 honigachtig	ˈɦounɪxɑxtəx
@@ -7813,7 +7812,7 @@ inefficient	ɪnɛfiˈʃɛnt
 inefficiënt	ɪnɛfiˈʃɛnt
 infanteriedivisies	ˈɪnfɑntəridivizis
 infanterieregiment	ˈɪnfɑntəriːreiʒimɛnt
-infectieus	ɪnfɛksiˈøys
+infectieus	ɪnfɛksiˈjøːs
 inferieur	ɪnfəriˈjøᵊr
 inferieure	ɪnfəriˈjøᵊrə
 inferieuren	ɪnfəriˈjøᵊrən
@@ -7825,7 +7824,6 @@ inflatoir	ɪnflaːˈtʋaːr
 influencer	ˈɪnfluɛnsər
 influencers	ˈɪnfluɛnsərs
 info's	ˈɪnfous
-informatie-analyse	ɪnfɔrˈmaːtsiaːnaːliːzə
 informatiebulletin	ɪnfɔrˈmaːtsibʏlətɛː
 informatiemechanica	ɪnfɔrˈmaːtsimeixaːnikaː
 informatieproduktie	ɪnfɔrˈmaːtsiproudʏksi
@@ -7859,7 +7857,7 @@ ingrediënt	ɪŋxreidiˈɛnt
 ingénieur	ɪnʒənˈjøᵊr
 ingénue	ɛːnʒeiˈny
 inhaaldag	ˈɪŋɦaːldɑx
-inhaalmanoeuvre	ˈɪŋɦaːlmaːnøyvrə
+inhaalmanoeuvre	ˈɪŋɦaːlmaːnœːvrə
 inhaalstrook	ˈɪŋɦaːlstrouk
 inhaalverbod	ˈɪŋɦaːlvərbɔt
 inhaalwedstrijd	ˈɪŋɦaːlʋɛtstrɛit
@@ -8001,9 +7999,9 @@ interfereren	ɪntərfeᵊˈreᵊrən
 interglaciaal	ˈɪntərxlaːʃaːl
 interieur	ɪntəriˈjøᵊr
 interieurs	ɪntəriˈjøᵊrs
-interieurverzorger	ɪntəriˈøᵊrvərzɔrxər
-interieurverzorgster	ɪntəriˈøᵊrvərzɔrxstər
-interieurzaak	ɪntəriˈøᵊrzaːk
+interieurverzorger	ɪntəriˈjøᵊrvərzɔrxər
+interieurverzorgster	ɪntəriˈjøᵊrvərzɔrxstər
+interieurzaak	ɪntəriˈjøᵊrzaːk
 interimdividend	ˈɪntərɪmdividɛnt
 interimregering	ˈɪntərɪmrəxeᵊrɪŋ
 interinsulair	ˈɪntərɪnzylɛːr
@@ -8325,9 +8323,9 @@ journalistieke	ʒurnaːlɪsˈtikə
 journalistisch	ʒurnaːˈlɪstis
 journalistje	ʒurnaːˈlɪstjə
 jours	ˈʒurs
-joy-riden	ˈdʒɔiːrɑjdən
-joy-rider	ˈdʒɔiːrɑjdər
-joy-riding	ˈdʒɔiːrɑjdɪŋ
+joy-riden	ˈdʒɔirɑjdən
+joy-rider	ˈdʒɔirɑjdər
+joy-riding	ˈdʒɔirɑjdɪŋ
 joystick	ˈdʒɔistɪk
 joysticks	ˈdʒɔistɪks
 jozefs	ˈjouzɛfs
@@ -9041,7 +9039,7 @@ kwaliteitselement	kʋaːliˈtɛitseiləmɛnt
 kwartiermeester-generaal	kʋɑrˈtiːrmeistərxeinəraːl
 kwartshorloge	ˈkʋɑrtsɦɔrlouʒə
 kwatrijn	kʋɑˈtrɛin
-kwestieus	kʋɛstiˈøys
+kwestieus	kʋɛstiˈjøːs
 kwikachtig	ˈkʋɪkɑxtəx
 kwikdampgelijkrichter	ˈkʋɪɡdɑmpxəlɛikrɪxtər
 kwintencirkel	ˈkʋɪntəsɪrkəl
@@ -9068,7 +9066,7 @@ laboratoriumapparatuur	laːboᵊraːˈtoᵊriʏmɑpaːraːtyːr
 laboratoriumexperiment	laːboᵊraːˈtoᵊriʏmɛkspeirimɛnt
 laboratoriumomstandigheid	laːboᵊraːˈtoᵊriʏmɔmstɑndəxɦɛit
 laboratoriumtraining	laːboᵊraːˈtoᵊriʏmtreinɪŋ
-laborieus	laːboᵊriˈøys
+laborieus	laːboᵊriˈjøːs
 labour	ˈleibər
 labourregering	ˈleibərəxeᵊrɪŋ
 labours	ˈleibərs
@@ -9652,7 +9650,7 @@ luxewagens	ˈlyksəʋaːxəns
 luxezaak	ˈlyksəzaːk
 luxueus	lyksyˈøys
 luxueuze	lyksyˈøyzə
-luxurieus	lyksyːriˈøys
+luxurieus	lyksyːriˈjøːs
 lyceist	liseiˈjɪst
 lyceum	liˈseiʏm
 lyceums	liˈseiʏms
@@ -9843,7 +9841,7 @@ malaise	maːˈlɛːsə
 malariatherapie	maːˈlaːriaːteᵊraːpi
 malentendu	maːlɑntɑnˈdy
 malheur	mɑˈløᵊr
-malicieus	maːlisiˈøys
+malicieus	maːlisiˈjøːs
 malienkolder	ˈmaːliəkɔldər
 maliënkolder	ˈmaːliəkɔldər
 maliënkolders	ˈmaːliəkɔldərs
@@ -10174,7 +10172,7 @@ melkproduktie	ˈmɛlkproudʏksi
 melkseparator	ˈmɛlkseipaːraːtɔr
 melktank	ˈmɛlktɛŋk
 melodieus	meiloudiˈjøːs
-melodieusheid	meiloudiˈøysɦɛit
+melodieusheid	meiloudiˈjøːsɦɛit
 melodieuze	meiloudiˈjøːzə
 meloen	məˈlun
 meloenen	məˈlunən
@@ -11146,7 +11144,7 @@ octrooi	ɔkˈtroːi
 octrooien	ɔkˈtroːjən
 octrooirecht	ɔkˈtroːirɛxt
 oculairlens	oukyˈlɛːrlɛns
-odieus	oudiˈøys
+odieus	oudiˈjøːs
 odyssee	oudɪˈsei
 oecologie	øykoulouˈxi
 oecologisch	øykouˈlouxis
@@ -11169,7 +11167,7 @@ oefenprogramma	ˈufəmprouxrɑmaː
 oefentherapeut	ˈufənteᵊraːpøyt
 oefentherapie	ˈufənteᵊraːpi
 oeh	ˈu
-oekelele	jukəˈlələ
+oekelele	jukəˈlɪlə
 oersted	ˈøᵊrstɛt
 oervervelend	ˈurvərveilənt
 oerwoudachtig	ˈurʋɑutɑxtəx
@@ -11488,7 +11486,7 @@ onlitterair	ɔnlitəˈrɛːr
 onloochenbaar	ɔnˈlouxəmbaːr
 onmanoeuvreerbaar	ɔnmaːnuˈvreᵊrbaːr
 onmarxistisch	ɔmɑrkˈsɪstis
-onmelodieus	ɔmeiloudiˈøys
+onmelodieus	ɔmeiloudiˈjøːs
 onmens	ˈɔnmɛns
 onmensen	ˈɔnmɛnsən
 onmenslievend	ɔnmɛnsˈlivənt
@@ -11521,7 +11519,7 @@ onprofessionele	ɔmproufɛʃouˈneilə
 onreglementair	ɔnreixləmɛnˈtɛːr
 onrendabel	ɔnrɛnˈdaːbəl
 onsamenhangendheid	ɔnsaːmənˈɦɑŋɛntɦɛit
-onserieus	ɔnseᵊriˈøys
+onserieus	ɔnseᵊriˈjøːs
 onsuccesvol	ɔnsykˈsɛsfɔl
 onsuccesvolle	ɔnsykˈsɛsfɔlə
 onsympathiek	ɔnsɪmpaːˈtik
@@ -12370,7 +12368,7 @@ perisperm	peᵊriˈspɛrm
 peritoneum	peᵊritouˈneiʏm
 permanentje	pɛrmaːˈnɛntjə
 permit	ˈpʏrmɪt
-pernicieus	pɛrnisiˈøys
+pernicieus	pɛrnisiˈjøːs
 peroperatief	ˈpɛroupəraːtif
 peroratie	pɛroᵊˈraːtsi
 peroreren	pɛroᵊˈreᵊrən
@@ -12522,7 +12520,7 @@ pietist	pieiˈtɪst
 pietisterij	pieitɪstəˈrɛi
 pietistisch	pieiˈtɪstis
 pietà	pieiˈtaː
-pieus	piˈøys
+pieus	piˈjøːs
 piezo-elektriciteit	piˈeizoueilɛktrisitɛit
 piezochemie	pieizouxeiˈmi
 piezometer	piˈeizoumeitər
@@ -12914,7 +12912,7 @@ polysyndeton	pouliˈsɪndətɔn
 polytheisme	pouliteiˈɪsmə
 polytheist	pouliteiˈɪst
 polytheistisch	pouliteiˈɪstis
-pomerans	pouməˈrɑns
+pomerans	pɔməˈrɑns
 pomeransbitter	pɔməˈrɑnzbɪtər
 pomphouder	ˈpɔmpɦɑudər
 pompondahlia	pɔmˈpɔndaːliaː
@@ -12968,7 +12966,7 @@ postcheque-en-girodienst	pɔstʃɛkɛŋˈxiːroudinst
 postconcentratiekampsyndroom	pɔstkɔnsətˈraːtsikɑmpsɪndroum
 poste-restante	pɔstərɛsˈtɑntə
 posterformaat	ˈpoustərfɔrmaːt
-posterieur	pɔsteᵊriˈøᵊr
+posterieur	pɔsteᵊriˈjøᵊr
 postiche	pɔsˈtiʃ
 posticheur	pɔstɪˈʃøᵊr
 postiljon	pɔstilˈjɔn
@@ -13318,7 +13316,7 @@ proteinegebrek	prouteiˈinəxəbrɛk
 proteinen	prouteiˈinən
 proteinetekort	prouteiˈinətəkɔrt
 proteinurie	prouteiinyːˈri
-proteolyse	prouteiouˈliːzə
+proteolyse	prouteiouˈlizə
 protestantschristelijk	proutəˈstɑntskrɪstələk
 protesterende	proutɛsˈteᵊrəndə
 protestmanifestatie	prouˈtɛstmaːnifɛstaːtsi
@@ -13580,7 +13578,7 @@ radiouitzending	ˈraːdiouœytsɛndɪŋ
 radiozendinstallatie	raːdiouˈzɛndɪnstɑlaːtsi
 radiumtherapie	ˈraːdiʏmteᵊraːpi
 radiësthesie	raːdiɛsteiˈzi
-radiësthesist	raːdiɛsteiˈsəst
+radiësthesist	raːdiɛsteiˈsɪst
 radja	ˈrɑdjaː
 rage	ˈraːʒə
 rages	ˈraːʒəs
@@ -14832,7 +14830,7 @@ savonethorloge	saːvouˈnɛtɦɔrlouʒə
 savooi	saːˈvoːi
 savoureren	saːvuˈreᵊrən
 scabies	ˈskaːbiɛs
-scabieus	skaːbiˈøys
+scabieus	skaːbiˈjøːs
 scabiës	ˈskaːbiɛs
 scalpeer	skɑlˈpeᵊr
 scan	ˈskɛn
@@ -14932,7 +14930,7 @@ schijngeleerde	ˈsxɛiŋxəleᵊrdə
 schijngeleerdheid	ˈsxɛiŋxəleᵊrtɦɛit
 schijngeluk	ˈsxɛiŋxəlʏk
 schijngrond	ˈsxɛiŋxrɔnt
-schijnmanoeuvre	ˈsxɛinmaːnøyvrə
+schijnmanoeuvre	ˈsxɛinmaːnœːvrə
 schijnoplossing	ˈsxɛinɔplɔsɪŋ
 schijnsucces	ˈsxɛinsyksɛs
 schijtbes	ˈsxɛidbɛs
@@ -15378,7 +15376,6 @@ sisyfusarbeid	ˈsisifʏsɑrbɛit
 sit-downstaking	sɪˈdɑunstaːkɪŋ
 site	ˈsɑjt
 sites	ˈsɑjts
-situatie-analyse	sityˈaːtsiaːnaːliːzə
 sixpack	ˈsɪkspɛk
 sixpacks	ˈsɪkspɛks
 sixtijns	sɪksˈtɛins
@@ -15758,7 +15755,7 @@ sparring-partner	ˈspɛrɪŋpɑrtnər
 spasmes	ˈspɑsməs
 spatieren	spaːtsiˈeᵊrən
 spatiering	spaːtsiˈeᵊrɪŋ
-spatieus	spaːtsiˈøys
+spatieus	spaːtsiˈjøːs
 spatiëren	spaːtsiˈeᵊrən
 spatiëring	spaːtsiˈeᵊrɪŋ
 speaker	ˈspikər
@@ -15861,7 +15858,7 @@ spondeïsch	spɔnˈdeiis
 spondylomyelitis	spɔndiloumieiˈlitɪs
 spongat	ˈspɔŋxɑt
 spongiet	spɔŋˈxit
-spongieus	spɔŋxiˈøys
+spongieus	spɔŋxiˈjøːs
 spongine	spɔŋˈxinə
 sponsenetje	ˈspɔnsənɛtjə
 sponsennet	ˈspɔnsənɛt
@@ -16222,7 +16219,7 @@ studieadviseur	ˈstydiɑtfizøᵊr
 studieadviseuse	ˈstydiɑtfizøyzə
 studieresultaat	ˈstydiːreizʏltaːt
 studiesucces	ˈstydisyksɛs
-studieus	stydiˈøys
+studieus	stydiˈjøːs
 studio's	ˈstydious
 studios	ˈstydious
 studiosus	stydiˈouzʏs
@@ -16311,12 +16308,12 @@ superdividend	ˈsypərdividɛnt
 superfluidum	sypərˈflyidʏm
 superheterodyn	sypərɦeitərouˈdin
 superieur	sypəriˈjøᵊr
-superieure	sypəriˈøᵊrə
+superieure	sypəriˈjøᵊrə
 superintendent	ˈsypərɪntɛndɛnt
 superioriteitsgevoel	sypərioᵊriˈtɛitsxəvul
 superioriteitsgevoelen	sypərioᵊriˈtɛitsxəvulən
 supernova's	ˈsypərnouvaːs
-superstitieus	sypərstiˈtsiøys
+superstitieus	sypərstiˈtsijøːs
 supertanker	ˈsypərtɛŋkər
 supervisor	sypərˈvizɔr
 supervisors	sypərˈvizɔrs
@@ -17593,7 +17590,7 @@ ukelele	jukəˈlɪlə
 ukeleles	jukəˈlɪləs
 ulevel	ˈyləvɛl
 uloschool	ˈylousxoul
-ulterieur	ʏltəriˈøᵊr
+ulterieur	ʏltəriˈjøᵊr
 ultracentrifuge	ʏltraːsɛntriˈfyʒə
 umlaut	ˈumlɑut
 umlauts	ˈumlɑuts
@@ -18144,7 +18141,7 @@ vice-premier	ˈvisəprəmjei
 vice-presidenten	ˈvisəpreizidɛntən
 vicieus	visiˈjøːs
 vicieuze	visiˈjøːzə
-victorieus	vɪktoᵊriˈøys
+victorieus	vɪktoᵊriˈjøːs
 video's	ˈvideious
 video-afspeelapparaat	videiouˈɑfspeilɑpaːraːt
 videobestand	ˈvidioubəstɑnt
