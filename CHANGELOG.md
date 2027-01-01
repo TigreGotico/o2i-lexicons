@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.19.12a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.12a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.11a1...0.19.12a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): Belgian Dutch has a row where its rules err, and the rows that name INT have its vowels [\#209](https://github.com/TigreGotico/o2i-lexicons/pull/209) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.11a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.11a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.10a1...0.19.11a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a form of a loanword keeps the sounds of the loanword [\#207](https://github.com/TigreGotico/o2i-lexicons/pull/207) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.10a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.10a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.9a1...0.19.10a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): enquête by rule, and the readings of nerd, games and some compounds [\#205](https://github.com/TigreGotico/o2i-lexicons/pull/205) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.9a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.9a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.8a1...0.19.9a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): compounds with portie, suctie, politie and auto, and two Belgian words [\#203](https://github.com/TigreGotico/o2i-lexicons/pull/203) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.8a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.7a1...0.19.8a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a compound without its obligatory hyphen reads as the form with the hyphen [\#201](https://github.com/TigreGotico/o2i-lexicons/pull/201) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.19.7a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.7a1) (2026-12-31)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.6a1...0.19.7a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a noun in -tie keeps its sound and its stress in a compound [\#199](https://github.com/TigreGotico/o2i-lexicons/pull/199) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.6a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.5a1...0.19.6a1)
@@ -345,25 +393,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.19a1...0.7.20a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): admit the open vowel before a dropped c or p as an exception [\#95](https://github.com/TigreGotico/o2i-lexicons/pull/95) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.19a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.19a1) (2026-11-19)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a4...0.7.19a1)
 
-**Merged pull requests:**
-
-- fix: keep a nasal glide after an oral vowel outside the inventory [\#96](https://github.com/TigreGotico/o2i-lexicons/pull/96) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.18a4](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a4) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a3...0.7.18a4)
-
-**Merged pull requests:**
-
-- Update peter-evans/create-pull-request action to v8 [\#90](https://github.com/TigreGotico/o2i-lexicons/pull/90) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [0.7.18a3](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a3) (2026-11-16)
 
@@ -373,18 +409,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a1...0.7.18a2)
 
-**Merged pull requests:**
-
-- Update actions/checkout action to v7 [\#85](https://github.com/TigreGotico/o2i-lexicons/pull/85) ([renovate[bot]](https://github.com/apps/renovate))
-- docs: sync README and docs with dev [\#84](https://github.com/TigreGotico/o2i-lexicons/pull/84) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.18a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.17a1...0.7.18a1)
-
-**Merged pull requests:**
-
-- fix\(en-GB\): remove the entries that orthography2ipa 7.123.7a2 reads right [\#89](https://github.com/TigreGotico/o2i-lexicons/pull/89) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.17a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.17a1) (2026-11-16)
 
