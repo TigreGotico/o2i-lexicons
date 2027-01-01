@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.10a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.10a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.9a1...0.19.10a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): enquête by rule, and the readings of nerd, games and some compounds [\#205](https://github.com/TigreGotico/o2i-lexicons/pull/205) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.9a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.9a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.8a1...0.19.9a1)
