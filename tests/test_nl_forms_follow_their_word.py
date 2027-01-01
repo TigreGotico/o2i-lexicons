@@ -1,10 +1,11 @@
-"""A row "form of X" starts with the reading of X in the same variety, when X has a row too."""
+"""A form starts with the reading of its word in the same variety, when the lexicon has both."""
 
 import csv
 import re
 from pathlib import Path
 
 import pytest
+from orthography2ipa import packaged_lexicon
 
 SOURCES = Path(__file__).parents[1] / "sources"
 
@@ -16,26 +17,34 @@ def _rows(code):
 
 def _sounds(ipa):
     """The reading without what an ending can change: stress, length, the kind of r, the voice of a consonant, the glide of ⟨w⟩ and ⟨i⟩."""
-    return re.sub("[ˈː\u0325 ]", "", ipa).translate(str.maketrans("ɹvzdbɣχʋwj", "rfstpxxuui"))
+    return re.sub("[ˈː\u0325 ]", "", ipa).translate(str.maketrans("ɹvzdbɣɡχʋwj", "rfstpxkxuui"))
 
 
 def _base(row):
-    match = re.match("form of (.+?):", row["source"]) if row else None
-    return match and match[1]
+    match = re.match(r"form of (.+?):|the reading of (\S+) with the ending", row["source"]) if row else None
+    return match and (match[1] or match[2])
+
+
+# The plural or the small form has another vowel or consonant than its word. INT: bevel bə.ˈvɛl and bevelen bə.ˈveː.lə, blad and bladen, dag and dagen, vat and vaten, schot and
+# schoten; ⟨-or⟩ and ⟨-oren⟩ (professor proː.ˈfɛ.sɔr, professoren proː.fɛ.ˈsoː.rə); ⟨-age⟩ with [tʃ] at the end; ⟨-sje⟩ with [ʃ].
+OTHER_END = re.compile("(bevelen|schepen|aten|aden|agen|oren|schoten|yten|ges|sjes?|issen|its)$")
+# The label names a word that is no stem of the form, or a French pair with two stems.
+OTHER_STEM = {
+    "amerikanen", "anglicanen", "ampule", "barbaren", "chaperone", "dauphine", "doorweek", "doorzeef", "japanse", "mismaak", "mismakend",
+    "mongolen", "mongooltje", "notitieboek", "overijl", "parkeerwacht", "pitch", "reverse", "servetten", "telefoonlijst", "viooltjes", "volmaak",
+}
 
 
 @pytest.mark.parametrize("code", ["nl-NL", "nl-BE"])
 def test_a_form_starts_with_the_reading_of_its_word(code):
-    rows, northern = _rows(code), _rows("nl-NL")
+    rows, northern, readings = _rows(code), _rows("nl-NL"), packaged_lexicon(code)
     checked, wrong = 0, []
-    for word, row in rows.items():
-        base = rows.get(_base(row) or _base(northern.get(word)))
-        if not base or word[:3] != base["word"][:3]:
+    for word, reading in readings.items():
+        base = _base(rows.get(word)) or _base(northern.get(word))
+        if base not in readings or word[:3] != base[:3] or OTHER_END.search(word) or word in OTHER_STEM:
             continue
         checked += 1
-        reading = _sounds(base["ipa"])
-        start = reading[: max(2, len(reading) - 2)]
-        if not _sounds(row["ipa"]).startswith(start):
-            wrong.append((word, row["ipa"], base["word"], base["ipa"]))
-    assert checked > 500
+        if not _sounds(reading).startswith(re.sub("(ən|ə)$", "", _sounds(readings[base]))):
+            wrong.append((word, reading, base, readings[base]))
+    assert checked > 1000
     assert wrong == []

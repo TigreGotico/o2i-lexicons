@@ -76,7 +76,7 @@ aanhalig	aːnˈɦaːləχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt
 aanhangig	aːnˈɦɑŋəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): aanhangig
 aanheb	ˈaːnɦɛp	irregular	INT pronunciation data (ipa-dict nl.txt): aanhebben
 aanhebt	ˈaːnɦɛpt	irregular	INT pronunciation data (ipa-dict nl.txt): aanhebben
-aanhoudingsbevelen	ˈaːnɦɑudɪŋzbəvɛlən	irregular	form of aanhoudingsbevel: INT pronunciation data (ipa-dict nl.txt)
+aanhoudingsbevelen	ˈaːnɦɑudɪŋzbəveilən	irregular	form of aanhoudingsbevel: INT pronunciation data (ipa-dict nl.txt)
 aankerven	ˈaːŋkɛɹvən	irregular	INT pronunciation data (ipa-dict nl.txt)
 aankleve	ˈaːŋkleivə	irregular	INT pronunciation data (ipa-dict nl.txt)
 aanleerde	ˈaːnleᵊɹdə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): aanleren
@@ -301,7 +301,7 @@ account-executive	ɑˈkɑuntɛɡzɛkjutəf	irregular	INT pronunciation data (ipa
 accountancy	ɑˈkɑuntənsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): accountancy
 accountant	ɑˈkɑuntənt	irregular	INT pronunciation data (ipa-dict nl.txt): accountant
 accountante	ɑˈkɑuntəntə	irregular	INT pronunciation data (ipa-dict nl.txt)
-accountants	ɑˈkɑuntənts	lexical_stress	form of accountante: INT pronunciation data (ipa-dict nl.txt)
+accountants	ɑˈkɑuntənts	lexical_stress	form of accountant: INT pronunciation data (ipa-dict nl.txt)
 accountants-administratieconsulent	ɑkɑuntəntsɑdminiˈstraːtsikɔnzylɛnt	loanword	INT pronunciation data (ipa-dict nl.txt): accountants-administratieconsulent
 accountantsdienst	ɑˈkɑuntəndzdinst	irregular	INT pronunciation data (ipa-dict nl.txt)
 accountantsexamen	ɑˈkɑuntəntsɛksaːmən	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -1496,6 +1496,7 @@ archaiseren	ɑɹχaːiˈzeᵊrən	irregular	INT pronunciation data (ipa-dict nl.
 archaisme	ɑɹχaːˈɪsmə	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 archaistisch	ɑɹχaːˈɪstis	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 archaïsch	ɑɹˈχaːis	lexical_stress	INT pronunciation data (ipa-dict nl.txt): archaisch
+archaïsche	ɑɹˈχaːisə	irregular	the reading of archaïsch with the ending
 archaïseren	ɑɹχaːiˈzeᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): archaiseren
 archiefbeelden	ɑɹˈχivbeildən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): archiefbeelden
 archiefkast	ɑɹˈχifkɑst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): archiefkast
@@ -1561,7 +1562,7 @@ arrangeren	ɑrɑnˈʒeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl
 arrangeur	ɑrɑnˈʒøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): arrangeur
 arrest	ɑˈrɛst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): arrest
 arrestatiebevel	ɑrəˈstaːtsibəvɛl	lexical_stress	INT pronunciation data (ipa-dict nl.txt): arrestatiebevel
-arrestatiebevelen	ɑrəˈstaːtsibəvələn	lexical_stress	form of arrestatiebevel: INT pronunciation data (ipa-dict nl.txt)
+arrestatiebevelen	ɑrəˈstaːtsibəveilən	lexical_stress	form of arrestatiebevel: INT pronunciation data (ipa-dict nl.txt)
 arrestatiebevoegdheid	ɑrəsˈtaːtsibəvuχtɦɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): arrestatiebevoegdheid
 arrestatiegroep	ɑrəsˈtaːtsiχrup	lexical_stress	INT pronunciation data (ipa-dict nl.txt): arrestatiegroep
 arrestatieteam	ɑrəsˈtaːtsitim	irregular	compound of arrestatie + team: INT pronunciation data (ipa-dict nl.txt)
@@ -3823,7 +3824,7 @@ captains	ˈkɛptəns	irregular	form of captain: INT pronunciation data (ipa-dict
 captatiewagen	kɑpˈtaːtsiʋaːχən	irregular	compound of captatie + wagen: INT pronunciation data (ipa-dict nl.txt)
 captatiewagens	kɑpˈtaːtsiʋaːχəns	irregular	no dictionary supports this; changed from the reading of orthography2ipa 11.12
 capuchine	kaːpʏˈʃinə	loanword	no dictionary supports this; the reading of orthography2ipa 11.12
-capuchons	kaːpyˈʃɔns	lexical_stress	form of capuchon: INT pronunciation data (ipa-dict nl.txt)
+capuchons	kɑpyˈʃɔns	lexical_stress	form of capuchon: INT pronunciation data (ipa-dict nl.txt)
 caput	ˈkaːput	irregular	INT pronunciation data (ipa-dict nl.txt): caput
 carabinieri	kaːraːbiˈnjeᵊri	lexical_stress	INT pronunciation data (ipa-dict nl.txt): carabinieri
 carambole	kaːrɑmˈboul	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
@@ -4006,7 +4007,7 @@ centiem	sɛnˈtim	lexical_stress	INT pronunciation data (ipa-dict nl.txt): centi
 centime	sɛnˈtim	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 centimes	sɛnˈtims	irregular	form of centime: INT pronunciation data (ipa-dict nl.txt)
 centrifugeren	sɛntrifyˈχeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): centrifugeren
-centrifuges	sɛntriˈfyʒəs	lexical_stress	form of centrifuge: INT pronunciation data (ipa-dict nl.txt)
+centrifuges	sɛntriˈfyːʒəs	lexical_stress	form of centrifuge: INT pronunciation data (ipa-dict nl.txt)
 centuries	sɛnˈtyːris	irregular	form of centurie: INT pronunciation data (ipa-dict nl.txt)
 ceramiek	keᵊraːˈmik	irregular	INT pronunciation data (ipa-dict nl.txt)
 ceramisch	keᵊˈraːmis	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -4018,7 +4019,7 @@ certificaten	sɛɹtifiˈkaːtən	lexical_stress	form of certificaat: INT pronunc
 certifieren	sɛɹtifiˈeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 cessionaris	sɛʃouˈnaːrɪs	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 chagrijnen	ʃɑˈχrɛinən	irregular	form of chagrijn: INT pronunciation data (ipa-dict nl.txt)
-chagrijnige	ʃaːˈχrɛinəχə	irregular	form of chagrijnig: INT pronunciation data (ipa-dict nl.txt)
+chagrijnige	ʃɑˈχrɛinəχə	irregular	form of chagrijnig: INT pronunciation data (ipa-dict nl.txt)
 chagrijniger	ʃɑˈχrɛinəχəɹ	irregular	form of chagrijnig: INT pronunciation data (ipa-dict nl.txt)
 chagrijnigheid	ʃaːˈχrɛinəχɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt): chagrijnigheid
 chagrijnleder	ʃaːˈχrɛinleidəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chagrijnleder
@@ -4161,9 +4162,9 @@ chemicalien	χeimiˈkaːliən	lexical_stress	INT pronunciation data (ipa-dict nl
 chemicien	χeimiˈʃɛn	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 chemotherapeuticum	χeimouteᵊraːˈpøytikʏm	irregular	INT pronunciation data (ipa-dict nl.txt): chemotherapeuticum
 chenille	ʃeiˈniə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chenille
-chequeboek	ˈʃɛkbuk	irregular	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): chequeboek
-chequeboekje	ˈʃɛkbukjə	irregular	form of chequeboek: INT pronunciation data (ipa-dict nl.txt)
-chequeboekjes	ˈʃɛɡbukjəs	irregular	the reading of chequeboekje with the ending
+chequeboek	ˈʃɛɡbuk	irregular	INT pronunciation data (ipa-dict nl.txt): chequeboek
+chequeboekje	ˈʃɛɡbukjə	irregular	form of chequeboek: INT pronunciation data (ipa-dict nl.txt)
+chequeboekjes	ˈʃɛɡbukjəs	irregular	form of chequeboek: INT pronunciation data (ipa-dict nl.txt)
 chequedienst	ˈʃɛɡdinst	irregular	INT pronunciation data (ipa-dict nl.txt): chequedienst
 cheques	ˈʃɛks	irregular	form of cheque: INT pronunciation data (ipa-dict nl.txt)
 chertepartij	ˈʃɛɹtəpɑɹtɛi	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -4251,7 +4252,7 @@ chocoladen	ʃoukouˈlaːdən	lexical_stress	INT pronunciation data (ipa-dict nl.
 chocoladepasta	ʃoukouˈlaːdəpɑstaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chocoladepasta
 chocoladepudding	ʃoukouˈlaːdəpʏdɪŋ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chocoladepudding
 chocoladereep	ʃoukouˈlaːdəreip	lexical_stress	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks): chocoladereep
-chocoladerepen	ʃoukouˈlaːdərəpən	lexical_stress	no dictionary supports this; the reading of orthography2ipa 11.12
+chocoladerepen	ʃoukouˈlaːdəreipən	lexical_stress	form of chocoladereep: INT pronunciation data (ipa-dict nl.txt)
 chocoladesaus	ʃoukouˈlaːdəsɑus	lexical_stress	compound of chocolade + saus: INT pronunciation data (ipa-dict nl.txt)
 chocoladevla	ʃoukouˈlaːdəvlaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chocoladevla
 chocolakleurig	ʃoukouˈlaːkløᵊrəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): chocolakleurig
@@ -4298,6 +4299,7 @@ christen-socialist	krɪstənsouʃaːˈlɪst	irregular	INT pronunciation data (ip
 christendemocratie	ˈkrɪstəndeimoukraːtsi	irregular	INT pronunciation data (ipa-dict nl.txt)
 christendom	ˈkrɪstəndɔm	irregular	INT pronunciation data (ipa-dict nl.txt): christendom
 christene	ˈkrɪstənə	irregular	form of christen: INT pronunciation data (ipa-dict nl.txt)
+christenen	ˈkrɪstənən	irregular	form of christen: INT pronunciation data (ipa-dict nl.txt)
 christenezielen	ˈkrɪstənəzilən	irregular	INT pronunciation data (ipa-dict nl.txt)
 christenfamilie	ˈkrɪstənfaːmili	irregular	INT pronunciation data (ipa-dict nl.txt)
 christengemeenschap	ˈkrɪstəŋχəmeinsχɑp	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -7092,7 +7094,7 @@ duurrecord	ˈdyːrəkɒːɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
 dvd	deiveiˈdei	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks)
 dvds	deiveiˈdeis	irregular	the reading of dvd with the ending
 dwaalster	ˈdʋaːlstɛɹ	irregular	INT pronunciation data (ipa-dict nl.txt): dwaalster
-dwangbevelen	ˈdʋɑŋbəvɛlən	irregular	form of dwangbevel: INT pronunciation data (ipa-dict nl.txt)
+dwangbevelen	ˈdʋɑŋbəveilən	irregular	form of dwangbevel: INT pronunciation data (ipa-dict nl.txt)
 dwangmechanisme	ˈdʋɑŋmeiχaːnɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt)
 dwangmedicatie	ˈdʋɑŋmeidikaːtsi	irregular	INT pronunciation data (ipa-dict nl.txt)
 dwangneurose	ˈdʋɑŋnøᵊrouzə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): dwangneurose
@@ -11330,7 +11332,7 @@ huispostille	ˈɦœyspɔstiə	irregular	INT pronunciation data (ipa-dict nl.txt)
 huistelefoon	ˈɦœysteiləfoun	lexical_stress	INT pronunciation data (ipa-dict nl.txt): huistelefoon
 huisvestingsaangelegenheid	ˈɦœysfɛstɪŋsaːŋχəleiχəɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt): huisvestingsaangelegenheid
 huisvredebreuk	ˈɦœysfreidəbrøyk	irregular	INT pronunciation data (ipa-dict nl.txt): huisvredebreuk
-huiszoekingsbevelen	ˈɦœysukɪŋzbəvɛlən	irregular	form of huiszoekingsbevel: INT pronunciation data (ipa-dict nl.txt)
+huiszoekingsbevelen	ˈɦœysukɪŋzbəveilən	irregular	form of huiszoekingsbevel: INT pronunciation data (ipa-dict nl.txt)
 huldeblijk	ˈɦʏldəblɛik	irregular	INT pronunciation data (ipa-dict nl.txt): huldeblijk
 hulp-ego	ˈɦʏlpeiχou	irregular	INT pronunciation data (ipa-dict nl.txt)
 hulpaggregaat	ˈɦʏlpɑχreiχaːt	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -15202,12 +15204,12 @@ mascotte	mɑsˈkɔtə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): m
 maseur	maːˈzøᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
 maskeer	mɑsˈkeᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): maskeren
 masochisme	maːsouˈχɪsmə	irregular	INT pronunciation data (ipa-dict nl.txt): masochisme
-masochist	maːsouˈχɪst	irregular	sounds: en.wiktionary, by WikiPron (nld_latn_broad, no stress marks); stress: INT pronunciation data (ipa-dict nl.txt)
+masochist	mɑsouˈχɪst	irregular	INT pronunciation data (ipa-dict nl.txt): masochist
 masochiste	mɑsouˈχɪstə	irregular	INT pronunciation data (ipa-dict nl.txt)
-masochisten	mɑsouˈχɪstən	irregular	form of masochiste: INT pronunciation data (ipa-dict nl.txt)
-masochistisch	maːsouˈχɪstis	irregular	INT pronunciation data (ipa-dict nl.txt): masochistisch
-masochistische	maːsouˈχɪstisə	irregular	form of masochistisch: INT pronunciation data (ipa-dict nl.txt)
-masochists	maːsouˈχɪsts	irregular	form of masochist: INT pronunciation data (ipa-dict nl.txt)
+masochisten	mɑsouˈχɪstən	irregular	form of masochist: INT pronunciation data (ipa-dict nl.txt)
+masochistisch	mɑsouˈχɪstis	irregular	INT pronunciation data (ipa-dict nl.txt): masochistisch
+masochistische	mɑsouˈχɪstisə	irregular	form of masochistisch: INT pronunciation data (ipa-dict nl.txt)
+masochists	mɑsouˈχɪsts	irregular	form of masochist: INT pronunciation data (ipa-dict nl.txt)
 massa's	ˈmɑsaːs	irregular	form of massa: INT pronunciation data (ipa-dict nl.txt); free vowel before the apostrophe: Taalunie, Technische Handleiding (2016), §11.1, p. 115
 massa-actie	ˈmɑsaːɑksi	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 massa-energie	ˈmɑsaːeinɛɹʒi	irregular	INT pronunciation data (ipa-dict nl.txt): massa-energie
@@ -18225,7 +18227,7 @@ opsouperen	ˈɔpsupeᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt)
 opspelden	ˈɔpspɛldən	irregular	INT pronunciation data (ipa-dict nl.txt): opspelden
 opsperren	ˈɔpspɛrən	irregular	INT pronunciation data (ipa-dict nl.txt): opsperren
 opsporingsambtenaar	ˈɔpspoᵊrɪŋsɑmtənaːɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
-opsporingsbevelen	ˈɔpspoᵊrɪŋzbəvɛlən	irregular	form of opsporingsbevel: INT pronunciation data (ipa-dict nl.txt)
+opsporingsbevelen	ˈɔpspoᵊrɪŋzbəveilən	irregular	form of opsporingsbevel: INT pronunciation data (ipa-dict nl.txt)
 opsporingspatrouille	ˈɔpspoᵊrɪŋspɑtrujə	irregular	INT pronunciation data (ipa-dict nl.txt)
 opstandig	ɔpˈstɑndəχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): opstandig
 opstandige	ɔpˈstɑndəχə	lexical_stress	form of opstandig: INT pronunciation data (ipa-dict nl.txt)
@@ -21543,7 +21545,7 @@ rebelleer	rəbɛˈleᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): re
 rebelleerde	rəbɛˈleᵊɹdə	irregular	INT pronunciation data (ipa-dict nl.txt): rebelleren
 rebelleerden	rəbɛˈleᵊɹdən	irregular	INT pronunciation data (ipa-dict nl.txt): rebelleren
 rebelleert	rəbɛˈleᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): rebelleren
-rebellen	rəˈbɛlən	lexical_stress	form of rebels: INT pronunciation data (ipa-dict nl.txt)
+rebellen	rəˈbɛlən	lexical_stress	form of rebel: INT pronunciation data (ipa-dict nl.txt)
 rebelleren	rəbɛˈleᵊrən	irregular	INT pronunciation data (ipa-dict nl.txt): rebelleren
 rebellerende	rəbɛˈleᵊrəndə	irregular	form of rebelleren: INT pronunciation data (ipa-dict nl.txt)
 rebellie	rəbɛˈli	irregular	INT pronunciation data (ipa-dict nl.txt): rebellie
@@ -25579,7 +25581,7 @@ taxeer	tɑkˈseᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): ta
 taxfree	tɛksˈfri	lexical_stress	INT pronunciation data (ipa-dict nl.txt): taxfree
 taxi's	ˈtɑksis	irregular	form of taxien: INT pronunciation data (ipa-dict nl.txt)
 taxicentrale	ˈtɑksisɛntraːlə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): taxicentrale
-taxichauffeurs	ˈtɑksɪʃouføᵊɹs	lexical_stress	form of taxichauffeur: INT pronunciation data (ipa-dict nl.txt)
+taxichauffeurs	ˈtɑksiʃouføᵊɹs	lexical_stress	form of taxichauffeur: INT pronunciation data (ipa-dict nl.txt)
 taxien	ˈtɑksiən	irregular	INT pronunciation data (ipa-dict nl.txt)
 taxis	ˈtɑksis	irregular	form of taxi: INT pronunciation data (ipa-dict nl.txt)
 taxistandplaats	ˈtɑksistɑntplaːts	irregular	INT pronunciation data (ipa-dict nl.txt): taxistandplaats
@@ -27570,7 +27572,7 @@ verkoopsvoorwaarden	ˈvɛɹkoupsfoᵊɹʋaːɹdən	lexical_stress	INT pronunciat
 verkooptechniek	ˈvɛɹkouptɛχnik	lexical_stress	INT pronunciation data (ipa-dict nl.txt): verkooptechniek
 verkooptechnieken	ˈvɛɹkouptɛχnikən	lexical_stress	form of verkooptechniek: INT pronunciation data (ipa-dict nl.txt)
 verkooptruc	ˈvɛɹkouptryk	lexical_stress	INT pronunciation data (ipa-dict nl.txt): verkooptruc
-verkooptrucs	ˈvɛɹkouptrʏks	lexical_stress	form of verkooptruc: INT pronunciation data (ipa-dict nl.txt)
+verkooptrucs	ˈvɛɹkouptryks	lexical_stress	form of verkooptruc: INT pronunciation data (ipa-dict nl.txt)
 verkoudheidssymptoom	vəɹˈkɑutɦɛitsɪmptoum	irregular	INT pronunciation data (ipa-dict nl.txt)
 verlichtingsdenkbeeld	vəɹˈlɪχtɪŋzdɛŋɡbeilt	irregular	INT pronunciation data (ipa-dict nl.txt): verlichtingsdenkbeeld
 verliescompensatie	vəɹˈliskɔmpɛnzaːtsi	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -27974,7 +27976,7 @@ vleierijen	vlɛiəˈrɛiən	loanword	form of vleierij: INT pronunciation data (i
 vlekkentest	ˈvlɛkətɛst	irregular	INT pronunciation data (ipa-dict nl.txt)
 vleugelverdediger	ˈvløyχəlvəɹdeidəχəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): vleugelverdediger
 vleugelverdedigster	ˈvløyχəlvəɹdeidəχstəɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
-vliegdekschepen	ˈvliχdɛksχəpən	irregular	no dictionary supports this; the reading of orthography2ipa 11.12
+vliegdekschepen	ˈvliχdɛksχeipən	irregular	form of vliegdekschip: INT pronunciation data (ipa-dict nl.txt)
 vliegdekschip	ˈvliχdɛksχɪp	irregular	INT pronunciation data (ipa-dict nl.txt): vliegdekschip
 vliegdemonstratie	ˈvliχdeimɔnstraːtsi	irregular	INT pronunciation data (ipa-dict nl.txt)
 vliegeei	ˈvliχəɛi	irregular	INT pronunciation data (ipa-dict nl.txt)

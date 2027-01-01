@@ -17,6 +17,9 @@ FORMS = [
     ("nl-BE", "gags", "ˈɡɛks"), ("nl-BE", "jackets", "ˈdʒɛkɪts"), ("nl-BE", "ambtenaartje", "ˈɑmtənaːr̥tjə"),
     # Belgian Dutch has [øː] for Greek ⟨eu⟩ (nl.wiktionary, euforie and fysiotherapeut: Belgium).
     ("nl-BE", "therapeuten", "teːraːˈpøːtən"), ("nl-BE", "farmaceut", "fɑrmaːˈsøːt"), ("nl-BE", "ergotherapeut", "ɛrɣoːteːraːˈpøːt"),
+    # INT: bevelen bə.ˈveː.lə, chequeboek ˈʃɛɡ.buːk, christen ˈkrɪs.tə.
+    ("nl-NL", "dwangbevelen", "ˈdʋɑŋbəveilən"), ("nl-NL", "chequeboekjes", "ˈʃɛɡbukjəs"), ("nl-NL", "christenen", "ˈkrɪstənən"),
+    ("nl-BE", "machinegeweren", "mɑˈʃinəɣəweːrən"), ("nl-BE", "fantaseert", "fɑntaːˈzeːr̥t"),
     ("nl-BE", "details", "deːˈtɑjs"), ("nl-BE", "teams", "ˈtims"), ("nl-BE", "resterende", "rɛsˈteːrəndə"), ("nl-BE", "fondue", "fɔnˈdy"),
     ("nl-BE", "caissière", "kɛˈʃɛːrə"), ("nl-BE", "smartphones", "ˈsmɑr̥tfoːns"),
 ]

@@ -23,7 +23,7 @@ aanerven	ˈaːnɛrvən	irregular	the reading of the nl-NL word with the sounds o
 aangegrepen	ˈaːŋɣəɣreːpən	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
 aanheb	ˈaːnɦɛp	irregular	INT pronunciation data (ipa-dict nl.txt): aanhebben, with the sounds of nl-BE
 aanhebt	ˈaːnɦɛpt	irregular	INT pronunciation data (ipa-dict nl.txt): aanhebben, with the sounds of nl-BE
-aanhoudingsbevelen	ˈaːnɦɑudɪŋzbəvɛlən	irregular	form of aanhoudingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+aanhoudingsbevelen	ˈaːnɦɑudɪŋzbəveːlən	irregular	form of aanhoudingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 aanleerde	ˈaːnleːrdə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): aanleren, with the sounds of nl-BE
 aanleert	ˈaːnleːr̥t	lexical_stress	INT pronunciation data (ipa-dict nl.txt): aanleren, with the sounds of nl-BE
 aanleghaven	ˈaːnlɛɣɦaːvən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -592,7 +592,7 @@ arrangementen	ɑrɑnʒəˈmɛntən	irregular	the reading of the nl-NL row, with 
 arrangeren	ɑrɑnˈʒeːrən	loanword	INT pronunciation data (ipa-dict nl.txt): arrangeren, with the sounds of nl-BE
 arrangeur	ɑrɑnˈʒøːr̥	loanword	INT pronunciation data (ipa-dict nl.txt): arrangeur, with the sounds of nl-BE
 arrestatiebevel	ɑrəˈstaːsibəvɛl	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-arrestatiebevelen	ɑrəˈstaːsibəvələn	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+arrestatiebevelen	ɑrəˈstaːsibəveːlən	irregular	form of arrestatiebevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 arrestatiebevoegdheid	ɑrəsˈtaːsibəvuɣtɦɛit	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 arrestatiegroep	ɑrəsˈtaːsiɣrup	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 arrestatieteam	ɑrəsˈtaːsitim	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -1653,9 +1653,9 @@ chefs	ˈʃɛfs	irregular	the reading of the nl-NL word with the sounds of nl-BE,
 chemicalien	xeːmiˈkaːliən	irregular	INT pronunciation data (ipa-dict nl.txt): chemicalien, with the sounds of nl-BE
 chenille	ʃeːˈniə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 cheque	ˈʃɛk	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-chequeboek	ˈʃɛkbuk	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-chequeboekje	ˈʃɛkbukjə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-chequeboekjes	ˈʃɛɡbukjəs	irregular	the reading of chequeboekje with the ending, with the sounds of nl-BE
+chequeboek	ˈʃɛɡbuk	irregular	INT pronunciation data (ipa-dict nl.txt): chequeboek, with the sounds of nl-BE
+chequeboekje	ˈʃɛɡbukjə	irregular	form of chequeboek: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+chequeboekjes	ˈʃɛɡbukjəs	irregular	form of chequeboek: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 chequedienst	ˈʃɛɡdinst	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 cheques	ˈʃɛks	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 chester	ˈtʃɛstər̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -1744,7 +1744,7 @@ chocoladen	ʃoːkoːˈlaːdən	irregular	the reading of the nl-NL word with the 
 chocoladepasta	ʃoːkoːˈlaːdəpɑstaː	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 chocoladepudding	ʃoːkoːˈlaːdəpʏdɪŋ	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 chocoladereep	ʃoːkoːˈlaːdəreːp	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-chocoladerepen	ʃoːkoːˈlaːdərəpən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+chocoladerepen	ʃoːkoːˈlaːdəreːpən	irregular	form of chocoladereep: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 chocoladesaus	ʃoːkoːˈlaːdəsɑus	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 chocoladetaart	ʃoːkoːˈlaːdətaːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 chocoladevla	ʃoːkoːˈlaːdəvlaː	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -1781,6 +1781,7 @@ christelijks	ˈkrɪstələks	irregular	the reading of the nl-NL row, with the so
 christen	ˈkrɪstən	irregular	INT pronunciation data (ipa-dict nl.txt): christen, with the sounds of nl-BE
 christendom	ˈkrɪstəndɔm	irregular	INT pronunciation data (ipa-dict nl.txt): christendom, with the sounds of nl-BE
 christene	ˈkrɪstənə	irregular	form of christen: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+christenen	ˈkrɪstənən	irregular	form of christen: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 christenheid	ˈkrɪstənɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt): christenheid, with the sounds of nl-BE
 christenmens	ˈkrɪstənmɛns	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 christenplicht	ˈkrɪstəmplɪxt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -2021,6 +2022,8 @@ compensatieprogramma	kɔmpɛnˈzaːsiproːɣrɑmaː	irregular	the reading of the
 compensatierecht	kɔmpɛnˈzaːsiːrɛxt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 compensatieregeling	kɔmpɛnˈzaːsiːreːɣəlɪŋ	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 compensatieslinger	kɔmpɛnˈzaːsislɪŋər̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+compenseerde	kɔmpɛnˈzeːrdə	irregular	form of compenseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+compenseert	kɔmpɛnˈzeːr̥t	irregular	form of compenseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 compenseren	kɔmpɛnˈzeːrən	irregular	INT pronunciation data (ipa-dict nl.txt): compenseren, with the sounds of nl-BE
 compenserende	kɔmpɛnˈzeːrəndə	irregular	form of compenseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 competentiegeschil	kɔmpəˈtɛnsiɣəsxɪl	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -2158,6 +2161,7 @@ consul-generaal	kɔnzʏlɣeːnəˈraːl	irregular	INT pronunciation data (ipa-di
 consultatiebureau	kɔnzʏlˈtaːsibyːroː	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 consultatiebureau-arts	kɔnzʏlˈtaːsibyːroːɑr̥ts	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 consultatieprocedure	kɔnzʏlˈtaːsiproːsədyːrə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+consulteert	kɔnzʏlˈteːr̥t	irregular	form of consulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 consulteren	kɔnzʏlˈteːrən	irregular	INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 consulterend	kɔnzʏlˈteːrənt	irregular	form of consulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 consumeer	kɔnsyˈmeːr̥	lexical_stress	INT pronunciation data (ipa-dict nl.txt): consumeren, with the sounds of nl-BE
@@ -2965,7 +2969,7 @@ dutchy	ˈdʏtʃi	irregular	the reading of the nl-NL word with the sounds of nl-B
 dvd	deːveːˈdeː	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
 dvds	deːveːˈdeːs	irregular	the reading of dvd with the ending, with the sounds of nl-BE
 dwaalster	ˈdwaːlstɛr̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-dwangbevelen	ˈdwɑŋbəvɛlən	irregular	form of dwangbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+dwangbevelen	ˈdwɑŋbəveːlən	irregular	form of dwangbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 dwangneuroses	ˈdwɑŋnøːroːzəs	irregular	form of dwangneurose: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 dwarslaesie	ˈdwɑrsleːzi	irregular	INT pronunciation data (ipa-dict nl.txt): dwarslaesie, with the sounds of nl-BE
 dwergpincher	ˈdwɛrxpɪnʃər̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -3147,6 +3151,7 @@ epidemioloog	eːpideːmioːˈloːx	loanword	en.wiktionary, by WikiPron (nld_latn
 epileer	eːpiˈleːr̥	lexical_stress	INT pronunciation data (ipa-dict nl.txt): epileren, with the sounds of nl-BE
 episode	eːpiˈzoːdə	irregular	INT pronunciation data (ipa-dict nl.txt): episode, with the sounds of nl-BE
 episoden	eːpiˈzoːdən	irregular	form of episode: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+episodes	eːpiˈzoːdəs	irregular	form of episode: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 epoque	eːˈpɔk	irregular	INT pronunciation data (ipa-dict nl.txt): epoque, with the sounds of nl-BE
 equaliser	ˈikwəlɑjzər̥	loanword	INT pronunciation data (ipa-dict nl.txt): equaliser, with the sounds of nl-BE
 equipage	eːkwiˈpaːʒə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -3343,6 +3348,9 @@ fancy-fair	ˈfɛnsifɛːr̥	loanword	INT pronunciation data (ipa-dict nl.txt): f
 fandango	fɑnˈdɑŋɡoː	irregular	INT pronunciation data (ipa-dict nl.txt): fandango, with the sounds of nl-BE
 fanfares	fɑnˈfaːrəs	irregular	form of fanfare: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 fanmail	ˈfɑnmeːl	irregular	INT pronunciation data (ipa-dict nl.txt): fanmail, with the sounds of nl-BE
+fantaseerde	fɑntaːˈzeːrdə	irregular	form of fantaseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+fantaseerden	fɑntaːˈzeːrdən	irregular	form of fantaseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+fantaseert	fɑntaːˈzeːr̥t	irregular	form of fantaseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 fantaseren	fɑntaːˈzeːrən	irregular	INT pronunciation data (ipa-dict nl.txt): fantaseren, with the sounds of nl-BE
 fantaserend	fɑntaːˈzeːrənt	irregular	form of fantaseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 fantasies	fɑntaːˈzis	irregular	form of fantasie: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
@@ -3707,7 +3715,9 @@ gechicaneer	ɣəʃikaːˈneːr̥	irregular	the reading of the nl-NL word with th
 gechoqueerd	ɣəʃoːˈkweːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 gecloned	ɣəˈkloːnt	irregular	INT pronunciation data (ipa-dict nl.txt): gecloned, with the sounds of nl-BE
 gecoacht	ɣəˈkoːtʃt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+gecompenseerd	ɣəkɔmpɛnˈzeːr̥t	irregular	form of compenseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 geconsigneerde	ɣəkɔnsɪnˈjeːrdə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+geconsulteerd	ɣəkɔnzʏlˈteːr̥t	irregular	form of consulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 gecorrigeerd	ɣəkɔriˈʒeːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 gedebaucheerd	ɣədəboːˈʃeːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 gedesillusioneerd	ɣədɛsɪlyʒoːˈneːr̥t	loanword	INT pronunciation data (ipa-dict nl.txt): gedesillusioneerd, with the sounds of nl-BE
@@ -3732,6 +3742,7 @@ geemotioneerd	ɣəeːmoːʃoːˈneːr̥t	loanword	INT pronunciation data (ipa-di
 geengageerd	ɣəɑŋɡaːˈʒeːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 geengageerdheid	ɣəɑŋɡaːˈʒeːrtɦɛit	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 geenqueteerde	ɣəɑŋkɛːˈteːrdə	loanword	INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+gefantaseerd	ɣəfɑntaːˈzeːr̥t	irregular	form of fantaseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 gefeliciteerd	ɣəfeːlisiˈteːr̥t	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
 gefingeerd	ɣəfɪŋˈɣeːr̥t	irregular	INT pronunciation data (ipa-dict nl.txt): gefingeerd, with the sounds of nl-BE
 gefingeerde	ɣəfɪŋˈɣeːrdə	irregular	form of gefingeerd: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
@@ -3861,6 +3872,8 @@ gepensioneerd	ɣəpɛnʃoːˈneːr̥t	lexical_stress	INT pronunciation data (ipa
 gepensioneerde	ɣəpɛnʃoːˈneːrdə	lexical_stress	INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 gepocheerd	ɣəpɔˈʃeːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 gepocheerde	ɣəpɔˈʃeːrdə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+geposeerd	ɣəpoːˈzeːr̥t	irregular	form of poseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+gepresenteerd	ɣəprəzɛnˈteːr̥t	irregular	form of presenteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 gerace	ɣəˈreːs	irregular	INT pronunciation data (ipa-dict nl.txt): gerace, with the sounds of nl-BE
 gerant	ʒeːˈrɑnt	loanword	INT pronunciation data (ipa-dict nl.txt): gerant, with the sounds of nl-BE
 gerard	ˈɣeːrɑr̥t	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
@@ -3870,6 +3883,7 @@ gerecycled	ɣəriˈsɑjkəlt	loanword	en.wiktionary, by WikiPron (nld_latn_broad
 gerecyclede	ɣəriˈsɑjkəldə	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
 gerelateerd	ɣəreːlaːˈteːr̥t	loanword	en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE
 geresigneerd	ɣəreːzɪnˈjeːr̥t	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+geresulteerd	ɣəreːzʏlˈteːr̥t	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 geroutineerd	ɣərutiˈneːr̥t	irregular	INT pronunciation data (ipa-dict nl.txt): geroutineerd, with the sounds of nl-BE
 geroutineerde	ɣərutiˈneːrdə	irregular	the reading of the nl-NL row, with the sounds of nl-BE
 gerstpellerij	ɣɛrstpɛləˈrɛi	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -4507,7 +4521,7 @@ huishoudbudget	ˈɦœysɦɑudbʏdʒɛt	loanword	INT pronunciation data (ipa-dict
 huisjongen	ˈɦœysjɔŋən	irregular	INT pronunciation data (ipa-dict nl.txt): huisjongen, with the sounds of nl-BE
 huiskrekel	ˈɦœyskreːkəl	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 huisvredebreuk	ˈɦœysfreːdəbrøːk	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-huiszoekingsbevelen	ˈɦœysukɪŋzbəvɛlən	irregular	form of huiszoekingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+huiszoekingsbevelen	ˈɦœysukɪŋzbəveːlən	irregular	form of huiszoekingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 huldeblijk	ˈɦʏldəblɛik	irregular	INT pronunciation data (ipa-dict nl.txt): huldeblijk, with the sounds of nl-BE
 hulpcomité	ˈɦʏlpkɔmiteː	irregular	the reading of the nl-NL row, with the sounds of nl-BE
 hulporganisaties	ˈɦʏlpɔrɣaːnizaːsis	irregular	form of hulporganisatie: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
@@ -5793,7 +5807,7 @@ machine-as	mɑˈʃinəɑs	irregular	the reading of the nl-NL word with the sound
 machinebankwerker	mɑʃinəˈbɑŋkwɛr̥kər̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 machinegaren	mɑˈʃinəɣaːrən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 machinegeweer	mɑˈʃinəɣəweːr̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-machinegeweren	mɑˈʃinəɣəwərən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+machinegeweren	mɑˈʃinəɣəweːrən	irregular	form of machinegeweer: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 machinekamer	mɑˈʃinəkaːmər̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 machinekracht	mɑˈʃinəkrɑxt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 machinenaald	mɑˈʃinənaːlt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -6849,7 +6863,7 @@ opsmeren	ˈɔpsmeːrən	irregular	the reading of the nl-NL word with the sounds 
 opspelden	ˈɔpspɛldən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 opsperren	ˈɔpspɛrən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 opsporingsambtenaar	ˈɔpspoːrɪŋsɑmtənaːr̥	irregular	INT pronunciation data (ipa-dict nl.txt): opsporingsambtenaar, with the sounds of nl-BE
-opsporingsbevelen	ˈɔpspoːrɪŋzbəvɛlən	irregular	form of opsporingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+opsporingsbevelen	ˈɔpspoːrɪŋzbəveːlən	irregular	form of opsporingsbevel: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 opstelde	ˈɔpstɛldə	irregular	INT pronunciation data (ipa-dict nl.txt): opstellen, with the sounds of nl-BE
 opstelden	ˈɔpstɛldən	irregular	INT pronunciation data (ipa-dict nl.txt): opstellen, with the sounds of nl-BE
 opstelt	ˈɔpstɛlt	irregular	INT pronunciation data (ipa-dict nl.txt): opstellen, with the sounds of nl-BE
@@ -7547,6 +7561,9 @@ portefeuille	pɔr̥təˈfœyə	irregular	INT pronunciation data (ipa-dict nl.txt
 portefeuilles	pɔr̥təˈfœyəs	irregular	form of portefeuille: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 portemonnaie	pɔr̥təmɔˈneː	irregular	INT pronunciation data (ipa-dict nl.txt): portemonnaie, with the sounds of nl-BE
 portiersloge	pɔrˈtiːrslɒːʒə	loanword	INT pronunciation data (ipa-dict nl.txt): portiersloge, with the sounds of nl-BE
+poseerde	poːˈzeːrdə	irregular	form of poseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+poseerden	poːˈzeːrdən	irregular	form of poseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+poseert	poːˈzeːr̥t	irregular	form of poseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 poseren	poːˈzeːrən	irregular	INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 poserend	poːˈzeːrənt	irregular	form of poseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 positiejurk	poːˈzisijʏr̥k	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -7630,9 +7647,9 @@ presence	preːˈzɑnsə	irregular	INT pronunciation data (ipa-dict nl.txt): pres
 present	prəˈzɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): present, with the sounds of nl-BE
 presentatietechnicus	preːzɛnˈtaːsitɛxnikʏs	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 presenteer	prəzɛnˈteːr̥	irregular	INT pronunciation data (ipa-dict nl.txt): presenteren, with the sounds of nl-BE
-presenteerde	prəzɛnˈteːrdə	irregular	INT pronunciation data (ipa-dict nl.txt): presenteren, with the sounds of nl-BE
-presenteerden	prəzɛnˈteːrdən	irregular	INT pronunciation data (ipa-dict nl.txt): presenteren, with the sounds of nl-BE
-presenteert	prəzɛnˈteːr̥t	irregular	INT pronunciation data (ipa-dict nl.txt): presenteren, with the sounds of nl-BE
+presenteerde	prəzɛnˈteːrdə	irregular	form of presenteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+presenteerden	prəzɛnˈteːrdən	irregular	form of presenteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+presenteert	prəzɛnˈteːr̥t	irregular	form of presenteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 presenteren	prəzɛnˈteːrən	irregular	INT pronunciation data (ipa-dict nl.txt): presenteren, with the sounds of nl-BE
 presentiegeld	preːˈzɛnsiɣɛlt	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 presentieklok	preːˈzɛnsiklɔk	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
@@ -7640,6 +7657,7 @@ presentielijst	preːˈzɛnsilɛist	irregular	the reading of the nl-NL word with 
 presentielijsten	preːˈzɛnsilɛistən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 presentje	prəˈzɛntjə	irregular	form of present: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 presentjes	prəˈzɛntjəs	irregular	form of present: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+presents	prəˈzɛnts	irregular	form of present: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 president-directeur	preːzidɛndiːrɛkˈtøːr̥	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 presidentieel	preːzidɛnˈʃeːl	irregular	INT pronunciation data (ipa-dict nl.txt): presidentieel, with the sounds of nl-BE
 presse-papier	prɛspaːˈpjeː	irregular	INT pronunciation data (ipa-dict nl.txt): presse-papier, with the sounds of nl-BE
@@ -7810,6 +7828,7 @@ pulley	ˈpuli	irregular	INT pronunciation data (ipa-dict nl.txt): pulley, with t
 pullman	ˈpulmɑn	irregular	INT pronunciation data (ipa-dict nl.txt): pullman, with the sounds of nl-BE
 pullmans	ˈpulmɑns	irregular	form of pullman: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 pulppers	ˈpʏlpɛrs	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+pulseert	pʏlˈzeːr̥t	irregular	form of pulseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 pulseren	pʏlˈzeːrən	irregular	INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 pulserend	pʏlˈzeːrənt	irregular	form of pulseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 pulserende	pʏlˈzeːrəndə	irregular	form of pulseren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
@@ -8308,6 +8327,9 @@ restaureren	rɛstoːˈreːrən	irregular	INT pronunciation data (ipa-dict nl.txt
 resterend	rɛsˈteːrənt	irregular	form of resteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 resterende	rɛsˈteːrəndə	irregular	form of resteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 restportie	ˈrɛstpɔr̥si	irregular	the reading of rest and portie, with the sounds of nl-BE
+resulteerde	reːzʏlˈteːrdə	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+resulteerden	reːzʏlˈteːrdən	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
+resulteert	reːzʏlˈteːr̥t	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 resulteren	reːzʏlˈteːrən	irregular	INT pronunciation data (ipa-dict nl.txt): resulteren, with the sounds of nl-BE
 resulterend	reːzʏlˈteːrənt	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 resulterende	reːzʏlˈteːrəndə	irregular	form of resulteren: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
@@ -10590,7 +10612,7 @@ vleesmachine	ˈvleːsmɑʃinə	irregular	the reading of the nl-NL word with the 
 vleespasteitjes	ˈvleːspɑstɛitjəs	irregular	form of vleespastei: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 vleespen	ˈvleːspɛn	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 vleessnijmachine	ˈvleːsnɛimɑʃinə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
-vliegdekschepen	ˈvliɣdɛksxəpən	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
+vliegdekschepen	ˈvliɣdɛksxeːpən	irregular	form of vliegdekschip: INT pronunciation data (ipa-dict nl.txt), with the sounds of nl-BE
 vliegdekschip	ˈvliɣdɛksxɪp	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 vliegles	ˈvliɣlɛs	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
 vliegmachine	ˈvliɣmɑʃinə	irregular	the reading of the nl-NL word with the sounds of nl-BE, by orthography2ipa 11.10
