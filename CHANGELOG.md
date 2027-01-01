@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.0a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.12a1...0.20.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): read a compound from the reading of its last part [\#211](https://github.com/TigreGotico/o2i-lexicons/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.12a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.12a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.11a1...0.19.12a1)
