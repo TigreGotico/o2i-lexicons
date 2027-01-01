@@ -4,7 +4,7 @@ import pytest
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
 
 # INT pronunciation data: detail deː.ˈtɑj, team tim, weekend ˈʋi.kɛnt, interview ˈɪn.tər.vju, cake ˈkeːk, resteren rɛs.ˈteː.rə,
-# toilet tʋɑ.ˈlɛt, militair miː.liː.ˈtɛːr, fondue fɔn.ˈdy, resultaat reː.zʏl.ˈtaːt, caissière kɛ.ˈʃɛː.rə.
+# toilet tʋɑ.ˈlɛt, militair miː.liː.ˈtɛːr, fondue fɔn.ˈdy, resultaat reː.zʉl.ˈtaːt, caissière kɛ.ˈʃɛː.rə.
 FORMS = [
     ("nl-NL", "details", "deiˈtɑjs"), ("nl-NL", "teams", "ˈtims"), ("nl-NL", "weekends", "ˈʋikɛnts"), ("nl-NL", "interviews", "ˈɪntəɹvjus"),
     ("nl-NL", "cakeje", "ˈkeikjə"), ("nl-NL", "resterende", "rɛsˈteᵊrəndə"), ("nl-NL", "toiletten", "tʋɑˈlɛtən"), ("nl-NL", "militairen", "miliˈtɛːrən"),
