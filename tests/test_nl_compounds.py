@@ -91,3 +91,22 @@ def test_a_compound_has_the_reading_of_its_parts(code, word, reading):
 ])
 def test_the_plural_of_a_noun_in_or_moves_the_stress(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# a form has the sounds and the stress of its word: INT aandeel ˈaːn.deːl, ideaal iː.deː.ˈjaːl, tekort tə.ˈkɔrt
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "aandelen", "ˈaːndeilən"),
+    ("nl-NL", "nadelen", "ˈnaːdeilən"),
+    ("nl-NL", "idealen", "ideiˈaːlən"),
+    ("nl-NL", "pensioenen", "pɛnˈʃunən"),
+    ("nl-NL", "archeologe", "ɑɹχeiouˈlouχə"),
+    ("nl-NL", "atmosferen", "ɑtmɔsˈfeᵊrən"),
+    ("nl-NL", "coulissen", "kuˈlɪsən"),
+    ("nl-NL", "doktoren", "dɔkˈtoᵊrən"),
+    ("nl-NL", "tenoren", "təˈnoᵊrən"),
+    ("nl-NL", "ingevallen", "ˈɪŋχəvɑlən"),
+    ("nl-BE", "tekorten", "təˈkɔr̥tən"),
+    ("nl-BE", "skeletten", "skəˈlɛtən"),
+])
+def test_a_form_follows_its_word(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
