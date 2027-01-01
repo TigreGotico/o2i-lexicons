@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.8a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.7a1...0.19.8a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a compound without its obligatory hyphen reads as the form with the hyphen [\#201](https://github.com/TigreGotico/o2i-lexicons/pull/201) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.7a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.7a1) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.6a1...0.19.7a1)
@@ -380,10 +388,6 @@
 ## [0.7.18a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a2) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a1...0.7.18a2)
-
-**Merged pull requests:**
-
-- Update actions/checkout action to v7 [\#85](https://github.com/TigreGotico/o2i-lexicons/pull/85) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [0.7.18a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a1) (2026-11-16)
 
