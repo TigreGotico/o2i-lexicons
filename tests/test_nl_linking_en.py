@@ -27,7 +27,7 @@ def engine():
     ("binnenkant", "ˈbɪnəkɑnt"),
     ("bovendien", "bouvəˈdin"),
     ("morgenochtend", "mɔɹχəˈɔχtənt"),
-    ("tegenaanvallen", "teiχəˈaːnvɑlən"),
+    ("tegenaanvallen", "ˈteiχəaːnvɑlən"),  # INT: tegenaanval ˈteː.ɣə.aːn.vɑl
     ("goedenacht", "χudəˈnɑχt"),
     ("ziekenwagen", "ˈzikəʋaːχən"),
     ("regengebied", "ˈreiχəŋχəbit"),
