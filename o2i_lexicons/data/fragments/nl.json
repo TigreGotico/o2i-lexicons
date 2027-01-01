@@ -66303,5 +66303,59 @@
 "right_out": "\\1",
 "right_joined_spelling": "^na-[aeiou]"
 }
+],
+"respell": {
+"rewrite": [
+{
+"pattern": "ieuit",
+"template": "ie-uit",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "ieuur",
+"template": "ie-uur",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "ieuniform",
+"template": "ie-uniform",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "ieupdate",
+"template": "ie-update",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "iein([dfhstv])",
+"template": "ie-in\\1",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "(woed|garag|zonn|douan|warmt|hitt|reclam|rac|liv|lux|hond|geboort|uitgift|camouflag|facsimil|opnam)euit",
+"template": "\\1e-uit",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "controleunit",
+"template": "controle-unit",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "(radi|vide|aut|fot|pian|neur|sum|audi|mach|nett|brut)ouit",
+"template": "\\1o-uit",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "(radi|vide|aut|fot|audi|brut)oo(n[dt]|ng|p)",
+"template": "\\1o-o\\2",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+},
+{
+"pattern": "(diplom|cinem|camer|program|programm|dram|oper|gal|them|propagand)auit",
+"template": "\\1a-uit",
+"source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
+}
 ]
+}
 }

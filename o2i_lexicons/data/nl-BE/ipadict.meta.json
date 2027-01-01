@@ -1874,6 +1874,7 @@
   "pointillisme": "INT pronunciation data (ipa-dict nl.txt): pointillisme, with the sounds of nl-BE",
   "polijst": "INT pronunciation data (ipa-dict nl.txt): polijsten, with the sounds of nl-BE",
   "polijstte": "INT pronunciation data (ipa-dict nl.txt): polijsten, with the sounds of nl-BE",
+  "politie-uitkering": "the reading of politie-uitkering: the two letters ie belong to the first noun, with the sounds of nl-BE",
   "politiehelikopter": "en.wiktionary, by WikiPron (nld_latn_broad, no stress marks), with the sounds of nl-BE",
   "politieuitkering": "the reading of politie-uitkering: the two letters ie belong to the first noun, with the sounds of nl-BE",
   "politieuitrusting": "the reading of politie-uitrusting: the two letters ie belong to the first noun, with the sounds of nl-BE",
@@ -4233,7 +4234,7 @@
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 7838,
+  "count": 7839,
   "input": "sources/nl-BE/word_rows.tsv",
   "words": [
    "aalbes",
@@ -9462,6 +9463,7 @@
    "polijstte",
    "politie-agent",
    "politie-apparaat",
+   "politie-uitkering",
    "politieacademie",
    "politieafzetting",
    "politieagent",

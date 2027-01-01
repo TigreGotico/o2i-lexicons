@@ -24,6 +24,7 @@ def test_the_sidecar_describes_the_fragment(sidecar):
     counts = {key: len(value) for key, value in fragment["stress"].items()}
     counts["allophony"] = len(fragment.get("allophony", ()))
     counts["composition"] = len(fragment.get("composition", {}).get("first", ()))
+    counts["respell"] = len(fragment.get("respell", {}).get("rewrite", ()))
     counts["sandhi"] = len(fragment.get("sandhi", ()))
     counts["stem_cuts"] = len(fragment.get("syllable", {}).get("stem_cuts", ()))
     assert meta["entries"] == {key: count for key, count in counts.items() if count}

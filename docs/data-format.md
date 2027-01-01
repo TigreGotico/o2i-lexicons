@@ -101,6 +101,7 @@ A lexicon gives the reading of a whole word, so it does not help with a compound
 | `stress` | the stress of words and of compounds |
 | `allophony` | the sound rules that name stems: Dutch ⟨tie⟩ is [tsi] in each word that contains *politie* |
 | `composition` | the first parts of compounds, and the letters that can start the second part |
+| `respell` | the spelling changes before the rules read a word: a Dutch compound without its obligatory hyphen gets it back (*studieuur*, *studie-uur*). `G2P.transcribe` runs them, and a row of the lexicon needs the changed spelling |
 | `sandhi` | the sound changes that depend on the next word or on a pause: a Dutch particle has its stress mark before a pause (*het licht aan*) |
 | `syllable` | the written divisions that a stem fixes: *work-shop* and *talk-show* keep the ⟨sh⟩ of the loan |
 
