@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.2a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.1a1...0.20.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a plural or a form in -e has the sounds and the stress of its word [\#213](https://github.com/TigreGotico/o2i-lexicons/pull/213) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.1a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.0a1...0.20.1a1)
