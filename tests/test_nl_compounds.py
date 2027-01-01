@@ -127,3 +127,17 @@ def test_a_form_follows_its_word(code, word, reading):
 ])
 def test_a_compound_has_the_sounds_of_its_parts(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# INT: Hongaar hɔŋ.ˈɣaːr, Palestijns pɑ.ləs.ˈtɛins, Azteeks ɑs.ˈteːks, Nobelprijs noː.ˈbɛl.prɛis, legende lə.ˈɣɛn.də
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "hongaar", "ɦɔŋˈχaːɹ"),
+    ("nl-NL", "hongaren", "ɦɔŋˈχaːrən"),
+    ("nl-NL", "palestijnse", "pɑləsˈtɛinsə"),
+    ("nl-NL", "nobelprijs", "nouˈbɛlprɛis"),
+    ("nl-NL", "legenden", "ləˈχɛndən"),
+    ("nl-BE", "azteekse", "ɑsˈteːksə"),
+    ("nl-BE", "marokkanen", "maːrɔˈkaːnən"),
+])
+def test_a_word_that_int_writes_with_a_capital_has_the_stress_of_int(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
