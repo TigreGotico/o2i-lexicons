@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.1a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.0a1...0.20.1a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): keep the parts of hypotheekaanvragen apart, and the n of toren in compounds [\#212](https://github.com/TigreGotico/o2i-lexicons/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.0a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.12a1...0.20.0a1)
@@ -385,17 +393,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.21a1...0.7.22a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the para- compounds with the full first vowel as exceptions [\#99](https://github.com/TigreGotico/o2i-lexicons/pull/99) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.21a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.21a1) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.20a1...0.7.21a1)
-
-**Merged pull requests:**
-
-- fix: prune the pt-PT patches lobby and zapping that the rules now read [\#100](https://github.com/TigreGotico/o2i-lexicons/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.20a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.20a1) (2026-11-19)
 
