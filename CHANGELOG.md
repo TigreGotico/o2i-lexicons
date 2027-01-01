@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.11a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.11a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.10a1...0.19.11a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a form of a loanword keeps the sounds of the loanword [\#207](https://github.com/TigreGotico/o2i-lexicons/pull/207) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.10a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.10a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.9a1...0.19.10a1)
