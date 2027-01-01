@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.19.9a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.9a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.8a1...0.19.9a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): compounds with portie, suctie, politie and auto, and two Belgian words [\#203](https://github.com/TigreGotico/o2i-lexicons/pull/203) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.8a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.8a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.7a1...0.19.8a1)
@@ -377,10 +385,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a3...0.7.18a4)
 
-**Merged pull requests:**
-
-- Update peter-evans/create-pull-request action to v8 [\#90](https://github.com/TigreGotico/o2i-lexicons/pull/90) ([renovate[bot]](https://github.com/apps/renovate))
-
 ## [0.7.18a3](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a3) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.18a2...0.7.18a3)
@@ -392,10 +396,6 @@
 ## [0.7.18a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.18a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.17a1...0.7.18a1)
-
-**Merged pull requests:**
-
-- fix\(en-GB\): remove the entries that orthography2ipa 7.123.7a2 reads right [\#89](https://github.com/TigreGotico/o2i-lexicons/pull/89) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.17a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.17a1) (2026-11-16)
 
