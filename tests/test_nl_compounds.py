@@ -32,6 +32,34 @@ def engine(code):
     ("nl-NL", "begrepen", "bəˈχreipən"),
     ("nl-NL", "gegrepen", "χəˈχreipən"),
     ("nl-NL", "aardappelschotels", "ˈaːɹdɑpəlsχoutəls"),
+    ("nl-NL", "avondvisite", "ˈaːvɔntfizitə"),
+    ("nl-NL", "verplegende", "vəɹˈpleiχəndə"),
+    ("nl-NL", "confederaties", "kɔnfədəˈraːtsis"),
+    ("nl-NL", "lijkenstank", "ˈlɛikəstɑŋk"),
+    # a stem in ⟨-en⟩ keeps its [n], also at the end of a longer first part: INT rekenboek, wapenwet, vuurtorenwachter
+    ("nl-NL", "rekenmachines", "ˈreikənmɑʃinəs"),
+    ("nl-NL", "oefenteam", "ˈufəntim"),
+    ("nl-NL", "kernwapenfabriek", "ˈkɛɹnʋaːpənfɑbrik"),
+    ("nl-NL", "luchthavenpersoneel", "ˈlʏχtɦaːvəmpɛɹsouneil"),
+    ("nl-NL", "steenovenpizza", "ˈsteinouvəmpitsaː"),
+    ("nl-NL-x-limburg", "regenmachine", "ˈreixənmɑʃinə"),
+    ("nl-NL-x-limburg", "wagenbestuurder", "ˈʋaːxəmbəstyːrdər"),
+    ("nl-NL-x-groninge", "vrachtwagenchauffeur", "ˈfrɑχtʋaːχənʃouføᵊɹ"),
+    # the first part is the number één, not the article
+    ("nl-NL", "eenpersoons", "ˈeimpəɹsouns"),
+    ("nl-BE", "eenpersoons", "ˈeːmpərsoːns"),
+    # Antwerp has the tap between vowels
+    ("nl-BE-x-antwerp", "computerresearch", "kɔmˈpjutəɾisʏrtʃ"),
+    ("nl-BE-x-antwerp", "kantoorervaring", "kɑnˈtoːɾɛrvaːɾɪŋ"),
+    ("nl-BE-x-antwerp", "brugrestaurant", "ˈbɾʏɣɾɛstoːɾɑnt"),
+    # the English vowel of tank
+    ("nl-NL", "hoofdtanks", "ˈɦouftɛŋks"),
+    ("nl-NL", "olietankers", "ˈoulitɛŋkəɹs"),
+    ("nl-NL", "plechtankers", "ˈplɛχtɑŋkəɹs"),
+    ("nl-NL", "magneetankers", "mɑχˈneitɑŋkəɹs"),
+    ("nl-BE", "tankauto", "ˈtɛŋkɑutoː"),
+    ("nl-NL", "patiëntenzorg", "pɑˈʃɛntəzɔɹχ"),
+    ("nl-NL", "regeringszaken", "rəˈχeᵊrɪŋsaːkən"),
 ])
 def test_a_compound_has_the_reading_of_its_parts(code, word, reading):
     assert engine(code).transcribe_word(word) == reading

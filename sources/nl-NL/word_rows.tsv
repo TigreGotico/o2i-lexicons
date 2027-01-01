@@ -9914,6 +9914,7 @@ goudessaai	ˈχɑudɛsaːi	irregular	INT pronunciation data (ipa-dict nl.txt): g
 goudmerel	ˈχɑudmeᵊrəl	irregular	INT pronunciation data (ipa-dict nl.txt): goudmerel
 goudpeld	ˈχɑutpɛlt	irregular	INT pronunciation data (ipa-dict nl.txt)
 goudrente	ˈχɑudrɛntə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): goudrente
+goudreserve	ˈχɑudrəsɛɹvə	irregular	INT pronunciation data (ipa-dict nl.txt): goudreserve
 goudsmederij	χɑutsmeidəˈrɛi	irregular	INT pronunciation data (ipa-dict nl.txt)
 goulardwater	χuˈlɑɹdʋaːtəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 goulash	ˈɡulɑʃ	irregular	INT pronunciation data (ipa-dict nl.txt): goulash
@@ -11135,6 +11136,7 @@ hoofdredactie	ˈɦouftrədɑksi	lexical_stress	INT pronunciation data (ipa-dict 
 hoofdredactrice	ˈɦouvdreidɑktrisə	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdredactrice
 hoofdreden	ˈɦouftreidən	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdreden
 hoofdreeks	ˈɦouftreiks	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdreeks
+hoofdregister	ˈɦouvdrəχɪstəɹ	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdregister
 hoofdriool	ˈɦouftrioul	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdriool
 hoofdrivier	ˈɦouftriviːɹ	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdrivier
 hoofdroute	ˈɦouftrutə	irregular	INT pronunciation data (ipa-dict nl.txt): hoofdroute
@@ -14895,8 +14897,8 @@ mahjong	maːˈjɔŋ	irregular	INT pronunciation data (ipa-dict nl.txt): mahjong
 maiden-speech	ˈmeidənspitʃ	irregular	INT pronunciation data (ipa-dict nl.txt): maiden-speech
 maiden-trip	ˈmeidəntrɪp	irregular	INT pronunciation data (ipa-dict nl.txt)
 mail	ˈmeil	irregular	INT pronunciation data (ipa-dict nl.txt): mail
-mailadres	ˈmeilaːdrɛs	loanword	nl.wiktionary: mailadres
-mailadressen	ˈmeilaːdrɛsən	loanword	form of mailadres: nl.wiktionary: mailadres
+mailadres	ˈmeilɑdrɛs	irregular	the reading of the parts
+mailadressen	ˈmeilɑdrɛsən	irregular	the reading of the parts
 mailboot	ˈmeilbout	irregular	INT pronunciation data (ipa-dict nl.txt)
 mailbox	ˈmeilbɔks	loanword	INT pronunciation data (ipa-dict nl.txt): mail
 mailbrief	ˈmeilbrif	irregular	INT pronunciation data (ipa-dict nl.txt)
@@ -19279,14 +19281,40 @@ patiënt	pɑˈʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): patient
 patiënte	pɑˈʃɛntə	irregular	form of patiente: INT pronunciation data (ipa-dict nl.txt)
 patiënten	pɑˈʃɛntən	irregular	form of patienten: INT pronunciation data (ipa-dict nl.txt)
 patiëntenadministratie	pɑˈʃɛntəɑdministraːtsi	irregular	form of patientenadministratie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenarmbandje	pɑˈʃɛntəɑɹmbɑntjə	irregular	the reading of the parts
+patiëntenbandje	pɑˈʃɛntəbɑntjə	irregular	the reading of the parts
 patiëntenbeleid	pɑˈʃɛntəbəlɛit	irregular	form of patientenbeleid: INT pronunciation data (ipa-dict nl.txt)
+patiëntenbestand	pɑˈʃɛntəbəstɑnt	irregular	the reading of the parts
+patiëntenbestanden	pɑˈʃɛntəbəstɑndən	irregular	the reading of the parts
 patiëntenbijsluiter	pɑˈʃɛntəbɛislœytəɹ	irregular	form of patientenbijsluiter: INT pronunciation data (ipa-dict nl.txt)
 patiëntencontact	pɑˈʃɛntəkɔntɑkt	irregular	form of patientencontact: INT pronunciation data (ipa-dict nl.txt)
 patiëntendemonstratie	pɑˈʃɛntədeimɔnstraːtsi	irregular	form of patientendemonstratie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenformulier	pɑˈʃɛntəfɔɹmyliːɹ	irregular	the reading of the parts
+patiëntengegevens	pɑˈʃɛntəχəχeivəns	irregular	the reading of the parts
+patiëntengeheim	pɑˈʃɛntəχəɦɛim	irregular	the reading of the parts
+patiëntengeschiedenis	pɑˈʃɛntəχəsχidənɪs	irregular	the reading of the parts
+patiëntengesprek	pɑˈʃɛntəχəsprɛk	irregular	the reading of the parts
+patiënteninformatie	pɑˈʃɛntəɪnfɔɹmaːtsi	irregular	the reading of the parts
+patiëntenkaart	pɑˈʃɛntəkaːɹt	irregular	the reading of the parts
+patiëntenkaarten	pɑˈʃɛntəkaːɹtən	irregular	the reading of the parts
+patiëntenkamer	pɑˈʃɛntəkaːməɹ	irregular	the reading of the parts
+patiëntenkamers	pɑˈʃɛntəkaːməɹs	irregular	the reading of the parts
 patiëntenknaak	pɑˈʃɛntəknaːk	irregular	form of patientenknaak: INT pronunciation data (ipa-dict nl.txt)
+patiëntenlijst	pɑˈʃɛntəlɛist	irregular	the reading of the parts
+patiëntennota	pɑˈʃɛntənoutaː	irregular	the reading of the parts
+patiëntennummer	pɑˈʃɛntənʏməɹ	irregular	the reading of the parts
 patiëntenpopulatie	pɑˈʃɛntəpoupylaːtsi	irregular	form of patientenpopulatie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenrecht	pɑˈʃɛntərɛχt	irregular	the reading of the parts
+patiëntenrechten	pɑˈʃɛntərɛχtən	irregular	the reading of the parts
 patiëntenstop	pɑˈʃɛntəstɔp	irregular	form of patientenstop: INT pronunciation data (ipa-dict nl.txt)
+patiëntenstroom	pɑˈʃɛntəstroum	irregular	the reading of the parts
 patiëntenvereniging	pɑˈʃɛntəvəreinəχɪŋ	irregular	form of patientenvereniging: INT pronunciation data (ipa-dict nl.txt)
+patiëntenverslag	pɑˈʃɛntəvəɹslɑχ	irregular	the reading of the parts
+patiëntenverslagen	pɑˈʃɛntəvəɹslaːχən	irregular	the reading of the parts
+patiëntenvertrouwen	pɑˈʃɛntəvəɹtrɑuən	irregular	the reading of the parts
+patiëntenwet	pɑˈʃɛntəʋɛt	irregular	the reading of the parts
+patiëntenzaken	pɑˈʃɛntəzaːkən	irregular	the reading of the parts
+patiëntenzorg	pɑˈʃɛntəzɔɹχ	irregular	the reading of the parts
 patiëntes	pɑˈʃɛntəs	irregular	form of patiente: INT pronunciation data (ipa-dict nl.txt)
 patiëntie	pɑˈʃɛnsi	irregular	form of patientie: INT pronunciation data (ipa-dict nl.txt)
 patiëntiewerk	pɑˈʃɛnsiʋɛɹk	irregular	form of patientiewerk: INT pronunciation data (ipa-dict nl.txt)
@@ -21844,43 +21872,161 @@ regering	rəˈχeᵊrɪŋ	irregular	INT pronunciation data (ipa-dict nl.txt): re
 regeringen	rəˈχeᵊrɪŋən	lexical_stress	form of regering: INT pronunciation data (ipa-dict nl.txt)
 regerings	rəˈχeᵊrɪŋs	lexical_stress	form of regering: INT pronunciation data (ipa-dict nl.txt)
 regeringsaangelegenheid	rəˈχeᵊrɪŋsaːŋχəleiχəɦɛit	irregular	INT pronunciation data (ipa-dict nl.txt): regeringsaangelegenheid
+regeringsaanhangers	rəˈχeᵊrɪŋsaːnɦɑŋəɹs	irregular	the reading of the parts
+regeringsadministrator	rəˈχeᵊrɪŋsɑdministraːtɔɹ	irregular	the reading of the parts
 regeringsadviseur	rəˈχeᵊrɪŋsɑtfizøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsadviseur
+regeringsafdeling	rəˈχeᵊrɪŋsɑvdeilɪŋ	irregular	the reading of the parts
+regeringsafgevaardigde	rəˈχeᵊrɪŋsɑfχəvaːɹdəχdə	irregular	the reading of the parts
+regeringsagent	rəˈχeᵊrɪŋsaːχɛnt	irregular	the reading of the parts
 regeringsambtenaar	rəˈχeᵊrɪŋsɑmtənaːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsambtenaar
 regeringsambtenaren	rəˈχeᵊrɪŋsɑmtənaːrən	lexical_stress	form of regeringsambtenaar: INT pronunciation data (ipa-dict nl.txt)
 regeringsapparaat	rəˈχeᵊrɪŋsɑpaːraːt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsapparaat
 regeringsauto	rəˈχeᵊrɪŋsɑutou	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsauto
+regeringsbaan	rəˈχeᵊrɪŋzbaːn	irregular	the reading of the parts
+regeringsbaantje	rəˈχeᵊrɪŋzbaːntjə	irregular	the reading of the parts
+regeringsbed	rəˈχeᵊrɪŋzbɛt	irregular	the reading of the parts
+regeringsbediende	rəˈχeᵊrɪŋzbədində	irregular	the reading of the parts
+regeringsbelang	rəˈχeᵊrɪŋzbəlɑŋ	irregular	the reading of the parts
 regeringsbeleid	rəˈχeᵊrɪŋzbəlɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsbeleid
 regeringsbesluit	rəˈχeᵊrɪŋzbəslœyt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsbesluit
+regeringsbesluiten	rəˈχeᵊrɪŋzbəslœytən	irregular	the reading of the parts
+regeringsbevoegdheden	rəˈχeᵊrɪŋzbəvuχtɦeidən	irregular	the reading of the parts
+regeringsbewijzen	rəˈχeᵊrɪŋzbəʋɛizən	irregular	the reading of the parts
+regeringsbezit	rəˈχeᵊrɪŋzbəzɪt	irregular	the reading of the parts
+regeringsbron	rəˈχeᵊrɪŋzbrɔn	irregular	the reading of the parts
+regeringsbronnen	rəˈχeᵊrɪŋzbrɔnən	irregular	the reading of the parts
 regeringsbureau	rəˈχeᵊrɪŋzbyːrou	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsbureau
+regeringsbureaucraat	rəˈχeᵊrɪŋzbyːroukraːt	irregular	the reading of the parts
+regeringsbureaus	rəˈχeᵊrɪŋzbyːrous	irregular	the reading of the parts
+regeringscentrum	rəˈχeᵊrɪŋsɛntrʏm	irregular	the reading of the parts
 regeringschef	rəˈχeᵊrɪŋʃɛf	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringschef
 regeringschefs	rəˈχeᵊrɪŋʃɛfs	lexical_stress	form of regeringschef: INT pronunciation data (ipa-dict nl.txt)
 regeringscommissie	rəˈχeᵊrɪŋskɔmɪsi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringscommissie
+regeringscomplot	rəˈχeᵊrɪŋskɔmplɔt	irregular	the reading of the parts
+regeringscomputers	rəˈχeᵊrɪŋskɔmpjutəɹs	irregular	the reading of the parts
+regeringsconnecties	rəˈχeᵊrɪŋskɔnɛksis	irregular	the reading of the parts
+regeringscontactpersoon	rəˈχeᵊrɪŋskɔntɑktpəɹsoun	irregular	the reading of the parts
+regeringscontrole	rəˈχeᵊrɪŋskɔntrɒːlə	irregular	the reading of the parts
 regeringscrisis	rəˈχeᵊrɪŋskrizɪs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringscrisis
 regeringsdienst	rəˈχeᵊrɪŋzdinst	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsdienst
+regeringsdiensten	rəˈχeᵊrɪŋzdinstən	irregular	the reading of the parts
+regeringsdoeleinden	rəˈχeᵊrɪŋzdulɛindən	irregular	the reading of the parts
+regeringseenheid	rəˈχeᵊrɪŋseinɦɛit	irregular	the reading of the parts
+regeringseigendom	rəˈχeᵊrɪŋsɛiχədɔm	irregular	the reading of the parts
+regeringseigendommen	rəˈχeᵊrɪŋsɛiχədɔmən	irregular	the reading of the parts
+regeringsexperiment	rəˈχeᵊrɪŋsɛkspeᵊrimɛnt	irregular	the reading of the parts
 regeringsexpert	rəˈχeᵊrɪŋsɛkspɛːɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
+regeringsfondsen	rəˈχeᵊrɪŋsfɔntsən	irregular	the reading of the parts
 regeringsfunctie	rəˈχeᵊrɪŋsfʏŋksi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsfunctie
 regeringsfunctionaris	rəˈχeᵊrɪŋsfʏŋkʃounaːrɪs	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsfunctionaris
+regeringsfunctionarissen	rəˈχeᵊrɪŋsfʏŋkʃounaːrɪsən	irregular	the reading of the parts
 regeringsgebouw	rəˈχeᵊrɪŋsχəbɑu	irregular	INT pronunciation data (ipa-dict nl.txt): regeringsgebouw
 regeringsgebouwen	rəˈχeᵊrɪŋsχəbɑuən	lexical_stress	form of regeringsgebouw: INT pronunciation data (ipa-dict nl.txt)
+regeringsgedrag	rəˈχeᵊrɪŋsχədrɑχ	irregular	the reading of the parts
+regeringsgegevens	rəˈχeᵊrɪŋsχəχeivəns	irregular	the reading of the parts
+regeringsgeheim	rəˈχeᵊrɪŋsχəɦɛim	irregular	the reading of the parts
+regeringsgeheimen	rəˈχeᵊrɪŋsχəɦɛimən	irregular	the reading of the parts
+regeringsgeld	rəˈχeᵊrɪŋsχɛlt	irregular	the reading of the parts
+regeringsgelden	rəˈχeᵊrɪŋsχɛldən	irregular	the reading of the parts
+regeringshanden	rəˈχeᵊrɪŋsɦɑndən	irregular	the reading of the parts
+regeringsheren	rəˈχeᵊrɪŋsɦeᵊrən	irregular	the reading of the parts
+regeringshoofd	rəˈχeᵊrɪŋsɦouft	irregular	the reading of the parts
+regeringshoofden	rəˈχeᵊrɪŋsɦouvdən	irregular	the reading of the parts
+regeringshuis	rəˈχeᵊrɪŋsɦœys	irregular	the reading of the parts
+regeringshulp	rəˈχeᵊrɪŋsɦʏlp	irregular	the reading of the parts
+regeringsinformatie	rəˈχeᵊrɪŋsɪnfɔɹmaːtsi	irregular	the reading of the parts
+regeringsinstantie	rəˈχeᵊrɪŋsɪnstɑnsi	irregular	the reading of the parts
+regeringsinstanties	rəˈχeᵊrɪŋsɪnstɑnsis	irregular	the reading of the parts
+regeringsinstelling	rəˈχeᵊrɪŋsɪnstɛlɪŋ	irregular	the reading of the parts
 regeringsjaar	rəˈχeᵊrɪŋsjaːɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
+regeringsjaren	rəˈχeᵊrɪŋsjaːrən	irregular	the reading of the parts
+regeringsjongens	rəˈχeᵊrɪŋsjɔŋəns	irregular	the reading of the parts
 regeringsjubileum	rəˈχeᵊrɪŋsjybileiʏm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsjubileum
+regeringskaas	rəˈχeᵊrɪŋskaːs	irregular	the reading of the parts
 regeringskantoor	rəˈχeᵊrɪŋskɑntoᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringskantoor
+regeringskantoren	rəˈχeᵊrɪŋskɑntoᵊrən	irregular	the reading of the parts
+regeringskenteken	rəˈχeᵊrɪŋskɛnteikən	irregular	the reading of the parts
+regeringskluis	rəˈχeᵊrɪŋsklœys	irregular	the reading of the parts
+regeringskonvooi	rəˈχeᵊrɪŋskɔnvoːi	irregular	the reading of the parts
 regeringskringen	rəˈχeᵊrɪŋskrɪŋən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringskringen
+regeringslab	rəˈχeᵊrɪŋslɑp	irregular	the reading of the parts
+regeringslabo	rəˈχeᵊrɪŋslaːbou	irregular	the reading of the parts
+regeringsleden	rəˈχeᵊrɪŋsleidən	irregular	the reading of the parts
+regeringsleger	rəˈχeᵊrɪŋsleiχəɹ	irregular	the reading of the parts
 regeringsleider	rəˈχeᵊrɪŋslɛidəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsleider
 regeringsleiders	rəˈχeᵊrɪŋslɛidəɹs	lexical_stress	form of regeringsleider: INT pronunciation data (ipa-dict nl.txt)
+regeringslening	rəˈχeᵊrɪŋsleinɪŋ	irregular	the reading of the parts
+regeringslid	rəˈχeᵊrɪŋslɪt	irregular	the reading of the parts
+regeringslieden	rəˈχeᵊrɪŋslidən	irregular	the reading of the parts
+regeringslui	rəˈχeᵊrɪŋslœy	irregular	the reading of the parts
+regeringsmacht	rəˈχeᵊrɪŋsmɑχt	irregular	the reading of the parts
+regeringsman	rəˈχeᵊrɪŋsmɑn	irregular	the reading of the parts
+regeringsmannetje	rəˈχeᵊrɪŋsmɑnətjə	irregular	the reading of the parts
+regeringsmateriaal	rəˈχeᵊrɪŋsmaːteᵊriaːl	irregular	the reading of the parts
+regeringsmemo	rəˈχeᵊrɪŋsmeimou	irregular	the reading of the parts
+regeringsmissie	rəˈχeᵊrɪŋsmɪsi	irregular	the reading of the parts
 regeringsniveau	rəˈχeᵊrɪŋsnivou	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsniveau
+regeringsniveaus	rəˈχeᵊrɪŋsnivous	irregular	the reading of the parts
+regeringsnummerborden	rəˈχeᵊrɪŋsnʏməɹbɔɹdən	irregular	the reading of the parts
+regeringsonderzoek	rəˈχeᵊrɪŋsɔndəɹzuk	irregular	the reading of the parts
+regeringsonderzoeker	rəˈχeᵊrɪŋsɔndəɹzukəɹ	irregular	the reading of the parts
+regeringsopdracht	rəˈχeᵊrɪŋsɔbdrɑχt	irregular	the reading of the parts
+regeringsorgaan	rəˈχeᵊrɪŋsɔɹχaːn	irregular	the reading of the parts
 regeringspartij	rəˈχeᵊrɪŋspɑɹtɛi	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringspartij
 regeringsperiode	rəˈχeᵊrɪŋspeᵊrioudə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsperiode
 regeringspersonage	rəˈχeᵊrɪŋspɛɹsounaːʒə	irregular	INT pronunciation data (ipa-dict nl.txt): regeringspersonage
+regeringspet	rəˈχeᵊrɪŋspɛt	irregular	the reading of the parts
+regeringsplan	rəˈχeᵊrɪŋsplɑn	irregular	the reading of the parts
+regeringsplannen	rəˈχeᵊrɪŋsplɑnən	irregular	the reading of the parts
+regeringsplein	rəˈχeᵊrɪŋsplɛin	irregular	the reading of the parts
+regeringspost	rəˈχeᵊrɪŋspɔst	irregular	the reading of the parts
+regeringsposten	rəˈχeᵊrɪŋspɔstən	irregular	the reading of the parts
 regeringsprogramma	rəˈχeᵊrɪŋsprouχrɑmaː	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsprogramma
+regeringsproject	rəˈχeᵊrɪŋsproujɛkt	irregular	the reading of the parts
+regeringspropaganda	rəˈχeᵊrɪŋsproupaːχɑndaː	irregular	the reading of the parts
+regeringsprotocol	rəˈχeᵊrɪŋsproutoukɔl	irregular	the reading of the parts
+regeringsraad	rəˈχeᵊrɪŋsraːt	irregular	the reading of the parts
+regeringsrapport	rəˈχeᵊrɪŋsrɑpɔɹt	irregular	the reading of the parts
+regeringsregelaar	rəˈχeᵊrɪŋsreiχəlaːɹ	irregular	the reading of the parts
+regeringsregels	rəˈχeᵊrɪŋsreiχəls	irregular	the reading of the parts
 regeringsreglement	rəˈχeᵊrɪŋsreiχləmɛnt	irregular	INT pronunciation data (ipa-dict nl.txt)
+regeringssamenzwering	rəˈχeᵊrɪŋsaːmənzʋeᵊrɪŋ	irregular	the reading of the parts
+regeringsseminar	rəˈχeᵊrɪŋseiminɑɹ	irregular	the reading of the parts
+regeringssoldaat	rəˈχeᵊrɪŋsɔldaːt	irregular	the reading of the parts
+regeringsspion	rəˈχeᵊrɪŋspiɔn	irregular	the reading of the parts
+regeringsspul	rəˈχeᵊrɪŋspʏl	irregular	the reading of the parts
 regeringsstandpunt	rəˈχeᵊrɪŋstɑntpʏnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsstandpunt
+regeringsstelsel	rəˈχeᵊrɪŋstɛlsəl	irregular	the reading of the parts
+regeringssteun	rəˈχeᵊrɪŋstøyn	irregular	the reading of the parts
+regeringssubsidie	rəˈχeᵊrɪŋsʏpsidi	irregular	the reading of the parts
+regeringstaken	rəˈχeᵊrɪŋstaːkən	irregular	the reading of the parts
 regeringstermijn	rəˈχeᵊrɪŋstɛɹmɛin	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringstermijn
+regeringsterrein	rəˈχeᵊrɪŋstɛrɛin	irregular	the reading of the parts
+regeringstoestel	rəˈχeᵊrɪŋstustɛl	irregular	the reading of the parts
+regeringstop	rəˈχeᵊrɪŋstɔp	irregular	the reading of the parts
 regeringstroepen	rəˈχeᵊrɪŋstrupən	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringstroepen
+regeringstypes	rəˈχeᵊrɪŋstipəs	irregular	the reading of the parts
+regeringsverklaring	rəˈχeᵊrɪŋsfəɹklaːrɪŋ	irregular	the reading of the parts
+regeringsverklaringen	rəˈχeᵊrɪŋsfəɹklaːrɪŋən	irregular	the reading of the parts
+regeringsverplichtingen	rəˈχeᵊrɪŋsfəɹplɪχtɪŋən	irregular	the reading of the parts
 regeringsvertegenwoordiger	rəˈχeᵊrɪŋsfəɹteiχəʋoᵊɹdəχəɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsvertegenwoordiger
 regeringsvertegenwoordigers	rəˈχeᵊrɪŋsfəɹteiχəʋoᵊɹdəχəɹs	irregular	form of regeringsvertegenwoordiger: INT pronunciation data (ipa-dict nl.txt)
 regeringsvliegtuig	rəˈχeᵊrɪŋsfliχtœyχ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsvliegtuig
+regeringsvliegtuigen	rəˈχeᵊrɪŋsfliχtœyχən	irregular	the reading of the parts
+regeringsvoertuig	rəˈχeᵊrɪŋsfuɹtœyχ	irregular	the reading of the parts
+regeringsvoertuigen	rəˈχeᵊrɪŋsfuɹtœyχən	irregular	the reading of the parts
 regeringsvorm	rəˈχeᵊrɪŋsfɔɹm	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regeringsvorm
+regeringsvormen	rəˈχeᵊrɪŋsfɔɹmən	irregular	the reading of the parts
+regeringswagen	rəˈχeᵊrɪŋsʋaːχən	irregular	the reading of the parts
+regeringswerk	rəˈχeᵊrɪŋsʋɛɹk	irregular	the reading of the parts
+regeringswerknemer	rəˈχeᵊrɪŋsʋɛɹkneiməɹ	irregular	the reading of the parts
+regeringswetenschappers	rəˈχeᵊrɪŋsʋeitəsχɑpəɹs	irregular	the reading of the parts
+regeringswijk	rəˈχeᵊrɪŋsʋɛik	irregular	the reading of the parts
+regeringswisseling	rəˈχeᵊrɪŋsʋɪsəlɪŋ	irregular	the reading of the parts
+regeringswoordvoerder	rəˈχeᵊrɪŋsʋoᵊɹtfuɹdəɹ	irregular	the reading of the parts
+regeringszaak	rəˈχeᵊrɪŋsaːk	irregular	the reading of the parts
+regeringszaken	rəˈχeᵊrɪŋsaːkən	irregular	the reading of the parts
+regeringszetel	rəˈχeᵊrɪŋseitəl	irregular	the reading of the parts
 reggae	ˈrɛɡei	irregular	INT pronunciation data (ipa-dict nl.txt): reggae
 regie	rəˈχi	irregular	INT pronunciation data (ipa-dict nl.txt): regie
 regieassistent	rəˈχiɑsistɛnt	lexical_stress	INT pronunciation data (ipa-dict nl.txt): regieassistent
@@ -22203,6 +22349,7 @@ reserveer	reizəɹˈveᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt): 
 reserveerde	reizəɹˈveᵊɹdə	irregular	INT pronunciation data (ipa-dict nl.txt): reserveren
 reserveerden	reizəɹˈveᵊɹdən	irregular	INT pronunciation data (ipa-dict nl.txt): reserveren
 reserveert	reizəɹˈveᵊɹt	irregular	INT pronunciation data (ipa-dict nl.txt): reserveren
+reservekapitein	rəˈsɛɹvəkaːpitɛin	irregular	INT pronunciation data (ipa-dict nl.txt): reservekapitein
 reserveofficier	rəˈsɛɹvəɔfisiːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt): reserveofficier
 reserveonderdeel	rəˈsɛɹvəɔndəɹdeil	lexical_stress	INT pronunciation data (ipa-dict nl.txt): reserveonderdeel
 reserveonderdelen	rəˈsɛɹvəɔndəɹdeilən	lexical_stress	form of reserveonderdeel: INT pronunciation data (ipa-dict nl.txt)
