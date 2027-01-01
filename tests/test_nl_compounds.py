@@ -115,3 +115,15 @@ def test_the_plural_of_a_noun_in_or_moves_the_stress(code, word, reading):
 ])
 def test_a_form_follows_its_word(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# INT: pensioen pɛn.ˈʃuːn, koninginnedag koː.nɪ.ˈŋɪ.nə.dɑx; nl.wiktionary: contrapuntisch kɔntra'pʏntis
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL-x-polder", "ouderdomspensioen", "ˈaːudəɹdɔmspɛnʃun"),
+    ("nl-NL-x-limburg", "bedrijfspensioenfonds", "bəˈdrɛifspɛnʃunfɔnts"),
+    ("nl-BE", "bedrijfspensioenfonds", "bəˈdrɛifspɛnʃunfɔnts"),
+    ("nl-NL", "koninginnestijl", "kounɪˈŋɪnəstɛil"),
+    ("nl-NL", "contrapuntisch", "kɔntraːˈpʏntis"),
+])
+def test_a_compound_has_the_sounds_of_its_parts(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
