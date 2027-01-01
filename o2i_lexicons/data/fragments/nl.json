@@ -5838,6 +5838,7 @@
 "diffamering": 3,
 "differentiatie": 5,
 "differentie": 3,
+"differentieel": 4,
 "differentieren": 4,
 "diffessie": 2,
 "difficiel": 3,
@@ -6686,6 +6687,7 @@
 "enqueteren": 3,
 "enqueteur": 3,
 "enquetrice": 3,
+"enquête": 2,
 "ensceneren": 3,
 "enscenering": 3,
 "ensemble": 2,
@@ -25478,8 +25480,7 @@
 "zygote": 2,
 "zymase": 2,
 "zymose": 2,
-"zymotisch": 2,
-"differentieel": 4
+"zymotisch": 2
 },
 "compound_links": [
 "s",
@@ -33326,6 +33327,16 @@
 "enkelvoudig": 2,
 "enkelzijdig": 2,
 "enorm": 1,
+"enquete": 2,
+"enqueteren": 2,
+"enquetes": 2,
+"enquetrice": 2,
+"enquetrices": 2,
+"enquête": 2,
+"enquêteren": 2,
+"enquêtes": 2,
+"enquêtrice": 2,
+"enquêtrices": 2,
 "enscenering": 2,
 "ensemble": 2,
 "entameren": 2,
@@ -43972,6 +43983,119 @@
 "locator": "data/nl.txt",
 "citation_status": "cited",
 "notes": "INT pronunciation data: coachen /ˈkoː.tʃə/, bondscoach, approach: English ⟨oa⟩ is one vowel.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_ENQUETE_EN",
+"phonemes": [
+"ɛ",
+"eː",
+"ə"
+],
+"surface": "ɑ",
+"grapheme": [
+"e",
+"ë"
+],
+"followed_by_grapheme": [
+"n"
+],
+"followed_by_grapheme_2": [
+"qu"
+],
+"word_contains_grapheme": [
+"enquet",
+"enquêt",
+"ënquet",
+"ënquêt"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT pronunciation data: enquete /ɑŋ.ˈkɛː.tə/, enqueteur /ɑŋ.kɛː.ˈtøːr/, geenqueteerde /xə.ɑŋ.kɛː.ˈteːr.də/. nl.wiktionary has the same sounds for the spelling ⟨enquête⟩.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_ENQUETE_N",
+"phonemes": [
+"n"
+],
+"surface": "ŋ",
+"grapheme": [
+"n"
+],
+"followed_by_grapheme": [
+"qu"
+],
+"word_contains_grapheme": [
+"enquet",
+"enquêt",
+"ënquet",
+"ënquêt"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT pronunciation data: enquete /ɑŋ.ˈkɛː.tə/, enqueteur /ɑŋ.kɛː.ˈtøːr/, geenqueteerde /xə.ɑŋ.kɛː.ˈteːr.də/. nl.wiktionary has the same sounds for the spelling ⟨enquête⟩.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_ENQUETE_U",
+"phonemes": [
+"ʋ",
+"w"
+],
+"surface": "",
+"grapheme": [
+"qu"
+],
+"preceded_by_phoneme": [
+"k"
+],
+"followed_by_grapheme": [
+"e",
+"ê"
+],
+"word_contains_grapheme": [
+"enquet",
+"enquêt",
+"ënquet",
+"ënquêt"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT pronunciation data: enquete /ɑŋ.ˈkɛː.tə/, enqueteur /ɑŋ.kɛː.ˈtøːr/, geenqueteerde /xə.ɑŋ.kɛː.ˈteːr.də/. nl.wiktionary has the same sounds for the spelling ⟨enquête⟩.",
+"before": "NL_TENSE_E_BEFORE_R_Y"
+},
+{
+"id": "NL_ENQUETE_E",
+"phonemes": [
+"ɛ",
+"eː",
+"ə"
+],
+"surface": "ɛː",
+"grapheme": [
+"e",
+"ê"
+],
+"preceded_by_grapheme": [
+"qu"
+],
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"enquet",
+"enquêt",
+"ënquet",
+"ënquêt"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT pronunciation data: enquete /ɑŋ.ˈkɛː.tə/, enqueteur /ɑŋ.kɛː.ˈtøːr/, geenqueteerde /xə.ɑŋ.kɛː.ˈteːr.də/. nl.wiktionary has the same sounds for the spelling ⟨enquête⟩.",
 "before": "NL_TENSE_E_BEFORE_R_Y"
 },
 {
