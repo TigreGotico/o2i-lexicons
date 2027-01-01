@@ -74647,186 +74647,6 @@
 ]
 },
 {
-"left": "ˈvyːɹtoᵊrən",
-"right": "k",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "χ",
-"left_out": "ˈvyːɹtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "p",
-"left_out": "ˈvyːɹtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "b",
-"left_out": "ˈvyːɹtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "n",
-"left_out": "ˈvyːɹtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "k",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "x",
-"left_out": "ˈvyːrtoᵊrəŋ",
-"right_out": "x",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "p",
-"left_out": "ˈvyːrtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "b",
-"left_out": "ˈvyːrtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "n",
-"left_out": "ˈvyːrtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "k",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "χ",
-"left_out": "ˈfyːɹtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "p",
-"left_out": "ˈfyːɹtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "b",
-"left_out": "ˈfyːɹtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "n",
-"left_out": "ˈfyːɹtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL-x-groninge"
-]
-},
-{
 "left": "ˈfouireikən",
 "right": "",
 "left_out": "ˈfouireikən",
@@ -74869,36 +74689,6 @@
 "right_out": "",
 "langs": [
 "nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈvyːɹtoᵊrən",
-"right": "",
-"left_out": "ˈvyːɹtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈvyːrtoᵊrən",
-"right": "",
-"left_out": "ˈvyːrtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈfyːɹtoᵊrən",
-"right": "",
-"left_out": "ˈfyːɹtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL-x-groninge"
 ]
 },
 {
@@ -75325,30 +75115,6 @@
 ]
 },
 {
-"left": "kɑnˈtoᵊrən",
-"right": "",
-"left_out": "kɑnˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "mouˈtoᵊrən",
-"right": "",
-"left_out": "mouˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
 "left": "ˈkɛnteikən",
 "right": "",
 "left_out": "ˈkɛnteikən",
@@ -75700,30 +75466,6 @@
 "right_out": "n",
 "langs": [
 "nl-NL-x-limburg"
-]
-},
-{
-"left": "aːˈtoᵊrən",
-"right": "",
-"left_out": "aːˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "niˈtoᵊrən",
-"right": "",
-"left_out": "niˈtoᵊrə",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
 ]
 },
 {
@@ -76093,6 +75835,150 @@
 "right_out": "x",
 "langs": [
 "nl-NL-x-limburg"
+]
+},
+{
+"left": "ːˈtoᵊrən",
+"right": "",
+"left_out": "ːˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "uˈtoᵊrən",
+"right": "",
+"left_out": "uˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "iˈtoᵊrən",
+"right": "",
+"left_out": "iˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "nˈtoᵊrən",
+"right": "",
+"left_out": "nˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "kˈtoᵊrən",
+"right": "",
+"left_out": "kˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "pˈtoᵊrən",
+"right": "",
+"left_out": "pˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "sˈtoᵊrən",
+"right": "",
+"left_out": "sˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "lˈtoᵊrən",
+"right": "",
+"left_out": "lˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "ɹˈtoᵊrən",
+"right": "",
+"left_out": "ɹˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "rˈtoᵊrən",
+"right": "",
+"left_out": "rˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "xˈtoᵊrən",
+"right": "",
+"left_out": "xˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "χˈtoᵊrən",
+"right": "",
+"left_out": "χˈtoᵊrə",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
 ]
 },
 {
@@ -77740,87 +77626,6 @@
 "left": "ˈteikən",
 "right": "x",
 "left_out": "ˈteikəŋ",
-"right_out": "x",
-"langs": [
-"nl-NL-x-limburg"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "k",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "k",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "ɡ",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "ɡ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "χ",
-"left_out": "ˈtoᵊrəŋ",
-"right_out": "χ",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "p",
-"left_out": "ˈtoᵊrəm",
-"right_out": "p",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "b",
-"left_out": "ˈtoᵊrəm",
-"right_out": "b",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "n",
-"left_out": "ˈtoᵊrə",
-"right_out": "n",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
-"left": "ˈtoᵊrən",
-"right": "x",
-"left_out": "ˈtoᵊrəŋ",
 "right_out": "x",
 "langs": [
 "nl-NL-x-limburg"
@@ -79534,18 +79339,6 @@
 ]
 },
 {
-"left": "ˈtoᵊrən",
-"right": "",
-"left_out": "ˈtoᵊrən",
-"right_out": "",
-"langs": [
-"nl-NL",
-"nl-NL-x-groninge",
-"nl-NL-x-limburg",
-"nl-NL-x-polder"
-]
-},
-{
 "left": "ˈvɑstən",
 "right": "",
 "left_out": "ˈvɑstən",
@@ -80761,6 +80554,87 @@
 ]
 },
 {
+"left": "toᵊrən",
+"right": "k",
+"left_out": "toᵊrəŋ",
+"right_out": "k",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "ɡ",
+"left_out": "toᵊrəŋ",
+"right_out": "ɡ",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "χ",
+"left_out": "toᵊrəŋ",
+"right_out": "χ",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "p",
+"left_out": "toᵊrəm",
+"right_out": "p",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "b",
+"left_out": "toᵊrəm",
+"right_out": "b",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "n",
+"left_out": "toᵊrə",
+"right_out": "n",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
+"left": "toᵊrən",
+"right": "x",
+"left_out": "toᵊrəŋ",
+"right_out": "x",
+"langs": [
+"nl-NL-x-limburg"
+]
+},
+{
 "left": "moulən",
 "right": "k",
 "left_out": "mouləŋ",
@@ -81070,6 +80944,18 @@
 "right_out": "",
 "langs": [
 "nl-NL-x-limburg"
+]
+},
+{
+"left": "toᵊrən",
+"right": "",
+"left_out": "toᵊrən",
+"right_out": "",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
 ]
 },
 {

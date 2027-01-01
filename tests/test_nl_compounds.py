@@ -47,6 +47,12 @@ def engine(code):
     ("nl-NL", "kantorenteam", "kɑnˈtoᵊrətim"),
     ("nl-NL", "lijkenpatrouille", "ˈlɛikəpɑtrujə"),
     ("nl-NL", "oefenteam", "ˈufəntim"),
+    ("nl-NL", "kerktorenpersoneel", "ˈkɛɹktoᵊrəmpɛɹsouneil"),
+    # a plural in -toren is not the stem toren: INT lectorencollege lɛk.ˈtoː.rə.kɔ.leː.ʒə
+    ("nl-NL", "detectorenteam", "deitɛkˈtoᵊrətim"),
+    # two stresses keep the two parts apart (orthography2ipa#3523)
+    ("nl-NL", "hypotheekaanvragen", "ɦipouˈteikˈaːnvraːχən"),
+    ("nl-BE", "hypotheekaanvragen", "ɦipoːˈteːkˈaːnvraːɣən"),
     ("nl-NL", "kernwapenfabriek", "ˈkɛɹnʋaːpənfɑbrik"),
     ("nl-NL", "luchthavenpersoneel", "ˈlʏχtɦaːvəmpɛɹsouneil"),
     ("nl-NL", "steenovenpizza", "ˈsteinouvəmpitsaː"),
