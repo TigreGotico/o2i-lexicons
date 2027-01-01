@@ -107,6 +107,11 @@ def test_the_plural_of_a_noun_in_or_moves_the_stress(code, word, reading):
     ("nl-NL", "ingevallen", "ˈɪŋχəvɑlən"),
     ("nl-BE", "tekorten", "təˈkɔr̥tən"),
     ("nl-BE", "skeletten", "skəˈlɛtən"),
+    ("nl-NL", "analysen", "aːnaːˈlizən"),
+    ("nl-NL", "edelere", "ˈeidələrə"),
+    ("nl-NL", "rachitische", "rɑˈχitisə"),
+    ("nl-BE", "houdgrepen", "ˈɦɑutxreːpən"),
+    ("nl-BE-x-antwerp", "carrousel", "kɑɾuˈsɛl"),
 ])
 def test_a_form_follows_its_word(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
