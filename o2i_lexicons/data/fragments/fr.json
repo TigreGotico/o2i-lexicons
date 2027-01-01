@@ -247,10 +247,10 @@
 "nn"
 ],
 "followed_by_2": "word_boundary",
-"source_id": "tranel1987",
-"locator": "§ 3",
+"source_id": "wikipron_fra",
+"locator": "fra_latn_broad.tsv, commit d282e84, entries Solenn and Nolwenn; French Wiktionary, entry Rozenn, revision 32225768, and entry Maïwenn, revision 34648146",
 "citation_status": "cited",
-"notes": "A vowel letter plus ⟨n⟩ spells a nasal vowel only when the ⟨n⟩ is neither doubled nor before a vowel letter (Tranel 1987 § 3, as the o2i fr-FR spec cites it). The final ⟨-enn⟩ of the Breton first names is so [ɛn]: Solenn, Nolwenn (WikiPron fra_latn_broad.tsv, commit d282e84), Rozenn (French Wiktionary, revision 32225768), Maïwenn (revision 34648146). No dictionary gives a French reading of Tifenn; the rule reads it. A name in ⟨-en⟩ keeps the rules: Martinon (1913, p. 138 note 2) has Lesneven and Rosporden nasal.",
+"notes": "The final ⟨-enn⟩ of the Breton first names is [ɛn] and not a nasal vowel: Solenn [sɔlɛn], Nolwenn [nɔlwɛn] (WikiPron), Rozenn [ʁo.zɛn], Maïwenn [maj.wɛn] (French Wiktionary). No dictionary gives a French reading of Tifenn; the rule reads it. A name in ⟨-en⟩ keeps the rules: Martinon (1913, p. 138 note 2) has Lesneven and Rosporden nasal.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
 },
 {
@@ -266,8 +266,8 @@
 "e"
 ],
 "word_final": true,
-"source_id": "tranel1987",
-"locator": "§ 3",
+"source_id": "wikipron_fra",
+"locator": "fra_latn_broad.tsv, commit d282e84, entries Solenn and Nolwenn; French Wiktionary, entry Rozenn, revision 32225768, and entry Maïwenn, revision 34648146",
 "citation_status": "cited",
 "notes": "The ⟨nn⟩ of the final ⟨-enn⟩ is a sounded [n], and no nasal vowel absorbs it. See FR_ENN_FINAL_E.",
 "before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
