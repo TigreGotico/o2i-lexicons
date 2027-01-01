@@ -77,3 +77,17 @@ def engine(code):
 ])
 def test_a_compound_has_the_reading_of_its_parts(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# INT lector ˈlɛk.tɔr and lectorencollege lɛk.ˈtoː.rə.kɔ.leː.ʒə: the plural has the stress on -o-
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "senioren", "seiniˈoᵊrən"),
+    ("nl-NL", "donoren", "douˈnoᵊrən"),
+    ("nl-NL", "mentoren", "mɛnˈtoᵊrən"),
+    ("nl-NL", "mentorenteam", "mɛnˈtoᵊrətim"),
+    ("nl-NL", "seniorenwoning", "seiniˈoᵊrəʋounɪŋ"),
+    ("nl-NL", "straalmotoren", "ˈstraːlmoutoᵊrən"),
+    ("nl-BE", "processoren", "proːsɛˈsoːrən"),
+])
+def test_the_plural_of_a_noun_in_or_moves_the_stress(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
