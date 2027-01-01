@@ -84,13 +84,22 @@ The `sandhi` part of the fragment links an adjective with the noun after it. An 
 
 | Left word | Link | Example |
 | :--- | :--- | :--- |
-| a plural adjective before a word in ⟨-s⟩, ⟨-x⟩ or ⟨-z⟩ | [z] | petits enfants [pətiz‿ɑ̃fɑ̃], vieux amis |
-| gros, mauvais | [z] | gros arbre [ɡʁoz‿aʁbʁ] |
+| a plural adjective before a word in ⟨-s⟩, ⟨-x⟩ or ⟨-z⟩ | [z] | petits enfants [pətiz‿ɑ̃fɑ̃] |
+| gros, mauvais, vieux before a noun of the list | [z] | gros arbre [ɡʁoz‿aʁbʁ], vieux amis |
 | bas before étage or âge | [z] | bas étage |
-| certain, lointain, plein, prochain, ancien, vain, vilain | [n], with an oral vowel | plein air [plɛn‿ɛʁ] |
+| certain, lointain, plein, prochain, ancien, vain, vilain before a noun of the list | [n], with an oral vowel | plein air [plɛn‿ɛʁ] |
 | moyen before âge | [n], with an oral vowel | Moyen Âge [mwajɛn‿ɑʒ] |
 
 The sources are Martinon (1913), the liaison pages of the Office québécois de la langue française (2024) and Tsedryk (2023). `sources/fr-FR/stem_sources.txt` gives the page for each row. There is no link before a function word (gros et laid) or an aspirate ⟨h⟩ (petits héros).
+
+Most of these adjectives are nouns too, and a noun does not link with its verb: le gros arrive is [lə ɡʁo aʁiv]. The spelling does not show that arrive is a verb and arbre a noun. So two rules have a list of 777 noun forms. `liaison_nouns` in `scripts/french_liaison_nouns.py` takes them from Lexique 3.83 by frequency and part of speech. When a word is not in the list, there is no link, because a missing link is a smaller error than a wrong one.
+
+What the rules still get wrong:
+
+- No link before a noun that is rare, or that is often a verb form: un ancien employé.
+- No link before a second adjective: un gros énorme chat, un certain étrange sourire.
+- A wrong link before a noun of the list that is used as a verb: le gros échange ses billes, l'ancien élève la voix.
+- A plural noun links with the plural adjective or participle after it: les petits assis [le pətiz‿asi]. The OQLF calls this liaison optional.
 
 The rules of a fragment come after the rules of the spec. When the adjective ends in a consonant that the spec links first, it gets no [z]: grandes amies is [ɡʁɑ̃d‿ami] and autres idées is [otʁ‿ide].
 
@@ -109,9 +118,10 @@ g2p.transcribe("un village")  # œ̃ vilaʒ
 ```bash
 python scripts/build_french_lexicon.py --dictionary Lexique383.tsv
 python scripts/word_rows.py fr-FR
+python scripts/french_liaison_nouns.py --dictionary Lexique383.tsv
 ```
 
-`--dictionary` is the file at `source_url`. The script stops when its sha256 is another one. `--report` writes the counts, the homographs and the words that WikiPron refutes.
+`--dictionary` is the file at `source_url`. The scripts stop when its sha256 is another one. `french_liaison_nouns.py` writes the list of nouns into the fragment, and not into the lexicon. `--report` writes the counts, the homographs and the words that WikiPron refutes.
 
 ---
 [← it-IT](it-IT.md) · [Home](../index.md) · [Regional varieties →](regional.md)

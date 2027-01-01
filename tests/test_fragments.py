@@ -288,6 +288,66 @@ def test_a_french_adjective_links_with_its_noun(text, expected):
     assert _liaison_engine("fr-FR").transcribe(text) == expected
 
 
+# The same adjectives with no noun after them: a noun and its verb, an adverb, a preposition, a participle.
+@pytest.mark.parametrize("text", [
+    "le gros arrive",
+    "il était gros autrefois",
+    "le plein effectué",
+    "les gros et les petits",
+    "il est mauvais en maths",
+    "il est mauvais hier",
+    "le mauvais essaie",
+    "l'ancien arrive",
+    "l'ancien était là",
+    "il est certain aujourd'hui",
+    "c'est vain après tout",
+    "le vilain attaque",
+    "le mois prochain arrive",
+    "le vieux arrive",
+    "le vieux assis",
+    "il est vieux autrefois",
+    "les petits autrefois",
+    "nous les petits avons",
+    "vous les grands êtes",
+    "vous les petits arrivez",
+    "ils sont beaux ensemble",
+    "il parle bas aussi",
+    "le moyen arrive",
+    "un moyen entre deux",
+    "un gros hareng",
+])
+def test_a_french_adjective_with_no_noun_after_it_has_no_link(text):
+    spoken = _liaison_engine("fr-FR").transcribe(text)
+    assert not re.search("(?:z|ɛn)‿", spoken), spoken
+
+
+@pytest.mark.parametrize("text, link", [
+    ("un mauvais avis", "movɛz‿avi"),
+    ("un mauvais élève", "movɛz‿elɛv"),
+    ("un gros œuf", "ɡʁoz‿œf"),
+    ("de gros ennuis", "ɡʁoz‿"),
+    ("de vieux habits", "vjøz‿abi"),
+    ("un ancien élève", "ɑ̃sjɛn‿elɛv"),
+    ("un certain âge", "sɛʁtɛn‿ɑʒ"),
+    ("en plein été", "plɛn‿ete"),
+    ("un vilain oiseau", "vilɛn‿wazo"),
+    ("les petits avions", "pətiz‿avjɔ̃"),
+    ("en bas étage", "baz‿etaʒ"),
+])
+def test_a_french_adjective_links_with_the_nouns_of_the_list(text, link):
+    assert link in _liaison_engine("fr-FR").transcribe(text)
+
+
+def test_the_two_french_rules_with_a_list_of_nouns_have_the_same_list():
+    fragment = json.loads(o2i_lexicons.fragment_path("fr-FR").read_text(encoding="utf-8"))
+    rules = {rule["left_joined_spelling"]: rule.get("right_joined_spelling") for rule in fragment["sandhi"]}
+    nouns = rules["^(?:gros|mauvais|vieux)$"]
+    assert nouns == rules["^(?:(?:[dl]['’])?ancien|certain|lointain|plein|prochain|vain|vilain)$"]
+    words = nouns.removeprefix("^(?:").removesuffix(")$").split("|")
+    assert words == sorted(set(words))
+    assert {"œuf", "oeuf", "yeux", "arc-en-ciel"} <= set(words)
+
+
 def test_moyen_links_only_before_age():
     engine = _liaison_engine("fr-FR")
     assert engine.transcribe("le Moyen Âge") == "lə mwajɛn‿ɑʒ"
@@ -300,6 +360,9 @@ def test_the_varieties_link_the_adjectives_too(code):
     engine = _liaison_engine(code)
     assert engine.transcribe("certain ami") == "sɛʁtɛn‿ami"
     assert "z‿a" in engine.transcribe("petits amis")
+    assert "z‿a" in engine.transcribe("gros arbre")
+    for text in ("le gros arrive", "le plein effectué", "il était gros autrefois"):
+        assert not re.search("[zn]‿", engine.transcribe(text)), text
 
 
 def test_each_plural_adjective_of_the_fragment_has_an_effect():

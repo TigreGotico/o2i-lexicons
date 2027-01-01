@@ -9,7 +9,7 @@
   "fr-FR-x-midi"
  ],
  "licence": "CC-BY-SA-4.0",
- "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83; WikiPron and the French Wiktionary for the final ⟨-enn⟩; the Office québécois de la langue française (Banque de dépannage linguistique, 2024) and Tsedryk (2023) for the liaisons",
+ "source": "Martinon, Comment on prononce le français (Larousse, 1913), with the stems checked against Lexique 3.83; WikiPron and the French Wiktionary for the final ⟨-enn⟩; the Office québécois de la langue française (Banque de dépannage linguistique, 2024) and Tsedryk (2023) for the liaisons, and Lexique 3.83 for the nouns of two liaison rules (scripts/french_liaison_nouns.py)",
  "source_notes": "sources/fr-FR/stem_sources.txt",
  "entries": {
   "allophony": 10,

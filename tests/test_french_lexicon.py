@@ -1,4 +1,6 @@
 """The fr-FR lexicon: the selection from Lexique, and the cited word rows."""
+import hashlib
+import json
 import re
 import sys
 import unicodedata
@@ -12,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon  # noqa: E402
 
 import build_french_lexicon as build  # noqa: E402
+import french_liaison_nouns as liaison  # noqa: E402
 import o2i_lexicons  # noqa: E402
 import word_rows  # noqa: E402
 
@@ -257,3 +260,37 @@ def test_a_row_has_the_reading_that_its_citation_quotes():
 def test_the_verb_forms_are_in_the_patches_only():
     assert {"viennent", "parlent", "aiment"} <= entries("patch").keys()
     assert not {"viennent", "parlent", "aiment"} & entries("exception").keys()
+
+
+LIAISON_COLUMNS = ["ortho", "cgram", "genre", "nombre", "freqfilms2", "freqlivres"]
+
+
+@pytest.mark.parametrize("rows, expected", [
+    ([("arbre", "NOM", "m", "s", "30", "50")], ["arbre"]),
+    ([("yeux", "NOM", "m", "p", "30", "50")], ["yeux"]),
+    ([("oeuf", "NOM", "m", "s", "9", "9")], ["oeuf", "œuf"]),
+    ([("idée", "NOM", "f", "s", "90", "90")], []),
+    ([("chat", "NOM", "m", "s", "90", "90")], []),
+    ([("hareng", "NOM", "m", "s", "9", "9")], []),
+    ([("aréopage", "NOM", "m", "s", "1", "2")], []),
+    ([("aide", "NOM", "m", "s", "60", "60"), ("aide", "VER", "", "s", "40", "40")], []),
+    ([("humain", "NOM", "m", "s", "8", "8"), ("humain", "ADJ", "m", "s", "40", "40")], []),
+    ([("élève", "NOM", "m", "s", "20", "20"), ("élève", "VER", "", "s", "13", "13")], ["élève"]),
+], ids=["noun", "plural", "ligature", "feminine", "consonant", "aspirate-h", "rare", "verb", "adjective", "named"])
+def test_the_list_of_nouns_for_the_liaison_takes_a_form_that_is_mostly_a_noun(rows, expected):
+    assert liaison.liaison_nouns("\n".join("\t".join(row) for row in [LIAISON_COLUMNS, *rows])) == expected
+
+
+def test_the_script_writes_the_same_list_into_both_rules(tmp_path, monkeypatch):
+    table, fragment = tmp_path / "Lexique383.tsv", tmp_path / "fr.json"
+    rows = [LIAISON_COLUMNS, ("arbre", "NOM", "m", "s", "30", "50")]
+    table.write_text("\n".join("\t".join(row) for row in rows), encoding="utf-8")
+    fragment.write_text(liaison.FRAGMENT.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(SystemExit, match="is not the file"):
+        liaison.main(["--dictionary", str(table), "--fragment", str(fragment)])
+    monkeypatch.setitem(build.SOURCE, "source_sha256", hashlib.sha256(table.read_bytes()).hexdigest())
+    assert liaison.main(["--dictionary", str(table), "--fragment", str(fragment)]) == 0
+    before, after = (json.loads(path.read_text(encoding="utf-8")) for path in (liaison.FRAGMENT, fragment))
+    changed = [new for old, new in zip(before["sandhi"], after["sandhi"], strict=True) if old != new]
+    assert [rule["right_joined_spelling"] for rule in changed] == ["^(?:arbre)$"] * 2
+    assert before["allophony"] == after["allophony"]
