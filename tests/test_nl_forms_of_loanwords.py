@@ -10,6 +10,13 @@ FORMS = [
     ("nl-NL", "cakeje", "ˈkeikjə"), ("nl-NL", "resterende", "rɛsˈteᵊrəndə"), ("nl-NL", "toiletten", "tʋɑˈlɛtən"), ("nl-NL", "militairen", "miliˈtɛːrən"),
     ("nl-NL", "gemengd", "χəˈmɛŋt"), ("nl-NL", "sensoren", "sɛnˈsoᵊrən"),
     ("nl-NL", "resultaten", "reizʏlˈtaːtən"),
+    # INT: tekort tə.ˈkɔrt, persoon pər.ˈsoːn, politieagent poː.ˈliː.tsiː.aː.ɣɛnt, station stɑ.ˈtʃɔn, regering rə.ˈɣeː.rɪŋ, machinegeweer.
+    ("nl-NL", "tekorten", "təˈkɔɹtən"), ("nl-NL", "personen", "pəɹˈsounən"), ("nl-NL", "politieagenten", "pouˈlitsiaːχɛntən"),
+    ("nl-NL", "stations", "stɑˈtʃɔns"), ("nl-NL", "regerings", "rəˈχeᵊrɪŋs"), ("nl-NL", "machinegeweren", "mɑˈʃinəχəʋeᵊrən"),
+    ("nl-NL", "rooms-katholieke", "roumskɑtouˈlikə"), ("nl-BE", "mousserende", "muˈseːrəndə"), ("nl-BE", "pulserend", "pʏlˈzeːrənt"),
+    ("nl-BE", "gags", "ˈɡɛks"), ("nl-BE", "jackets", "ˈdʒɛkɪts"), ("nl-BE", "ambtenaartje", "ˈɑmtənaːr̥tjə"),
+    # Belgian Dutch has [øː] for Greek ⟨eu⟩ (nl.wiktionary, euforie and fysiotherapeut: Belgium).
+    ("nl-BE", "therapeuten", "teːraːˈpøːtən"), ("nl-BE", "farmaceut", "fɑrmaːˈsøːt"), ("nl-BE", "ergotherapeut", "ɛrɣoːteːraːˈpøːt"),
     ("nl-BE", "details", "deːˈtɑjs"), ("nl-BE", "teams", "ˈtims"), ("nl-BE", "resterende", "rɛsˈteːrəndə"), ("nl-BE", "fondue", "fɔnˈdy"),
     ("nl-BE", "caissière", "kɛˈʃɛːrə"), ("nl-BE", "smartphones", "ˈsmɑr̥tfoːns"),
 ]
