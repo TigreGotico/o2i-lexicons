@@ -22,7 +22,7 @@ def engine(code):
     ("energieuitval", "einɛɹˈʒiœytfɑl"), ("politieuniform", "pouˈlitsiynifɔɹm"), ("radiouitzendingen", "ˈraːdiouœytsɛndɪŋən"),
     ("videouitgang", "ˈvideiouœytχɑŋ"), ("autouitlaat", "ˈɑutouœytlaːt"), ("diplomauitreiking", "ˈdiploumaːœytrɛikɪŋ"),
     ("zonneuitbarsting", "ˈzɔnəœydbɑɹstɪŋ"), ("controleunit", "kɔnˈtrɒːləynɪt"), ("autoonderdelen", "ˈɑutouɔndəɹdeilən"),
-    ("autoongeluk", "ˈɑutouɔŋχəlʏk"),
+    ("autoongeluk", "ˈɑutouɔŋχəlʏk"), ("autoongelukken", "ˈɑutouɔŋχəlʏkən"), ("politieuitkeringen", "pouˈlitsiœytkeᵊrɪŋən"),
 ])
 def test_each_part_of_the_compound_keeps_its_vowel(word, ipa):
     assert engine("nl-NL").transcribe(word) == ipa

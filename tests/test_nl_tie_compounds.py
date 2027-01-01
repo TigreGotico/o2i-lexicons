@@ -20,7 +20,9 @@ def engines():
     ("specialisatiekeuze", "speiʃaːliˈzaːtsik"), ("productiefabriek", "prouˈdʏksif"), ("productieversie", "prouˈdʏksiv"),
     ("differentiatieproces", "dɪfərɛnˈʃaːtsip"), ("actiepotentieel", "ɑksip"),
     ("relatiepotentieel", "reiˈlaːtsip"), ("politievereniging", "pouˈlitsiv"), ("vakantievilla", "vaːˈkɑnsiv"),
-    ("intelligentietest", "ˈχɛnsit"), ("chelatietherapie", "ˈlaːtsit"), ("portiecontrole", "ˈpɔɹsik"), ("projectielicht", "ˈjɛksil"), ("proporties", "ˈpɔɹsis"),
+    ("intelligentietest", "ˈχɛnsit"), ("chelatietherapie", "ˈlaːtsit"), ("portiecontrole", "ˈpɔɹsik"), ("kinderportie", "pɔɹsi"), ("politiekrediet", "ˈlitsikr"),
+    ("suctietoilet", "ˈsʏksit"), ("transfectiecellen", "ˈfɛksis"), ("initiatiefeest", "ˈtʃaːtsif"), ("politiekritiek", "ˈlitsikr"),
+    ("projectielicht", "ˈjɛksil"), ("proporties", "ˈpɔɹsis"),
     ("adoptieformulier", "sifɔɹm"), ("actiefiguren", "ˈɑksif"), ("registratieformulier", "ˈstraːtsif"),
 ])
 def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
@@ -35,7 +37,7 @@ def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
     ("politiekunde", "ˈlitik"), ("politiekadviseur", "liˈtik"), ("productiefste", "dʏkˈtifstə"),
     ("productievere", "dʏkˈtivərə"), ("ambitieuzere", "ɑmbitˈjøːzərə"),
     ("adoptiefouders", "ˈtifɑu"), ("adoptiefmoeder", "ˈtifm"), ("projectielwapens", "tilʋ"), ("politiek-correcte", "tikɔ"),
-    ("politiekvrouw", "tikf"), ("optiekwinkel", "ˈtikʋ"), ("mortierinstallatie", "ˈtiːrɪ"), ("differentieelrekening", "ˈʃeilr"),
+    ("politiekvrouw", "tikf"), ("politiekredacteur", "ˈlitikr"), ("exportief", "ˈtif"), ("supportief", "ˈtif"), ("optiekwinkel", "ˈtikʋ"), ("mortierinstallatie", "ˈtiːrɪ"), ("differentieelrekening", "ˈʃeilr"),
 ])
 def test_another_word_with_tie_keeps_its_t(engines, word, part):
     assert part in engines["nl-NL"].transcribe_word(word)
