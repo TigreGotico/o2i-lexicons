@@ -66347,7 +66347,7 @@
 "source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
 },
 {
-"pattern": "(radi|vide|aut|fot|audi|brut)oo(n[dt]|p)",
+"pattern": "(radi|vide|aut|fot|audi|brut)oo(n[dt]|ng|p)",
 "template": "\\1o-o\\2",
 "source": "Onze Taal, Taalloket, Klinkerbotsing in samenstellingen, https://onzetaal.nl/taalloket/klinkerbotsing"
 },

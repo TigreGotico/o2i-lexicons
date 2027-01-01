@@ -19346,6 +19346,7 @@
   "politie-agent": "compound of politie + agent: INT pronunciation data (ipa-dict nl.txt)",
   "politie-apparaat": "INT pronunciation data (ipa-dict nl.txt): politie-apparaat",
   "politie-inspecteur": "INT pronunciation data (ipa-dict nl.txt)",
+  "politie-uitkering": "the reading of politie-uitkering: the two letters ie belong to the first noun",
   "politieacademie": "INT pronunciation data (ipa-dict nl.txt): politieacademie",
   "politieafzetting": "INT pronunciation data (ipa-dict nl.txt): politieafzetting",
   "politieagent": "INT pronunciation data (ipa-dict nl.txt): politieagent",
@@ -47630,6 +47631,7 @@
   "politie-agent": "word_row",
   "politie-apparaat": "word_row",
   "politie-inspecteur": "word_row",
+  "politie-uitkering": "word_row",
   "politieacademie": "word_row",
   "politieafzetting": "word_row",
   "politieagent": "word_row",
@@ -75931,6 +75933,7 @@
   "politie-agent": "lexical_stress",
   "politie-apparaat": "irregular",
   "politie-inspecteur": "irregular",
+  "politie-uitkering": "irregular",
   "politieacademie": "lexical_stress",
   "politieafzetting": "irregular",
   "politieagent": "irregular",
@@ -84893,7 +84896,7 @@
   }
  },
  "word_rows": {
-  "count": 28091,
+  "count": 28092,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "a-al-tolletje",
@@ -104087,6 +104090,7 @@
    "politie-agent",
    "politie-apparaat",
    "politie-inspecteur",
+   "politie-uitkering",
    "politieacademie",
    "politieafzetting",
    "politieagent",
