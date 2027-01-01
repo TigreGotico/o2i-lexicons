@@ -7118,8 +7118,8 @@ décolleté	deikɔləˈtei	lexical_stress	INT pronunciation data (ipa-dict nl.tx
 défilé	deifiˈlei	lexical_stress	INT pronunciation data (ipa-dict nl.txt): defile
 détente	deiˈtɑntə	irregular	INT pronunciation data (ipa-dict nl.txt): detente
 e-mail	ˈimeil	loanword	Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
-e-mailadres	ˈimeilaːdrɛs	loanword	nl.wiktionary: e-mailadres
-e-mailadressen	ˈimeilaːdrɛsən	loanword	form of e-mailadres: nl.wiktionary: e-mailadres
+e-mailadres	ˈimeilɑdrɛs	irregular	the reading of the parts
+e-mailadressen	ˈimeilɑdrɛsən	irregular	the reading of the parts
 e-mailde	ˈimeildə	loanword	form of e-mailen: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mailen
 e-mailen	ˈimeilən	loanword	form of e-mail: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
 e-mails	ˈimeils	loanword	form of e-mail: Algemeen Nederlands Woordenboek, Fonetische schrijfwijze: e-mail
@@ -7389,10 +7389,20 @@ eloge	ˈeilɔʒə	irregular	INT pronunciation data (ipa-dict nl.txt)
 elpee	ɛlˈpei	lexical_stress	INT pronunciation data (ipa-dict nl.txt): elpee
 elysisch	eiˈlizis	irregular	INT pronunciation data (ipa-dict nl.txt)
 elyzees	eiliˈzeis	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
+emailadres	ˈimeilɑdrɛs	irregular	the reading of the parts
+emailadressen	ˈimeilɑdrɛsən	irregular	the reading of the parts
+emailbericht	ˈimeilbərɪχt	irregular	the reading of the parts
+emailberichten	ˈimeilbərɪχtən	irregular	the reading of the parts
+emailde	ˈimeildə	irregular	the reading of the parts
+emailden	ˈimeildən	irregular	the reading of the parts
+emailen	ˈimeilən	irregular	the reading of the parts
 emaillak	eiˈmɑjlɑk	irregular	INT pronunciation data (ipa-dict nl.txt)
 emailleeroven	eimɑˈjeᵊrouvən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 emailleren	eimɑˈjeᵊrən	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 emailleur	eimɑˈjøᵊɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
+emails	ˈimeils	irregular	the reading of the parts
+emailtje	ˈimeiltjə	irregular	the reading of the parts
+emailtjes	ˈimeiltjəs	irregular	the reading of the parts
 emanatietheorie	eimaːˈnaːtsiteioᵊri	irregular	INT pronunciation data (ipa-dict nl.txt): emanatietheorie
 emancipatiebeginsel	eimɑnsiˈpaːtsibəχɪnsəl	irregular	INT pronunciation data (ipa-dict nl.txt): emancipatiebeginsel
 emancipatiebeleid	eimɑnsiˈpaːtsibəlɛit	lexical_stress	INT pronunciation data (ipa-dict nl.txt): emancipatiebeleid
@@ -9554,6 +9564,7 @@ getallensymboliek	χəˈtɑləsɪmboulik	irregular	INT pronunciation data (ipa-d
 getalscriterium	χəˈtɑlskriteᵊriʏm	irregular	INT pronunciation data (ipa-dict nl.txt)
 getalsterkte	χəˈtɑlstɛɹktə	irregular	INT pronunciation data (ipa-dict nl.txt): getalsterkte
 getalvers	χəˈtɑlvɛɹs	irregular	INT pronunciation data (ipa-dict nl.txt): getalvers
+getankt	χəˈtɛŋkt	irregular	form of tanken: INT pronunciation data (ipa-dict nl.txt)
 getheoretiseer	χəteioᵊreitiˈzeᵊɹ	irregular	INT pronunciation data (ipa-dict nl.txt)
 getierelier	χətiːreiˈliːɹ	lexical_stress	INT pronunciation data (ipa-dict nl.txt)
 getijcentrale	χəˈtɛisɛntraːlə	lexical_stress	INT pronunciation data (ipa-dict nl.txt): getijcentrale
@@ -19265,6 +19276,20 @@ patiowoning	ˈpaːtsiouʋounɪŋ	irregular	INT pronunciation data (ipa-dict nl.t
 patisserie	paːtisəˈri	irregular	sounds: en.wiktionary, by WikiPron (nld_latn_broad, no stress marks); stress: INT pronunciation data (ipa-dict nl.txt)
 patiént	pɑˈʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): patient
 patiënt	pɑˈʃɛnt	irregular	INT pronunciation data (ipa-dict nl.txt): patient
+patiënte	pɑˈʃɛntə	irregular	form of patiente: INT pronunciation data (ipa-dict nl.txt)
+patiënten	pɑˈʃɛntən	irregular	form of patienten: INT pronunciation data (ipa-dict nl.txt)
+patiëntenadministratie	pɑˈʃɛntəɑdministraːtsi	irregular	form of patientenadministratie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenbeleid	pɑˈʃɛntəbəlɛit	irregular	form of patientenbeleid: INT pronunciation data (ipa-dict nl.txt)
+patiëntenbijsluiter	pɑˈʃɛntəbɛislœytəɹ	irregular	form of patientenbijsluiter: INT pronunciation data (ipa-dict nl.txt)
+patiëntencontact	pɑˈʃɛntəkɔntɑkt	irregular	form of patientencontact: INT pronunciation data (ipa-dict nl.txt)
+patiëntendemonstratie	pɑˈʃɛntədeimɔnstraːtsi	irregular	form of patientendemonstratie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenknaak	pɑˈʃɛntəknaːk	irregular	form of patientenknaak: INT pronunciation data (ipa-dict nl.txt)
+patiëntenpopulatie	pɑˈʃɛntəpoupylaːtsi	irregular	form of patientenpopulatie: INT pronunciation data (ipa-dict nl.txt)
+patiëntenstop	pɑˈʃɛntəstɔp	irregular	form of patientenstop: INT pronunciation data (ipa-dict nl.txt)
+patiëntenvereniging	pɑˈʃɛntəvəreinəχɪŋ	irregular	form of patientenvereniging: INT pronunciation data (ipa-dict nl.txt)
+patiëntes	pɑˈʃɛntəs	irregular	form of patiente: INT pronunciation data (ipa-dict nl.txt)
+patiëntie	pɑˈʃɛnsi	irregular	form of patientie: INT pronunciation data (ipa-dict nl.txt)
+patiëntiewerk	pɑˈʃɛnsiʋɛɹk	irregular	form of patientiewerk: INT pronunciation data (ipa-dict nl.txt)
 patiëntje	pɑˈʃɛntjə	irregular	the reading of patiënt with the ending
 patiëntjes	pɑˈʃɛntjəs	irregular	the reading of patiënt with the ending
 patiënts	pɑˈʃɛnts	irregular	the reading of patiënt with the ending
