@@ -20,7 +20,7 @@ def engine(code):
 @pytest.mark.parametrize("word, ipa", [
     ("studieuur", "ˈstydiyːɹ"), ("koffieuurtje", "ˈkɔfiyːɹtjə"), ("precisieuurwerk", "prəˈsiziyːɹʋɛɹk"),
     ("energieuitval", "einɛɹˈʒiœytfɑl"), ("politieuniform", "pouˈlitsiynifɔɹm"), ("radiouitzendingen", "ˈraːdiouœytsɛndɪŋən"),
-    ("videouitgang", "ˈvideiouœytχɑŋ"), ("autouitlaat", "ˈɑutouœytlaːt"), ("diplomauitreiking", "ˈdiploumaːœytrɛikɪŋ"),
+    ("videouitgang", "ˈvideiouœytχɑŋ"), ("autouitlaat", "ˈɑutouœytlaːt"), ("diplomauitreiking", "diˈploumaːœytrɛikɪŋ"),
     ("zonneuitbarsting", "ˈzɔnəœydbɑɹstɪŋ"), ("controleunit", "kɔnˈtrɒːləynɪt"), ("autoonderdelen", "ˈɑutouɔndəɹdeilən"),
     ("autoongeluk", "ˈɑutouɔŋχəlʏk"), ("autoongelukken", "ˈɑutouɔŋχəlʏkən"), ("politieuitkeringen", "pouˈlitsiœytkeᵊrɪŋən"),
 ])
