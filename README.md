@@ -32,7 +32,7 @@ print(g2p.transcribe("colocam"))  # koˈlɔkɐ̃w̃
 
 The rules alone give `aˈfetu` for `afeto`.
 
-Dutch, Italian, English and Portuguese also have a fragment: the stress of words, the parts of compounds and the sounds of listed stems, which the rules use for words that no lexicon lists. It serves the regional specs too:
+Dutch, Italian, English, Portuguese and French also have a fragment: the stress of words, the parts of compounds and the sounds of listed stems, which the rules use for words that no lexicon lists. The French one holds stems only. A fragment serves the regional specs too:
 
 ```python
 from orthography2ipa import packaged_fragments
@@ -55,6 +55,7 @@ An exception is a word that no spelling rule can reach, and it carries a citatio
 | `pt-PT` | the Infopédia rows of portuguese-unified-pronunciation-lexicon | [docs/languages/pt-PT.md](docs/languages/pt-PT.md) |
 | `nl-NL` | the INT pronunciations of ipa-dict, checked against WikiPron | [docs/languages/nl-NL.md](docs/languages/nl-NL.md) |
 | `it-IT` | the CLIPS Italian lexicon, checked against [WikiPron](https://github.com/CUNY-CL/wikipron) | [docs/languages/it-IT.md](docs/languages/it-IT.md) |
+| `fr-FR` | [Lexique](http://www.lexique.org/) 3.83, checked against [WikiPron](https://github.com/CUNY-CL/wikipron), and words with a citation of the TLFi, Martinon (1913), WikiPron or the French Wiktionary | [docs/languages/fr-FR.md](docs/languages/fr-FR.md) |
 | 52 regional codes, such as `nl-BE`, `en-AU`, `pt-AO` and `it-IT-x-roma` | the readings of the national lexicon, with the sounds of the variety | [docs/languages/regional.md](docs/languages/regional.md) |
 
 ## Documentation

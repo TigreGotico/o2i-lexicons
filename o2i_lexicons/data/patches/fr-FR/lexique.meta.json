@@ -1,0 +1,19 @@
+{
+ "build_command": "python scripts/build_french_lexicon.py --dictionary Lexique383.tsv",
+ "code": "fr-FR",
+ "gaps": {
+  "*": "lead: fr-FR spelling rules not audited"
+ },
+ "kind": "patch",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "12.4.3a2",
+ "reason_basis": {},
+ "reasons": {
+  "*": "unclassified"
+ },
+ "source": "lexique",
+ "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+ "source_url": "http://www.lexique.org/databases/Lexique383/Lexique383.tsv",
+ "stress": "rules",
+ "tier": "lexicon-derived"
+}

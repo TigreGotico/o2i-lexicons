@@ -1,0 +1,313 @@
+{
+"ir_version": 1,
+"langs": [
+"fr-BE",
+"fr-CA",
+"fr-CH",
+"fr-CI",
+"fr-FR",
+"fr-FR-x-midi"
+],
+"stress": {},
+"allophony": [
+{
+"id": "FR_ILL_L_STEM",
+"phonemes": [
+"ij"
+],
+"surface": "il",
+"grapheme": [
+"ill"
+],
+"word_contains_grapheme": [
+"ville",
+"villa",
+"villég",
+"million",
+"milliar",
+"millier",
+"milliè",
+"millén",
+"millés",
+"millim",
+"milligr",
+"millil",
+"millib",
+"milliv",
+"milliamp",
+"millis",
+"millef",
+"millep",
+"tranquill"
+],
+"word_contains_grapheme_not": [
+"chevill",
+"croquevill",
+"fourmill",
+"nivillac",
+"novillad",
+"novillero",
+"quevilley",
+"sévill",
+"vermill"
+],
+"source_id": "martinon1913",
+"locator": "p. 266 note 3, p. 267, p. 269",
+"citation_status": "cited",
+"notes": "⟨ill⟩ is [il] in the families of ville, mille and tranquille: village, villa, Deauville, million, milliard, tranquillité. Martinon (1913, p. 266 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie; p. 267: le son mouillé s'est maintenu dans cheville et recroqueville; p. 269: les dérivés de ville, tranquille et mille. The other proper names in -ville follow from the first of these notes. Séville and sévillan have [j]: Martinon (1913, p. 267) calls [sevil] a grave error. novillero and novillada have [j]: TLFi, s.v. novillero [nɔvijeʀo], s.v. novillada [nɔvijada]. Nivillac and Équevilley have [j] in the French Wiktionary.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ILL_L_PLACE",
+"phonemes": [
+"ij"
+],
+"surface": "il",
+"grapheme": [
+"ill"
+],
+"word_contains_grapheme": [
+"acheville",
+"ancheville",
+"archeville",
+"ercheville",
+"icheville",
+"incheville",
+"ocheville",
+"orcheville",
+"ucheville",
+"sséville"
+],
+"source_id": "martinon1913",
+"locator": "p. 266 note 3",
+"citation_status": "cited",
+"notes": "The names of places in -ville that contain the letters of cheville or of Séville: Rocheville, Francheville, Porcheville, Housséville. FR_ILL_L_STEM does not read them, because its exclusions are substrings. Martinon (1913, p. 266 note 3): la prononciation non mouillée de ville s'est transmise à tous les noms propres dont il fait partie.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_DAMN_ORAL_A",
+"phonemes": [
+"a"
+],
+"surface": "a",
+"grapheme": [
+"a"
+],
+"followed_by_grapheme": [
+"m"
+],
+"word_contains_grapheme": [
+"damn"
+],
+"source_id": "martinon1913",
+"locator": "p. 275",
+"citation_status": "cited",
+"notes": "The vowel of damner and condamner is oral, because the ⟨m⟩ is mute and the ⟨n⟩ begins the next syllable: condamner [kɔ̃dane]. Martinon (1913, p. 275): l'm s'est amuï dans damner et ses dérivés.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_DAMN_M_MUTE",
+"phonemes": [
+"m"
+],
+"surface": "",
+"grapheme": [
+"m"
+],
+"followed_by_grapheme": [
+"n"
+],
+"word_contains_grapheme": [
+"damn"
+],
+"source_id": "martinon1913",
+"locator": "p. 275",
+"citation_status": "cited",
+"notes": "The ⟨m⟩ of damner, condamner and their derivatives is mute. Martinon (1913, p. 275): l'm s'est amuï dans damner et ses dérivés.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_P_MUTE_STEM",
+"phonemes": [
+"p"
+],
+"surface": "",
+"grapheme": [
+"p"
+],
+"followed_by_grapheme": [
+"t"
+],
+"word_contains_grapheme": [
+"bapt",
+"septième",
+"exempt",
+"prompt",
+"sculpt"
+],
+"word_contains_grapheme_not": [
+"exemption",
+"imprompt",
+"prompteu"
+],
+"source_id": "martinon1913",
+"locator": "p. 283",
+"citation_status": "cited",
+"notes": "The ⟨p⟩ before ⟨t⟩ is mute in the families of baptême, prompt and sculpter, in septième and in exempter, but not in exemption, impromptu and the English loan prompteur. Martinon (1913, p. 283): baptême et tous les mots de la famille; sept, septième, septièmement, mais non les autres dérivés; exempter, mais non exemption; compte et tous ses dérivés, avec ceux de prompt; sculpter et sa famille.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_GUI_GLIDE_STEM",
+"phonemes": [
+"ɡ"
+],
+"surface": "ɡɥ",
+"grapheme": [
+"gu"
+],
+"followed_by_grapheme": [
+"i",
+"ill"
+],
+"word_contains_grapheme": [
+"aiguill",
+"linguist"
+],
+"source_id": "martinon1913",
+"locator": "pp. 239, 242",
+"citation_status": "cited",
+"notes": "The ⟨u⟩ of ⟨gui⟩ is pronounced in the families of aiguille and linguiste: aiguille [ɛɡɥij], linguistique. Martinon (1913, pp. 239, 242).",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_E_A_STEM",
+"phonemes": [
+"ə"
+],
+"surface": "a",
+"grapheme": [
+"e"
+],
+"followed_by_grapheme": [
+"nn",
+"mm"
+],
+"word_contains_grapheme": [
+"solennel",
+"solenni",
+"femmel"
+],
+"source_id": "martinon1913",
+"locator": "p. 74",
+"citation_status": "cited",
+"notes": "The ⟨e⟩ before a doubled nasal is [a] in solennel, solennité and femmelette. Martinon (1913, p. 74): l'e de femme se prononçait a; il en est de même de celui de solennel ou solennité. The first names Solenn and Solenne have [ɛ] and do not match.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_T_SIBILANT_INITIER",
+"phonemes": [
+"t"
+],
+"surface": "s",
+"grapheme": [
+"t"
+],
+"preceded_by_grapheme": [
+"i"
+],
+"followed_by_grapheme": [
+"i",
+"ien"
+],
+"word_contains_grapheme": [
+"initia",
+"initie",
+"initii",
+"initio",
+"initiâ",
+"initiè",
+"initié"
+],
+"source_id": "martinon1913",
+"locator": "pp. 333-334, p. 336 note 1",
+"citation_status": "cited",
+"notes": "The ⟨t⟩ of initier is [s] in every form and in its derivatives: initié, initiâmes, initièrent, initiions, initiative, initiation. Martinon (1913, pp. 333-334): la prononciation sifflante est la règle générale; p. 336 note 1: initier has it in every form.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ENN_FINAL_E",
+"phonemes": [
+"ə"
+],
+"surface": "ɛ",
+"grapheme": [
+"e"
+],
+"followed_by_grapheme": [
+"nn"
+],
+"followed_by_2": "word_boundary",
+"source_id": "wikipron_fra",
+"locator": "fra_latn_broad.tsv, commit d282e84, entries Solenn and Nolwenn; French Wiktionary, entry Rozenn, revision 32225768, and entry Maïwenn, revision 34648146",
+"citation_status": "cited",
+"notes": "The final ⟨-enn⟩ of the Breton first names is [ɛn] and not a nasal vowel: Solenn [sɔlɛn], Nolwenn [nɔlwɛn] (WikiPron), Rozenn [ʁo.zɛn], Maïwenn [maj.wɛn] (French Wiktionary). No dictionary gives a French reading of Tifenn; the rule reads it. A name in ⟨-en⟩ keeps the rules: Martinon (1913, p. 138 note 2) has Lesneven and Rosporden nasal.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+},
+{
+"id": "FR_ENN_FINAL_N",
+"phonemes": [
+"n"
+],
+"surface": "n",
+"grapheme": [
+"nn"
+],
+"preceded_by_grapheme": [
+"e"
+],
+"word_final": true,
+"source_id": "wikipron_fra",
+"locator": "fra_latn_broad.tsv, commit d282e84, entries Solenn and Nolwenn; French Wiktionary, entry Rozenn, revision 32225768, and entry Maïwenn, revision 34648146",
+"citation_status": "cited",
+"notes": "The ⟨nn⟩ of the final ⟨-enn⟩ is a sounded [n], and no nasal vowel absorbs it. See FR_ENN_FINAL_E.",
+"before": "FR_NASAL_BLOCK_PREVOCALIC_AIN"
+}
+],
+"sandhi": [
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^(?:petits|grands|bons|vieilles|beaux|belles|nouveaux|nouvelles|premiers|derniers|saints|seconds|grosses|basses|anciens|lointains|pleins|vains|vilains|prochains|jolie?s|gentil(?:le)?s|longs|tel(?:le)?s|mêmes|différents|diverses)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?!(?:aux|auxquel(?:le)?s|es|ils|elles|eux|uns|unes|ailleurs|alors|après|auprès|autrefois|envers|exprès|hélas|hormis|hors|avons|aurons|ayons|étions|êtes|allons|irons|.*ez)$).*[sxz]$"
+},
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^(?:gros|mauvais|vieux)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?:abandon|abat-jour|abattoir|abbé|abcès|abdomen|aboiements|abonnement|abord|abords|about|aboutissement|abri|abris|abruti|abrutis|abus|abîme|abîmes|acajou|accent|accents|accessoires|accident|accidents|accomplissement|accord|accords|accordéon|accouchement|accroc|accueil|accès|accélérateur|acharnement|achat|achats|acheteur|acheteurs|acide|acier|acompte|acrobate|acte|actes|acteur|acteurs|adieux|adjoint|adjudant|adjudant-chef|administrateur|admirateurs|adolescent|adolescents|adulte|adultes|adultère|adversaire|adversaires|affolement|affront|affrontement|affût|aga|agacement|agenda|agent|agents|agneau|agneaux|agresseur|agrément|aigle|aigles|ail|air|airs|ais|album|albums|alchimiste|alcool|alcools|alentours|alibi|alignement|aliments|allemand|allemands|aller-retour|allié|alliés|alphabet|aluminium|amant|amants|amas|amateur|amateurs|ambassadeur|ambassadeurs|ambre|ami|amigo|amiral|amis|amoncellement|amont|amour|amour-propre|amours|amusement|américain|américains|an|ana|ananas|ancêtre|ancêtres|ange|anges|anglais|angle|angles|animal|animaux|anneau|anneaux|anniversaire|annuaire|anonymat|ans|antan|antibiotiques|antidote|antiquaire|antiquaires|antre|antécédents|août|apaisement|aplomb|apparat|appareil|appareils|appart|appartement|appartements|appel|appels|applaudissements|apprenti|apprentis|apprentissage|appui|appât|appétit|apéritif|apéro|apôtres|aquarium|arabe|arabes|arbitre|arbre|arbres|arbustes|arc|arc-en-ciel|archange|archevêque|archiduc|architecte|are|argent|argot|argument|arguments|armement|armistice|arrangement|arrangements|arrière|arrière-grand-père|arrières|arrondissement|arrêt|arrêts|arsenal|art|article|articles|artifice|artifices|artilleurs|artisan|artisans|artiste|artistes|arts|ascenseur|ascenseurs|asile|aspect|aspects|asphalte|aspirateur|assassin|assassinat|assassins|assaut|assauts|assemblage|assistant|assistants|asthme|astre|astres|atelier|ateliers|athlète|atout|attachement|attelage|attendrissement|attentat|attentats|atterrissage|attirail|attrait|attributs|aubain|aubergiste|auditeurs|auditoire|augure|aumônier|autel|auteur|auteurs|auto|autobus|autocar|autographe|automate|automne|autrichiens|auvent|aval|avancement|avant-bras|avant-guerre|avant-postes|avantage|avantages|avatar|ave|avenir|aventurier|avertissement|aveu|aveuglement|aveugles|aveux|aviateur|aviateurs|avion|avis|avocat|avocats|avortement|avril|avènement|axe|azur|aérodrome|aéroport|aîné|aînés|aïeul|effectifs|effet|effets|effluves|effondrement|effort|efforts|effroi|ego|emballage|embarquement|embarras|emmerdements|empereur|empire|emplacement|emploi|emplois|employeur|employés|empressement|emprunt|encadrement|encens|enchantement|enchaînement|enclos|encouragement|endroit|endroits|enfant|enfants|enfer|enfers|enfoiré|enfoirés|engagement|engagements|engin|engins|engourdissement|engrais|enjeu|enlèvement|ennemi|ennemis|ennui|ennuis|enregistrement|enregistrements|enseignement|ensembles|enterrement|enterrements|enthousiasme|entonnoir|entourage|entracte|entrain|entraînement|entraîneur|entrepreneur|entrepôt|entrepôts|entretien|entretiens|entêtement|envahisseur|environnement|environs|envoi|envol|ermite|escabeau|escadron|escalier|escaliers|escargot|escargots|escarpins|esclavage|esclave|esclaves|escroc|escrocs|espace|espaces|espagnol|espagnols|espion|espionnage|espions|espoir|espoirs|esprit|esprits|essai|essais|essentiel|essor|estomac|eunuques|européens|euros|ex-mari|examen|examens|excréments|excès|exemplaire|exemplaires|exemple|exemples|exercice|exercices|exil|exode|expert|experts|exploit|exploits|explosifs|extra|extraterrestres|extérieur|habit|habitants|habits|hameçon|harcèlement|hectares|hippo|historien|hiver|hivers|hold-up|home|homicide|hommage|hommages|homme|hommes|homosexuels|honneur|honneurs|honoraires|horaire|horaires|horizon|horizons|hospice|hosto|huissier|humains|humour|humus|hymne|hypocrite|hébreu|hélicoptère|hélicoptères|héritage|héritier|héritiers|héroïsme|hérétique|hérétiques|hôpital|hôpitaux|hôte|hôtel|hôtels|hôtes|idiot|idiots|idéal|if|imbécile|imbéciles|immeuble|immeubles|immobilier|impact|imper|imperméable|imposteur|imprévu|impôt|impôts|incendie|incendies|inceste|incident|incidents|inconnu|inconnus|inconscient|inconvénient|inconvénients|index|indic|indice|indices|indien|indiens|indigènes|individu|individus|industriel|infant|infarctus|infini|infirme|infirmier|infirmiers|ingrédients|ingénieur|ingénieurs|innocents|insecte|insectes|insigne|inspecteur|inspecteurs|instant|instants|instinct|instincts|institut|instituteur|instrument|instruments|insu|intellectuel|intellectuels|intendant|interlocuteur|interlocuteurs|intermédiaire|internat|internes|internet|interprète|interrogatoire|interrogatoires|interrupteur|intervalle|intervalles|intestins|intrus|intérieur|intérêt|intérêts|invalides|inventaire|inventeur|inverse|investissement|invités|iode|iris|irlandais|islam|isolement|israéliens|italien|italiens|itinéraire|ivoire|ivrogne|ivrognes|objectif|objectifs|objet|objets|observateur|observatoire|obstacle|obstacles|obus|occupants|ocre|octobre|océan|océans|oeil|oeillets|oeuf|oeufs|oeuvre|oeuvres|office|officier|officiers|ogre|oignon|oignons|oiseau|oiseaux|olivier|oliviers|ombre|ombres|oncle|oncles|ongle|ongles|opium|optimisme|opéra|opérateur|oracle|orage|orages|oral|orange|oranges|orateur|orchestre|ordinaire|ordinateur|ordinateurs|ordonnance|ordonnances|ordre|ordres|oreiller|oreillers|organe|organes|organisme|organismes|orgasme|orge|orgue|orgueil|orient|orifice|original|ornements|orphelin|orphelinat|orphelins|orteil|orteils|os|osier|ossements|otage|otages|oubli|ouest|ouragan|ours|outil|outils|outrage|ouvrage|ouvrages|ouvrier|ouvriers|oxygène|ulcère|uniforme|uniformes|unisson|univers|us|usage|usages|ustensiles|yeux|à-coups|âge|âges|âne|ânes|âtre|éblouissement|éboulis|écart|échafaudage|échange|échanges|échantillon|échantillons|échec|échecs|écho|échos|éclair|éclairage|éclairs|éclat|éclatement|éclats|écolier|écoliers|écoulement|écouteur|écran|écrans|écriteau|écrivain|écrivains|écroulement|écureuil|écus|écuyer|édifice|éditeur|éditeurs|édredon|égard|égards|égout|égouts|égoïsme|élan|élans|élastique|électeurs|électricien|élevage|éloge|éloges|éloignement|élus|élève|élèves|élément|éléments|éléphant|éléphants|émail|émeraudes|émerveillement|émoi|épanouissement|éperons|épicier|épis|épisode|épisodes|épouvantail|époux|épuisement|équilibre|équipage|équipages|équipement|équipements|équivalent|érotisme|établissement|établissements|étage|étages|étain|étalage|étalages|étalon|étang|étangs|état|état-major|états|états-majors|étau|éther|étonnement|étouffement|étranger|étrangers|étudiant|étudiants|étui|été|étés|évangile|éveil|éventail|évier|événement|événements|évêque|évêques|êtres|îlot|îlots|œil|œillets|œuf|œufs|œuvre|œuvres)$"
+},
+{
+"left": "$",
+"left_out": "z‿",
+"left_joined_spelling": "^bas$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_spelling": "^(?:âge|étage)s?$"
+},
+{
+"left": "(?:ɛ̃|ẽ|ẽ|ɛŋ)$",
+"left_out": "ɛn‿",
+"left_joined_spelling": "^(?:(?:[dl]['’])?ancien|certain|lointain|plein|prochain|vain|vilain)$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_joined_spelling": "^(?:abandon|abat-jour|abattoir|abbé|abcès|abdomen|aboiements|abonnement|abord|abords|about|aboutissement|abri|abris|abruti|abrutis|abus|abîme|abîmes|acajou|accent|accents|accessoires|accident|accidents|accomplissement|accord|accords|accordéon|accouchement|accroc|accueil|accès|accélérateur|acharnement|achat|achats|acheteur|acheteurs|acide|acier|acompte|acrobate|acte|actes|acteur|acteurs|adieux|adjoint|adjudant|adjudant-chef|administrateur|admirateurs|adolescent|adolescents|adulte|adultes|adultère|adversaire|adversaires|affolement|affront|affrontement|affût|aga|agacement|agenda|agent|agents|agneau|agneaux|agresseur|agrément|aigle|aigles|ail|air|airs|ais|album|albums|alchimiste|alcool|alcools|alentours|alibi|alignement|aliments|allemand|allemands|aller-retour|allié|alliés|alphabet|aluminium|amant|amants|amas|amateur|amateurs|ambassadeur|ambassadeurs|ambre|ami|amigo|amiral|amis|amoncellement|amont|amour|amour-propre|amours|amusement|américain|américains|an|ana|ananas|ancêtre|ancêtres|ange|anges|anglais|angle|angles|animal|animaux|anneau|anneaux|anniversaire|annuaire|anonymat|ans|antan|antibiotiques|antidote|antiquaire|antiquaires|antre|antécédents|août|apaisement|aplomb|apparat|appareil|appareils|appart|appartement|appartements|appel|appels|applaudissements|apprenti|apprentis|apprentissage|appui|appât|appétit|apéritif|apéro|apôtres|aquarium|arabe|arabes|arbitre|arbre|arbres|arbustes|arc|arc-en-ciel|archange|archevêque|archiduc|architecte|are|argent|argot|argument|arguments|armement|armistice|arrangement|arrangements|arrière|arrière-grand-père|arrières|arrondissement|arrêt|arrêts|arsenal|art|article|articles|artifice|artifices|artilleurs|artisan|artisans|artiste|artistes|arts|ascenseur|ascenseurs|asile|aspect|aspects|asphalte|aspirateur|assassin|assassinat|assassins|assaut|assauts|assemblage|assistant|assistants|asthme|astre|astres|atelier|ateliers|athlète|atout|attachement|attelage|attendrissement|attentat|attentats|atterrissage|attirail|attrait|attributs|aubain|aubergiste|auditeurs|auditoire|augure|aumônier|autel|auteur|auteurs|auto|autobus|autocar|autographe|automate|automne|autrichiens|auvent|aval|avancement|avant-bras|avant-guerre|avant-postes|avantage|avantages|avatar|ave|avenir|aventurier|avertissement|aveu|aveuglement|aveugles|aveux|aviateur|aviateurs|avion|avis|avocat|avocats|avortement|avril|avènement|axe|azur|aérodrome|aéroport|aîné|aînés|aïeul|effectifs|effet|effets|effluves|effondrement|effort|efforts|effroi|ego|emballage|embarquement|embarras|emmerdements|empereur|empire|emplacement|emploi|emplois|employeur|employés|empressement|emprunt|encadrement|encens|enchantement|enchaînement|enclos|encouragement|endroit|endroits|enfant|enfants|enfer|enfers|enfoiré|enfoirés|engagement|engagements|engin|engins|engourdissement|engrais|enjeu|enlèvement|ennemi|ennemis|ennui|ennuis|enregistrement|enregistrements|enseignement|ensembles|enterrement|enterrements|enthousiasme|entonnoir|entourage|entracte|entrain|entraînement|entraîneur|entrepreneur|entrepôt|entrepôts|entretien|entretiens|entêtement|envahisseur|environnement|environs|envoi|envol|ermite|escabeau|escadron|escalier|escaliers|escargot|escargots|escarpins|esclavage|esclave|esclaves|escroc|escrocs|espace|espaces|espagnol|espagnols|espion|espionnage|espions|espoir|espoirs|esprit|esprits|essai|essais|essentiel|essor|estomac|eunuques|européens|euros|ex-mari|examen|examens|excréments|excès|exemplaire|exemplaires|exemple|exemples|exercice|exercices|exil|exode|expert|experts|exploit|exploits|explosifs|extra|extraterrestres|extérieur|habit|habitants|habits|hameçon|harcèlement|hectares|hippo|historien|hiver|hivers|hold-up|home|homicide|hommage|hommages|homme|hommes|homosexuels|honneur|honneurs|honoraires|horaire|horaires|horizon|horizons|hospice|hosto|huissier|humains|humour|humus|hymne|hypocrite|hébreu|hélicoptère|hélicoptères|héritage|héritier|héritiers|héroïsme|hérétique|hérétiques|hôpital|hôpitaux|hôte|hôtel|hôtels|hôtes|idiot|idiots|idéal|if|imbécile|imbéciles|immeuble|immeubles|immobilier|impact|imper|imperméable|imposteur|imprévu|impôt|impôts|incendie|incendies|inceste|incident|incidents|inconnu|inconnus|inconscient|inconvénient|inconvénients|index|indic|indice|indices|indien|indiens|indigènes|individu|individus|industriel|infant|infarctus|infini|infirme|infirmier|infirmiers|ingrédients|ingénieur|ingénieurs|innocents|insecte|insectes|insigne|inspecteur|inspecteurs|instant|instants|instinct|instincts|institut|instituteur|instrument|instruments|insu|intellectuel|intellectuels|intendant|interlocuteur|interlocuteurs|intermédiaire|internat|internes|internet|interprète|interrogatoire|interrogatoires|interrupteur|intervalle|intervalles|intestins|intrus|intérieur|intérêt|intérêts|invalides|inventaire|inventeur|inverse|investissement|invités|iode|iris|irlandais|islam|isolement|israéliens|italien|italiens|itinéraire|ivoire|ivrogne|ivrognes|objectif|objectifs|objet|objets|observateur|observatoire|obstacle|obstacles|obus|occupants|ocre|octobre|océan|océans|oeil|oeillets|oeuf|oeufs|oeuvre|oeuvres|office|officier|officiers|ogre|oignon|oignons|oiseau|oiseaux|olivier|oliviers|ombre|ombres|oncle|oncles|ongle|ongles|opium|optimisme|opéra|opérateur|oracle|orage|orages|oral|orange|oranges|orateur|orchestre|ordinaire|ordinateur|ordinateurs|ordonnance|ordonnances|ordre|ordres|oreiller|oreillers|organe|organes|organisme|organismes|orgasme|orge|orgue|orgueil|orient|orifice|original|ornements|orphelin|orphelinat|orphelins|orteil|orteils|os|osier|ossements|otage|otages|oubli|ouest|ouragan|ours|outil|outils|outrage|ouvrage|ouvrages|ouvrier|ouvriers|oxygène|ulcère|uniforme|uniformes|unisson|univers|us|usage|usages|ustensiles|yeux|à-coups|âge|âges|âne|ânes|âtre|éblouissement|éboulis|écart|échafaudage|échange|échanges|échantillon|échantillons|échec|échecs|écho|échos|éclair|éclairage|éclairs|éclat|éclatement|éclats|écolier|écoliers|écoulement|écouteur|écran|écrans|écriteau|écrivain|écrivains|écroulement|écureuil|écus|écuyer|édifice|éditeur|éditeurs|édredon|égard|égards|égout|égouts|égoïsme|élan|élans|élastique|électeurs|électricien|élevage|éloge|éloges|éloignement|élus|élève|élèves|élément|éléments|éléphant|éléphants|émail|émeraudes|émerveillement|émoi|épanouissement|éperons|épicier|épis|épisode|épisodes|épouvantail|époux|épuisement|équilibre|équipage|équipages|équipement|équipements|équivalent|érotisme|établissement|établissements|étage|étages|étain|étalage|étalages|étalon|étang|étangs|état|état-major|états|états-majors|étau|éther|étonnement|étouffement|étranger|étrangers|étudiant|étudiants|étui|été|étés|évangile|éveil|éventail|évier|événement|événements|évêque|évêques|êtres|îlot|îlots|œil|œillets|œuf|œufs|œuvre|œuvres)$"
+},
+{
+"left": "(?:ɛ̃|ẽ|ẽ|ɛŋ|ɑ̃|ã|ã|aŋ)$",
+"left_out": "ɛn‿",
+"left_joined_spelling": "^moyen$",
+"right": "^[aeiouyøœəɛɔɑɒɪʏʊjwɥãẽõ]",
+"right_spelling": "^âge$"
+}
+]
+}

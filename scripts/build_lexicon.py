@@ -677,6 +677,7 @@ SOURCES = {
 SECOND_SOURCES = {
     "wikipron": frozenset(),
     "infopedia": frozenset({"wikipron"}),
+    "lexique": frozenset({"wikipron"}),
     "nilc": frozenset({"portuguese_unified", "wikipron"}),
 }
 

@@ -5,7 +5,9 @@
 
 Each entry is transcribed by an engine with an empty lexicon, so the check sees
 the rules alone, once without and once with the packaged fragments. An entry is
-stale only when both readings are right. Each is compared with the entry's IPA under the board's broad,
+stale only when both readings are right. A word with a hyphen is also read as a
+text, because the engine cuts a text at the hyphen: the rules read *vis-à-vis*
+as one word [vizavi], and as a text [vi a vi]. Each is compared with the entry's IPA under the board's broad,
 stress-free normalisation. In a file whose sidecar gives ``"stress": "source"``,
 the entry's stress is part of its reading, so the rules must also stress the
 same vowel; an entry of such a file with no stress mark is compared by its
@@ -105,6 +107,9 @@ def stale_entries(code: str, entries: dict[str, str], bench, stress: str) -> lis
             return False
         hyp = norm(rules)
         if not hyp or hyp != norm(ipa):
+            return False
+        # In a text the rules read the parts of a word with a hyphen apart, and a link or a space joins them.
+        if "-" in word and norm(engine.transcribe(word).replace(" ", "").replace("‿", "")) != norm(ipa):
             return False
         # An entry with no stress mark leaves the stress to the rules.
         return stress == "rules" or "ˈ" not in ipa or lb.same_stress(norm(rules, False), norm(ipa, False))

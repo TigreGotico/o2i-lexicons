@@ -1691,6 +1691,12 @@ _ENGLISH_HOMOGRAPHS = {
 
 HOMOGRAPHS = {
     "en-US": _ENGLISH_HOMOGRAPHS,
+    "fr-FR": {
+        "logos": "the noun of philosophy [lɔɡɔs] (TLFi, s.v. logos) and the plural of logo [loɡo] "
+                 "(French Wiktionary, entry logos, revision 39837594)",
+        "pub": "the bar [pœb] and the short form of publicité [pyb] (TLFi has an entry for each; WikiPron has both)",
+        "pubs": "the plural of pub",
+    },
     "pt-PT": {
         "pola": "the archaic contraction of por + a [pulɐ] and the noun [ˈpɔlɐ] "
                 "(pt.wiktionary: Contração (ô), Substantivo 2 (ó))",

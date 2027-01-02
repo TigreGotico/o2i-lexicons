@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import check_citations as cc  # noqa: E402
 import word_rows as wr  # noqa: E402
 
-NATIONAL = {"nl": "nl-NL", "it": "it-IT", "en": "en-GB", "pt": "pt-PT"}
+NATIONAL = {"nl": "nl-NL", "it": "it-IT", "fr": "fr-FR", "en": "en-GB", "pt": "pt-PT"}
 SYLLABLE = re.compile("ɪə|ɛə|ʊə|eɪ|aɪ|aʊ|ɔɪ|əʊ|ɛi|œy|ɑu|øy|ei|ou|eᵊ|oᵊ|øᵊ|aːi|aːu|ɑy|[aeiouyøæɐɑɒɔəɛɜɪʊʌɨʏœ]")
 REGIONAL = sorted(p.parent.name for p in ROOT.glob("sources/*/word_rows.tsv")
                   if p.parent.name not in {*NATIONAL.values(), "en-US", "pt-BR"})
