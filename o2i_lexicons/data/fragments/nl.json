@@ -44929,7 +44929,9 @@
 "massagedrag",
 "massageheug",
 "massagetal",
-"massageprodu"
+"massageprodu",
+"massagetrouw",
+"massagebeurten"
 ],
 "grapheme": [
 "g"
@@ -45219,7 +45221,9 @@
 "massagedrag",
 "massageheug",
 "massagetal",
-"massageprodu"
+"massageprodu",
+"massagetrouw",
+"massagebeurten"
 ],
 "grapheme": [
 "g"
@@ -45446,7 +45450,8 @@
 "stageren",
 "stagerin",
 "xager",
-"massagereis"
+"massagereis",
+"etalagera"
 ],
 "word_contains_grapheme_not": [
 "betage"
