@@ -1,5 +1,69 @@
 # Changelog
 
+## [0.20.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.6a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.5a1...0.20.6a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read English names with the sounds of Dutch loans [\#227](https://github.com/TigreGotico/o2i-lexicons/pull/227) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.5a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.4a1...0.20.5a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read 5,150 frequent words as their dictionary page does [\#225](https://github.com/TigreGotico/o2i-lexicons/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.4a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.3a2...0.20.4a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): give names and loans the stress and sounds of their source [\#221](https://github.com/TigreGotico/o2i-lexicons/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.3a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.3a2) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.3a1...0.20.3a2)
+
+**Merged pull requests:**
+
+- test: check that the packaged lexicon does not reach the scripts [\#222](https://github.com/TigreGotico/o2i-lexicons/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.3a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.2a1...0.20.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): words that INT writes with a capital have its stress, and pensioen has one reading in all compounds [\#218](https://github.com/TigreGotico/o2i-lexicons/pull/218) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.2a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.1a1...0.20.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): a plural or a form in -e has the sounds and the stress of its word [\#213](https://github.com/TigreGotico/o2i-lexicons/pull/213) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.1a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.1a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.0a1...0.20.1a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): keep the parts of hypotheekaanvragen apart, and the n of toren in compounds [\#212](https://github.com/TigreGotico/o2i-lexicons/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.20.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.0a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.12a1...0.20.0a1)
+
+**Merged pull requests:**
+
+- feat\(nl\): read a compound from the reading of its last part [\#211](https://github.com/TigreGotico/o2i-lexicons/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.19.12a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.19.12a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.19.11a1...0.19.12a1)
@@ -329,65 +393,33 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.0a1...0.8.1a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the Infopédia readings of 18 loanwords that the rules misread [\#112](https://github.com/TigreGotico/o2i-lexicons/pull/112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.8.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.24a1...0.8.0a1)
-
-**Merged pull requests:**
-
-- feat\(pt-BR\): add sourced open-vowel rows to the patch file [\#110](https://github.com/TigreGotico/o2i-lexicons/pull/110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.24a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.24a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a2...0.7.24a1)
 
-**Merged pull requests:**
-
-- fix: fetch gold\_pins.json with the benchmark harness [\#111](https://github.com/TigreGotico/o2i-lexicons/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.23a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.23a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a1...0.7.23a2)
-
-**Merged pull requests:**
-
-- ci: report the docs standard findings on pull requests [\#105](https://github.com/TigreGotico/o2i-lexicons/pull/105) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.23a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.23a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.22a2...0.7.23a1)
 
-**Merged pull requests:**
-
-- fix: the prune check passes on orthography2ipa 7.136.3a2 [\#107](https://github.com/TigreGotico/o2i-lexicons/pull/107) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.22a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.22a2) (2026-11-22)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.22a1...0.7.22a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#103](https://github.com/TigreGotico/o2i-lexicons/pull/103) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.22a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.22a1) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.21a1...0.7.22a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the para- compounds with the full first vowel as exceptions [\#99](https://github.com/TigreGotico/o2i-lexicons/pull/99) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.7.21a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.21a1) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.20a1...0.7.21a1)
-
-**Merged pull requests:**
-
-- fix: prune the pt-PT patches lobby and zapping that the rules now read [\#100](https://github.com/TigreGotico/o2i-lexicons/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.20a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.20a1) (2026-11-19)
 

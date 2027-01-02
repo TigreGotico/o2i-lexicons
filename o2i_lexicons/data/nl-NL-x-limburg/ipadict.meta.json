@@ -6,7 +6,6 @@
   "afficheren": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "affichering": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "antichambreren": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "bedrijfspensioenfonds": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "buitengrens": "the reading of the nl-NL row with the sounds of the variety; INT pronunciation data (ipa-dict nl.txt)",
   "chiffonjapon": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "clignoteur": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -18,8 +17,6 @@
   "ficheren": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "fichu": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "geresigneerd": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "ondernemingspensioenfonds": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "ouderdomspensioen": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "pistacheboom": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "plisseermachine": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "polichinel": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -31,8 +28,7 @@
   "sympathisanten": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "vaklitteratuur": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "verkiezingsaffiche": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "verwijsfiche": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "wezenpensioen": "no dictionary supports this; the reading of orthography2ipa 11.12"
+  "verwijsfiche": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "nl-NL-x-limburg",
  "kind": "exception",
@@ -47,7 +43,6 @@
   "afficheren": "irregular",
   "affichering": "irregular",
   "antichambreren": "irregular",
-  "bedrijfspensioenfonds": "irregular",
   "buitengrens": "irregular",
   "chiffonjapon": "irregular",
   "clignoteur": "irregular",
@@ -59,8 +54,6 @@
   "ficheren": "irregular",
   "fichu": "irregular",
   "geresigneerd": "irregular",
-  "ondernemingspensioenfonds": "irregular",
-  "ouderdomspensioen": "irregular",
   "pistacheboom": "irregular",
   "plisseermachine": "irregular",
   "polichinel": "irregular",
@@ -72,22 +65,20 @@
   "sympathisanten": "irregular",
   "vaklitteratuur": "irregular",
   "verkiezingsaffiche": "irregular",
-  "verwijsfiche": "irregular",
-  "wezenpensioen": "irregular"
+  "verwijsfiche": "irregular"
  },
  "source": "ipadict",
  "source_url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 31,
+  "count": 27,
   "input": "sources/nl-NL-x-limburg/word_rows.tsv",
   "words": [
    "affichage",
    "afficheren",
    "affichering",
    "antichambreren",
-   "bedrijfspensioenfonds",
    "buitengrens",
    "chiffonjapon",
    "clignoteur",
@@ -99,8 +90,6 @@
    "ficheren",
    "fichu",
    "geresigneerd",
-   "ondernemingspensioenfonds",
-   "ouderdomspensioen",
    "pistacheboom",
    "plisseermachine",
    "polichinel",
@@ -112,8 +101,7 @@
    "sympathisanten",
    "vaklitteratuur",
    "verkiezingsaffiche",
-   "verwijsfiche",
-   "wezenpensioen"
+   "verwijsfiche"
   ]
  }
 }

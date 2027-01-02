@@ -74,4 +74,4 @@ python -c "import o2i_lexicons; print(len(o2i_lexicons.tsv_path('it-IT').read_te
 ```
 
 ---
-[← nl-NL](nl-NL.md) · [Home](../index.md) · [fr-FR →](fr-FR.md)
+[← English names in Dutch](nl-english-names.md) · [Home](../index.md) · [fr-FR →](fr-FR.md)
