@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.3a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.3a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.2a1...0.20.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): words that INT writes with a capital have its stress, and pensioen has one reading in all compounds [\#218](https://github.com/TigreGotico/o2i-lexicons/pull/218) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.2a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.2a1) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.1a1...0.20.2a1)
@@ -392,10 +400,6 @@
 ## [0.7.22a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.22a2) (2026-11-22)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.22a1...0.7.22a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#103](https://github.com/TigreGotico/o2i-lexicons/pull/103) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.22a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.22a1) (2026-11-21)
 
