@@ -15,7 +15,7 @@ def engines():
     ("politieverordening", "pouˈlitsiv"), ("politieel", "pouliˈtʃeil"), ("actieheld", "ˈɑksiɦ"),
     ("productielijn", "prouˈdʏksil"), ("productieleider", "prouˈdʏksil"), ("sectieleider", "ˈsɛksil"),
     ("vakantie-uitje", "vaːˈkɑnsiœy"), ("vakantiekaart", "vaːˈkɑnsik"), ("redactiekamer", "ˈdɑksik"),
-    ("isolatieveld", "ˈlaːtsiv"), ("encryptiesleutel", "ˈkripsisl"), ("relatiebreuk", "reiˈlaːtsib"),
+    ("isolatieveld", "ˈlaːtsiv"), ("encryptiesleutel", "ˈkripsisl"), ("relatiebreuk", "rəˈlaːtsib"),
     ("publicatiedatum", "pybliˈkaːtsid"), ("oriëntatiepunt", "ˈtaːtsip"), ("efficiëntiecontroleur", "ɛfiˈʃɛnsik"),
     ("specialisatiekeuze", "speiʃaːliˈzaːtsik"), ("productiefabriek", "prouˈdʏksif"), ("productieversie", "prouˈdʏksiv"),
     ("differentiatieproces", "dɪfərɛnˈʃaːtsip"), ("actiepotentieel", "ɑksip"),
@@ -29,11 +29,11 @@ def test_a_noun_in_tie_keeps_its_value_in_a_compound(engines, word, part):
     assert part in engines["nl-NL"].transcribe_word(word)
 
 
-# INT prints [t] in intiem, legitiem, reptiel, antiek, atletiek, adoptiefkind, portiershokje and initiatiefrecht.
+# INT prints [t] in intiem, legitiem, reptiel, antiek, atletiek, adoptiefkind, portiershokje and initiatiefrecht. nl.wiktionary: tiebreak ˈtɑjbrek.
 @pytest.mark.parametrize("word, part", [
     ("intieme", "ˈtimə"), ("legitieme", "ˈtimə"), ("reptielen", "ˈtilən"), ("antiekzaak", "ˈtiks"),
     ("atletiekteam", "ˈtikt"), ("adoptiefkind", "ˈtifk"), ("portiershokje", "ˈtiːɹs"), ("initiatiefrecht", "ˈtifr"),
-    ("stiekum", "ˈstik"), ("mortieraanval", "ˈtiːr"), ("tiebreak", "ˈtib"), ("potentiele", "ˈtilə"),
+    ("stiekum", "ˈstik"), ("mortieraanval", "ˈtiːr"), ("tiebreak", "ˈtɑjb"), ("potentiele", "ˈtilə"),
     ("politiekunde", "ˈlitik"), ("politiekadviseur", "liˈtik"), ("productiefste", "dʏkˈtifstə"),
     ("productievere", "dʏkˈtivərə"), ("ambitieuzere", "ɑmbitˈjøːzərə"),
     ("adoptiefouders", "ˈtifɑu"), ("adoptiefmoeder", "ˈtifm"), ("projectielwapens", "tilʋ"), ("politiek-correcte", "tikɔ"),
