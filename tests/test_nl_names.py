@@ -30,7 +30,7 @@ def test_a_word_has_the_stress_of_its_source(code, word, reading):
     assert G2P(code, pipeline=Pipeline(lexicon=packaged_lexicon(code), fragments=packaged_fragments(code))).transcribe_word(word) == reading
 
 
-# INT: massage mɑ.ˈsaː.ʒə, massagetherapie mɑ.ˈsaː.ʒə.teː.raː.piː, stagegeld, spionagedienst, sandwich ˈsɛnd.ʋɪtʃ, choqueren ʃɔ.ˈkeː.rə
+# INT: massage mɑ.ˈsaː.ʒə, massagetherapie mɑ.ˈsaː.ʒə.teː.raː.piː, massagetal ˈmɑ.saː.ɣə.tɑl, stagegeld, spionagedienst, sandwich ˈsɛnd.ʋɪtʃ, choqueren ʃɔ.ˈkeː.rə
 @pytest.mark.parametrize("code, word, reading", [
     ("nl-NL", "massagesalon", "mɑˈsaːʒəsaːlɔn"),
     ("nl-NL", "rugmassage", "ˈrʏχmɑsaːʒə"),
@@ -38,6 +38,14 @@ def test_a_word_has_the_stress_of_its_source(code, word, reading):
     ("nl-NL", "spionagecamera", "spiouˈnaːʒəkaːməraː"),
     ("nl-NL", "etalagemodel", "eitaːˈlaːʒəmoudɛl"),
     ("nl-NL", "gestage", "χəˈstaːχə"),
+    ("nl-NL", "montagestage", "mɔnˈtaːʒəstaːʒə"),
+    ("nl-NL", "massagetal", "ˈmɑsaːχətɑl"),
+    ("nl-NL", "massagedrag", "ˈmɑsaːχədrɑχ"),
+    ("nl-BE", "massageheugen", "ˈmɑsaːɣəɦøːɣən"),
+    ("nl-NL", "massageproduceerd", "ˈmɑsaːχəproudyseᵊɹt"),
+    ("nl-NL", "rugmassages", "ˈrʏχmɑsaːʒəs"),
+    ("nl-NL", "cornet", "ˈkɔɹnɛt"),
+    ("nl-NL", "herkapitaliseren", "ˈɦɛɹkaːpitaːlizeᵊrən"),
     ("nl-NL", "sandwiches", "ˈsɛndʋɪtʃəs"),
     ("nl-NL", "kaassandwich", "ˈkaːsɛndʋɪtʃ"),
     ("nl-BE", "kaassandwich", "ˈkaːsɑndwɪtʃ"),
