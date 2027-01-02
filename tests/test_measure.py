@@ -90,17 +90,14 @@ def test_score_averages_over_the_words():
     assert measure.score(BENCH, pairs, "en-GB", lexicon) == (2, 1 / 6)
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_the_rules_row(tmp_path):
+def test_another_engines_lexicon_does_not_reach_the_rules_row(tmp_path):
     source = tmp_path / "en-GB.tsv"
     source.write_text("mainwaring\tˈmænəɹɪŋ\n", encoding="utf-8")
     pairs = [("mainwaring", "ˈmænəɹɪŋ")]
-    orthography2ipa.register_lexicon("en-GB", str(source))
-    try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
-        _covered, per = measure.score(BENCH, pairs, "en-GB", {})
-    finally:
-        orthography2ipa.clear_lexicons()
+    other = orthography2ipa.G2P("en-GB", pipeline=orthography2ipa.Pipeline(
+        lexicon=orthography2ipa.load_lexicon(source)))
+    assert other.transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
+    _covered, per = measure.score(BENCH, pairs, "en-GB", {})
     assert per > 0
 
 
