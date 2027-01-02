@@ -61,3 +61,11 @@ def test_a_form_has_the_reading_of_its_base(base, form, ending):
     nl = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL"), fragments=packaged_fragments("nl-NL")))
     expected = nl.transcribe_word(base) + ending if ending else nl.transcribe_word(base)[:-1] + "və"
     assert nl.transcribe_word(form) == expected
+
+
+# INT lists the form itself: g-strings dʒiːˈstrɪŋs, geinverteerde xəɪnvərˈteːrdə, succes syːkˈsɛs, mangoeste mɑŋˈɡuːstə
+@pytest.mark.parametrize("word, reading", [
+    ("g-strings", "dʒiˈstrɪŋs"), ("geinverteerde", "χəɪnvəɹˈteᵊɹdə"), ("succesrijk", "sykˈsɛsrɛik"), ("mangoesten", "mɑŋˈɡustən"),
+])
+def test_a_listed_form_wins_over_its_base(word, reading):
+    assert packaged_lexicon("nl-NL")[word] == reading
