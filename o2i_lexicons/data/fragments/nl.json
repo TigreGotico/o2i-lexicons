@@ -13294,6 +13294,7 @@
 "massaal": 2,
 "massacre": 2,
 "massacreren": 3,
+"massage": 2,
 "massaliteit": 4,
 "masseertoestel": 2,
 "masseren": 2,
@@ -44094,6 +44095,36 @@
 "before": "NL_TENSE_E_BEFORE_R_Y"
 },
 {
+"id": "NL_SANDWICH_A",
+"phonemes": [
+"ɑ"
+],
+"surface": "ɛ",
+"preceded_by_grapheme": [
+"s"
+],
+"followed_by_grapheme": [
+"n"
+],
+"word_contains_grapheme": [
+"sandwich"
+],
+"grapheme": [
+"a"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"notes": "INT pronunciation data: sandwich /ˈsɛnd.ʋɪtʃ/, sandwichbord, sandwichman: the English vowel, also in a compound. Belgian Dutch keeps [ɑ].",
+"before": "NL_TENSE_E_BEFORE_R_Y",
+"langs": [
+"nl-NL",
+"nl-NL-x-groninge",
+"nl-NL-x-limburg",
+"nl-NL-x-polder"
+]
+},
+{
 "id": "NL_COMPUTER_U",
 "phonemes": [
 "y",
@@ -44756,6 +44787,7 @@
 "eretage",
 "etageb",
 "etagew",
+"etalage",
 "etmassage",
 "fichage",
 "finage",
@@ -44783,6 +44815,7 @@
 "lstage",
 "marrage",
 "maskage",
+"massage",
 "massageth",
 "mblage",
 "menage",
@@ -44822,6 +44855,7 @@
 "selmassage",
 "siflage",
 "sschage",
+"stage",
 "stageb",
 "stagerin",
 "stellage",
@@ -44857,7 +44891,7 @@
 "ëngagee"
 ],
 "word_contains_grapheme_not": [
-"camera",
+"camerage",
 "agend",
 "agent",
 "agebied",
@@ -44891,7 +44925,13 @@
 "villaget",
 "villagev",
 "villagew",
-"villagez"
+"villagez",
+"massagedrag",
+"massageheug",
+"massagetal",
+"massageprodu",
+"massagetrouw",
+"massagebeurteni"
 ],
 "grapheme": [
 "g"
@@ -44944,6 +44984,8 @@
 "q",
 "qu",
 "s",
+"sch",
+"sh",
 "sj",
 "t",
 "th",
@@ -45000,7 +45042,7 @@
 "source_id": "int2023",
 "locator": "data/nl.txt",
 "citation_status": "cited",
-"notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage). A noun in ⟨a⟩ before a second part in ge- keeps [ɣ] (cameragebruik, deltagebied, operagebouw). The strings are long enough to leave out the common Dutch nouns in ⟨a⟩ (ravage, not avage: lavagesteente; hommage, not ommage: kommagetal). villa and beta are exclusions (villagemeente).",
+"notes": "French -age is [ʒ]: garage ɣaː.ˈraː.ʒə, percentage. The INT pronunciation data (2023) prints [ʒ] in each headword with one of these letter strings. Dutch words with ⟨age⟩ keep [ɣ] (bijdrage, bijlage, aanvrage) and no string of the list is in them. The rule reads only a ⟨g⟩ after ⟨a⟩, so the ⟨g⟩ of ge- does not change (genezingspercentage). A noun in ⟨a⟩ before a second part in ge- keeps [ɣ] (cameragebruik, deltagebied, operagebouw). The strings are long enough to leave out the common Dutch nouns in ⟨a⟩ (ravage, not avage: lavagesteente; hommage, not ommage: kommagetal). villa and beta are exclusions (villagemeente), and so are the nouns of massa before ge- (massagetal ˈmɑ.saː.ɣə.tɑl).",
 "before": "NL_TENSE_E_BEFORE_R_Y"
 },
 {
@@ -45037,6 +45079,7 @@
 "eretage",
 "etageb",
 "etagew",
+"etalage",
 "etmassage",
 "fichage",
 "finage",
@@ -45064,6 +45107,7 @@
 "lstage",
 "marrage",
 "maskage",
+"massage",
 "massageth",
 "mblage",
 "menage",
@@ -45103,6 +45147,7 @@
 "selmassage",
 "siflage",
 "sschage",
+"stage",
 "stageb",
 "stagerin",
 "stellage",
@@ -45138,7 +45183,7 @@
 "ëngagee"
 ],
 "word_contains_grapheme_not": [
-"camera",
+"camerage",
 "agend",
 "agent",
 "agebied",
@@ -45172,7 +45217,13 @@
 "villaget",
 "villagev",
 "villagew",
-"villagez"
+"villagez",
+"massagedrag",
+"massageheug",
+"massagetal",
+"massageprodu",
+"massagetrouw",
+"massagebeurteni"
 ],
 "grapheme": [
 "g"
@@ -45398,7 +45449,9 @@
 "menager",
 "stageren",
 "stagerin",
-"xager"
+"xager",
+"massagereis",
+"etalagera"
 ],
 "word_contains_grapheme_not": [
 "betage"
