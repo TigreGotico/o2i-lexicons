@@ -96,11 +96,11 @@ Each other row is a patch. Its gap names a section of [rule leads](../leads.md).
 
 ## Word rows
 
-`sources/nl-NL/word_rows.tsv` holds the words that the build does not select and that the rules alone read wrong: loans (chocolade), compounds with their stress, and inflected forms. The source of a row is the INT line of the word, the INT line of its base word or of the parts of the compound, or WikiPron. Each row has the reading, a reason class and the source of the reading. `python scripts/word_rows.py nl-NL` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
+`sources/nl-NL/word_rows.tsv` holds the words that the build does not select and that the rules alone read wrong: loans (chocolade), compounds with their stress, and inflected forms. The source of a row is the INT line of the word, the INT line of its base word or of the parts of the compound, or WikiPron. Each row has the reading, a reason class and the source of the reading. [English names](nl-english-names.md) come from a script. `python scripts/word_rows.py nl-NL` merges the file into the exceptions, and [building](../building.md#merge-the-word-rows) describes the merge.
 
 ## Build
 
 See [building](../building.md).
 
 ---
-[← pt-PT](pt-PT.md) · [Home](../index.md) · [it-IT →](it-IT.md)
+[← pt-PT](pt-PT.md) · [Home](../index.md) · [English names in Dutch →](nl-english-names.md)
