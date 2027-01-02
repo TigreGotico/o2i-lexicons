@@ -44,6 +44,8 @@ def test_a_word_has_the_stress_of_its_source(code, word, reading):
     ("nl-NL", "massagetallen", "ˈmɑsaːχətɑlən"),
     ("nl-BE", "massagetallen", "ˈmɑsaːɣətɑlən"),
     ("nl-NL", "massagebed", "mɑˈsaːʒəbɛt"),
+    ("nl-NL", "massagebeurten", "mɑˈsaːʒəbøᵊɹtən"),
+    ("nl-NL", "voetmassagebeurten", "ˈvutmɑsaːʒəbøᵊɹtən"),
     ("nl-NL", "massa-gebeurtenis", "ˈmɑsaːχəbøᵊɹtənɪs"),
     ("nl-NL", "massa-getrouwd", "ˈmɑsaːχətrɑut"),
     ("nl-NL", "etalageraam", "eitaːˈlaːʒəraːm"),
