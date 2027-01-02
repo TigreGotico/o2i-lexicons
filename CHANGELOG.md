@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.6a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.6a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.5a1...0.20.6a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read English names with the sounds of Dutch loans [\#227](https://github.com/TigreGotico/o2i-lexicons/pull/227) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.5a1) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.4a1...0.20.5a1)
@@ -385,10 +393,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.8.0a1...0.8.1a1)
 
-**Merged pull requests:**
-
-- fix\(pt-PT\): add the Infopédia readings of 18 loanwords that the rules misread [\#112](https://github.com/TigreGotico/o2i-lexicons/pull/112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.8.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.24a1...0.8.0a1)
@@ -396,10 +400,6 @@
 ## [0.7.24a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.24a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.23a2...0.7.24a1)
-
-**Merged pull requests:**
-
-- fix: fetch gold\_pins.json with the benchmark harness [\#111](https://github.com/TigreGotico/o2i-lexicons/pull/111) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.23a2](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.23a2) (2026-11-28)
 
