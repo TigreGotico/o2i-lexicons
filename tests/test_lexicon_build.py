@@ -1106,20 +1106,18 @@ def test_storage_forms_drop_only_the_marks_named():
     assert lb.storage_forms("d͡ʒ æ m") == ["d͡ʒæm", "dʒæm"]
 
 
-def test_another_engines_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
-    # The rules read mainwaring ˈmeɪnwəɹɪŋ. The planted lexicon reads it mænəɹɪŋ,
-    # the gold reading, so a build that saw that lexicon would find mainwaring
-    # right and leave it out.
+def test_the_packaged_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
+    # The packaged en-GB lexicon reads yacht as the gold does and the rules do
+    # not, so a build that saw it would find yacht right and leave it out.
     from types import SimpleNamespace
 
     import orthography2ipa
 
-    planted = tmp_path / "planted.tsv"
-    planted.write_text("mainwaring\tmænəɹɪŋ\n", encoding="utf-8")
+    assert orthography2ipa.packaged_lexicon("en-GB")["yacht"] == "ˈjɒt"
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("mainwaring", "mænəɹɪŋ")],
+        load_wikipron=lambda code, limit: [("yacht", "jɒt")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1133,16 +1131,13 @@ def test_another_engines_lexicon_does_not_reach_the_build(tmp_path, monkeypatch)
     # Here the gold is the bench above, and Britfone is one line.
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("MAINWARING, m ˈæ n ə ɹ ɪ ŋ\n", encoding="utf-8")
+    britfone.write_text("YACHT, j ˈɒ t\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
-    other = orthography2ipa.G2P("en-GB", pipeline=orthography2ipa.Pipeline(
-        lexicon=orthography2ipa.load_lexicon(planted)))
-    assert other.transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                       inputs={"britfone": britfone})
     assert (report["rules_right"], report["entries"]) == (0, 1)
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "yacht\tjɒt\n"
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):

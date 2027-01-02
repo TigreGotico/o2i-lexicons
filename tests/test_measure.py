@@ -90,14 +90,11 @@ def test_score_averages_over_the_words():
     assert measure.score(BENCH, pairs, "en-GB", lexicon) == (2, 1 / 6)
 
 
-def test_another_engines_lexicon_does_not_reach_the_rules_row(tmp_path):
-    source = tmp_path / "en-GB.tsv"
-    source.write_text("mainwaring\tˈmænəɹɪŋ\n", encoding="utf-8")
-    pairs = [("mainwaring", "ˈmænəɹɪŋ")]
-    other = orthography2ipa.G2P("en-GB", pipeline=orthography2ipa.Pipeline(
-        lexicon=orthography2ipa.load_lexicon(source)))
-    assert other.transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
-    _covered, per = measure.score(BENCH, pairs, "en-GB", {})
+def test_the_packaged_lexicon_does_not_reach_the_rules_row():
+    # The packaged en-GB lexicon reads yacht as the gold does and the rules do
+    # not, so a score of no lexicon that saw it would find no error.
+    assert orthography2ipa.packaged_lexicon("en-GB")["yacht"] == "ˈjɒt"
+    _covered, per = measure.score(BENCH, [("yacht", "ˈjɒt")], "en-GB", {})
     assert per > 0
 
 
