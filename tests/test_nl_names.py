@@ -57,6 +57,8 @@ def test_a_word_has_the_stress_of_its_source(code, word, reading):
     ("nl-NL", "sandwiches", "ˈsɛndʋɪtʃəs"),
     ("nl-NL", "kaassandwich", "ˈkaːsɛndʋɪtʃ"),
     ("nl-BE", "kaassandwich", "ˈkaːsɑndwɪtʃ"),
+    ("nl-BE", "sandwich", "ˈsɑndwɪtʃ"),
+    ("nl-BE", "sandwiches", "ˈsɑndwɪtʃəs"),
     ("nl-NL", "gechoqueerd", "χəʃɔˈkeᵊɹt"),
     ("nl-NL", "onderzoeksresultaten", "ˈɔndəɹzuksreizʏltaːtən"),
 ])
