@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.5a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.5a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.4a1...0.20.5a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read 5,150 frequent words as their dictionary page does [\#225](https://github.com/TigreGotico/o2i-lexicons/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.20.4a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.20.4a1) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.20.3a2...0.20.4a1)
@@ -384,10 +392,6 @@
 ## [0.8.0a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.8.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/o2i-lexicons/compare/0.7.24a1...0.8.0a1)
-
-**Merged pull requests:**
-
-- feat\(pt-BR\): add sourced open-vowel rows to the patch file [\#110](https://github.com/TigreGotico/o2i-lexicons/pull/110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.7.24a1](https://github.com/TigreGotico/o2i-lexicons/tree/0.7.24a1) (2026-12-02)
 
