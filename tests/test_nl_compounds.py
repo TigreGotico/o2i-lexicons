@@ -141,3 +141,23 @@ def test_a_compound_has_the_sounds_of_its_parts(code, word, reading):
 ])
 def test_a_word_that_int_writes_with_a_capital_has_the_stress_of_int(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# INT: fabriek fɑ.ˈbriːk, fabrikant fɑ.briː.ˈkɑnt, legende lə.ˈɣɛn.də, ion iː.ˈjɔn; nl.wiktionary: ionen 'jonə(n)
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "autofabrieken", "ˈɑutoufɑbrikən"),
+    ("nl-NL", "abortusfabrieken", "aːˈbɔɹtʏsfɑbrikən"),
+    ("nl-NL", "volkslegendes", "ˈvɔlksləχɛndəs"),
+    ("nl-NL", "legendarisch", "leiχɛnˈdaːris"),
+    ("nl-NL", "ionen", "iˈounən"),
+    ("nl-NL", "spionen", "spiˈounən"),
+    ("nl-BE", "fabriek", "fɑˈbrik"),
+    ("nl-BE", "fabriekje", "fɑˈbrikjə"),
+    ("nl-BE", "zuivelfabriek", "ˈzœyvəlfɑbrik"),
+    ("nl-BE", "chocoladefabrikant", "ʃoːkoːˈlaːdəfɑbrikɑnt"),
+    ("nl-BE", "legendes", "ləˈɣɛndəs"),
+    ("nl-BE", "filmlegende", "ˈfɪlmləɣɛndə"),
+    ("nl-NL-x-limburg", "wezenpensioen", "ˈʋeizəpɛnʃun"),
+])
+def test_fabriek_and_legende_keep_their_first_vowel_in_all_words(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading

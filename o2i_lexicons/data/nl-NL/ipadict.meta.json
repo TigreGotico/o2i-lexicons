@@ -21025,7 +21025,6 @@
   "pensjager": "INT pronunciation data (ipa-dict nl.txt)",
   "pentagram": "INT pronunciation data (ipa-dict nl.txt): pentagram",
   "pentameter": "INT pronunciation data (ipa-dict nl.txt): pentameter",
-  "pentateuch": "INT pronunciation data (ipa-dict nl.txt): Pentateuch",
   "pentaëder": "INT pronunciation data (ipa-dict nl.txt): pentaeder",
   "pentertalie": "INT pronunciation data (ipa-dict nl.txt): pentertalie",
   "penultima": "INT pronunciation data (ipa-dict nl.txt): penultima",
@@ -52961,7 +52960,6 @@
   "pensjager": "word_row",
   "pentagram": "word_row",
   "pentameter": "word_row",
-  "pentateuch": "word_row",
   "pentaëder": "word_row",
   "pentertalie": "word_row",
   "penultima": "word_row",
@@ -84914,7 +84912,6 @@
   "pensjager": "irregular",
   "pentagram": "lexical_stress",
   "pentameter": "lexical_stress",
-  "pentateuch": "lexical_stress",
   "pentaëder": "lexical_stress",
   "pentertalie": "lexical_stress",
   "penultima": "lexical_stress",
@@ -95849,7 +95846,7 @@
   }
  },
  "word_rows": {
-  "count": 31743,
+  "count": 31742,
   "input": "sources/nl-NL/word_rows.tsv",
   "words": [
    "a-al-tolletje",
@@ -116725,7 +116722,6 @@
    "pensjager",
    "pentagram",
    "pentameter",
-   "pentateuch",
    "pentaëder",
    "pentertalie",
    "penultima",

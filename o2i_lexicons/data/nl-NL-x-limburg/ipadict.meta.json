@@ -17,7 +17,6 @@
   "ficheren": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "fichu": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "geresigneerd": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "ondernemingspensioenfonds": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "pistacheboom": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "plisseermachine": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "polichinel": "no dictionary supports this; the reading of orthography2ipa 11.12",
@@ -29,8 +28,7 @@
   "sympathisanten": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "vaklitteratuur": "no dictionary supports this; the reading of orthography2ipa 11.12",
   "verkiezingsaffiche": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "verwijsfiche": "no dictionary supports this; the reading of orthography2ipa 11.12",
-  "wezenpensioen": "no dictionary supports this; the reading of orthography2ipa 11.12"
+  "verwijsfiche": "no dictionary supports this; the reading of orthography2ipa 11.12"
  },
  "code": "nl-NL-x-limburg",
  "kind": "exception",
@@ -56,7 +54,6 @@
   "ficheren": "irregular",
   "fichu": "irregular",
   "geresigneerd": "irregular",
-  "ondernemingspensioenfonds": "irregular",
   "pistacheboom": "irregular",
   "plisseermachine": "irregular",
   "polichinel": "irregular",
@@ -68,15 +65,14 @@
   "sympathisanten": "irregular",
   "vaklitteratuur": "irregular",
   "verkiezingsaffiche": "irregular",
-  "verwijsfiche": "irregular",
-  "wezenpensioen": "irregular"
+  "verwijsfiche": "irregular"
  },
  "source": "ipadict",
  "source_url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
  "stress": "source",
  "tier": "machine-generated",
  "word_rows": {
-  "count": 29,
+  "count": 27,
   "input": "sources/nl-NL-x-limburg/word_rows.tsv",
   "words": [
    "affichage",
@@ -94,7 +90,6 @@
    "ficheren",
    "fichu",
    "geresigneerd",
-   "ondernemingspensioenfonds",
    "pistacheboom",
    "plisseermachine",
    "polichinel",
@@ -106,8 +101,7 @@
    "sympathisanten",
    "vaklitteratuur",
    "verkiezingsaffiche",
-   "verwijsfiche",
-   "wezenpensioen"
+   "verwijsfiche"
   ]
  }
 }
