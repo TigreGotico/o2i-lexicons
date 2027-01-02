@@ -45637,6 +45637,30 @@
 "before": "NL_LAX_O_BEFORE_S_CLUSTER"
 },
 {
+"id": "NL_LAX_A_FABRIEK",
+"phonemes": [
+"aː"
+],
+"surface": "ɑ",
+"followed_by_grapheme": [
+"b"
+],
+"word_contains_grapheme": [
+"fabri"
+],
+"grapheme": [
+"a"
+],
+"source_id": "int2023",
+"locator": "data/nl.txt",
+"citation_status": "cited",
+"before": "NL_LAX_O_BEFORE_S_CLUSTER",
+"notes": "INT pronunciation data: ⟨fabri-⟩ has [ɑ] in all its words: fabriek /fɑ.ˈbriːk/, fabrikant /fɑ.briː.ˈkɑnt/, fabriceren /fɑ.briː.ˈseː.rə/.",
+"preceded_by_grapheme": [
+"f"
+]
+},
+{
 "id": "NL_MAIS_A",
 "phonemes": [
 "aː"
@@ -70290,6 +70314,8 @@
 "leegeten",
 "leendepot",
 "legende",
+"legenden",
+"legendes",
 "legerpredikant",
 "legioen",
 "legioenen",

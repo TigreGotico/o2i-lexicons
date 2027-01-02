@@ -115,3 +115,49 @@ def test_the_plural_of_a_noun_in_or_moves_the_stress(code, word, reading):
 ])
 def test_a_form_follows_its_word(code, word, reading):
     assert engine(code).transcribe_word(word) == reading
+
+
+# INT: pensioen pɛn.ˈʃuːn, koninginnedag koː.nɪ.ˈŋɪ.nə.dɑx; nl.wiktionary: contrapuntisch kɔntra'pʏntis
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL-x-polder", "ouderdomspensioen", "ˈaːudəɹdɔmspɛnʃun"),
+    ("nl-NL-x-limburg", "bedrijfspensioenfonds", "bəˈdrɛifspɛnʃunfɔnts"),
+    ("nl-BE", "bedrijfspensioenfonds", "bəˈdrɛifspɛnʃunfɔnts"),
+    ("nl-NL", "koninginnestijl", "kounɪˈŋɪnəstɛil"),
+    ("nl-NL", "contrapuntisch", "kɔntraːˈpʏntis"),
+])
+def test_a_compound_has_the_sounds_of_its_parts(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
+
+
+# INT: Hongaar hɔŋ.ˈɣaːr, Palestijns pɑ.ləs.ˈtɛins, Azteeks ɑs.ˈteːks, Nobelprijs noː.ˈbɛl.prɛis, legende lə.ˈɣɛn.də
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "hongaar", "ɦɔŋˈχaːɹ"),
+    ("nl-NL", "hongaren", "ɦɔŋˈχaːrən"),
+    ("nl-NL", "palestijnse", "pɑləsˈtɛinsə"),
+    ("nl-NL", "nobelprijs", "nouˈbɛlprɛis"),
+    ("nl-NL", "legenden", "ləˈχɛndən"),
+    ("nl-BE", "azteekse", "ɑsˈteːksə"),
+    ("nl-BE", "marokkanen", "maːrɔˈkaːnən"),
+])
+def test_a_word_that_int_writes_with_a_capital_has_the_stress_of_int(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading
+
+
+# INT: fabriek fɑ.ˈbriːk, fabrikant fɑ.briː.ˈkɑnt, legende lə.ˈɣɛn.də, ion iː.ˈjɔn; nl.wiktionary: ionen 'jonə(n)
+@pytest.mark.parametrize("code, word, reading", [
+    ("nl-NL", "autofabrieken", "ˈɑutoufɑbrikən"),
+    ("nl-NL", "abortusfabrieken", "aːˈbɔɹtʏsfɑbrikən"),
+    ("nl-NL", "volkslegendes", "ˈvɔlksləχɛndəs"),
+    ("nl-NL", "legendarisch", "leiχɛnˈdaːris"),
+    ("nl-NL", "ionen", "iˈounən"),
+    ("nl-NL", "spionen", "spiˈounən"),
+    ("nl-BE", "fabriek", "fɑˈbrik"),
+    ("nl-BE", "fabriekje", "fɑˈbrikjə"),
+    ("nl-BE", "zuivelfabriek", "ˈzœyvəlfɑbrik"),
+    ("nl-BE", "chocoladefabrikant", "ʃoːkoːˈlaːdəfɑbrikɑnt"),
+    ("nl-BE", "legendes", "ləˈɣɛndəs"),
+    ("nl-BE", "filmlegende", "ˈfɪlmləɣɛndə"),
+    ("nl-NL-x-limburg", "wezenpensioen", "ˈʋeizəpɛnʃun"),
+])
+def test_fabriek_and_legende_keep_their_first_vowel_in_all_words(code, word, reading):
+    assert engine(code).transcribe_word(word) == reading

@@ -26,8 +26,9 @@ def _base(row):
 
 
 # The plural or the small form has another vowel or consonant than its word. INT: bevel bə.ˈvɛl and bevelen bə.ˈveː.lə, blad and bladen, dag and dagen, vat and vaten, schot and
-# schoten; ⟨-or⟩ and ⟨-oren⟩ (professor proː.ˈfɛ.sɔr, professoren proː.fɛ.ˈsoː.rə); ⟨-age⟩ with [tʃ] at the end; ⟨-sje⟩ with [ʃ].
-OTHER_END = re.compile("(bevelen|schepen|aten|aden|agen|oren|schoten|yten|ges|sjes?|issen|its)$")
+# schoten; ⟨-or⟩ and ⟨-oren⟩ (professor proː.ˈfɛ.sɔr, professoren proː.fɛ.ˈsoː.rə); ⟨-age⟩ with [tʃ] at the end; ⟨-sje⟩ with [ʃ];
+# ion iː.ˈjɔn and ionen (nl.wiktionary: 'jonə(n)), spion and spionen.
+OTHER_END = re.compile("(bevelen|^ionen|spionen|schepen|aten|aden|agen|oren|schoten|yten|ges|sjes?|issen|its)$")
 # The label names a word that is no stem of the form, or a French pair with two stems.
 OTHER_STEM = {
     "amerikanen", "anglicanen", "ampule", "barbaren", "chaperone", "dauphine", "doorweek", "doorzeef", "japanse", "mismaak", "mismakend",
