@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import build_lexicon as bl  # noqa: E402
 import lexicon_build as lb  # noqa: E402
+import word_rows  # noqa: E402
 
 
 def naive_align(a, b):
@@ -433,9 +434,9 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     # the fricative coda is the tap of the spec, and the file's [ə] is [ɐ] at the end
     ("porta", "@PÓH-T6", "ˈpoɾtɐ", "ˈpɔɾtɐ"),
     ("tarde", "@TÁR-8I", "ˈtaɾd͡ʒi", "ˈtaɾd͡ʒi"),
-    # a final rhotic goes where the rules drop it, and stays a tap where they keep it
-    ("falar", "FÁ-@LÁH", "faˈla", "faˈla"),
-    ("fizer", "FÍ-@ZÉH", "fiˈze", "fiˈzɛ"),
+    # a final rhotic stays a tap where the rules keep it, as in an infinitive
+    ("falar", "FÁ-@LÁH", "faˈlaɾ", "faˈlaɾ"),
+    ("fizer", "FÍ-@ZÉH", "fiˈzeɾ", "fiˈzɛɾ"),
     ("mar", "@MÁH", "ˈmaɾ", "ˈmaɾ"),
     # the strong rhotic stays
     ("carro", "@KÁ-HU", "ˈkaʁu", "ˈkaʁu"),
@@ -443,7 +444,7 @@ def test_nilc_symbols_are_the_spec_symbols(transcription, ipa):
     ("escola", "ÊS-@KÓ-L6", "isˈkolɐ", "isˈkɔlɐ"),
     ("essencial", "Ê-SẼ-SÍ-@ÁW", "esẽsiˈaw", "esẽsiˈaw"),
     ("este", "@ÊS-7I", "ˈest͡ʃi", "ˈest͡ʃi"),
-    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡa", "ĩtɾeˈɡa"),
+    ("entregar", "Ẽ-TŔÊ-@GÁH", "ĩtɾeˈɡaɾ", "ĩtɾeˈɡaɾ"),
     # ⟨ex⟩ takes no raising: the spec keeps [e], so the sibilant is the only change
     ("explica", "ÊS-@PLÍ-K6", "eʃˈplikɐ", "esˈplikɐ"),
     # the epenthetic [i] after a stop in the coda
@@ -508,7 +509,7 @@ def test_stressed_vowel(ipa, vowel):
     ("aˈdɛptu", "aˈdepitu"),         # adepto: the epenthetic [i] after the stress
     ("ˈpaktu", "ˈpakitu"),           # pacto
     ("eˈʒipsju", "eˈʒipisiu"),       # egípcio: epenthesis and a hiatus together
-    ("faˈlaɾ", "faˈla"),             # falar: a dropped infinitive ⟨r⟩
+    ("faˈlaɾ", "faˈla"),             # falar: a reading with no final rhotic
     ("ad͡ʒivoˈɡadu", "advoˈɡadu"),    # advogado: the epenthesis before the stress
     ("ˈtaksi", "ˈtaʃi"),             # táxi: the value of ⟨x⟩
     ("ˈvou", "ˈvoo"),                # a repeated vowel leaves a tie
@@ -517,6 +518,10 @@ def test_stressed_vowel(ipa, vowel):
 def test_notation_is_no_stress_difference(left, right):
     assert lb.same_stress(left, right)
     assert lb.same_stress(right, left)
+
+
+def test_the_front_rounded_vowel_can_have_the_stress():
+    assert not lb.same_stress("ˈtʏɹkɛiə", "tʏɹˈkɛiə")   # Turkije
 
 
 @pytest.mark.parametrize("left, right", [
@@ -691,17 +696,28 @@ def test_a_lattice_that_does_not_spell_the_rules_places_no_slot(word, rules, rea
                           pt_pt_form, never_learned) == []
 
 
-@pytest.mark.parametrize("word, end, pre_ao90, headwords, dropped", [
-    ("ativo", 1, {"activo"}, set(), True),           # activo
-    ("adoção", 3, {"adopção"}, set(), True),         # adopção
-    ("direção", 4, {"direcção"}, set(), True),       # direcção
-    ("pato", 2, {"pacto"}, {"pacto"}, False),        # pacto is a word of its own
-    ("pato", 2, {"pacto", "pato"}, set(), False),    # so is pato
-    ("apagar", 1, {"acpagar"}, set(), False),        # no AO90 drop before ⟨p⟩
+@pytest.mark.parametrize("word, end, pre_ao90, dropped", [
+    ("ativo", 1, {"activo"}, True),            # activo
+    ("adoção", 3, {"adopção"}, True),          # adopção
+    ("direção", 4, {"direcção"}, True),        # direcção
+    ("pato", 2, {"pacto", "pato"}, False),     # pato is a word of its own
+    ("apagar", 1, {"acpagar"}, False),         # no AO90 drop before ⟨p⟩
 ])
-def test_ao90_dropped_consonant(word, end, pre_ao90, headwords, dropped):
-    assert lb.ao90_dropped_consonant(word, end, frozenset(pre_ao90),
-                                     frozenset(headwords)) is dropped
+def test_ao90_dropped_consonant(word, end, pre_ao90, dropped):
+    assert lb.ao90_dropped_consonant(word, end, frozenset(pre_ao90)) is dropped
+
+
+@pytest.mark.parametrize("word, end, pre_ao90", [
+    ("afetar", 3, "afectar"),
+    ("receção", 4, "recepção"),
+    ("respetivo", 5, "respectivo"),
+])
+def test_a_pre_ao90_headword_does_not_mark_a_spoken_consonant(word, end, pre_ao90):
+    # Infopédia keeps the pre-AO90 spelling as a headword of its own (afectar
+    # beside afetar). AO90 Base IV 1.º b) names afetivo among the words whose
+    # ⟨c⟩ is mute, and 1.º c) names receção among the optional ones, so the
+    # vowel before the dropped letter is the learned vowel.
+    assert lb.ao90_dropped_consonant(word, end, frozenset({pre_ao90})) is True
 
 
 def test_a_reading_with_two_primary_stresses_has_no_class():
@@ -726,6 +742,11 @@ def test_pt_pt_has_no_nasal_closing_rule():
     # fome is [ˈfɔmɨ] in pt-PT; BR_NASAL_STRESSED is a pt-BR rule.
     assert lb.cited_rule_reason("fome", "ˈfɔmɨ", frozenset(), nasal_closes=False) is None
     assert lb.cited_rule_reason("fome", "ˈfɔmi", frozenset()) is not None
+
+
+def test_a_word_can_be_a_form_of_two_verbs():
+    assert lb.rhizotonic_verb_forms("coma", frozenset({"comar", "comer"})) == ["comar", "comer"]
+    assert lb.rhizotonic_verb_forms("mesa", frozenset({"comar"})) == []
 
 
 # Cunha & Cintra pp. 429-433 give the stem vowel of these verb forms.
@@ -1061,8 +1082,11 @@ def test_britfone_order_decides_between_two_agreeing_readings():
 
 
 def test_an_en_gb_homograph_is_listed_with_its_senses():
-    assert set(lb.HOMOGRAPHS["en-GB"]) == {"axes", "bases", "closer", "corps", "drawer",
-                                          "duplicate"}
+    english = set(lb.HOMOGRAPHS["en-US"])
+    assert {"read", "lead", "wind", "tear", "bow", "row", "close", "use", "record",
+            "present"} <= english
+    assert set(lb.HOMOGRAPHS["en-GB"]) - english == {"axes", "bases", "closer", "corps",
+                                                    "drawer", "duplicate"}
 
 
 def test_the_en_gb_screens_run_rhotic_first():
@@ -1082,24 +1106,18 @@ def test_storage_forms_drop_only_the_marks_named():
     assert lb.storage_forms("d͡ʒ æ m") == ["d͡ʒæm", "dʒæm"]
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
-    # The rules read colonel ˈkɒlənəl. A lexicon in $ORTHOGRAPHY2IPA_LEXICON_DIR
-    # reads it kɜːnəl, the gold reading, so an engine that sees that lexicon
-    # finds colonel right and leaves it out of the build.
+def test_the_packaged_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
+    # The packaged en-GB lexicon reads yacht as the gold does and the rules do
+    # not, so a build that saw it would find yacht right and leave it out.
     from types import SimpleNamespace
 
     import orthography2ipa
 
-    planted = tmp_path / "planted"
-    planted.mkdir()
-    (planted / "en-GB.tsv").write_text("colonel\tkɜːnəl\n", encoding="utf-8")
-    monkeypatch.setenv("ORTHOGRAPHY2IPA_LEXICON_DIR", str(planted))
-    orthography2ipa.clear_lexicons()
+    assert orthography2ipa.packaged_lexicon("en-GB")["yacht"] == "ˈjɒt"
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("colonel", "kɜːnəl")],
+        load_wikipron=lambda code, limit: [("yacht", "jɒt")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1113,32 +1131,28 @@ def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
     # Here the gold is the bench above, and Britfone is one line.
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("COLONEL, k ˈɜː n ə l\n", encoding="utf-8")
+    britfone.write_text("YACHT, j ˈɒ t\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
-    try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("colonel") == "ˈkɜːnəl"
-        report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
-                          inputs={"britfone": britfone})
-    finally:
-        orthography2ipa.clear_lexicons()
+    report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
+                      inputs={"britfone": britfone})
     assert (report["rules_right"], report["entries"]) == (0, 1)
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "colonel\tkɜːnəl\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "yacht\tjɒt\n"
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
-    # The en-GB spec lists prove in word_exceptions, and the spec wins over a
-    # lexicon, so the build gives prove no entry. WikiPron and Britfone both
-    # read it [pɹuːv]; the rules read [ˈpɹuːv] from the spec.
+    # The en-GB spec lists drawer in word_exceptions, and an entry would replace
+    # that row, so the build gives drawer no entry. WikiPron and Britfone both
+    # read it [dɹɔː].
     from types import SimpleNamespace
 
     import orthography2ipa
 
-    assert "prove" in orthography2ipa.get("en-GB").word_exceptions
+    assert "drawer" in orthography2ipa.get("en-GB").word_exceptions
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("prove", "p ɹ uː v"), ("yacht", "j ɒ t")],
+        load_wikipron=lambda code, limit: [("drawer", "d ɹ ɔː"), ("coxswain", "k ɒ k s ə n")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1150,17 +1164,17 @@ def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):
     monkeypatch.setattr(bl.o2i_harness, "harness_sha256", lambda cache: "0" * 64)
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     monkeypatch.setattr(bl.orthography2ipa.G2P, "transcribe_word",
-                        lambda self, word: {"prove": "ˈpɹɒv", "yacht": "ˈjætʃt"}[word])
+                        lambda self, word: {"drawer": "ˈdɹɔːə", "coxswain": "ˈkɒksweɪn"}[word])
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("PROVE, p ɹ ˈuː v\nYACHT, j ˈɒ t\n", encoding="utf-8")
+    britfone.write_text("DRAWER, d ɹ ˈɔː\nCOXSWAIN, k ˈɒ k s ə n\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     excluded = tmp_path / "excluded.tsv"
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                       excluded_file=excluded, inputs={"britfone": britfone})
     assert report["excluded"]["the spec's word_exceptions hold the word"] == 1
-    assert "prove\tthe spec's word_exceptions hold the word" in excluded.read_text(encoding="utf-8")
+    assert "drawer\tthe spec's word_exceptions hold the word" in excluded.read_text(encoding="utf-8")
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "yacht\tjɒt\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "coxswain\tkɒksən\n"
 
 
 def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_word(
@@ -1171,15 +1185,15 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     import json
     from types import SimpleNamespace
 
-    gold = [("yacht", "j ɒ t"),                               # one reading, no Britfone line
+    gold = [("coxswain", "k ɒ k s ə n"),                        # one reading, no Britfone line
             ("Rhyl", "ɹ ɪ l"),                                # a name, one reading, no line
-            ("colonel", "k ɜː n ə l"), ("colonel", "k ɜː n l̩"),  # two readings, no line
+            ("mainwaring", "m æ n ə ɹ ɪ ŋ"), ("mainwaring", "m æ n ɹ ɪ ŋ"),  # two readings, no line
             ("thesis", "θ ɛ s ɪ s"),                          # one reading, Britfone disagrees
             ("dye", "d aɪ"),                                  # Britfone has a weak form only
             ("rere", "ɾ iː ɾ"),                               # one reading, rhotic
-            ("goes", "ɡ æ n z"), ("goes", "ɡ ə ʊ z")]         # Britfone chooses
-    rules = {"yacht": "ˈjætʃt", "rhyl": "ˈɹaɪl", "colonel": "ˈkɒlənəl", "thesis": "ˈθɛzɪs",
-             "dye": "ˈdiː", "rere": "ˈɹɛɹ", "goes": "ˈɡɒz"}
+            ("boatswain", "b æ s ə n"), ("boatswain", "b ə ʊ s ə n")]         # Britfone chooses
+    rules = {"coxswain": "ˈkɒksweɪn", "rhyl": "ˈɹaɪl", "mainwaring": "ˈmeɪnwəɹɪŋ", "thesis": "ˈθɛzɪs",
+             "dye": "ˈdiː", "rere": "ˈɹɛɹ", "boatswain": "ˈbəʊtsweɪn"}
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
@@ -1197,7 +1211,7 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     monkeypatch.setattr(bl.orthography2ipa.G2P, "transcribe_word",
                         lambda self, word: rules[word.lower()])
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("DYE, d aɪ\nGOES, g ˈəʊ z\nTHESIS, θ ˈiː s ɪ s\n", encoding="utf-8")
+    britfone.write_text("DYE, d aɪ\nBOATSWAIN, b ˈəʊ s ə n\nTHESIS, θ ˈiː s ɪ s\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
     report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
                       inputs={"britfone": britfone})
@@ -1210,14 +1224,14 @@ def test_the_en_gb_build_keeps_a_single_reading_only_when_britfone_lacks_the_wor
     out = tmp_path / "out"
     assert (out / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == "rhyl\tɹɪl\n"
     assert (out / "patches" / "en-GB" / "wikipron.tsv").read_text(encoding="utf-8") == (
-        "goes\tɡəʊz\nyacht\tjɒt\n")
+        "boatswain\tbəʊsən\ncoxswain\tkɒksən\n")
     exception_meta = json.loads((out / "en-GB" / "wikipron.meta.json").read_text(encoding="utf-8"))
     patch_meta = json.loads((out / "patches" / "en-GB" / "wikipron.meta.json")
                             .read_text(encoding="utf-8"))
     assert exception_meta["confirmation"] == {"rhyl": "single_reading"}
     assert exception_meta["citations"] == {
         "rhyl": "Wiktionary via WikiPron (en-GB); not checked against a dictionary"}
-    assert patch_meta["confirmation"] == {"goes": "second_source", "yacht": "single_reading"}
+    assert patch_meta["confirmation"] == {"boatswain": "second_source", "coxswain": "single_reading"}
     assert set(patch_meta["confirmation_basis"]) == {"second_source", "single_reading"}
 
 
@@ -1226,7 +1240,8 @@ def test_the_packaged_reason_basis_is_the_build_text(code):
     import o2i_lexicons
     for meta in (o2i_lexicons.load_meta(code), o2i_lexicons.load_patch_meta(code)):
         used = set(meta["reasons"].values()) - {"unclassified"}
-        assert meta["reason_basis"] == {r: lb.reason_basis(code, r) for r in used}
+        build_text = {**word_rows.BASIS, **lb.REASON_BASIS, **lb.REASON_BASIS_BY_CODE[code]}
+        assert meta["reason_basis"] == {r: build_text[r] for r in used}
 
 
 def test_the_en_gb_reason_basis_is_the_shared_text():

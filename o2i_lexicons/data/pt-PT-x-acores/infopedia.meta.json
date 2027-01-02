@@ -1,0 +1,56 @@
+{
+ "build_command": "python scripts/build_regional.py pt-PT-x-acores",
+ "citations": {
+  "*": "the pt-PT entry with the sounds of pt-PT-x-acores, by the rules of orthography2ipa",
+  "backup": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "backups": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "bunker": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "ervilhana": "the pt-PT entry, without the change that the rules of pt-PT-x-acores make",
+  "etano": "the pt-PT entry, without the change that the rules of pt-PT-x-acores make",
+  "glamour": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "homana": "the pt-PT entry, without the change that the rules of pt-PT-x-acores make",
+  "moscou": "no dictionary supports this; the reading of orthography2ipa 11.12",
+  "orelhano": "the pt-PT entry, without the change that the rules of pt-PT-x-acores make",
+  "parkour": "no dictionary supports this; the reading of orthography2ipa 11.12"
+ },
+ "code": "pt-PT-x-acores",
+ "kind": "exception",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "12.4.0a2",
+ "reason_basis": {
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
+ },
+ "reasons": {
+  "*": "irregular",
+  "backup": "irregular",
+  "backups": "irregular",
+  "bunker": "irregular",
+  "ervilhana": "irregular",
+  "etano": "irregular",
+  "glamour": "irregular",
+  "homana": "irregular",
+  "moscou": "irregular",
+  "orelhano": "irregular",
+  "parkour": "irregular"
+ },
+ "source": "infopedia",
+ "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon",
+ "stress": "source",
+ "tier": "machine-generated",
+ "word_rows": {
+  "count": 10,
+  "input": "sources/pt-PT-x-acores/word_rows.tsv",
+  "words": [
+   "backup",
+   "backups",
+   "bunker",
+   "ervilhana",
+   "etano",
+   "glamour",
+   "homana",
+   "moscou",
+   "orelhano",
+   "parkour"
+  ]
+ }
+}

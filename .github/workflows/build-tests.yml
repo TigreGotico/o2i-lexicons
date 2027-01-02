@@ -5,6 +5,10 @@ on:
     branches: [dev, master, main]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
     uses: OpenVoiceOS/gh-automations/.github/workflows/build-tests.yml@dev
@@ -19,7 +23,7 @@ jobs:
   installed_wheel:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
       - name: Build the wheel
         run: uv build --wheel --out-dir "$RUNNER_TEMP/dist"
@@ -51,7 +55,7 @@ jobs:
           assert shipped.keys() == expected.keys(), sorted(shipped.keys() ^ expected.keys())
           assert shipped == expected, [str(p) for p in shipped if shipped[p] != expected[p]]
 
-          codes = sorted(d.name for d in checkout.iterdir() if d.is_dir() and d.name != "patches")
+          codes = sorted(d.name for d in checkout.iterdir() if d.is_dir() and d.name not in ("patches", "fragments"))
           for patches, root in ((False, checkout), (True, checkout / "patches")):
               sources = packaged_lexicon_sources(patches=patches)
               assert sorted(sources) == codes, (patches, sources)
@@ -60,8 +64,9 @@ jobs:
               exceptions = parse_lexicon_text(next((checkout / code).glob("*.tsv")).read_text(encoding="utf-8"))
               patch_file = next((checkout / "patches" / code).glob("*.tsv")).read_text(encoding="utf-8")
               both = {**parse_lexicon_text(patch_file), **exceptions}
-              assert packaged_lexicon(code) == exceptions, code
-              assert packaged_lexicon(code, patches=True) == both, code
+              # A regional code also holds the rows that it inherits.
+              assert exceptions.items() <= packaged_lexicon(code).items(), code
+              assert both.items() <= packaged_lexicon(code, patches=True).items(), code
               print(f"{code}: {len(exceptions)} exceptions, {len(both) - len(exceptions)} patches")
           PY
       - name: Run the package tests against the installed package

@@ -1,0 +1,14 @@
+{
+ "build_command": "python scripts/word_rows.py pt-MO",
+ "code": "pt-MO",
+ "gaps": {},
+ "kind": "patch",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "11.10.0a2",
+ "reason_basis": {},
+ "reasons": {},
+ "source": "infopedia",
+ "source_url": "https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon",
+ "stress": "source",
+ "tier": "machine-generated"
+}

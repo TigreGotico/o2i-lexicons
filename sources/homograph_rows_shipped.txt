@@ -1,0 +1,26 @@
+# The shipped rows with a homograph: lect, file, word. The list only shrinks.
+pt-PT	exception	briquete
+pt-PT	exception	chaveta
+pt-PT	exception	descoco
+pt-PT	exception	embolso
+pt-PT	exception	feltro
+pt-PT	exception	filete
+pt-PT	exception	gebre
+pt-PT	exception	joguete
+pt-PT	exception	perdigota
+pt-PT	exception	perdigoto
+pt-PT	exception	priora
+pt-PT	exception	quela
+pt-PT	exception	quele
+pt-PT	exception	reconserto
+pt-PT	exception	repiquete
+pt-PT	exception	sacholo
+pt-PT	exception	tremoço
+pt-PT	exception	zebro
+pt-PT	patch	baqueta
+pt-PT	patch	breja
+pt-PT	patch	brejo
+pt-PT	patch	piqueta
+pt-PT	patch	quedo
+pt-PT	patch	relho
+pt-PT	patch	trambolho

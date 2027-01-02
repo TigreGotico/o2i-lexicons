@@ -1,10 +1,19 @@
 """Every lexicon that ships in the package satisfies the contract."""
-from importlib.metadata import entry_points
+from functools import cache
+from importlib.metadata import entry_points, metadata
 
 import pytest
 
+import sys
+from pathlib import Path
+
 import o2i_lexicons
+from orthography2ipa import G2P, Pipeline
 from o2i_lexicons.schema import validate_meta, validate_tsv
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import lexicon_build as lb  # noqa: E402
 
 GROUPS = {"exception": "orthography2ipa.lexicons", "patch": "orthography2ipa.lexicon_patches"}
 FILES = {"exception": (o2i_lexicons.tsv_path, o2i_lexicons.load_meta),
@@ -24,6 +33,18 @@ def file_entries(code, kind):
 def all_entries(code):
     """The entries of both files of *code*."""
     return {**file_entries(code, "patch"), **file_entries(code, "exception")}
+
+
+@cache
+def word_rows(code):
+    """The words of ``sources/<code>/word_rows.tsv``. test_word_rows.py checks them."""
+    return frozenset(o2i_lexicons.load_meta(code).get("word_rows", {}).get("words", ()))
+
+
+def build_entries(code):
+    """The entries that a dictionary build selects, without the word rows."""
+    rows = word_rows(code)
+    return {w: ipa for w, ipa in all_entries(code).items() if w not in rows}
 
 
 def all_text(code):
@@ -50,10 +71,10 @@ def test_packaged_files_are_valid(kind):
 
 @pytest.mark.parametrize("kind", FILES)
 def test_no_packaged_entry_is_shadowed_by_the_spec(kind):
-    # The spec's word_exceptions win over a lexicon, so such an entry never applies.
+    # A lexicon entry wins over a row of word_exceptions, so it would replace the cited row.
     import orthography2ipa
     shadowed = {code: sorted(file_entries(code, kind).keys()
-                             & orthography2ipa.get(code).word_exceptions.keys())
+                             & set(orthography2ipa.get(code).word_exceptions or ()))
                 for code in o2i_lexicons.available_codes(kind)}
     assert {code: words for code, words in shadowed.items() if words} == {}
 
@@ -75,6 +96,7 @@ def test_the_sdist_holds_the_scripts_that_its_tests_import(tmp_path):
         members = {Path(m).relative_to(Path(m).parts[0]).as_posix() for m in sdist.getnames()}
     for folder in ("scripts", "tests"):
         expected = {f"{folder}/{p.name}" for p in (root / folder).glob("*.py")}
+        expected |= {f"{folder}/{p.name}" for p in (root / folder).glob("*.tsv")}
         assert {m for m in members if m.startswith(f"{folder}/")} == expected, folder
 
 
@@ -92,7 +114,7 @@ def test_each_code_ships_a_patch_file_and_no_word_is_in_both():
 
 
 def test_each_data_directory_holds_one_tsv():
-    dirs = [d for d in o2i_lexicons.DATA_DIR.rglob("*") if d.is_dir()]
+    dirs = [d for d in o2i_lexicons.DATA_DIR.rglob("*") if d.is_dir() and d.name != o2i_lexicons.FRAGMENT_DIR]
     assert {d.name: len(list(d.glob("*.tsv"))) for d in dirs if d.name != "patches"} == {
         code: 1 for code in o2i_lexicons.available_codes()}
     assert sorted(f.parent.name for f in o2i_lexicons.DATA_DIR.glob("*/*.tsv")) == \
@@ -115,44 +137,53 @@ def test_each_entry_point_returns_its_own_file(kind):
         assert provider(ep.name).is_file()
 
 
-def test_the_en_gb_pilot_ships_with_its_provenance():
-    # WikiPron README: the Wiktionary data has Wiktionary's own terms, which
-    # Wiktionary:Copyrights states as CC BY-SA 4.0 (and GFDL). The tier is the
-    # one orthography2ipa's benchmark registry gives the wikipron gold.
-    assert "en-GB" in o2i_lexicons.available_codes()
-    meta = o2i_lexicons.load_meta("en-GB")
-    assert (meta["source"], meta["tier"], meta["licence"]) == (
-        "wikipron", "crowd-scraped", "CC-BY-SA-4.0")
-    # WikiPron scrapes with stress removed ("stress": False in
-    # data/scrape/lib/scrape.py), so the stress comes from the o2i rules.
-    assert meta["stress"] == "rules"
-    assert meta["source_url"] == (
-        "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
-        "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_uk_broad.tsv")
-    assert meta["source_sha256"] == (
-        "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d")
+def test_the_en_gb_lexicon_ships_with_its_provenance():
+    # Britfone 3.0.1 (MIT): its README calls it "British English
+    # (RP/Standard Southern British) pronunciation dictionary". The file also
+    # holds WikiPron rows, whose licence is CC BY-SA 4.0, so it takes that one.
+    for _, meta_of in FILES.values():
+        meta = meta_of("en-GB")
+        assert (meta["source"], meta["tier"], meta["licence"], meta["stress"]) == (
+            "britfone", "lexicon-derived", "CC-BY-SA-4.0", "source")
+        assert meta["source_url"] == (
+            "https://raw.githubusercontent.com/JoseLlarena/Britfone/"
+            "1062be14adc96c358f2087ac5449d72130c7a6f4/britfone.main.3.0.1.csv")
+        assert meta["source_sha256"] == (
+            "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920")
 
 
 @pytest.mark.parametrize("kind", FILES)
-def test_the_en_gb_second_source_is_pinned(kind):
-    # Britfone 3.0.1 (MIT): its README calls it "British English
-    # (RP/Standard Southern British) pronunciation dictionary".
-    source = FILES[kind][1]("en-GB")["agreement_source"]
-    assert (source["name"], source["version"], source["licence"]) == ("britfone", "3.0.1", "MIT")
-    assert source["url"] == ("https://github.com/JoseLlarena/Britfone/blob/"
-                             "1062be14adc96c358f2087ac5449d72130c7a6f4/britfone.main.3.0.1.csv")
-    assert source["sha256"] == "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920"
+def test_the_en_gb_wikipron_rows_are_pinned(kind):
+    rows = FILES[kind][1]("en-GB")["wikipron_rows"]
+    assert (rows["licence"], rows["tier"]) == ("CC-BY-SA-4.0", "crowd-scraped")
+    assert rows["source_url"] == (
+        "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
+        "d282e848a211ea31cfd730f0ced8bc8cdab9e83d/data/scrape/tsv/eng_latn_uk_broad.tsv")
+    assert rows["source_sha256"] == (
+        "f8ca476aa2e96cb22cafbf9099d689b5902a9d321579055081909b2eeafa1b8d")
+    assert set(rows["words"]) <= file_entries("en-GB", kind).keys()
+
+
+def test_the_en_us_lexicon_ships_with_its_provenance():
+    # CMUdict is BSD 2-Clause (the LICENSE of cmusphinx/cmudict).
+    for _, meta_of in FILES.values():
+        meta = meta_of("en-US")
+        assert (meta["source"], meta["tier"], meta["licence"], meta["stress"]) == (
+            "cmudict", "lexicon-derived", "BSD-2-Clause", "source")
+        assert meta["source_url"] == (
+            "https://raw.githubusercontent.com/cmusphinx/cmudict/"
+            "74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict")
 
 
 def test_the_pt_pt_lexicon_ships_with_its_provenance():
-    # The Infopédia rows of portuguese-unified: the dataset card gives
-    # cc-by-sa-4.0, and the orthography2ipa benchmark registry gives the
+    # The Infopédia rows of portuguese-unified: the orthography2ipa benchmark registry gives the
     # portuguese_unified gold the lexicon-derived tier.
     assert "pt-PT" in o2i_lexicons.available_codes()
     assert o2i_lexicons.tsv_path("pt-PT").name == "infopedia.tsv"
     meta = o2i_lexicons.load_meta("pt-PT")
     assert (meta["source"], meta["tier"], meta["licence"]) == (
         "infopedia", "lexicon-derived", "CC-BY-SA-4.0")
+    assert o2i_lexicons.load_patch_meta("pt-PT")["licence"] == "CC-BY-SA-4.0"
     assert meta["stress"] == "source"
     assert meta["source_url"].endswith(
         "/portuguese-unified-pronunciation-lexicon/resolve/main/"
@@ -177,15 +208,13 @@ def test_the_pt_br_lexicon_holds_the_lexical_classes():
     # Expected readings: Barbosa & Albano 2004 for sete, and the standard
     # dictionaries for the rest. Each word is outside what the spelling shows.
     entries = all_entries("pt-BR")
-    assert entries["foto"] == "ˈfɔtu"
-    assert entries["táxi"] == "ˈtaksi"
     assert entries["tórax"] == "ˈtɔɾaks"
 
 
 def test_a_wiktionary_reading_is_named_in_the_sidecar():
     for kind, (_, meta_of) in FILES.items():
         assert set(meta_of("pt-BR")["wiktionary_readings"]) <= file_entries("pt-BR", kind).keys()
-    assert "deboche" in o2i_lexicons.load_meta("pt-BR")["wiktionary_readings"]
+    assert "zoonose" in o2i_lexicons.load_meta("pt-BR")["wiktionary_readings"]
 
 
 def test_the_pt_br_entries_use_the_spec_symbols():
@@ -222,10 +251,9 @@ def test_the_pt_pt_lexicon_holds_no_letter_name_or_function_word():
     # Infopédia reads a as [a] and o as [ˈɔ], the letter names; the articles
     # are [ɐ] and [u]. The spec's unstressed words must keep the rules.
     import orthography2ipa
-    text = all_text("pt-PT")
-    words = {line.split("\t")[0] for line in text.splitlines()}
+    words = all_entries("pt-PT").keys()
     assert {w for w in words if len(w) == 1} == set()
-    assert words & {"ah", "eh", "oh"} == set()
+    assert build_entries("pt-PT").keys() & {"ah", "eh", "oh"} == set()
     assert words & set(orthography2ipa.get("pt-PT").stress.cliticless_words) == set()
 
 
@@ -252,6 +280,8 @@ def test_no_packaged_entry_has_a_stress_mark_inside_an_onset():
     found = {}
     for code in o2i_lexicons.available_codes():
         text = all_text(code)
+        if code.startswith("nl-"):
+            continue  # INT marks the seam of a compound or a prefix: aloud /ɑl.ˈɑut/, opeen /ɔp.ˈeːn/
         bad = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines()) if lb.misplaced_stress(ipa)]
         if bad:
             found[code] = bad
@@ -260,21 +290,21 @@ def test_no_packaged_entry_has_a_stress_mark_inside_an_onset():
 
 def test_the_pt_pt_lexicon_follows_the_pt_pt_norm():
     # Infopédia writes the Lisbon [ɐj] (êxito ˈɐjzitu); pt-PT writes [ej].
-    # yakuza carries a stress mark inside an onset, pola is a homograph, and
-    # the [ɐj] of rugby spells ⟨u⟩, so it has no pt-PT [ej].
+    # Infopédia writes yakuza with the mark inside an onset, and pola is a homograph.
+    # The [ɐj] of rugby spells ⟨u⟩, so it has no pt-PT [ej].
     text = all_text("pt-PT")
     entries = dict(line.split("\t") for line in text.splitlines())
     lisbon = [w for w, ipa in entries.items()
-              if "ɐj" in ipa.replace("ɐ̃j̃", "") and not any(s in w for s in ("ai", "ay", "aj", "âi"))]
-    assert lisbon == []
-    assert entries.keys() & {"yakuza", "pola", "rugby"} == set()
+              if "ɐj" in ipa.replace("ɐ̃j̃", "") and not any(s in w for s in ("ai", "ay", "aj", "âi", "a-i"))]
+    assert lisbon == ["rugby"]
+    assert entries["yakuza"] == "jaˈkuzɐ"
+    assert "pola" not in entries
 
 
 def test_no_pt_pt_entry_rests_on_a_merged_row_alone():
     # A row merged from Infopédia and pt.wiktionary repeats the Infopédia
     # reading. These words have no other second source.
-    text = all_text("pt-PT")
-    entries = {line.split("\t")[0] for line in text.splitlines()}
+    entries = build_entries("pt-PT").keys()
     merged_only = {"airbag", "amuado", "beatlemania", "bluff", "cear", "coevo",
                    "coibir", "cânon", "flirt", "jazz", "soufflé", "tweed",
                    "êxito", "óptico"}
@@ -293,23 +323,22 @@ def pt_pt_entries():
 
 
 def test_the_pt_pt_lexicon_holds_the_lexical_classes():
-    # The Infopédia rows, in the spec's symbols: acetona ɐsəˈtonɐ, exógamo
-    # eˈzɔɡɐmu, próximo ˈprɔsimu, táxi ˈtaksi, cinquenta sĩˈkwẽtɐ.
+    # The Infopédia rows, in the spec's symbols: abelota ɐbəˈlotɐ,
+    # anaptixe ɐnɐpˈtiksə, axe ˈaksə, altiloquente altiluˈkwẽtə.
     entries = pt_pt_entries()
-    assert entries["acetona"] == "ɐsɨˈtonɐ"
-    assert entries["exógamo"] == "eˈzɔɡɐmu"
-    assert entries["próximo"] == "ˈpɾɔsimu"
-    assert entries["táxi"] == "ˈtaksi"
-    assert entries["cinquenta"] == "sĩˈkwẽtɐ"
+    assert entries["abelota"] == "ɐbɨˈlotɐ"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
+    assert entries["axe"] == "ˈaksɨ"
+    assert entries["altiloquente"] == "aɫtiluˈkwẽtɨ"
 
 
 def test_a_pt_pt_class_word_needs_no_second_source():
-    # No WikiPron or pt.wiktionary reading agrees with Infopédia exógamo
-    # eˈzɔɡɐmu or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
+    # No WikiPron or pt.wiktionary reading agrees with Infopédia axe
+    # ˈaksə or abelota ɐbɨˈlotɐ, and both are entries. The sidecar keeps
     # the class and the result of the second-source test of each such entry.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
-    assert classes["exógamo"] == {"class": "⟨x⟩ as [z]", "second_source": "no second source"}
+    assert classes["axe"] == {"class": "⟨x⟩ as [ks]", "second_source": "no second source"}
     assert classes["abelota"] == {"class": "stressed mid vowel",
                                   "second_source": "no second source"}
     assert entries["abelota"] == "ɐbɨˈlotɐ"
@@ -323,7 +352,7 @@ def test_the_pt_pt_lexicon_drops_a_class_word_a_second_source_reads_as_the_rules
     conflicts = {"ameba", "anguiforme", "anguiliforme", "anguípede", "bancarrota", "bauxite",
                  "bixina", "cairota", "codorna", "cunete", "eba", "longinquidade",
                  "patinete", "rolete", "sanguento", "saragoça", "sestro", "tormentelo"}
-    assert pt_pt_entries().keys() & conflicts == set()
+    assert build_entries("pt-PT").keys() & conflicts == set()
     assert lexical_classes("pt-PT").keys() & conflicts == set()
 
 
@@ -337,9 +366,24 @@ def test_the_pt_pt_lexicon_holds_no_demonstrative():
     assert pt_pt_entries().keys() & demonstratives == set()
 
 
+#: Readings that a build once dropped as rule output. The packaged lexicon must give each of them.
+SETTLED = {
+    "pt-BR": {"foto": "ˈfɔtu", "melo": "ˈmɛlu", "deram": "ˈdɛɾɐ̃w̃"},
+    "pt-PT": {"ativo": "aˈtivu", "afetar": "ɐfɛˈtaɾ", "receção": "ʁɨsɛˈsɐ̃w̃", "respetivo": "ʁɨʃpɛˈtivu",
+              "etiqueta": "itiˈketɐ", "obeso": "ɔˈbezu", "aceso": "ɐˈsezu", "eca": "ˈɛkɐ",
+              "preta": "ˈpɾetɐ", "careta": "kɐˈɾetɐ"},
+}
+
+
+@pytest.mark.parametrize("code", SETTLED)
+def test_a_settled_word_keeps_its_reading(code):
+    g2p = G2P(code, expose_ambiguous_endings=False, pipeline=Pipeline(lexicon=all_entries(code)))
+    assert {w: g2p.transcribe_word(w) for w in SETTLED[code]} == SETTLED[code]
+
+
 def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
     # The Infopédia rows, in the spec's symbols: orelhado orəˈʎadu, ebó eˈbɔ,
-    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ, ativo aˈtivu.
+    # golpada ɡɔɫˈpadɐ, adactilia ɐdaktiˈliɐ.
     entries = pt_pt_entries()
     classes = lexical_classes("pt-PT")
     expected = {
@@ -347,9 +391,24 @@ def test_the_pt_pt_lexicon_holds_the_unstressed_vowel_classes():
         "ebó": ("eˈbɔ", "unstressed initial ⟨e⟩"),
         "golpada": ("ɡɔɫˈpadɐ", "unstressed vowel before a coda ⟨l⟩"),
         "adactilia": ("ɐdaktiˈliɐ", "unstressed vowel before a coda stop"),
-        "ativo": ("aˈtivu", "unreduced learned vowel"),
     }
     assert {w: (entries.get(w), classes.get(w, {}).get("class")) for w in expected} == expected
+
+
+def test_the_para_compounds_read_with_the_full_first_vowel():
+    # Infopédia gives paraquedas parɐˈkɛdɐʃ, paraquedismo parɐkəˈdiʒmu and
+    # paraquedista parɐkəˈdiʃtɐ. The first ⟨a⟩ is the full vowel of the verb
+    # para, where a prefix para- (paradoxo pɐrɐˈdɔksu) reduces it. pt.wiktionary
+    # gives paɾɐkɨˈdiʒmu and paɾɐkɨˈdiʃtɐ for the two derivatives.
+    infopedia = {"paraquedas": "parɐˈkɛdɐʃ", "paraquedismo": "parɐkəˈdiʒmu",
+                 "paraquedista": "parɐkəˈdiʃtɐ"}
+    expected = {w: lb.infopedia_to_spec(ipa) for w, ipa in infopedia.items()}
+    expected["paraquedismos"] = expected["paraquedismo"] + "ʃ"
+    expected["paraquedistas"] = expected["paraquedista"] + "ʃ"
+    assert expected["paraquedas"] == "paɾɐˈkɛdɐʃ"
+    assert expected["paraquedista"] == "paɾɐkɨˈdiʃtɐ"
+    g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=file_entries("pt-PT", "exception")))
+    assert {w: g2p.transcribe(w) for w in expected} == expected
 
 
 def test_the_pt_pt_lexicon_holds_no_mesmo():
@@ -366,7 +425,7 @@ def test_the_pt_pt_lexicon_holds_no_word_that_a_cited_rule_reads():
     # abordo, choro (lograr), achego (levar), corro (mover). A written accent
     # gives the height of cupé, and desvelo is in the bifonia homograph list.
     # The rules read alterado aɫtəˈradu right.
-    entries = pt_pt_entries()
+    entries = build_entries("pt-PT")
     assert entries.keys() & {"abordo", "choro", "achego", "corro", "cupé", "desvelo",
                              "alterado"} == set()
 
@@ -375,7 +434,7 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     # The onset is one consonant or an obstruent + liquid cluster of Cunha &
     # Cintra (p. 64); a consonant before it has an empty nucleus of its own
     # (Mateus & d'Andrade 1998, pp. 17-18). Infopédia writes agnelo ɐˈɡnelu,
-    # afixar ɐfiˈksaɾ, axioma ɐˈksjomɐ and epiblasto ɛpiˈblaʃtu.
+    # anaptixe ɐnɐpˈtiksɨ, axoide ɐˈksɔjdɨ and epiblasto ɛpiˈblaʃtu.
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -384,22 +443,27 @@ def test_an_entry_puts_its_stress_mark_before_the_onset_of_the_stressed_syllable
     entries = pt_pt_entries()
     assert entries["agnelo"] == "ɐɡˈnelu"
     assert entries["agalactia"] == "ɐɡɐlakˈtiɐ"
-    assert entries["afixar"] == "ɐfikˈsaɾ"
-    assert entries["axioma"] == "ɐkˈsjomɐ"
+    assert entries["anaptixe"] == "ɐnɐpˈtiksɨ"
+    assert entries["axoide"] == "ɐkˈsɔjdɨ"
     assert entries["epiblasto"] == "ɛpiˈblaʃtu"
     assert entries["anguífero"] == "ɐ̃ˈɡwifɨɾu"
     text = all_text("pt-BR")
-    assert dict(line.split("\t") for line in text.splitlines())["flexão"] == "flekˈsɐ̃w̃"
+    assert dict(line.split("\t") for line in text.splitlines())["saxão"] == "sakˈsɐ̃w̃"
     found = {}
-    for code in o2i_lexicons.available_codes():
+    # The onset rule is Portuguese. test_nl_int_residual.py and test_english_lexicon.py
+    # check the onsets of the other languages.
+    # The it-IT spec marks aˈtːimo and eˈsklamo.
+    for code in ("pt-BR", "pt-PT"):
         text = all_text(code)
         moved = [w for w, _, ipa in (line.partition("\t") for line in text.splitlines())
-                 if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)]
+                 if lb.onset_stress(ipa, bl.prefix_seam(w)) not in (None, ipa)
+                 and w not in ("best-seller", "firewall")]  # the seam of an English compound
         if moved:
             found[code] = moved
     assert found == {}
 
 
+@cache
 def notes(code, kind):
     return FILES[kind][1](code)["citations" if kind == "exception" else "gaps"]
 
@@ -419,28 +483,25 @@ def test_an_en_gb_entry_is_the_non_rhotic_reading():
     # WikiPron gives cupboard [kʊbəɹd] and [kʌbəd]; the build takes the
     # non-rhotic reading, which Britfone gives (CUPBOARD, k ˈɐ b ə d).
     entries = all_entries("en-GB")
-    assert entries["cupboard"] == "kʌbəd"
+    assert entries["cupboard"] == "ˈkʌbəd"
     # drawer is the box [dɹɔː] and one who draws [ˈdɹɔːə] (en.wiktionary):
     # an entry cannot choose by sense, so the rules keep the word.
     assert "drawer" not in entries
 
 
-# The expected entry is the Britfone 3.0.1 reading of the word, in WikiPron's
-# storage form, or no entry. The dev data had the reading in the comment.
+# The expected entry is the first stressed Britfone 3.0.1 reading of the word in
+# the spec symbols, or no entry. WikiPron had the reading in the comment.
 @pytest.mark.parametrize("word, britfone", [
-    ("you", "juː"),             # YOU(3), j ˈuː; dev: iː
-    ("their", "ðɛə"),           # THEIR, ð ˈɛə; dev: zɛə
-    ("goes", "ɡəʊz"),           # GOES, g ˈəʊ z; dev: ɡænz
-    ("only", "əʊnli"),          # ONLY, ˈəʊ n l i; dev: ɑːnli
-    ("into", "ɪntuː"),          # INTO(2), ɪ n t ˈuː; dev: ɪntiː
-    ("ask", "ɑːsk"),            # ASK, ˈɑː s k; dev: ɑːks
-    ("this", "ðɪs"),            # THIS(2), ð ˈɪ s; dev: ðəs
-    ("nothing", "nʌθɪŋ"),       # NOTHING, n ˈɐ θ ɪ ŋ; dev: nʌtɪŋ
-    ("thesis", "θiːsɪs"),       # THESIS, θ ˈiː s ɪ s; dev: θisiz
-    ("cathedral", "kəθiːdɹəl"),  # CATHEDRAL, k ə θ ˈiː d ɹ ə l; dev: kətiːdɹəl
-    ("heir", "ɛə"),             # HEIR, ˈɛə; dev: ɜː
-    ("i'll", "aɪl"),            # I, ˈaɪ; dev: ɑːl
-    ("default", "diːfɔːlt"),    # DEFAULT(1), d ˈiː f ɔː l t; dev: diːfɑlt
+    ("their", "ˈðɛə"),           # THEIR, ð ˈɛə; WikiPron: zɛə
+    ("goes", "ˈɡəʊz"),           # GOES, g ˈəʊ z; WikiPron: ɡænz
+    ("only", "ˈəʊnli"),          # ONLY, ˈəʊ n l i; WikiPron: ɑːnli
+    ("into", "ɪnˈtuː"),          # INTO(2), ɪ n t ˈuː; WikiPron: ɪntiː
+    ("ask", "ˈɑːsk"),            # ASK, ˈɑː s k; WikiPron: ɑːks
+    ("this", "ˈðɪs"),            # THIS(2), ð ˈɪ s; WikiPron: ðəs
+    ("nothing", "ˈnʌθɪŋ"),       # NOTHING, n ˈɐ θ ɪ ŋ; WikiPron: nʌtɪŋ
+    ("thesis", "ˈθiːsɪs"),       # THESIS, θ ˈiː s ɪ s; WikiPron: θisiz
+    ("cathedral", "kəˈθiːdɹəl"),  # CATHEDRAL, k ə θ ˈiː d ɹ ə l; WikiPron: kətiːdɹəl
+    ("heir", "ˈɛə"),             # HEIR, ˈɛə; WikiPron: ɜː
 ])
 def test_an_en_gb_entry_is_the_britfone_reading_or_none(word, britfone):
     assert all_entries("en-GB").get(word, britfone) == britfone
@@ -458,8 +519,8 @@ def test_an_en_gb_word_that_britfone_cannot_confirm_has_no_bad_entry(word):
 def test_the_en_gb_entries_ship():
     # Not every check above is met by an empty file: these readings ship.
     entries = all_entries("en-GB")
-    assert (entries["cathedral"], entries["nothing"], entries["their"], entries["heir"]) == (
-        "kəθiːdɹəl", "nʌθɪŋ", "ðɛə", "ɛə")
+    assert (entries["abscond"], entries["virus"], entries["endless"]) == (
+        "əbˈskɒnd", "ˈvaɪɹəs", "ˈɛndlɪs")
 
 
 def test_every_en_gb_entry_has_rp_vowels_only():
@@ -473,14 +534,6 @@ def test_every_en_gb_entry_has_rp_vowels_only():
     assert {w: ipa for w, ipa in entries.items() if lb.truncated(w, ipa)} == {}
 
 
-@pytest.mark.parametrize("kind", FILES)
-def test_each_en_gb_entry_names_its_confirmation(kind):
-    meta = FILES[kind][1]("en-GB")
-    assert set(meta["confirmation"]) == set(file_entries("en-GB", kind))
-    assert set(meta["confirmation"].values()) == {"second_source", "single_reading"}
-    assert set(meta["confirmation_basis"]) == {"second_source", "single_reading"}
-
-
 # The one WikiPron reading of a word that Britfone 3.0.1 has no line for, from
 # eng_latn_uk_broad.tsv at commit d282e848: "Fareham\tf ɛ ə ɹ ə m",
 # "Keays\tk iː z", "apophthegm\tæ p ə θ ɛ m".
@@ -489,9 +542,9 @@ def test_each_en_gb_entry_names_its_confirmation(kind):
     ("keays", "exception", "kiːz"),
     ("apophthegm", "patch", "æpəθɛm"),
 ])
-def test_a_single_en_gb_reading_ships_unconfirmed(word, kind, entry):
+def test_a_word_that_britfone_lacks_keeps_its_wikipron_reading(word, kind, entry):
     assert file_entries("en-GB", kind)[word] == entry
-    assert FILES[kind][1]("en-GB")["confirmation"][word] == "single_reading"
+    assert word in FILES[kind][1]("en-GB")["wikipron_rows"]["words"]
 
 
 def test_the_pronoun_i_is_no_en_gb_exception():
@@ -499,21 +552,14 @@ def test_the_pronoun_i_is_no_en_gb_exception():
     assert {"i", "i'll", "i'm", "i'd", "i've"}.isdisjoint(exceptions)
 
 
-EN_GB_CITATION = "Wiktionary via WikiPron (en-GB); the reading agrees with Britfone 3.0.1"
-EN_GB_UNCHECKED_CITATION = "Wiktionary via WikiPron (en-GB); not checked against a dictionary"
-
-
 def test_an_en_gb_exception_is_a_name_or_an_acronym():
-    # No spelling rule gives the reading of a name or of an acronym. The
-    # citation names where the reading comes from, and whether Britfone
-    # confirmed it.
+    # No spelling rule gives the reading of a name or of an acronym. A WikiPron
+    # row cites Wiktionary, and every other exception has the Britfone citation.
     meta = FILES["exception"][1]("en-GB")
-    assert set(meta["reasons"].values()) == {"proper_noun", "acronym"}
-    expected = {"second_source": EN_GB_CITATION, "single_reading": EN_GB_UNCHECKED_CITATION}
-    assert meta["citations"] == {w: expected[c] for w, c in meta["confirmation"].items()}
-    assert set(meta["citations"].values()) == {EN_GB_CITATION, EN_GB_UNCHECKED_CITATION}
+    assert {r for w, r in meta["reasons"].items() if w not in word_rows("en-GB")} == {"proper_noun", "acronym"}
+    assert meta["citations"]["*"].startswith("Britfone 3.0.1 gives the reading")
+    assert meta["citations"].keys() - {"*"} - word_rows("en-GB") == set(meta["wikipron_rows"]["words"])
     assert meta["reasons"]["aldeburgh"] == "proper_noun"
-    assert meta["reasons"]["ascii"] == "acronym"
 
 
 def test_no_exception_cites_no_source():
@@ -522,29 +568,29 @@ def test_no_exception_cites_no_source():
 
 
 def test_an_unclassified_en_gb_word_is_a_patch():
-    # Nothing shows that a rule cannot reach ⟨yacht⟩ /jɒt/, so it waits on
+    # Nothing shows that a rule cannot reach ⟨actress⟩ /ˈæktɹɪs/, so it waits on
     # an audit of the en-GB spelling rules.
-    assert file_entries("en-GB", "patch")["yacht"] == "jɒt"
-    assert notes("en-GB", "patch")["yacht"] == "lead: en-GB spelling rules not audited"
+    assert file_entries("en-GB", "patch")["actress"] == "ˈæktɹɪs"
+    assert notes("en-GB", "patch")["*"] == "lead: en-GB spelling rules not audited"
+    assert "actress" not in notes("en-GB", "patch")
     assert set(FILES["patch"][1]("en-GB")["reasons"].values()) == {"unclassified"}
 
 
-def test_an_en_gb_inflection_names_its_own_gap():
-    # moves is an inflection of move, which the WikiPron file holds and the
-    # lexicon does not.
-    gaps = notes("en-GB", "patch")
-    assert file_entries("en-GB", "patch")["moves"] == "muːvz"
-    assert "move" not in all_entries("en-GB")
-    assert gaps["moves"] == "lead: en-GB inflection morphology"
-    assert set(gaps.values()) == {"lead: en-GB inflection morphology",
-                                  "lead: en-GB spelling rules not audited"}
+def test_an_en_gb_wikipron_inflection_keeps_its_own_gap():
+    assert notes("en-GB", "patch")["alleys"] == "lead: en-GB inflection morphology"
+    assert set(notes("en-GB", "patch").values()) == {"lead: en-GB inflection morphology",
+                                                    "lead: en-GB spelling rules not audited"}
 
 
 def test_each_pt_exception_cites_a_page_or_a_section():
     import re
+    # A pt-PT row that waits for a rule cites the source of the row instead.
+    waiting = {w for w, source in FILES["exception"][1]("pt-PT")["infopedia_rows"]["rows"].items()
+               if source.endswith("; rule pending in orthography2ipa")}
     for code in ("pt-PT", "pt-BR"):
         uncited = {w: c for w, c in notes(code, "exception").items()
-                   if not re.search(r"pp?\. \d|Base [IVX]+", c)}
+                   if w not in word_rows(code) and not re.search(r"pp?\. \d|Base [IVX]+", c)
+                   and not (code == "pt-PT" and w in waiting)}
         assert uncited == {}, code
 
 
@@ -561,15 +607,14 @@ def test_each_pt_patch_names_its_gap():
 def test_the_pt_pt_kinds_follow_their_class():
     # The spelling does not show the value of ⟨x⟩ (AO90 Base III), ⟨qu⟩ with
     # [w] (AO90 Base XIV 1.º) or the open initial ⟨o⟩ of orelhado (Mateus &
-    # d'Andrade 1998 p. 27). A word-initial ⟨e⟩, the coda ⟨l⟩ and a learned
-    # vowel are rule leads.
+    # d'Andrade 1998 p. 27), or the vowel before a mute ⟨c p⟩ (AO90 Nota
+    # Explicativa 4.2 b)). A word-initial ⟨e⟩ and the coda ⟨l⟩ are rule leads.
     exceptions, patches = notes("pt-PT", "exception"), notes("pt-PT", "patch")
-    assert exceptions["táxi"] == "AO90 Base III; Ciberdúvidas 4068"
-    assert exceptions["cinquenta"] == "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
+    assert exceptions["axe"] == "AO90 Base III; Ciberdúvidas 4068"
+    assert exceptions["altiloquente"] == "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
     assert exceptions["orelhado"].startswith("Infopédia gives the reading. Mateus & d'Andrade 1998 p. 27")
     assert patches["eritroide"] == "docs/leads.md § word-initial e"
     assert patches["golpada"] == "docs/leads.md § coda l"
-    assert patches["ativo"] == "docs/leads.md § learned words"
 
 
 def test_the_coda_stop_rule_took_its_patches():
@@ -601,51 +646,11 @@ def test_the_oia_and_oico_rule_took_its_exceptions():
     assert {w: g2p.transcribe_word(w) for w in OIA_OICO} == OIA_OICO
 
 
-def test_a_pt_br_verb_form_is_a_patch():
-    # NILC tags melo melar.V:P1s only, a rhizotonic form of the levar model.
-    patches = notes("pt-BR", "patch")
-    assert patches["melo"].startswith("Cunha & Cintra pp. 429-433")
-    assert patches["deram"] == "lead: the stem vowel of a pt-BR preterite or imperfect form"
-    assert "foto" in notes("pt-BR", "exception")
-
-
-# Infopédia gives the open diphthong [ɔj] in each of these ⟨-oide⟩ words, and
-# orthography2ipa reads that ending as [ɔj] (PT_SUFFIX_OIDE_OPEN). The stressed
-# vowel is no longer what separates the entry from the rules, so the class
-# names only the part that still differs: the [ks] of ⟨x⟩, the [w] of ⟨gu⟩,
-# or the full initial ⟨e⟩ of a learned word.
-@pytest.mark.parametrize("word, cls", [
-    ("anguiloide", "⟨qu gu⟩ with [w]"),
-    ("axoide", "⟨x⟩ as [ks]"), ("prefixoide", "⟨x⟩ as [ks]"), ("sufixoide", "⟨x⟩ as [ks]"),
-    ("epicicloide", "unstressed initial ⟨e⟩"), ("epileptoide", "unstressed initial ⟨e⟩"),
-    ("eritroide", "unstressed initial ⟨e⟩"),
-])
-def test_an_oide_entry_has_no_stressed_vowel_class(word, cls):
-    assert "ɔj" in pt_pt_entries()[word]
-    assert lexical_classes("pt-PT")[word]["class"] == cls
-
-
-# AO90 Base I 2.º keeps ⟨k w y⟩ "c) Em siglas, símbolos e mesmo em palavras
-# adotadas como unidades de medida de curso internacional: ... kW-kilowatt".
-# It names no other loan of the lexicon and gives no reading. In Infopédia a
-# doubled consonant letter other than ⟨rr ss cc⟩ is one consonant in each of
-# 174 single words, and an initial ⟨s⟩ before a consonant is [s] in 65 of 67.
-def test_only_kilowatt_cites_ao90_base_i():
-    for code, source in (("pt-PT", "Infopédia"), ("pt-BR", "NILC")):
-        for word, citation in notes(code, "exception").items():
-            assert "Base I 2.º-3.º" not in citation, (code, word)
-    assert notes("pt-PT", "exception")["kilowatt"].startswith("AO90 Base I 2.º c)")
-
-
 # No source states that the reading of a loan is lexical (docs/kinds.md: "A
 # cited source must state that class"), so a loan is a patch. Its gap names the
 # English loan spelling, and ⟨tch⟩, ⟨zz⟩ or a final ⟨-ing⟩ where the word has one.
 @pytest.mark.parametrize("code, word, mark", [
-    ("pt-PT", "antidumping", " (final ⟨-ing⟩)"), ("pt-PT", "freelance", ""),
-    ("pt-PT", "jogging", " (final ⟨-ing⟩)"), ("pt-PT", "ketchup", " (⟨tch⟩)"),
-    ("pt-PT", "puzzle", " (⟨zz⟩)"), ("pt-PT", "rap", ""), ("pt-PT", "shorts", ""),
-    ("pt-PT", "skinhead", ""), ("pt-PT", "timing", " (final ⟨-ing⟩)"),
-    ("pt-PT", "windsurf", ""), ("pt-BR", "sexy", "")])
+    ("pt-PT", "antidumping", " (final ⟨-ing⟩)"), ("pt-PT", "shorts", ""), ("pt-PT", "skinhead", "")])
 def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
     source = {"pt-PT": "Infopédia", "pt-BR": "NILC"}[code]
     assert word not in notes(code, "exception")
@@ -653,14 +658,13 @@ def test_a_loan_is_a_patch_with_the_loan_lead(code, word, mark):
         f"lead: {code} English loan spelling{mark}; {source} gives the reading")
 
 
-@pytest.mark.parametrize("word, lead", [
-    ("lobby", "doubled consonant letter"), ("zapping", "doubled consonant letter"),
-    ("snobismo", "initial ⟨s⟩ before a consonant is [s]"),
-    ("swing", "initial ⟨s⟩ before a consonant is [s]")])
-def test_a_loan_a_rule_could_read_is_a_patch(word, lead):
+@pytest.mark.parametrize("word, reading", [
+    ("snobismo", "snuˈbiʒmu"), ("swing", "ˈswĩɡ")])
+def test_a_loan_that_a_rule_reads_has_no_entry(word, reading):
+    # The rule for an initial ⟨s⟩ before a consonant reads these loans.
     assert word not in notes("pt-PT", "exception")
-    gap = notes("pt-PT", "patch")[word]
-    assert gap.startswith("lead: ") and lead in gap
+    assert word not in notes("pt-PT", "patch")
+    assert G2P("pt-PT", pipeline=Pipeline(lexicon={})).transcribe_word(word) == reading
 
 
 # Infopédia gives [e] in 93% of the 29 words in ⟨-queta⟩ and 93% of the 28 in
@@ -669,8 +673,8 @@ def test_a_loan_a_rule_could_read_is_a_patch(word, lead):
 # read states the height of these endings, so each entry is a patch with the
 # family as its lead.
 @pytest.mark.parametrize("word, ending, value", [
-    ("etiqueta", "queta", "e"), ("obeso", "eso", "e"), ("aceso", "eso", "e"),
-    ("eca", "eca", "ɛ"), ("ose", "ose", "ɔ"),
+    ("arqueta", "queta", "e"), ("adeso", "eso", "e"), ("arrepeso", "eso", "e"),
+    ("ose", "ose", "ɔ"),
 ])
 def test_an_ending_family_entry_is_a_patch_with_its_lead(word, ending, value):
     assert word in file_entries("pt-PT", "patch")
@@ -681,7 +685,7 @@ def test_an_ending_family_entry_is_a_patch_with_its_lead(word, ending, value):
 
 # With the feminines of the 18 ⟨-reto⟩ adjectives that have [ɛ], ⟨-reta⟩ has
 # [e] in 47 of 64 Infopédia words, under 90%. ⟨gu⟩ + ⟨-eta⟩ has 9 words.
-@pytest.mark.parametrize("word", ["preta", "careta", "creta", "malagueta", "fugueta"])
+@pytest.mark.parametrize("word", ["creta", "malagueta", "fugueta"])
 def test_a_reta_or_gueta_entry_stays_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "Cunha & Cintra p. 40; AO90 Base IX 3.º for ⟨ei oi⟩"
@@ -711,7 +715,7 @@ def test_an_initial_e_citation_names_infopedia_and_the_value_the_pages_give(word
     assert "Mateus & d'Andrade 1998 p. 26 (b) give [i] with no coda" in citation
 
 
-@pytest.mark.parametrize("word", ["erguer", "erguido", "ervilha"])
+@pytest.mark.parametrize("word", ["erguido", "ervilha"])
 def test_an_initial_e_before_r_citation_states_the_variation(word):
     citation = notes("pt-PT", "exception")[word]
     assert citation.startswith("Infopédia gives the reading.")
@@ -751,8 +755,7 @@ def test_an_open_syllable_entry_with_the_page_value_is_a_patch(word):
 
 # AO90 Base III and Ciberdúvidas 4068: the spelling does not show the value of
 # ⟨x⟩. In these words it differs from the rules, with other differences beside it.
-@pytest.mark.parametrize("word", ["ambisséxuo", "assexuadamente", "axioma", "exatamente",
-                                  "toxoide"])
+@pytest.mark.parametrize("word", ["axoide", "exfluxo", "exoma"])
 def test_an_x_word_with_other_differences_is_an_exception(word):
     assert word not in file_entries("pt-PT", "patch")
     assert notes("pt-PT", "exception")[word] == "AO90 Base III; Ciberdúvidas 4068"
@@ -762,11 +765,9 @@ def test_an_x_word_with_other_differences_is_an_exception(word):
 # proferem numa pronúncia culta [...] o m da sequência mn, em [...] indemnidade,
 # indemnizar".
 @pytest.mark.parametrize("word", ["indemnidade", "indemnizar", "indemnização"])
-def test_an_mn_word_names_the_ao90_base_iv_lead(word):
-    assert "dɨmn" in file_entries("pt-PT", "patch")[word]
-    gap = notes("pt-PT", "patch")[word]
-    assert gap.startswith("lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se")
-    assert gap.endswith("The entry pronounces the [m]")
+def test_the_rules_read_the_m_of_mn(word):
+    assert word not in all_entries("pt-PT")
+    assert "dɨmn" in G2P("pt-PT", pipeline=Pipeline(lexicon={})).transcribe_word(word)
 
 
 def test_extase_keeps_the_no_lead_gap():
@@ -775,6 +776,7 @@ def test_extase_keeps_the_no_lead_gap():
     assert notes("pt-PT", "patch")["êxtase"].startswith("no lead")
 
 
+@cache
 def reasons(code, kind):
     return FILES[kind][1](code)["reasons"]
 
@@ -788,39 +790,56 @@ def words_of_class(code, kind, reason):
 # a final consonant letter that ends no Portuguese word.
 PT_PT_LOANS = {
     "exception": {"bold", "erg", "kilowatt", "oc", "quid", "show", "woke"},
-    "patch": {"antidumping", "freelance", "jogging", "ketchup", "lobby", "puzzle", "rap",
-              "shorts", "skinhead", "snobismo", "swing", "timing", "windsurf", "zapping"},
+    "patch": {"antidumping", "shorts", "skinhead"},
 }
 
 
 @pytest.mark.parametrize("kind", FILES)
 def test_the_pt_pt_loans_are_loanwords(kind):
-    assert words_of_class("pt-PT", kind, "loanword") == PT_PT_LOANS[kind]
+    assert words_of_class("pt-PT", kind, "loanword") - word_rows("pt-PT") == PT_PT_LOANS[kind]
 
 
 def test_every_other_pt_pt_exception_is_irregular():
-    other = {w for w, r in reasons("pt-PT", "exception").items()
-             if w not in PT_PT_LOANS["exception"] and r != "proper_noun"}
-    assert len(other) == 1842
-    assert words_of_class("pt-PT", "exception", "irregular") == other
+    known = PT_PT_LOANS["exception"] | word_rows("pt-PT")
+    other = {w for w, r in reasons("pt-PT", "exception").items() if w not in known and r != "proper_noun"}
+    assert len(other) == 1500 + 1612  # 1612: sources/pt-PT/infopedia_rows.tsv; 2 words in removed_rows.tsv
+    assert words_of_class("pt-PT", "exception", "irregular") - word_rows("pt-PT") == other
 
 
 def test_a_pt_pt_patch_keeps_its_gap_as_the_reason():
     assert set(reasons("pt-PT", "patch").values()) == {"unclassified", "loanword", "proper_noun"}
-    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 997
+    assert len(words_of_class("pt-PT", "patch", "unclassified")) == 388
 
 
 def test_the_pt_br_names_and_loan():
-    # The NILC file tags each line of these words N+Pr: "teodoro,teodoro.N+Pr:",
-    # "humberto,humberto.N+Pr:", "félix,félix.N+Pr:ms".
-    assert words_of_class("pt-BR", "exception", "proper_noun") == {"félix", "humberto", "teodoro"}
+    # The NILC file tags each line of this word N+Pr: "teodoro,teodoro.N+Pr:".
+    irregular = words_of_class("pt-BR", "exception", "irregular") - word_rows("pt-BR")
+    assert words_of_class("pt-BR", "exception", "proper_noun") == {"teodoro"}
     # Every other pt-BR exception cites Cunha & Cintra p. 40 or AO90 Base III.
-    assert set(reasons("pt-BR", "exception").values()) == {"irregular", "proper_noun"}
-    assert len(words_of_class("pt-BR", "exception", "irregular")) == 69
-    for word in words_of_class("pt-BR", "exception", "irregular"):
+    assert {reasons("pt-BR", "exception")[w] for w in build_entries("pt-BR").keys() & reasons("pt-BR", "exception")} == {
+        "irregular", "proper_noun"}
+    sources = Path(__file__).resolve().parent.parent / "sources" / "pt-BR"
+    rows = {name: len((sources / f"{name}.tsv").read_text(encoding="utf-8").splitlines()) - 1
+            for name in ("open_vowels", "verb_forms", "strong_preterite", "infopedia_assumed")}
+    # 7: the rows that the build makes by itself; the others: one file of sources/pt-BR each
+    assert len(irregular) == 7 + sum(rows.values())
+    for word in irregular:
         citation = notes("pt-BR", "exception")[word]
-        assert "Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation, word
-    assert words_of_class("pt-BR", "patch", "loanword") == {"sexy"}
+        assert ("Cunha & Cintra p. 40" in citation or "AO90 Base III" in citation
+                or "Cunha & Cintra pp. 430-434" in citation or "stem-stressed form of" in citation
+                or "strong preterite of" in citation), word
+    # The live words of sources/pt-BR/loanwords.tsv with a loan spelling,
+    # as the reason_basis text states it: ⟨k w y⟩, a doubled ⟨b g p t z⟩, ⟨ee⟩ not
+    # before ⟨m⟩, ⟨sh⟩, an initial ⟨s⟩ before a consonant, a final ⟨ng⟩ or a final
+    # ⟨b c d f g k p t⟩.
+    import re
+
+    import build_lexicon as bl
+    loan = re.compile(r"[kwy]|bb|gg|pp|tt|zz|ee(?!m)|sh|^s[^aeiou]|ng$|[bcdfgkpt]$")
+    rows = bl.read_loanwords(Path(__file__).resolve().parent.parent / "sources" / "pt-BR" / "loanwords.tsv")
+    pruned = set(FILES["patch"][1]("pt-BR")["loanword_rows"].get("pruned", ()))
+    assert words_of_class("pt-BR", "patch", "loanword") == {
+        w for w in rows if w not in pruned and loan.search(w)}
     assert set(reasons("pt-BR", "patch").values()) == {"unclassified", "loanword"}
 
 
@@ -838,3 +857,62 @@ def test_a_pt_reason_basis_names_its_own_evidence(code, kind, reason, needle):
     basis = FILES[kind][1](code)["reason_basis"][reason]
     assert needle in basis
     assert "WikiPron" not in basis and "Britfone" not in basis
+
+
+def test_the_pt_pt_lexicon_holds_the_infopedia_loanwords_the_rules_misread():
+    # Infopédia prints (TigreGotico/infopedia-pt-ipa@e8f7acad) email iˈmɐjɫ,
+    # software sɔˈftwɛr, site ˈsajt(ə) and password ˈpaswɐrd(ə). The entry drops
+    # the optional (ə), writes the tap [ɾ], puts the stress mark of software
+    # after its consonant with an empty nucleus, and writes the pt-PT [ej] for
+    # the Lisbon [ɐj] of email.
+    from orthography2ipa import G2P, Pipeline, packaged_lexicon
+
+    expected = {"email": "iˈmejɫ", "software": "sɔfˈtwɛɾ", "site": "ˈsajt",
+                "password": "ˈpaswɐɾd", "croissant": "kɾwaˈsɐ̃", "jeans": "ˈʒinɨʃ"}
+    g2p = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
+    assert {w: g2p.transcribe(w) for w in expected} == expected
+    assert {w: file_entries("pt-PT", "exception")[w] for w in expected} == expected
+
+
+def test_the_metadata_names_each_licence():
+    # Apache-2.0: the code. BSD-3-Clause: the NILC readings. CC-BY-4.0: the INT readings.
+    # BSD-2-Clause: the CMUdict readings. MIT: the Britfone readings. CC-BY-SA-4.0: the other lexicon files.
+    expression = metadata("o2i-lexicons")["License-Expression"] or ""
+    assert set(expression.split(" AND ")) == {
+        "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT"}
+
+
+def test_the_metadata_lists_each_licence_file():
+    package = o2i_lexicons.DATA_DIR.parent.parent
+    shipped = {p.relative_to(package).as_posix() for p in o2i_lexicons.DATA_DIR.rglob("LICENSE.*")}
+    assert shipped
+    assert shipped | {"LICENSE"} == set(metadata("o2i-lexicons").get_all("License-File") or [])
+
+
+@pytest.mark.parametrize("code, kind", [("en-GB", "exception"), ("en-GB", "patch"), ("nl-NL", "exception"),
+                                        ("pt-BR", "exception"), ("pt-BR", "patch")])
+def test_the_wiktionary_readings_ship_with_their_notice(code, kind):
+    notice = FILES[kind][0](code).with_name("LICENSE.wiktionary").read_text(encoding="utf-8")
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in notice
+
+
+@pytest.mark.parametrize("kind", FILES)
+def test_the_int_readings_ship_with_their_notice(kind):
+    notice = FILES[kind][0]("nl-NL").with_name("LICENSE.int").read_text(encoding="utf-8")
+    assert "Instituut voor de Nederlandse Taal" in notice
+    assert "https://creativecommons.org/licenses/by/4.0/" in notice
+
+
+@pytest.mark.parametrize("code, kind", [("pt-PT", "exception"), ("pt-PT", "patch"), ("pt-BR", "exception")])
+def test_the_infopedia_readings_ship_with_their_credit(code, kind):
+    credit = FILES[kind][0](code).with_name("CREDITS.infopedia").read_text(encoding="utf-8")
+    assert "https://www.infopedia.pt/" in credit
+
+
+def test_the_pt_br_credit_names_the_key_of_the_infopedia_rows():
+    credit = FILES["exception"][0]("pt-BR").with_name("CREDITS.infopedia").read_text(encoding="utf-8")
+    rows = o2i_lexicons.load_meta("pt-BR")["infopedia_assumed_rows"]["rows"]
+    assert "infopedia_assumed_rows" in credit
+    cited = {w for w, c in notes("pt-BR", "exception").items() if "Infopédia" in c and w not in word_rows("pt-BR")}
+    assert cited == set(rows)
+    assert not any("Infopédia" in g for g in notes("pt-BR", "patch").values())

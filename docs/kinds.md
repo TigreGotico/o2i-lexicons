@@ -1,5 +1,13 @@
 # Exceptions and patches
 
+<!-- agent-hint
+covers: the two kinds of entry, which kind wins and how pruning removes a patch
+source: `scripts/entry_kinds.py`, `scripts/prune_check.py`, `o2i_lexicons/__init__.py`
+generated: no
+verify: python -m pytest -q tests/test_entry_kinds.py tests/test_prune_check.py tests/test_packaged.py
+see: `docs/data-format.md`, `docs/building.md`
+-->
+
 Every entry in o2i-lexicons is a word that the o2i rules transcribe wrong. The entry is one of two kinds, and the kind says why the lexicon holds it and when the word leaves.
 
 ## Exceptions
@@ -24,7 +32,7 @@ No word is in both files of a code. The tests check this for every code.
 
 `packaged_lexicon(code)` returns the exceptions only. `packaged_lexicon(code, patches=True)` returns the exceptions and the patches in one mapping. Inside that mapping, an exception wins over a patch of the same word.
 
-Inside an engine, the `word_exceptions` of the o2i spec win over the lexicon, and the lexicon wins over the rules. An engine with no lexicon, or with `Pipeline(lexicon={})`, runs on the rules alone. The o2i [lexicon guide](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/lexicon.md) states this contract.
+Inside an engine, the lexicon wins over the `word_exceptions` of the o2i spec, and both win over the rules. A word of the spec's `stress.cliticless_words` is the exception: its row wins over the lexicon. An engine with no lexicon, or with `Pipeline(lexicon={})`, runs on the rules alone. The o2i [lexicon guide](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/lexicon.md) states this contract.
 
 ## Which kinds to use
 
@@ -32,9 +40,9 @@ Use the exceptions alone when the rules must decide every word that a rule could
 
 ## Pruning
 
-`scripts/prune_check.py` transcribes every entry with the rules alone and compares the output with the entry. An entry that the rules now read right is stale. In a file with `"stress": "source"`, the rules must also stress the same vowel as the entry. The module docstring of the script states the exact comparison.
+`scripts/prune_check.py` transcribes every entry with the rules alone and compares the output with the entry. An entry that the rules read right is stale. In a file with `"stress": "source"`, the rules must also stress the same vowel as the entry. The module docstring of the script states the exact comparison.
 
-The check also reports an entry whose word the spec's `word_exceptions` hold. Such an entry never applies, because the spec wins over the lexicon. The check treats it as it treats a stale entry.
+The check also reports an entry whose word the spec's `word_exceptions` hold. No entry may do so, because it replaces a row that a citation of the spec supports. An entry with no stress mark also loses the stress of the row: *korea* `kəˈɹiːə` becomes `ˈkəɹiːə`. The check treats it as it treats a stale entry.
 
 A stale patch is the expected result: the rule of its gap landed. `prune_check.py --write` removes the patch and its records from the sidecar. A stale exception means that its class is wrong, because the spelling does give its reading. The script lists the word and exits with status 1, also with `--write`, and never removes it. A person decides where the word goes.
 

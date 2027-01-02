@@ -87,6 +87,13 @@ MN_KEPT = ("lead: AO90 Base IV 2.º: 'Conservam-se ou eliminam-se, facultativame
            "indemne, indemnidade, indemnizar'. The entry pronounces the [m]")
 QU_GU = "AO90 Base XIV 1.º; Cunha & Cintra p. 79"
 AO90_UNIT = "AO90 Base I 2.º c) for the spelling; Infopédia gives the reading"
+#: AO90 Base IV 1.º b) drops the mute ⟨c p⟩, and 1.º c) lets a ⟨c p⟩ go where
+#: one cultivated pronunciation drops it (receção, Nota Explicativa 4.1).
+#: Nota Explicativa 4.2 b) states
+#: that the mute consonant does not keep the vowel before it open: open
+#: pretonic vowels stand with no mark (corar, padeiro), and the vowel of
+#: accionar, actual reduces beside the consonant. So the vowel is lexical.
+AO90_LEARNED = "AO90 Base IV 1.º b) c); AO90 Nota Explicativa 4.1, 4.2 b)"
 LOAN_DOUBLED = ("lead: a doubled consonant letter is one consonant in every Infopédia "
                 "word that has one")
 LOAN_INITIAL_S = ("lead: an initial ⟨s⟩ before a consonant is [s] in at least 90% of the "
@@ -293,7 +300,7 @@ def _pt_pt_part(word: str, rules: str, entry: str, name: str) -> tuple[str, str]
     if name == "unstressed vowel before a coda stop":
         return "patch", _pt_pt_coda_stop(rules, entry)
     if name == "unreduced learned vowel":
-        return "patch", f"{LEADS} § learned words"
+        return "exception", AO90_LEARNED
     if name == "unstressed vowel before a coda ⟨l⟩":
         return "patch", f"{LEADS} § coda l"
     raise ValueError(f"unknown lexical class {name!r}")
@@ -451,3 +458,96 @@ def split(entries: dict[str, str], meta: dict,
         part[key] = {w: kinds[w][1] for w in words}
         out[kind] = ({w: entries[w] for w in words}, part)
     return out
+
+
+#: nl-NL loan letter values, each with the source that states it: the reading
+#: has the sound, the rules do not, and the spelling has the letters.
+NL_LOAN_LETTERS = (
+    ("tʃ", re.compile("ch"),
+     "Taalunie 2016, Technische Handleiding §2.3.7: the affricate [tʃ] is written "
+     "⟨ch⟩ in coach and chip; §3.4: a loan keeps the spelling of the source language"),
+    ("ʃ", re.compile("ch|sh"),
+     "Taalunie 2016, Technische Handleiding §2.4: in some foreign words [ʃ] is "
+     "written ⟨ch⟩ (charme) or ⟨sh⟩ (cash); §3.4: a loan keeps the spelling of "
+     "the source language"),
+    ("ʒ", re.compile("[gj]"),
+     "Gussenhoven 1992 (JIPA 22), p. 46: [ʒ] (jury) is a marginal sound; Taalunie "
+     "2016, Technische Handleiding §3.4: a loan keeps the spelling of the source "
+     "language"),
+    ("ɛː", re.compile("e|ai"),
+     "Gussenhoven 1992 (JIPA 22), p. 46: [ɛː] (serre) is marginal and only in loans; "
+     "Taalunie 2016, Technische Handleiding §3.4: a loan keeps the spelling of "
+     "the source language"),
+)
+NL_ENGLISH_A = ("e-ANS §1.1.3.1.11: [ɛ] is always spelled ⟨e⟩ except in English "
+                "loans such as tram and flat (Netherlands Dutch) and as ⟨ai⟩ in caisson")
+NL_FINAL_STRESS = ("e-ANS §1.6.1: foreign two-syllable words, mainly from French, have "
+                   "final stress (bureau, cadeau, japon); the language user must "
+                   "remember which words these are")
+
+#: The endings of the two-syllable examples of e-ANS §1.6.1 (bureau, japon,
+#: trofee). The spelling does not show which other words are foreign.
+NL_FINAL_STRESS_ENDING = re.compile("(eau|on|ee)$")
+
+#: A first part that a rule could find: the word is not a simplex word.
+NL_COMPLEX_START = re.compile(
+    "(aan|achter|af|al|be|bij|daar|door|er|ge|her|hier|in|mee|mis|na|om|on|ont|op|over|"
+    "te|toe|uit|van|ver|voor|waar|weer|wel|zo|hoe|half|kort|recht|vrij)")
+_NL_VOWEL = re.compile("ɛi|œy|ɑu|ei|øy|ou|[aeɛøo]ː|[eøo]ᵊ|[iyu]ː|[aeiouyøœɑɔəɛɪʏ]")
+
+
+def nl_nl_final_stress(word: str, rules: str, ipa: str) -> bool:
+    """Whether *ipa* is a two-syllable simplex word of the class of e-ANS §1.6.1:
+    a final stress that no syllable weight gives, where the rules stress the
+    first syllable."""
+    nuclei = list(_NL_VOWEL.finditer(ipa))
+    if (len(nuclei) != 2 or len(_NL_VOWEL.findall(rules)) != 2 or NL_COMPLEX_START.match(word)
+            or not NL_FINAL_STRESS_ENDING.search(word)):
+        return False
+    mark, rules_mark = ipa.find("ˈ"), rules.find("ˈ")
+    if not (nuclei[0].end() <= mark) or not (0 <= rules_mark < _NL_VOWEL.search(rules).start()):
+        return False
+    first, last = nuclei
+    coda = ipa[last.end():]
+    nucleus = last.group()
+    if first.group() == "ə" or nucleus in ("ə", "ɛi", "œy", "ɑu"):
+        return False
+    tense = nucleus not in ("ɑ", "ɛ", "ɪ", "ɔ", "ʏ")
+    superheavy = len(coda) >= 2 or (len(coda) == 1 and tense)
+    return not superheavy
+
+
+def nl_nl_patch_lead(rules: str, ipa: str) -> str:
+    """The section of the rule leads page that holds the error of a patch."""
+    def stressed(reading: str) -> int:
+        mark = reading.find("ˈ")
+        return len(_NL_VOWEL.findall(reading[:mark])) if mark >= 0 else -1
+
+    bare = [r.replace("ˈ", "").replace("ɹ", "r") for r in (rules, ipa)]
+    if stressed(rules) != stressed(ipa):
+        return "nl-NL stress" if bare[0] == bare[1] else "nl-NL stress and vowels"
+    a, b = (re.findall(_NL_VOWEL.pattern + "|.", s) for s in bare)
+    changed = [(a[i1:i2], b[j1:j2]) for tag, i1, i2, j1, j2
+               in SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if tag != "equal"]
+    phones = [p for pair in changed for side in pair for p in side]
+    if all(any("ə" in side for side in pair) for pair in changed):
+        return "nl-NL schwa"
+    if all(_NL_VOWEL.fullmatch(p) for p in phones):
+        return "nl-NL vowels"
+    if not any(_NL_VOWEL.fullmatch(p) for p in phones):
+        return "nl-NL consonants"
+    return "nl-NL vowels and consonants"
+
+
+def nl_nl_kind(word: str, rules: str, ipa: str) -> tuple[str, str, str]:
+    """``(kind, note, reason class)`` of an nl-NL entry."""
+    for sound, letters, citation in NL_LOAN_LETTERS:
+        if sound in ipa and sound not in rules and letters.search(word) and not (
+                sound == "ʃ" and re.search("sj|ti", word)):
+            return "exception", citation, "loanword"
+    if "a" in word and ipa.count("ɛ") > rules.count("ɛ") and \
+            rules.count("ɑ") > ipa.count("ɑ") and ipa.count("ɑ") + ipa.count("aː") < word.count("a"):
+        return "exception", NL_ENGLISH_A, "loanword"
+    if nl_nl_final_stress(word, rules, ipa):
+        return "exception", NL_FINAL_STRESS, "lexical_stress"
+    return "patch", f"{LEADS} § {nl_nl_patch_lead(rules, ipa)}", "unclassified"

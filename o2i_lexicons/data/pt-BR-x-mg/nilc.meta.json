@@ -1,0 +1,29 @@
+{
+ "build_command": "python scripts/build_regional.py pt-BR-x-mg",
+ "citations": {
+  "*": "the pt-BR entry with the sounds of pt-BR-x-mg, by the rules of orthography2ipa",
+  "cadelinha": "the pt-BR entry, without the change that the rules of pt-BR-x-mg make"
+ },
+ "code": "pt-BR-x-mg",
+ "kind": "exception",
+ "licence": "CC-BY-SA-4.0",
+ "o2i_version": "12.1.0a2",
+ "reason_basis": {
+  "irregular": "The spelling does not show a sound of the word; the source of the row gives it."
+ },
+ "reasons": {
+  "*": "irregular",
+  "cadelinha": "irregular"
+ },
+ "source": "nilc",
+ "source_url": "http://www.nilc.icmc.usp.br/aeiouado/",
+ "stress": "source",
+ "tier": "machine-generated",
+ "word_rows": {
+  "count": 1,
+  "input": "sources/pt-BR-x-mg/word_rows.tsv",
+  "words": [
+   "cadelinha"
+  ]
+ }
+}

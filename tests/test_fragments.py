@@ -1,0 +1,184 @@
+"""The packaged IR fragments: which codes they serve and what they change."""
+import functools
+import json
+import tomllib
+from pathlib import Path
+
+import pytest
+from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
+from orthography2ipa.ir.cache import interpreter
+
+import o2i_lexicons
+
+ROOT = Path(__file__).parent.parent
+ENTRY_POINTS = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+    "project"]["entry-points"]["orthography2ipa.fragments"]
+SIDECARS = sorted((o2i_lexicons.DATA_DIR / o2i_lexicons.FRAGMENT_DIR).glob("*.meta.json"))
+
+
+@pytest.mark.parametrize("sidecar", SIDECARS, ids=lambda p: p.name)
+def test_the_sidecar_describes_the_fragment(sidecar):
+    meta = json.loads(sidecar.read_text(encoding="utf-8"))
+    fragment = json.loads(o2i_lexicons.fragment_path(meta["langs"][0]).read_text(encoding="utf-8"))
+    assert meta["langs"] == fragment["langs"]
+    counts = {key: len(value) for key, value in fragment["stress"].items()}
+    counts["allophony"] = len(fragment.get("allophony", ()))
+    counts["last_parts"] = len(fragment.get("compounds", {}).get("last_parts", ()))
+    counts["joins"] = len(fragment.get("compounds", {}).get("joins", ()))
+    counts["composition"] = len(fragment.get("composition", {}).get("first", ()))
+    counts["respell"] = len(fragment.get("respell", {}).get("rewrite", ()))
+    counts["sandhi"] = len(fragment.get("sandhi", ()))
+    counts["stem_cuts"] = len(fragment.get("syllable", {}).get("stem_cuts", ()))
+    assert meta["entries"] == {key: count for key, count in counts.items() if count}
+    assert (ROOT / meta["source_notes"]).is_file()
+
+
+def test_each_code_of_a_fragment_has_an_entry_point():
+    langs = [c for s in SIDECARS for c in json.loads(s.read_text(encoding="utf-8"))["langs"]]
+    assert sorted(langs) == sorted(ENTRY_POINTS)
+    assert set(ENTRY_POINTS.values()) == {"o2i_lexicons:fragment_path"}
+
+
+def test_a_code_with_no_fragment_is_an_error():
+    with pytest.raises(LookupError, match="fi"):
+        o2i_lexicons.fragment_path("fi")
+
+
+# zithoogte: ANS §1.6.1, a compound keeps the stress of its first part, and its
+# second part keeps the [h] of hoogte. domenica: DìPIn, the stress is on the third
+# syllable from the end, and the regional spec keeps it.
+@pytest.mark.parametrize("code, word, start", [
+    ("nl-NL", "zithoogte", "ˈz"),
+    ("nl-BE", "zithoogte", "ˈz"),
+    ("it-IT-x-roma", "domenica", "doˈm"),
+])
+def test_the_fragment_places_the_stress(code, word, start):
+    fragment = json.loads(o2i_lexicons.fragment_path(code).read_text(encoding="utf-8"))
+    assert G2P(code, pipeline=Pipeline(fragments=(fragment,))).transcribe_word(word).startswith(start)
+
+
+@pytest.fixture(scope="module")
+def engine():
+    return functools.lru_cache(lambda code: G2P(code, pipeline=Pipeline(
+        lexicon=packaged_lexicon(code), fragments=packaged_fragments(code))))
+
+
+# Compounds and derived forms that no dictionary lists. The part that a dictionary lists gives the sound:
+# INT for nl-NL (functie [ˈfʏŋksi], machine [maːˈʃinə], garage [χaːˈraːʒə], slag [slɑχ], geld [χɛlt]),
+# Infopédia for pt-PT (auto- [awtɔ], tele- [tɛlɛ], micro- [mikɾɔ]).
+@pytest.mark.parametrize("code, word, sound", [
+    ("nl-NL", "functiegroep", "ksi"),
+    ("nl-NL", "informatieavond", "tsi"),
+    ("nl-NL", "vakantiegevoel", "nsi"),
+    ("nl-BE", "functiegroep", "ksi"),
+    ("nl-NL", "machinebouw", "ʃin"),
+    ("nl-NL", "garagebox", "ʒə"),
+    ("nl-NL", "slagroomtaart", "slɑχ"),
+    ("nl-NL", "collegegeldavond", "χɛld"),
+    ("pt-PT", "autovila", "awtɔ"),
+    ("pt-PT", "teletrabalho", "tɛlɛ"),
+    ("pt-PT", "microempresa", "mikɾɔ"),
+])
+def test_a_compound_that_no_lexicon_lists_keeps_the_sounds_of_its_parts(engine, code, word, sound):
+    assert word not in packaged_lexicon(code)
+    assert sound in engine(code).transcribe_word(word)
+
+
+# The stress of the first part in INT: machine mɑ.ˈʃiː.nə, communicatie -ˈkaː.tsiː, garage xaː.ˈraː.ʒə, college
+# kɔ.ˈleː.ʒə, manege maː.ˈneː.ʒə. A derivation has its own: ANS §1.6.4.2 gives -eren the stress (kanonneren INT
+# kaː.nɔ.ˈneː.rə), and an inflected form has the stress of its base: INT interesseren, effectief, diplomatiek.
+@pytest.mark.parametrize("word, reading", [
+    ("machinebouw", "mɑˈʃinəbɑu"),
+    ("communicatieplan", "kɔmyniˈkaːtsiplɑn"),
+    ("garagebouw", "χaːˈraːʒəbɑu"),
+    ("collegebanken", "kɔˈleiʒəbɑŋkən"),
+    ("collegejaren", "kɔˈleiʒəjaːrən"),
+    ("collegegelden", "kɔˈleiʒəχɛldən"),
+    ("manegegebouw", "maːˈneiʒəχəbɑu"),
+    ("kanonneren", "kaːnɔˈneᵊrən"),
+    ("interesseert", "ɪntərɛˈseᵊɹt"),
+    ("accepteer", "ɑksɛpˈteᵊɹ"),
+    ("controleerde", "kɔntrouˈleᵊɹdə"),
+    ("effectieve", "ɛfɛkˈtivə"),
+    ("diplomatieke", "diploumaːˈtikə"),
+    ("secundaire", "seikʏnˈdɛːrə"),
+    ("natuurkundige", "naːtyːɹˈkʏndəχə"),
+    ("familieleden", "faːˈmilileidən"),
+    ("conventionele", "kɔnvɛnʃouˈneilə"),
+    ("gestandaardiseerd", "χəstɑndaːɹdiˈzeᵊɹt"),
+    ("assistent-manager", "ɑsistɛntˈmɛnədʒəɹ"),
+])
+def test_a_dutch_compound_has_the_stress_of_its_first_part(engine, word, reading):
+    assert engine("nl-NL").transcribe_word(word) == reading
+
+
+# INT: procureur-generaal /proː.kyː.ˈrøːr.ɣeː.nə.ˈraːl/, executeur-testamentair /…tɛs.taː.mɛn.ˈtɛːr/, Romeins-katholiek /…kɑ.toː.ˈliːk/.
+@pytest.mark.parametrize("code, word, ending", [
+    ("nl-NL", "procureur-generaal", "χeinəˈraːl"),
+    ("nl-NL", "procureurs-generaal", "χeinəˈraːl"),
+    ("nl-NL", "secretarissen-generaal", "χeinəˈraːl"),
+    ("nl-NL", "thesaurier-generaal", "χeinəˈraːl"),
+    ("nl-BE", "procureur-generaal", "ɣeːnəˈraːl"),
+    ("nl-NL", "executeur-testamentair", "taːmɛnˈtɛːɹ"),
+    ("nl-NL", "romeins-katholiek", "kaːtouˈlik"),
+])
+def test_a_title_keeps_the_stress_and_the_vowels_of_its_last_part(engine, code, word, ending):
+    reading = engine(code).transcribe_word(word)
+    assert reading.endswith(ending) and reading.count("ˈ") == 1
+
+
+def test_an_unlisted_compound_of_computer_has_its_vowel(engine):
+    """INT computer kɔm.ˈpjuː.tər."""
+    assert engine("nl-NL").transcribe_word("computertaal") == "kɔmˈpjutəɹtaːl"
+
+
+# Britfone: haven't [hˈævənt]. CMUdict: amicable [AE1 M IH0], colander [K AA1 L], photometer [T AA1 M].
+@pytest.mark.parametrize("code, word, sound", [
+    ("en-GB", "haven't", "ˈhæv"),
+    ("en-GB", "haven’t", "ˈhæv"),
+    ("en-US", "haven't", "ˈhæv"),
+    ("en-CA", "haven't", "ˈhæv"),
+    ("en-US", "amicable", "ˈæmɪ"),
+    ("en-US", "colander", "ˈkɑl"),
+    ("en-GB", "photometer", "ˈtɒm"),
+])
+def test_a_word_that_only_looks_like_a_stem_keeps_its_own_sound(engine, code, word, sound):
+    assert sound in engine(code).transcribe(word)
+
+
+@pytest.mark.parametrize("sidecar", SIDECARS, ids=lambda p: p.name)
+def test_each_sound_rule_and_first_part_has_a_source_or_says_that_it_has_none(sidecar):
+    fragment = json.loads(sidecar.with_name(sidecar.name.replace(".meta", "")).read_text(encoding="utf-8"))
+    rows = [*fragment.get("allophony", ()), *fragment.get("composition", {}).get("first", ())]
+    assert [r for r in rows if not (r.get("source_id") or r.get("notes"))] == []
+
+
+# ANS §1.7.1.3: "functiewoorden krijgen normaal gesproken geen zinsaccent".
+def test_dutch_function_words_have_no_mark_and_a_full_vowel(engine):
+    text = "Er was een man en hij had het met de hond van zijn vrouw."
+    assert engine("nl-NL").transcribe(text) == "ɛɹ ʋɑs ən ˈmɑn ɛn ɦɛi ɦɑt ət mɛt də ˈɦɔnt vɑn zɛin ˈvrɑu"
+    assert engine("nl-NL").transcribe("dát") == "ˈdɑt"
+    assert engine("nl-NL").transcribe("Ik ben, jij bent, wij en hen.") == "ɪk bɛn jɛi bɛnt ʋɛi ɛn ɦɛn"
+
+
+# ANS §1.7.1.3 prints the accent on the particle: "De diRECtie geeft DIEven AAN".
+@pytest.mark.parametrize("text, ipa", [
+    ("Het licht aan.", "ət ˈlɪχt ˈaːn"), ("Hij gaat aan het werk.", "ɦɛi ˈχaːt aːn ət ˈʋɛɹk"), ("Ik heb het.", "ɪk ɦɛp ət")])
+def test_a_dutch_particle_has_its_mark_before_a_pause(engine, text, ipa):
+    assert engine("nl-NL").transcribe(text) == ipa
+
+
+# INT prints the division of the loans: workshop ˈʋʉrk.ʃɔp, talkshow ˈtɒːk.ʃoːʋ, milkshake ˈmɪlk.ʃeːk.
+@pytest.mark.parametrize("word, division", [
+    ("workshop", "work-shop"), ("webshop", "web-shop"), ("molshopen", "mols-ho-pen"), ("talkshow", "talk-show"), ("slaapshirt", "slaap-shirt"),
+    ("damesshirt", "da-mes-shirt"), ("huishouden", "huis-hou-den"), ("bondshotel", "bonds-ho-tel"),
+    ("loshaken", "los-ha-ken"), ("vleeshaken", "vlees-ha-ken")])
+def test_the_written_division_keeps_the_sh_of_a_loan(word, division):
+    assert "-".join(interpreter("nl-NL", fragments=packaged_fragments("nl-NL")).syllables(word)) == division
+
+
+# INT: seksshop /ˈsɛk.ʃɔp/, shirt /ˈʃʉrt/; one [ʃ] at the boundary.
+@pytest.mark.parametrize("word, ipa", [("kaasshop", "ˈkaːʃɔp"), ("huisshirt", "ˈɦœyʃʏɹt"), ("vleeshaken", "ˈvleisɦaːkən"),
+                                        ("kaasshopshuis", "ˈkaːʃɔpsɦœys")])
+def test_the_ssh_of_a_shop_compound_is_one_sound(engine, word, ipa):
+    assert engine("nl-NL").transcribe(word) == ipa

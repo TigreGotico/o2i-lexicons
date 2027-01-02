@@ -2,8 +2,8 @@
 
 The wheel of orthography2ipa does not hold ``scripts/benchmark.py``, which owns
 the gold loaders, the tiers and the scoring normalisation of the board. This
-module checks out ``scripts/``, ``orthography2ipa/data/gold/`` and the
-``ep_dialects`` sentences of ``tests/data/`` from the git tag of the installed
+module checks out ``scripts/``, ``orthography2ipa/data/gold/``, the pin files
+of ``benchmarks/`` and the ``ep_dialects`` sentences of ``tests/data/`` from the git tag of the installed
 version, with a sparse, shallow clone of a few megabytes. The scoring here is
 then the scoring of the board for that exact version. The checkout holds none
 of the engine's Python files, so the installed engine is the one that is
@@ -25,8 +25,9 @@ from types import ModuleType
 from orthography2ipa.version import VERSION_STR
 
 REPO = "https://github.com/TigreGotico/orthography2ipa.git"
-SPARSE_PATHS = ("/scripts/", "/orthography2ipa/data/gold/",
-                "/tests/data/ep_dialect_sentences.csv")
+# benchmark.py reads gold_pins.json and gold_sources.json while it imports.
+SPARSE_PATHS = ("/scripts/", "/orthography2ipa/data/gold/", "/benchmarks/gold_pins.json",
+                "/benchmarks/gold_sources.json", "/tests/data/ep_dialect_sentences.csv")
 
 
 def harness_dir(cache: Path, version: str = VERSION_STR) -> Path:
