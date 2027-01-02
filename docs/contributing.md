@@ -35,6 +35,21 @@ A country name that the rules misread goes into `sources/shared/country_names.ts
 
 The build refuses any other source, a reading that is not an IPA string, and a row with no word or no reading. The build also stops when a word that has a reading for a lect is already in the exception file or the patch file of that lect; a word with a reading for the other lect only is not a clash. To add or remove a row, change the file, then run the merge command for `--country-names` in [Building and pruning](building.md). Never edit the packaged files.
 
+## The lexicon only gets smaller
+
+An entry stands for a word that the o2i rules read wrong. Most such words share their error with many others, so the entry points to a defective rule. The repair of the rule also corrects the words that no list holds.
+
+When a word reads wrong, do these steps in order:
+
+1. Find the rule that fails, and collect the words that fail for the same reason.
+2. Repair the rule in [orthography2ipa](https://github.com/TigreGotico/orthography2ipa), with a source.
+3. Run `scripts/prune_check.py` and remove the entries that the repair makes redundant.
+4. Write an entry only when no rule can give the reading.
+
+Number words, compounds and inflected forms are regular families. They get a rule, never entries.
+
+`scripts/check_size.py` runs on each pull request. It fails when a packaged list, or a list in a fragment, is longer than on `dev`. A shorter list does not make room for a longer one. For a true exception the check stays red. The pull request body then gives each added word and the reason that no rule can give its reading, and the independent review decides.
+
 ## Exception or patch
 
 An entry is a patch unless a source shows that no spelling rule can reach it. That is the default, because a rule is better than a list: a rule also reads the words that no list holds.

@@ -42,7 +42,10 @@ Use uv, never pip. `prune_check.py` exits 1 when an entry is stale. Run it again
 4. No word is in both the exception file and the patch file of a code ([kinds.md](docs/kinds.md#how-the-build-assigns-a-kind)).
 5. The citation of a word row names a dictionary entry that supports the reading. Run `scripts/check_citations.py` after a change of `word_rows.tsv` ([building.md](docs/building.md#merge-the-word-rows)). A row that no dictionary supports says so in its citation (`check_citations.UNSUPPORTED`, or `CHANGED` when the reading is not the released one). It keeps a word of an earlier release from a worse reading, and a dictionary reading replaces it. Do not add such a row for a word that no release read.
 6. A source must sit on a tier that can gate a quality decision. Never take a reading from a language model or from a system that o2i benchmarks against ([data-format.md](docs/data-format.md)).
-7. A rule beats a list. When a source shows a rule reaches a group of words, fix o2i and let the prune job remove the patches ([contributing.md](docs/contributing.md#exception-or-patch)).
+7. **The lexicon only gets smaller.** It is not a word list for a language. An entry belongs here only when no rule can give the reading. Each other entry points to a defective rule of o2i.
+   - When a word reads wrong, repair the rule in orthography2ipa first, then remove the entries that the repair makes redundant.
+   - Never write entries for a regular family, such as number words, compounds or inflected forms, and never import a dictionary in bulk.
+   - `scripts/check_size.py` fails in CI when a list is longer than on `dev` ([contributing.md](docs/contributing.md#the-lexicon-only-gets-smaller)).
 8. A pull request title follows conventional commits, because the release workflow reads it ([contributing.md](docs/contributing.md)).
 
 ## Before you push

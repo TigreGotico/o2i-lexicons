@@ -232,6 +232,7 @@ It refuses every gold that the build read. That is the source of the lexicon, th
 ```bash
 python scripts/prune_check.py            # exits 1 when an entry is stale
 python scripts/prune_check.py --write    # removes the stale patches in place
+python scripts/check_size.py             # exits 1 when a list is longer than on origin/dev
 ```
 
 [Exceptions and patches](kinds.md) states what a stale entry means for each kind. The check also lists each entry whose word the spec's `word_exceptions` hold. `--write` removes such a patch, and such an exception fails the check. `--write` checks each file that it writes against the schema, and exits with status 1 when one fails. `--report` writes the stale words as JSON.
