@@ -7,7 +7,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import english_names as en  # noqa: E402
-from orthography2ipa import packaged_lexicon  # noqa: E402
+from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon  # noqa: E402
 
 # The respelling of Team Taaladvies (vlaanderen.be/team-taaladvies/eigennamen). Its θ and final voiced letters are
 # English; Dutch has [t] and no voice there.
@@ -25,8 +25,9 @@ TAALADVIES = [
 
 
 @pytest.mark.parametrize("name, respelling, reading", TAALADVIES)
-def test_the_row_has_the_reading_of_team_taaladvies(name, respelling, reading):
-    assert packaged_lexicon("nl-NL")[name] == reading
+def test_a_name_has_the_reading_of_team_taaladvies(name, respelling, reading):
+    engine = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL"), fragments=packaged_fragments("nl-NL")))
+    assert engine.transcribe_word(name) == reading
 
 
 @pytest.mark.parametrize("name, phones, reading", [
@@ -56,9 +57,17 @@ def test_a_dutch_word_is_no_english_name():
 
 
 @pytest.mark.parametrize("code", ["nl-NL", "nl-BE"])
-def test_the_rows_are_those_of_the_script(code):
+def test_each_name_has_its_row_or_the_rules_read_it(code):
     rows = en.word_rows.read_rows(en.SOURCES / code / "word_rows.tsv")
+    rules = G2P(code, pipeline=Pipeline(fragments=packaged_fragments(code)))
+    without_row = 0
     for line in en.NAMES.read_text(encoding="utf-8").splitlines()[1:]:
         name, phones, source = line.split("\t")
         reading = en.dutch_reading(name, phones)
-        assert rows[name] == (en.belgian(reading) if code == "nl-BE" else reading, "loanword", source + en.NOTE)
+        reading = en.belgian(reading) if code == "nl-BE" else reading
+        if name in rows:
+            assert rows[name] == (reading, "loanword", source + en.NOTE)
+        else:
+            without_row += 1
+            assert rules.transcribe_word(name) == reading, name
+    assert without_row < 20

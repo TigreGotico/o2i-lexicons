@@ -15,7 +15,7 @@ python scripts/english_names.py nl-NL
 python scripts/word_rows.py nl-NL
 ```
 
-The first command writes the rows of the names into `sources/nl-NL/word_rows.tsv`. The second command merges them into the package. Do the same with `nl-BE`.
+The first command writes the rows of the names into `sources/nl-NL/word_rows.tsv`. The second command merges them into the package. Do the same with `nl-BE`. A name that the rules read right without a row (*Trump*) needs none: take its row out, as `scripts/prune.py` lists it.
 
 ## From the English phones to the Dutch reading
 
