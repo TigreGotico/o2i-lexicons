@@ -1106,24 +1106,18 @@ def test_storage_forms_drop_only_the_marks_named():
     assert lb.storage_forms("d͡ʒ æ m") == ["d͡ʒæm", "dʒæm"]
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
-    # The rules read mainwaring ˈmeɪnwəɹɪŋ. A lexicon in $ORTHOGRAPHY2IPA_LEXICON_DIR
-    # reads it mænəɹɪŋ, the gold reading, so an engine that sees that lexicon
-    # finds mainwaring right and leaves it out of the build.
+def test_the_packaged_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
+    # The packaged en-GB lexicon reads yacht as the gold does and the rules do
+    # not, so a build that saw it would find yacht right and leave it out.
     from types import SimpleNamespace
 
     import orthography2ipa
 
-    planted = tmp_path / "planted"
-    planted.mkdir()
-    (planted / "en-GB.tsv").write_text("mainwaring\tmænəɹɪŋ\n", encoding="utf-8")
-    monkeypatch.setenv("ORTHOGRAPHY2IPA_LEXICON_DIR", str(planted))
-    orthography2ipa.clear_lexicons()
+    assert orthography2ipa.packaged_lexicon("en-GB")["yacht"] == "ˈjɒt"
     bench = SimpleNamespace(
         provenance_for=lambda dataset, code: "crowd-scraped",
         can_gate_promotion=lambda tier: True,
-        load_wikipron=lambda code, limit: [("mainwaring", "mænəɹɪŋ")],
+        load_wikipron=lambda code, limit: [("yacht", "jɒt")],
         normalize=lambda ipa, strip_stress, broad, extra_strip="": ipa.replace("ˈ", ""),
         _prosody_marks=lambda code: "",
         levenshtein=lambda a, b: int(a != b),
@@ -1137,17 +1131,13 @@ def test_a_process_wide_lexicon_does_not_reach_the_build(tmp_path, monkeypatch):
     # Here the gold is the bench above, and Britfone is one line.
     monkeypatch.setattr(bl, "WIKIPRON_SHA256", {})
     britfone = tmp_path / "britfone.csv"
-    britfone.write_text("MAINWARING, m ˈæ n ə ɹ ɪ ŋ\n", encoding="utf-8")
+    britfone.write_text("YACHT, j ˈɒ t\n", encoding="utf-8")
     monkeypatch.setitem(bl.BRITFONE, "sha256", bl.sha256_of(britfone))
-    try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("mainwaring") == "ˈmænəɹɪŋ"
-        report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
-                          inputs={"britfone": britfone})
-    finally:
-        orthography2ipa.clear_lexicons()
+    report = bl.build("en-GB", "wikipron", tmp_path, 99, tmp_path / "out", "build",
+                      inputs={"britfone": britfone})
     assert (report["rules_right"], report["entries"]) == (0, 1)
     patches = tmp_path / "out" / "patches" / "en-GB"
-    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "mainwaring\tmænəɹɪŋ\n"
+    assert (patches / "wikipron.tsv").read_text(encoding="utf-8") == "yacht\tjɒt\n"
 
 
 def test_the_build_skips_a_word_the_spec_holds(tmp_path, monkeypatch):

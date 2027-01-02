@@ -30,19 +30,11 @@ def test_an_entry_the_rules_reach_is_stale():
     assert prune_check.stale_entries("en-GB", entries, BENCH, "rules") == ["cat"]
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_the_check(tmp_path):
-    # A plain engine reads mainwaring from this lexicon, so the entry would pass
-    # as stale. The check reads the rules alone.
-    entries = {"mainwaring": "ˈmænəɹɪŋ"}
-    source = tmp_path / "en-GB.tsv"
-    source.write_text("mainwaring\tˈmænəɹɪŋ\n", encoding="utf-8")
-    orthography2ipa.register_lexicon("en-GB", str(source))
-    try:
-        assert orthography2ipa.G2P("en-GB").transcribe_word("mainwaring") == entries["mainwaring"]
-        assert prune_check.stale_entries("en-GB", entries, BENCH, "rules") == []
-    finally:
-        orthography2ipa.clear_lexicons()
+def test_the_packaged_lexicon_does_not_reach_the_check():
+    # The packaged en-GB lexicon reads yacht right and the rules do not, so a
+    # check that saw it would call the entry stale.
+    assert orthography2ipa.packaged_lexicon("en-GB")["yacht"] == "ˈjɒt"
+    assert prune_check.stale_entries("en-GB", {"yacht": "ˈjɒt"}, BENCH, "rules") == []
 
 
 def test_a_pruned_word_leaves_every_record_of_the_sidecar():
