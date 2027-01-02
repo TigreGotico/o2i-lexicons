@@ -41,6 +41,8 @@ The script replaces each phone with the Dutch sound that loans have. The stress 
 | near | IH R | iːɹ | Pearce | HR p. 39, INT clearing |
 | start | AA R | ɑɹ | Charles | INT party, darts |
 | north | AO R | ɔɹ | George | INT corner |
+| forest | AA R before a vowel | ɔr | Lawrence | INT horror, sorry |
+| glory | AO R before a vowel | oᵊr | Corey | none: the long vowel of Dutch before [r] |
 | schwa | AH0, ER0 | ə, əɹ | Cooper | HR p. 52, INT trainer |
 | thin | TH | t | Keith | INT thriller, Sternefeld 2025, p. 1 |
 | this | DH | d | Heather | none: the voiced partner of [t] |
@@ -49,17 +51,17 @@ The script replaces each phone with the Dutch sound that loans have. The stress 
 | wet | W | ʋ | Wilson | ANS 1.1.1.2 |
 | go | G | ɡ | Gary | ANS 1.1.3.2.3, Martin et al. 2022 |
 
-A voiced sound at the end of a word, or before a voiceless sound, loses its voice: *Dave* [ˈdeif], *Paige* [ˈpeitʃ] (ANS 1.3.1; INT badge). An unstressed ⟨a⟩ at the end is [aː]: *Jessica*. The ⟨r⟩ stays at the end of a syllable, as in INT. HR p. 75 says that many speakers leave it out in a loan.
+A voiced sound at the end of a word, or before a voiceless sound, loses its voice: *Dave* [ˈdeif], *Paige* [ˈpeitʃ] (ANS 1.3.1; INT badge). An unstressed ⟨a⟩ at the end is [aː]: *Jessica*. Team Taaladvies prints [ə] there in most names (*Iowa*), and [aː] in *Angelina* and *Keira*. The rows have [aː] in all of them, as Dutch words in ⟨a⟩ do. The ⟨r⟩ stays at the end of a syllable, as in INT. HR p. 75 says that many speakers leave it out in a loan.
 
 `nl-BE` has the same table with the sounds of that variety: [eː oː w r].
 
 ## Possessive forms
 
-Each name also has its forms in ⟨s⟩ and ⟨'s⟩: *Kevins*, *Mike's*. A name that ends in [s] or [ʃ] has none, because Dutch writes only an apostrophe there (*James'*).
+Each name also has its forms in ⟨s⟩ and ⟨'s⟩: *Kevins*, *Mike's*. A name that ends in [s] or [ʃ] has none, because Dutch writes only an apostrophe there (*James'*). A form that is a Dutch word has no row: *frans* and *laurens* are in `DUTCH_WORDS` of the script, because no row shows that they are Dutch. Compare the forms of a new name with INT before you add it.
 
 ## Names with more than one reading
 
-*joe* is also a greeting, [ˈju] in INT. The row gives the name. A name with a fixed Dutch form, such as *Agatha* or *Florida*, has no row here.
+*joe* is also a greeting, [ˈju] in INT. The row gives the name. Dutch people can have some of these names too, with a Dutch reading: *Hank* [ˈɦɑŋk], *Patrick*, *Ronald*. The row gives the English reading. A name with a fixed Dutch form, such as *Agatha* or *Florida*, has no row here.
 
 ## Sources
 

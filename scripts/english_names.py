@@ -21,6 +21,7 @@ import word_rows
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 NAMES = SOURCES / "nl-NL" / "english_names.tsv"
+DUTCH_WORDS = {"frans", "laurens"}  # the rules read them right, so no row shows that they are Dutch
 NOTE = ", with the sounds of docs/languages/nl-english-names.md"
 
 VOWELS = {"AA": "ɑ", "AE": "ɛ", "AH": "ʏ", "AO": "ɒː", "AW": "ɑu", "AY": "ɑj", "EH": "ɛ", "ER": "ʏɹ", "EY": "ei",
@@ -62,8 +63,10 @@ def _vowel(name, spelling, sound, stress, after, open_r):
         return ("ə" if stress == "0" else "ʏ") + r
     if sound == "AH" and stress == "0":
         return "aː" if not after and name.endswith(("a", "ah")) else "ə"
-    if sound in ("AO", "AA") and after == "R":
-        return ("oᵊ" if open_r else "ɔ") if sound == "AO" else "ɑ"
+    if sound == "AO" and after == "R":
+        return "oᵊ" if open_r else "ɔ"
+    if sound == "AA" and after == "R":
+        return "ɔ" if open_r else "ɑ"
     if sound == "AA" and (spelling[0] == "o" or "wa" in name):
         return "ɔ"
     if sound in ("AW", "AY") and after == "R" and not open_r:
@@ -119,7 +122,7 @@ def main() -> None:
         listed[name] = (reading, source)
         for form, form_reading in possessives(name, reading).items():
             forms[form] = (form_reading, f"possessive of {name}: {source}")
-    forms = {form: row for form, row in forms.items() if form not in taken and form not in rows}
+    forms = {form: row for form, row in forms.items() if form not in {*taken, *rows, *DUTCH_WORDS}}
     for word, (reading, source) in {**forms, **listed}.items():
         rows[word] = (belgian(reading) if code == "nl-BE" else reading, "loanword", source + NOTE)
     lines = ["\t".join(word_rows.HEADER), *("\t".join((word, *rows[word])) for word in sorted(rows))]

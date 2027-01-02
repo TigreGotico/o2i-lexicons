@@ -48,7 +48,7 @@ bezos	B EY1 Z AA0 S	Team Taaladvies: bezos
 biden	B AY1 D AH0 N	CMUdict: biden
 bigfoot	B IH1 G F UH2 T	CMUdict: bigfoot
 blaine	B L EY1 N	CMUdict: blaine
-blanchett	B L AE1 N CH IH0 T	CMUdict: blanchett
+blanchett	B L AE1 N SH EH0 T	Team Taaladvies: blanchett
 bloom	B L UW1 M	CMUdict: bloom
 blue	B L UW1	CMUdict: blue
 bowie	B OW1 IY0	CMUdict: bowie
@@ -123,7 +123,7 @@ charlie	CH AA1 R L IY0	CMUdict: charlie
 charlize	SH AA0 R L IY1 Z	Team Taaladvies: charlize
 chase	CH EY1 S	CMUdict: chase
 chelsea	CH EH1 L S IY0	CMUdict: chelsea
-cheney	CH IY1 N IY0	Team Taaladvies: cheney
+cheney	CH EY1 N IY0	Team Taaladvies: cheney
 cheryl	SH EH1 R AH0 L	CMUdict: cheryl
 chevy	CH EH1 V IY2	CMUdict: chevy
 chinatown	CH AY1 N AH0 T AW2 N	CMUdict: chinatown
@@ -148,7 +148,7 @@ coleman	K OW1 L M AH0 N	CMUdict: coleman
 colleen	K AA2 L IY1 N	CMUdict: colleen
 coltrane	K OW1 L T R AH0 N	CMUdict: coltrane
 compton	K AA1 M P T AH0 N	CMUdict: compton
-connecticut	K AH0 N EH1 T AH0 K AH0 T	CMUdict: connecticut
+connecticut	K AH0 N EH1 T IH0 K AH0 T	Team Taaladvies: connecticut
 connelly	K AA1 N AH0 L IY0	CMUdict: connelly
 connery	K AA1 N ER0 IY0	CMUdict: connery
 connor	K AA1 N ER0	CMUdict: connor
@@ -157,7 +157,7 @@ cooper	K UW1 P ER0	CMUdict: cooper
 corbyn	K AO1 R B IH0 N	Team Taaladvies: corbyn
 corey	K AO1 R IY0	CMUdict: corey
 cornell	K AO0 R N EH1 L	CMUdict: cornell
-coulson	K AW1 L S AH0 N	CMUdict: coulson
+coulson	K OW1 L S AH0 N	en.wiktionary, English entry: Coulson
 courtney	K AO1 R T N IY0	CMUdict: courtney
 crabtree	K R AE1 B T R IY2	CMUdict: crabtree
 craig	K R EY1 G	CMUdict: craig
@@ -196,7 +196,7 @@ dixon	D IH1 K S AH0 N	CMUdict: dixon
 donald	D AA1 N AH0 L D	CMUdict: donald
 donovan	D AA1 N AH0 V AH0 N	CMUdict: donovan
 doreen	D AO0 R IY1 N	CMUdict: doreen
-dorothy	D AO1 R AH0 TH IY0	CMUdict: dorothy
+dorothy	D AA1 R AH0 TH IY0	en.wiktionary, English entry: Dorothy
 doug	D AH1 G	CMUdict: doug
 dougie	D UW1 G IY0	CMUdict: dougie
 douglas	D AH1 G L AH0 S	CMUdict: douglas
@@ -236,7 +236,7 @@ evans	EH1 V AH0 N Z	CMUdict: evans
 everest	EH1 V ER0 AH0 S T	CMUdict: everest
 everett	EH1 V ER0 AH0 T	CMUdict: everett
 everton	EH1 V ER0 T AH0 N	CMUdict: everton
-exeter	EH1 K S IH0 T ER0	CMUdict: exeter
+exeter	EH1 K S AH0 T ER0	Team Taaladvies: exeter
 falmouth	F AE1 L M AH0 TH	CMUdict: falmouth
 farrell	F EH1 R IH0 L	CMUdict: farrell
 fenton	F EH1 N T AH0 N	CMUdict: fenton
@@ -430,7 +430,7 @@ keir	K IY1 R	CMUdict: keir
 keira	K IY1 R AH0	Team Taaladvies: keira
 keith	K IY1 TH	CMUdict: keith
 kendall	K EH1 N D AH0 L	CMUdict: kendall
-kenneth	K EH1 N IH0 TH	CMUdict: kenneth
+kenneth	K EH1 N AH0 TH	Team Taaladvies: kenneth
 kentucky	K AH0 N T AH1 K IY0	CMUdict: kentucky
 kevin	K EH1 V IH0 N	CMUdict: kevin
 kidman	K IH1 D M AH0 N	CMUdict: kidman
@@ -449,8 +449,8 @@ lacey	L EY1 S IY0	CMUdict: lacey
 landry	L AE1 N D R IY0	CMUdict: landry
 larry	L EH1 R IY0	CMUdict: larry
 lassie	L AE1 S IY0	CMUdict: lassie
-lauren	L AO1 R AH0 N	CMUdict: lauren
-lawrence	L AO1 R AH0 N S	CMUdict: lawrence
+lauren	L AA1 R AH0 N	en.wiktionary, English entry: Lauren
+lawrence	L AA1 R AH0 N S	en.wiktionary, English entry: Lawrence
 lawson	L AO1 S AH0 N	CMUdict: lawson
 leicester	L EH1 S T ER0	CMUdict: leicester
 leland	L IY1 L AH0 N D	CMUdict: leland
@@ -532,20 +532,20 @@ michael	M AY1 K AH0 L	CMUdict: michael
 michaels	M AY1 K AH0 L Z	CMUdict: michaels
 michigan	M IH1 SH IH0 G AH0 N	CMUdict: michigan
 mickey	M IH1 K IY0	CMUdict: mickey
-microsoft	M AY1 K R OW2 S AO1 F T	CMUdict: microsoft
+microsoft	M AY1 K R OW2 S AA2 F T	Team Taaladvies: microsoft
 mike	M AY1 K	CMUdict: mike
 mikey	M AY1 K IY0	CMUdict: mikey
 mildred	M IH1 L D R IH0 D	CMUdict: mildred
 miles	M AY1 L Z	CMUdict: miles
 milton	M IH1 L T AH0 N	CMUdict: milton
 minneapolis	M IH0 N IY0 AE1 P AH0 L IH0 S	Team Taaladvies: minneapolis
-minnesota	M IH2 N IH0 S OW1 T AH0	CMUdict: minnesota
-missouri	M AH0 Z UH1 R IY0	CMUdict: missouri
+minnesota	M IH2 N AH0 S OW1 T AH0	Team Taaladvies: minnesota
+missouri	M IH0 Z UH1 R IY0	Team Taaladvies: missouri
 monroe	M AH0 N R OW1	CMUdict: monroe
 montgomery	M AA0 N T G AH1 M R IY0	CMUdict: montgomery
 moore	M AO1 R	Team Taaladvies: moore
 moriarty	M AO2 R IY0 AA1 R T IY0	CMUdict: moriarty
-morrison	M AO1 R IH0 S AH0 N	CMUdict: morrison
+morrison	M AA1 R IH0 S AH0 N	en.wiktionary, English entry: Morrison
 murdoch	M ER1 D AA0 K	CMUdict: murdoch
 murray	M ER1 IY0	CMUdict: murray
 musk	M AH1 S K	CMUdict: musk
@@ -569,7 +569,7 @@ nigel	N AY1 JH AH0 L	CMUdict: nigel
 nixon	N IH1 K S AH0 N	CMUdict: nixon
 nolan	N OW1 L AH0 N	CMUdict: nolan
 norah	N AO1 R AH0	CMUdict: norah
-norris	N AO1 R IH0 S	CMUdict: norris
+norris	N AA1 R IH0 S	INT pronunciation data (ipa-dict nl.txt): horror, sorry
 nottingham	N AA1 T IH0 NG AH0 M	en.wiktionary: Nottingham
 nypd	EH2 N W AY1 P IY2 D IY2	CMUdict: nypd
 oakland	OW1 K L AH0 N D	CMUdict: oakland
@@ -577,7 +577,7 @@ ogden	AA1 G D AH0 N	CMUdict: ogden
 ohio	OW0 HH AY1 OW0	CMUdict: ohio
 oklahoma	OW2 K L AH0 HH OW1 M AH0	CMUdict: oklahoma
 oprah	OW1 P R AH0	CMUdict: oprah
-oregon	AO1 R AH0 G AH0 N	CMUdict: oregon
+oregon	AA1 R IH0 G AH0 N	Team Taaladvies: oregon
 orleans	AO1 R L AH0 N Z	Team Taaladvies: orleans
 osborne	AO1 Z B AO2 R N	CMUdict: osborne
 oxford	AA1 K S F ER0 D	CMUdict: oxford
@@ -656,7 +656,7 @@ sammy	S AE1 M IY0	CMUdict: sammy
 sarge	S AA1 R JH	CMUdict: sarge
 saunders	S AO1 N D ER0 Z	CMUdict: saunders
 sawyer	S AO1 Y ER0	CMUdict: sawyer
-scarlett	S K AA1 R L IH0 T	CMUdict: scarlett
+scarlett	S K AA1 R L AH0 T	Team Taaladvies: scarlett
 scofield	S K OW1 F IY2 L D	CMUdict: scofield
 scooby	S K UW1 B IY0	CMUdict: scooby
 scottie	S K AA1 T IY0	CMUdict: scottie
@@ -714,7 +714,6 @@ sue	S UW1	CMUdict: sue
 sullivan	S AH1 L IH0 V AH0 N	CMUdict: sullivan
 sutherland	S AH1 DH ER0 L AH0 N D	CMUdict: sutherland
 sutton	S AH1 T AH0 N	CMUdict: sutton
-swansea	S W AA1 N Z IY0	Team Taaladvies: swansea
 swanson	S W AA1 N S AH0 N	CMUdict: swanson
 sybil	S IH1 B IH0 L	CMUdict: sybil
 sykes	S AY1 K S	CMUdict: sykes
@@ -759,7 +758,7 @@ wakefield	W EY1 K F IY2 L D	CMUdict: wakefield
 wallace	W AO1 L AH0 S	CMUdict: wallace
 walters	W AO1 L T ER0 Z	CMUdict: walters
 warner	W AO1 R N ER0	CMUdict: warner
-warwick	W AO1 R IH0 K	Team Taaladvies: warwick
+warwick	W AA1 R IH0 K	Team Taaladvies: warwick
 watson	W AA1 T S AH0 N	CMUdict: watson
 wayne	W EY1 N	CMUdict: wayne
 weaver	W IY1 V ER0	CMUdict: weaver
@@ -779,7 +778,7 @@ winchester	W IH1 N CH EH2 S T ER0	CMUdict: winchester
 winfrey	W IH1 N F R IY0	CMUdict: winfrey
 winslet	W IH1 N Z L AH0 T	Team Taaladvies: winslet
 winston	W IH1 N S T AH0 N	CMUdict: winston
-wisconsin	W IH0 S K AA1 N S AH0 N	CMUdict: wisconsin
+wisconsin	W IH0 S K AA1 N S IH0 N	Team Taaladvies: wisconsin
 woods	W UH1 D Z	CMUdict: woods
 woody	W UH1 D IY0	CMUdict: woody
 worcester	W UH1 S T ER0	CMUdict: worcester
